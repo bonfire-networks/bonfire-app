@@ -1598,3 +1598,10 @@ config :bonfire_payments, Bonfire.Payments.GatewayCustomer,
     (quote do
        unquote_splicing(common.([:caretaker]))
      end)
+
+# the owner of a seller's account on a payment gateway is its caretaker
+config :bonfire_payments, Bonfire.Payments.GatewayAccount,
+  code:
+    (quote do
+       unquote_splicing(common.([:caretaker]))
+     end)

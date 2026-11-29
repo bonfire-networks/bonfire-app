@@ -8,7 +8,9 @@ if config_env() == :test do
     api_key: "sk_test_paper_tiger",
     http_module: PaperTiger.StripityStripeHackney
 
-  config :bonfire_payments_stripe, webhook_secret: "whsec_paper_tiger_test"
+  config :bonfire_payments_stripe,
+    webhook_secret: "whsec_paper_tiger_test",
+    connect_webhook_secret: "whsec_paper_tiger_connect_test"
 end
 
 # renewals and failed charges in tests: PaperTiger's billing engine, driven by hand once the test has moved the clock
