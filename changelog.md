@@ -11,18 +11,88 @@ SPDX-License-Identifier: CC0-1.0
 
 ### Added
 
-- ✨ Admins choose and order the widgets shown on the guest homepage and members' dashboards, in a new **Widgets** page in the instance settings, with a tab for each (thanks @mayel)
-- ✨ Members choose and order the widgets on their own dashboard the same way, in their settings, and their choices beat the instance's. 
-- ✨ A custom text widget: admins write a title and markdown text, and add it to the dashboard or the guest homepage (thanks @mayel and Mentaal.nl)
-- ✨ A welcome widget that shows the instance's welcome text on the dashboard (thanks @mayel)
+- ✨ Choose and order the widgets on the guest homepage and the dashboard (thanks @mayel and @ivanminutillo):
+  - Admins set them for the guest homepage and for members' dashboards, in a new **Widgets** page in the instance settings, with a tab for each
+  - Members set their own dashboard the same way, in their settings, and their choices beat the instance's
+  - **Customize**, under the sidebar widgets, puts the dashboard itself in edit mode: drag widgets to reorder them or move them between the main area and the sidebar, remove one, add hidden ones, and set a widget's own options. A widget too wide for the sidebar goes in the main area. **Done** ends edit mode
+  - Each member picks which feed the dashboard's feed widget shows. The community flavour shows **My groups** when nobody has picked one
+  - ✨ A welcome widget that shows the instance's welcome text on the dashboard (thanks @mayel)
+  - ✨ A circle members widget shows the people in a circle you pick, as a list, a grid or photo tiles. Visitors see only the members they may see, and nothing for a circle they can't see (thanks @mayel)
+  - ✨ A custom text widget: admins write a title and markdown text, and add it to the dashboard or the guest homepage (thanks @mayel and Mentaal.nl)
+  - ✨ Instance widgets (Spotlight, circle members, rules, moderators, instance facts, community links, groups, recent users, popular topics and custom text widgets) can be embedded on other websites with a small script. Admins list the websites that may embed them in `IFRAME_ALLOWED_ORIGINS`. Copies are cached, and the cache is cleared when a widget changes; `CACHE_WIDGET_EMBEDS=false` turns it off. See the [embedded widgets guide](user_guides/embedded-widgets.md) (thanks @mayel)
+- ✨ A **Your media** panel in the composer lists your earlier uploads, last used first, filtered by type: **Insert** places one in the text, **Attach** only attaches it, and a tile can be dragged into the text (thanks @ivanminutillo and @mayel):
+  - Images, videos and audio can go inside the text of a post, article or poll
+  - Paste or drop a file in the editor, or drag one from the uploads list, and it is uploaded and placed on its own line where you dropped it. **Insert in text** puts an upload at the cursor, in the editor or in the poll field last typed in
+  - Pasting the same image twice uploads it once 
+  - The post shows each one where it was placed, at its own size up to the width of the text, without cropping. Uploads not placed in the text show as attachments, as before
+  - Poll questions and options can also have images
+  - A link to a video or audio page, alone on its line, shows as a player in the text
+  - Media from this instance that the text links to is attached to the post, so other servers get it too
+  - Direct messages can now take uploads too, attached or placed in the text
+  - Pasted `<iframe>`, `<video>` and `<audio>` tags become links where they were, instead of being dropped
+  - ✨ HEIC, HEIF and AVIF photos (eg. from phones) can be uploaded, and are converted to WebP (thanks @mayel)
+  - ✨ Link previews show a player for any site whose oEmbed gives one, including audio such as SoundCloud, not only video. A page whose oEmbed only quotes the page (WordPress and most news sites) stays a link card (thanks @mayel)
+  - 💅 The composer shows an image at full width while you write its alt text. The newest upload gets its own row with its alt text field open, and **Done** closes it (thanks @mayel and Tommi)
 - ✨ Admins choose who can see who moderates the instance: everyone, signed-in people only, or nobody. It applies wherever moderators are listed: the guest homepage, the About page and widgets. People can still message the moderators either way [#2573](https://github.com/bonfire-networks/bonfire-app/issues/2573) (thanks @mayel)
+- ✨ Admins can make someone an admin, or revoke an admin, from more places than their profile (thanks @mayel and Zelf)
+- ✨ The **Trending** feed is back and improved: it ranks the posts of the last week by boosts, likes and replies. Everyone signed in shares one list that is kept for 15 minutes, so it loads quickly, and a post you may not see, or one by an author you silenced, is left out for you (thanks @mayel)
+  - ✨ Same with **Images**, **Videos**, **Audio** and **Documents** feeds. Each lists uploaded files and links together, so a video file and a link to a video player are both in Videos, and a PDF and a link to a document on Scribd, SlideShare, Issuu or Speaker Deck are both in Documents. Research papers stay in **Research** (thanks @mayel)
+- ✨ A new page to browse events (work in progress)
+- ✨ Groups, topics and labels can have their own colour and icon, set by people who can configure them (labels get a settings page). The icon shows when there is no image, and the colour as a band on the header when there is no banner (thanks @mayel)
+- ✨ Admins can show the instance banner in the top left corner in place of the icon, with a new toggle on the **Branding** page in the instance settings. The banner fills the width of the sidebar header and sits flush against the left edge, the instance name beside it is hidden, and the icon shows again if no banner is set (thanks @mayel)
 
 ### Changed
 
 - 💅 The latest activity feed is a widget, so it can be moved or removed on the dashboard, and admins can remove the recent activity from the guest homepage [#2573](https://github.com/bonfire-networks/bonfire-app/issues/2573) (thanks @mayel)
 - 💅 The guest homepage's sections (introduction, moderators, instance facts, community links, rules, spotlight, groups and recent activity) are now widgets, so admins can reorder or remove them. The Spotlight and public groups toggles moved from the About settings to the Widgets page (thanks @mayel)
+- 📝 Mastodon API improvements, so more apps work as expected (thanks @ivanminutillo):
+  - Home, list and favourites timelines show posts, replies and boosts with no 7-day limit, and page correctly
+  - Mutes and blocks are separate, paged lists, and one rule decides what muting and blocking hide everywhere
+  - Pinned posts, bookmarks, and marking a conversation read or dismissing a notification work (before, some returned 404)
+  - Follower counts count only accepted follows, as profiles on the web do; the following list shows accounts only; groups show follower and post counts
+  - Uploaded media is stored as the type detected in the file, and its metadata gives width, height and blurhash
+  - The instance endpoints (v1 and v2) give the streaming URL and full image URLs, and the list of known instances leaves out blocked ones
+  - Streaming, reactions and posting go through the same code as the GraphQL API, and counts are loaded in batches, so pages need fewer database queries
+  - A link with a video or audio player is a card, not a video attachment
+- 🚀 The selected theme and icon set are fetched once per page load, and the "more" menu on activities loads faster (thanks @ivanminutillo)
+- 💅 Animated PNGs are no longer turned into still images: one that fits the size limit is kept as is, a bigger one is refused (thanks @mayel)
+- 💅 An article's byline no longer repeats the author's name when the article is shown under that same author (thanks @mayel)
+- 📝 The file types offered for upload, in the composer and to apps through the Mastodon API, now depend on the tools installed on the server, and the log lists at startup the types left out. The install scripts and Docker images add `gifsicle`, `webp` (for `webpmux`) and HEIF support for this; admins of other installs should install them too (thanks @mayel)
+- 📝 Instances built without the `Image` library (`WITH_IMAGE_VIX=0`, as in the Docker images) generate no link-preview cards for posts, and use the instance icon instead (thanks @mayel)
+- 📝 Web and mobile apps on other domains can load avatars, attachments and default images. Admins whose reverse proxy serves `/images` or uploads itself need to add the `Access-Control-Allow-Origin: *` header there too (thanks @ivanminutillo)
+- 💅 The banner on the About page and the guest board keeps the same 3:1 ratio as the one in the instance settings at every screen width, instead of being cropped to 4:1 on wider screens (thanks @mayel)
+- 📝 A link preview is given its kind when it is saved, so feeds no longer read its metadata to sort it: a plain link, a research paper, a video or audio player, a document, or a book, profile, event, recipe, place or product. After upgrading, a background job gives the existing previews their kind, which can take a while on a large instance, and the Link, Video, Audio and Documents feeds fill up as it runs. Admins can set which hosts count as audio or document players with `audio_embed_hosts` and `document_embed_hosts` in the files config (thanks @mayel)
+- 📝 A link to a PDF, RTF or other file that is not a web page is saved as that kind of file, and shows in Documents (thanks @mayel)
+- 🚀 Feeds sorted by most liked, boosted or replied read an index, and list only posts that have at least one, since a post nobody reacted to is not trending. The all-time sort went from 35 to 12 seconds on a large instance. A popularity sort reads at most 30 days of posts, and on a feed of media it reads 7 days unless a window is chosen (thanks @mayel)
+- 💅 A link preview is sent to other servers in the FEP-8967 form: a link with a video or audio player has a `preview` of type Video or Audio, and any other link has one of type Page. A received `preview` is read first, and for a Video or Audio one this server finds the player itself (thanks @mayel)
+- 📝 Checking linked Data signatures (`RsaSignature2017`) on incoming ActivityPub documents is now optional with `VERIFY_LD_SIGNATURES=1` (thanks @mayel)
+- 💅 Instance admins can open and change the settings of any group the instance hosts, without being a member or moderator of it. A notice under the group's moderators says so. When a group's access settings change, you are asked whether its topics should follow them, where before topics copied the group's settings only when they were created (thanks @mayel)
+- 📝 The Spotlight embed moved to the widget embed. Its old addresses redirect there, so existing snippets keep working. The circle embed (`/circle/:id/embed`) is gone without a redirect: admins who embedded a circle replace the snippet with the widget script, `data-widget="circle_members"` and `data-circle="<circle id>"`, as the [embedded widgets guide](user_guides/embedded-widgets.md) shows (thanks @mayel)
+- 💅 On the groups page, the Directory and Latest updates switch and the filters sit together under the tabs, **All known groups** is called **Discover**, and directory cards show the faces of the first members, or of the moderators when members are hidden (thanks @ivanminutillo)
+- 🐛 When an account has several admin profiles, revoking admin from one of them no longer takes admin powers away from the others. The account stops being an admin only when none of its profiles is an admin (thanks @mayel)
 
 ### Fixed
+
+- 🐛 Mentions and hashtags in posts made on Bonfire no longer show a link preview on Mastodon [#1754](https://github.com/bonfire-networks/bonfire-app/issues/1754) (thanks @mayel and @ivanminutillo)
+- 🔒 More checks for uploads that risk leaking the location where they were taken (thanks @mayel):
+  - GIFs, WebP images, custom emoji, and JPEGs with an unusual extension (`.jpe`, `.jfif` or none) lose their metadata, including GPS, without re-encoding. Before, they were stored exactly as sent
+  - Videos (MP4 and WebM) that carry a location have it removed, without re-encoding
+  - Every file is checked for a location after processing, and one that still has it (eg. a PDF) is refused, with a message naming the file
+  - Files are stored under the extension of their real type, whatever their name says
+- 🔒 SVG uploads and the favicons fetched from other sites are sanitised. Servers without the sanitiser refuse SVG uploads (thanks @mayel)
+- 🐛 When an upload fails, the composer no longer sends the post without it: stopping and nameing the file and reason, and keeping your text and files to try again. Files already stored for that post are deleted (thanks @mayel)
+- 🐛 An upload that needs a tool the server lacks (eg. `ffmpeg`), or a corrupted file, is refused with a message instead of crashing (thanks @mayel)
+- 🐛 Images, and thumbnails of videos, that are smaller than the target size are no longer enlarged when resized (thanks @mayel)
+- 🐛 Link previews find the oEmbed of pages that announce it as `text/json+oembed` or only as XML (eg. SoundCloud), and read Twitter card tags written with `property=` (thanks @mayel)
+- 🐛 A link whose page couldn't be previewed (it answered with an error, or had no title, description, image or embed) no longer shows an empty card with only the site's icon and its address: the post shows the plain link, and the next post of that link tries again. Empty previews saved before are removed in the background after upgrading, along with links from other servers that came with nothing to show (thanks @mayel)
+- 🐛 Links that another server names with their own address, such as the online location of a Gancio event, get a preview of the page instead of a card with the address as its title (thanks @mayel)
+- 🐛 Profiles and posts from servers that send image sizes as text, or not as numbers, no longer fail to load (thanks @mayel)
+- 🐛 Quote posts from Bluesky (through Bridgy Fed) and Friendica left an empty link attachment named "RE: …". The ones already saved are removed (thanks @mayel)
+- 🐛 An attachment from another server with no media type (a link to a file from Lemmy, an image from Bluesky) is saved with the type its file name gives, or as a remote file, instead of being dropped (thanks @mayel)
+- 🔒 Embedded players only load from `https` addresses (thanks @mayel)
+- 🐛 Places from other servers, or saved with coordinates, no longer show with latitude and longitude swapped on the map, and a place the geocoder can't find is saved without a map point instead of failing (thanks @mayel)
+- 🐛 When a Ghost article is updated with a new feature image, the post's image is replaced too (thanks @mayel)
+- 🐛 On the sign-in-link login form, **Send sign-in link** always emails a link, even when the password field has something in it (eg. filled in by a password manager). Before, it tried to log in with that password and showed "Account not found" when the saved password was old. Pressing Enter in the password field still signs in with it [#2590](https://github.com/bonfire-networks/bonfire-app/issues/2590) (thanks @aaronprx and @mayel)
 
 
 ## Bonfire [1.1 (2026-11-18)]
