@@ -26,6 +26,9 @@ RUN sh deps-alpine-build.sh
 
 # svg_sanitizer only ships precompiled NIFs for glibc, so build it from source on Alpine (musl)
 ENV SVG_SANITIZER_BUILD=1
+# Rust musl targets default to static CRT, which can't produce the cdylib a NIF needs (rust-lang/rust#59302). decent sets this in its own .cargo/config.toml, svg_sanitizer's hex package doesn't ship one.
+ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS="-C target-feature=-crt-static" \
+    CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS="-C target-feature=-crt-static"
 
 # RUN apk --update add tar curl git rust cargo npm yarn bash make gcc libc-dev openssl-dev
 
