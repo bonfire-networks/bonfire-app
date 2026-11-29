@@ -29,6 +29,8 @@ config :bonfire_ui_boundaries, Bonfire.UI.Boundaries.PreviewBoundariesLive, modu
 # disable emoji reactions
 config :bonfire_ui_reactions, Bonfire.UI.Reactions.EmojiReactionsLive, modularity: :disabled
 
+# the grouping of the FEP-8a8e event categories is in `bonfire_gatherings.exs`
+
 config :bonfire, :ui,
   default_nav_extensions: [
     :bonfire,
@@ -318,16 +320,31 @@ locales =
       # Zulu
       "zu"
     ],
-    # fr_FR: a regional locale with its base also compiled, so tests can cover falling back from one to the other
     else: ["en", "fr", "fr_FR", "es", "it", "af"]
 
 config :bonfire_common, Bonfire.Common.Localise.Cldr, locales: locales
 
 # The dashboard's main-area and sidebar widgets, in default order: ids of widgets in `Bonfire.UI.Common.Widgets.registry/0`. Instances set their own defaults and people their own choice in dashboard settings. Each flavour sets its own lists, as this one is every flavour's base.
+# Widgets disabled for now: they repeat what others show. Remove a line to turn one back on.
+config :bonfire_ui_common, Bonfire.UI.Common.WidgetInstanceInfoLive, modularity: :disabled
+config :bonfire_ui_me, Bonfire.UI.Me.WidgetUserStatusLive, modularity: :disabled
+# Top discussions (`trending_discussions`) is kept instead
+config :bonfire_ui_social, Bonfire.UI.Social.WidgetDiscussionsLive, modularity: :disabled
+
+# The Porch ("Around <instance> today") is parked until its design is picked up again. To turn it on, delete this line and add `:porch` to a dashboard widget list.
+config :bonfire_ui_social, Bonfire.UI.Social.WidgetPorchLive, modularity: :disabled
+
 config :bonfire, Bonfire.Web.Views.DashboardLive,
   widgets: [
-    main: [:welcome, :popular_discussions],
-    sidebar: [:community_links, :popular_topics, :trending_links, :community_rules, :mods, :recent_users]
+    main: [:welcome, :trending_discussions],
+    sidebar: [
+      :community_links,
+      :popular_topics,
+      :trending_links,
+      :community_rules,
+      :mods,
+      :recent_users
+    ]
   ]
 
 # The homepage's widgets for visitors, in default order, which admins change in instance settings (Widgets › Homepage).
@@ -335,10 +352,7 @@ config :bonfire, Bonfire.Web.Views.HomeLive,
   widgets: [
     main: [
       :intro,
-      :mods,
-      :instance_facts,
-      :community_links,
-      :community_rules,
+      # the community links are in the footer on every guest page, and on About
       :instance_pinned,
       :groups,
       :feed
