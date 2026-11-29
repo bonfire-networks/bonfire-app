@@ -1591,3 +1591,10 @@ config :bonfire_poll, Bonfire.Poll.Vote,
        (unquote_splicing(edges))
        unquote_splicing(common.([:peered]))
      end)
+
+# the owner of a customer record on a payment gateway is its caretaker
+config :bonfire_payments, Bonfire.Payments.GatewayCustomer,
+  code:
+    (quote do
+       unquote_splicing(common.([:caretaker]))
+     end)

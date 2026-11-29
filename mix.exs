@@ -209,6 +209,9 @@ defmodule Bonfire.Umbrella.MixProject do
 
         ## password hashing - builtin vs nif
         {:pbkdf2_elixir, "~> 2.0", only: [:dev, :test]},
+
+        # stateful Stripe server inside the BEAM, for bonfire_payments_stripe's tests
+        {:paper_tiger, "~> 1.6", only: :test},
         {:argon2_elixir, "~> 4.0", only: [:prod]},
 
         ## SVG sanitising (a precompiled Linux NIF around Cloudflare's svg-hush): prod only, so dev machines (macOS) never build it. Without it SVG uploads are stored as they are in dev and refused in test and prod (see `Bonfire.Files.MediaEdit.sanitize_svg/0`). To also have it in test, change `only: [:prod]` to `only: [:test, :prod]`.
