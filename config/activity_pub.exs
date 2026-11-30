@@ -20,6 +20,10 @@ config :activity_pub,
   object_integrity_cryptosuite: "eddsa-jcs-2022",
   # how a proof's `domain` is checked: `:relay` accepts our own host, or the group relaying the activity (FEP-1b12); see `ActivityPub.Safety.IntegrityProofs`
   object_integrity_domain_check: :relay,
+  # the ML-DSA level of the post-quantum key an actor signs RFC 9421 HTTP signatures with, for servers that verify ML-DSA: "ml-dsa-44", "ml-dsa-65" or "ml-dsa-87" (a key is made at this level on first use; one made at another level is kept and stays published). 65 and 87 make a `Signature` header of 4.4 and 6.2 KB, over Cowboy's default 4096-byte limit for one header value
+  pq_signature_level: "ml-dsa-44",
+  # how an actor's ML-DSA keys are written in its `assertionMethod` (`publicKeyMultibase`): `:base64url` (`u…`, as the W3C quantum-resistant Data Integrity draft requires and FEP-521b proposes, and as tootik and Pixelfed publish them) or `:base58btc` (`z…`, what FEP-521a as accepted requires). Every implementation that reads ML-DSA keys (Mastodon, Pixelfed, tootik) reads both. The Ed25519 key is always base58btc, the only encoding Friendica, Hubzilla, streams and forte read
+  mldsa_multikey_encoding: :base64url,
   # the edit history Pleroma and Akkoma federate inside an edited object (`formerRepresentations`, its earlier versions): dropped on receipt unless `true`, since nothing here reads it and its origin still has it
   keep_received_edit_history: false,
   # how far a delivery is trusted by what signed it (see `ActivityPub.Safety`); a signature we cannot check counts as none
