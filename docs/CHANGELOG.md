@@ -84,7 +84,6 @@ SPDX-License-Identifier: CC0-1.0
   - Popular topics shows chips with counts
   - At a glance shows an icon per fact
 - 💅 The Trending links widget is redesigned. Each link shows its source, its title and how many posts share it, with a link to the newest one (thanks @ivanminutillo)
-- 💅 The events page has a new top bar. One row of tabs, then search, then an Upcoming time filter beside the categories. Event rows read in order: time, title, then place and host (thanks @ivanminutillo)
 - 💅 The widget settings pages for the instance and for members use the same edit mode as the dashboard (thanks @ivanminutillo)
 - 💅 The mobile dock is a floating bar with a blurred background, and a pill marks the current tab (thanks @ivanminutillo)
 - 💅 The left sidebar has taller rows, larger icons and uppercase section headers. The current page is marked with a bold label instead of a filled background (thanks @ivanminutillo)
