@@ -80,7 +80,7 @@ Bonfire implements and/or experiments with several [Fediverse Enhancement Propos
 - [FEP-9b2b - Concept relationships for federated classification][fep-9b2b]: a draft. Topics use its `broader` and `inScheme`.
 - [FEP-844e - Capability discovery][fep-844e]
 - [FEP-8b32 - Object integrity proofs][fep-8b32]: see [Object integrity proofs](#object-integrity-proofs-fep-8b32).
-- [FEP-521a - Representing actor's public keys][21]
+- [FEP-521a - Representing actor's public keys][21]: Ed25519 and ML-DSA keys as `Multikey`s in `assertionMethod`, read in base58btc or base64url ([FEP-521b][fep-521b], a draft). See [Signature algorithms](#signature-algorithms-ed25519-and-post-quantum-ml-dsa).
 - [FEP-fe34 - Origin-based security model][45]
 - [FEP-5feb - Search indexing consent for actors][22]: through `indexable` and `discoverable`.
 - [FEP-2677 - Identifying the application actor][40]
@@ -127,7 +127,7 @@ Support for additional FEPs and experimental features not listed here may be imp
 
 Bonfire also implements these RFCs and extensions from other projects:
 
-- [RFC 9421 - HTTP Message Signatures][rfc9421]: both ways, including its `Accept-Signature` header. See [HTTP Signatures](#7-http-signatures--secure-fetch).
+- [RFC 9421 - HTTP Message Signatures][rfc9421]: both ways, including its `Accept-Signature` header, with RSA, Ed25519 and ML-DSA keys ([FIPS 204][fips204], [c2sp httpsig-pq][httpsig-pq]). See [HTTP Signatures](#7-http-signatures--secure-fetch) and [Signature algorithms](#signature-algorithms-ed25519-and-post-quantum-ml-dsa).
 - [draft-cavage HTTP Signatures][10]: both ways.
 - [RFC 3230 - `Digest`][rfc3230] and [RFC 9530 - `Content-Digest`][rfc9530]: checked on incoming requests.
 - [RFC 7033 - WebFinger][2]: both ways.
@@ -606,7 +606,7 @@ Bonfire supports two HTTP signature formats:
 | Format | Spec | Headers | Status |
 |--------|------|---------|--------|
 | **Draft-cavage** | [draft-cavage-http-signatures][10] | `Signature`, `Digest` | Default outbound + verified inbound |
-| **RFC 9421** | [RFC 9421][rfc9421] | `Signature` + `Signature-Input`, `Content-Digest` | Adaptive outbound + verified inbound |
+| **RFC 9421** | [RFC 9421][rfc9421] | `Signature` + `Signature-Input`, `Content-Digest` | Adaptive outbound + verified inbound, with RSA, Ed25519 or ML-DSA keys |
 
 Both formats are verified on inbound requests. The format used for outbound requests is determined adaptively per remote host (see [Format Discovery](#format-discovery) below).
 
@@ -686,6 +686,58 @@ The `keyId` used in signatures matches the `publicKey.id` field, using the `#mai
 
 Bonfire supports `publicKey` as either a single object or a list of key objects (as permitted by the ActivityPub spec). When multiple keys are present, Bonfire matches by `keyId` to select the correct key, falling back to attempting verification with the first key if no match is found.
 
+### Signature algorithms (Ed25519 and post-quantum ML-DSA)
+
+RSA (`rsa-v1_5-sha256`) is what most servers verify, so it stays the default. RFC 9421 requests can also be signed and verified with Ed25519 and with the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87 ([FIPS 204][fips204]), using the `alg` names `ed25519`, `ml-dsa-44`, `ml-dsa-65` and `ml-dsa-87` from the IANA HTTP Signature Algorithms registry ([c2sp httpsig-pq][httpsig-pq] for ML-DSA). Draft-cavage stays RSA only.
+
+#### Published keys
+
+Each actor publishes its other keys as [FEP-521a][21] `Multikey`s in `assertionMethod`, next to the RSA `publicKey`:
+
+```json
+{
+  "assertionMethod": [
+    {
+      "id": "https://instance/pub/actors/alice#ed25519-key",
+      "type": "Multikey",
+      "controller": "https://instance/pub/actors/alice",
+      "publicKeyMultibase": "z6Mk..."
+    },
+    {
+      "id": "https://instance/pub/actors/alice#ml-dsa-44-key",
+      "type": "Multikey",
+      "controller": "https://instance/pub/actors/alice",
+      "publicKeyMultibase": "u..."
+    }
+  ]
+}
+```
+
+- `#ed25519-key` is always present. It is also the key for [object integrity proofs](#object-integrity-proofs-fep-8b32). Its `publicKeyMultibase` is base58btc (`z`), the only encoding some servers read.
+- `#ml-dsa-44-key`, `#ml-dsa-65-key` and `#ml-dsa-87-key` are present only once the actor has signed with that level. A key made at one level stays published after the instance moves to another, so signatures already made with it still verify. These ids are the ones Pixelfed uses. ML-DSA keys are base64url (`u`) by default, as the [W3C quantum-resistant Data Integrity draft][vc-di-quantum] requires and [FEP-521b][fep-521b] proposes for all keys; an instance may publish them as base58btc instead. Every implementation we know that reads ML-DSA keys reads both.
+
+The ML-DSA level an instance makes keys at is an admin setting ("Post-quantum signature level"), ML-DSA-44 by default. Mastodon and tootik read only ML-DSA-44 keys.
+
+#### Outbound
+
+A request is signed with Ed25519 or ML-DSA only for a host known to verify it, in RFC 9421 with `alg` set and `keyid` naming the Multikey. Every other host gets RSA exactly as before. We learn what a host verifies from:
+
+1. The `alg` parameters of its `Accept-Signature` response header (eg. `sig1=("@method" "@target-uri" "content-digest");alg="ml-dsa-44"`).
+2. The `alg` of RFC 9421 requests it sends us that verify.
+3. The Ed25519 and ML-DSA Multikeys its actors publish in `assertionMethod` (only keys the actor itself is `controller` of).
+
+For a host that verifies ML-DSA, the instance's level is used when the host takes it, else the lowest higher level it takes (that key is made then), never a lower one. A host that verifies Ed25519 and no suitable ML-DSA level gets Ed25519. Signed fetches follow the same choice.
+
+#### Inbound
+
+A `keyId` that names one of the sender's `assertionMethod` Multikeys is verified with that key: Ed25519, or ML-DSA at any of the three levels, encoded `z` or `u`. The key must have the sender as its `controller` and must not be revoked or expired. A key the sender added after we stored its actor is found by re-fetching the actor, as for a rotated RSA key.
+
+When a signature names its algorithm with `alg`, it must be the algorithm of the key, else verification fails ([RFC 9421 §3.2][rfc9421], step 6.5). With no `alg`, the key decides.
+
+#### Header sizes
+
+ML-DSA signatures are large: the `Signature` header value is about 3.2 KB for ML-DSA-44, 4.4 KB for ML-DSA-65 and 6.2 KB for ML-DSA-87. To receive ML-DSA-87 signatures, a server and any proxy in front of it must accept a header value of at least 6.2 KB. 
+
 ### Signature format discovery
 
 Bonfire uses adaptive signing, it discovers which signature format a remote host supports and then uses that format for outbound requests. Discovery methods (in priority order):
@@ -696,7 +748,7 @@ Bonfire uses adaptive signing, it discovers which signature format a remote host
 4. **NodeInfo software version**: Look up the remote's software name and version against a known-support map (e.g., Mastodon ≥ 4.5.0, Fedify ≥ 1.6.0, Hollo, Mitra)
 5. **Default**: Fall back to draft-cavage
 
-Format preferences are cached per-host and persist for up to 2 weeks by default.
+Format preferences are cached per-host and persist for up to 2 weeks by default. Which algorithms other than RSA a host verifies is learned and cached alongside, see [Signature algorithms](#signature-algorithms-ed25519-and-post-quantum-ml-dsa).
 
 ### Accept-Signature advertisement
 
@@ -1182,6 +1234,10 @@ An ActivityStreams object type representing a long-form post. [12]
 [rfc8414]: https://www.rfc-editor.org/rfc/rfc8414 "RFC 8414: OAuth 2.0 Authorization Server Metadata"
 [rfc8785]: https://www.rfc-editor.org/rfc/rfc8785 "RFC 8785: JSON Canonicalization Scheme"
 [rfc8032]: https://www.rfc-editor.org/rfc/rfc8032 "RFC 8032: Edwards-Curve Digital Signature Algorithm"
+[fips204]: https://csrc.nist.gov/pubs/fips/204/final "FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)"
+[httpsig-pq]: https://c2sp.org/httpsig-pq "c2sp: ML-DSA for HTTP Message Signatures"
+[vc-di-quantum]: https://www.w3.org/TR/vc-di-quantum-resistant/ "Quantum-Resistant Cryptosuites for Data Integrity"
+[fep-521b]: https://codeberg.org/fediverse/fep/src/branch/main/fep/521b/fep-521b.md "FEP-521b: Switch the default in FEP-521a to base64url"
 [rfc3339]: https://www.rfc-editor.org/rfc/rfc3339 "RFC 3339: Date and Time on the Internet"
 [e232]: https://w3id.org/fep/e232 "FEP-e232: Object Links"
 [07d7]: https://w3id.org/fep/07d7 "FEP-07d7: Handling external ActivityPub URIs"
