@@ -15,6 +15,7 @@ SPDX-License-Identifier: CC0-1.0
   - Admins set them for the guest homepage and for members' dashboards, in a new **Widgets** page in the instance settings, with a tab for each
   - Members set their own dashboard the same way, in their settings, and their choices beat the instance's
   - **Customize**, under the sidebar widgets, puts the dashboard itself in edit mode: drag widgets to reorder them or move them between the main area and the sidebar, remove one, add hidden ones, and set a widget's own options. A widget too wide for the sidebar goes in the main area. **Done** ends edit mode
+  - ✨ **Customize** has tabs to change your own setup while you see the result: **Layout** (edit mode), **Look** (theme, font, accent) and **Habits** (your default boundary) (thanks @ivanminutillo)
   - Each member picks which feed the dashboard's feed widget shows. The community flavour shows **My groups** when nobody has picked one
   - ✨ A welcome widget that shows the instance's welcome text on the dashboard (thanks @mayel)
   - ✨ A circle members widget shows the people in a circle you pick, as a list, a grid or photo tiles. Visitors see only the members they may see, and nothing for a circle they can't see (thanks @mayel)
@@ -40,6 +41,10 @@ SPDX-License-Identifier: CC0-1.0
 - ✨ A new page to browse events (work in progress)
 - ✨ Groups, topics and labels can have their own colour and icon, set by people who can configure them (labels get a settings page). The icon shows when there is no image, and the colour as a band on the header when there is no banner (thanks @mayel)
 - ✨ Admins can show the instance banner in the top left corner in place of the icon, with a new toggle on the **Branding** page in the instance settings. The banner fills the width of the sidebar header and sits flush against the left edge, the instance name beside it is hidden, and the icon shows again if no banner is set (thanks @mayel)
+- ✨ The Spotlight, Groups and Top discussions widgets can show as a carousel or as a list. Admins and members set this on the widget in edit mode (thanks @ivanminutillo)
+- ✨ The guest homepage shows a line of the newest members' faces, eg. "Mara, Teodor and 406 others are here · Open to new members". Faces and names show only when the people directory is public (thanks @ivanminutillo)
+- 📝 Mastodon apps' About this server shows the instance's rules and its code of conduct (`/api/v1/instance/extended_description`) (thanks @ivanminutillo)
+
 
 ### Changed
 
@@ -70,6 +75,23 @@ SPDX-License-Identifier: CC0-1.0
 - 📝 The Spotlight embed moved to the widget embed. Its old addresses redirect there, so existing snippets keep working. The circle embed (`/circle/:id/embed`) is gone without a redirect: admins who embedded a circle replace the snippet with the widget script, `data-widget="circle_members"` and `data-circle="<circle id>"`, as the [embedded widgets guide](user_guides/embedded-widgets.md) shows (thanks @mayel)
 - 💅 On the groups page, the Directory and Latest updates switch and the filters sit together under the tabs, **All known groups** is called **Discover**, and directory cards show the faces of the first members, or of the moderators when members are hidden (thanks @ivanminutillo)
 - 🐛 When an account has several admin profiles, revoking admin from one of them no longer takes admin powers away from the others. The account stops being an admin only when none of its profiles is an admin (thanks @mayel)
+- 💅 The guest homepage header is one row, with the logo and name on the left, and **Sign in**, **Sign up** and a menu of the other pages on the right (thanks @ivanminutillo) 
+- 💅 Guests see Sign in and Sign up in the left sidebar, under the instance tagline, instead of at the bottom of the right sidebar (thanks @ivanminutillo)
+- 💅 The moderators and community links on the guest homepage and About look the same as the dashboard's widgets (thanks @ivanminutillo)
+- 💅 Dashboard widgets have a new look (thanks @ivanminutillo):
+  - Who to follow shows 3 people with a Follow button
+  - Groups shows 5 groups with how to join them
+  - Popular topics shows chips with counts
+  - At a glance shows an icon per fact
+- 💅 The Trending links widget is redesigned. Each link shows its source, its title and how many posts share it, with a link to the newest one (thanks @ivanminutillo)
+- 💅 The widget settings pages for the instance and for members use the same edit mode as the dashboard (thanks @ivanminutillo)
+- 💅 The mobile dock is a floating bar with a blurred background, and a pill marks the current tab (thanks @ivanminutillo)
+- 💅 The left sidebar has taller rows, larger icons and uppercase section headers. The current page is marked with a bold label instead of a filled background (thanks @ivanminutillo)
+- 💅 Widgets in the right sidebar have a transparent background with a border in every theme (thanks @ivanminutillo)
+- 💅 A direct message reads as a conversation: its title is "Conversation", it shows no boost or like counts, and it has no "Be the first to share your thoughts" (thanks @ivanminutillo)
+- 💅 Rounded corners and muted text use the theme's values throughout the core UI, and text meant to be bold is now bold (thanks @ivanminutillo)
+- 💅 Primary buttons in the dark theme have dark text, so they reach WCAG AA contrast (thanks @ivanminutillo)
+
 
 ### Fixed
 
@@ -93,7 +115,14 @@ SPDX-License-Identifier: CC0-1.0
 - 🐛 Places from other servers, or saved with coordinates, no longer show with latitude and longitude swapped on the map, and a place the geocoder can't find is saved without a map point instead of failing (thanks @mayel)
 - 🐛 When a Ghost article is updated with a new feature image, the post's image is replaced too (thanks @mayel)
 - 🐛 On the sign-in-link login form, **Send sign-in link** always emails a link, even when the password field has something in it (eg. filled in by a password manager). Before, it tried to log in with that password and showed "Account not found" when the saved password was old. Pressing Enter in the password field still signs in with it [#2590](https://github.com/bonfire-networks/bonfire-app/issues/2590) (thanks @aaronprx and @mayel)
-
+- 🐛 Ice Cubes and Mastodon for iOS failed to load the home timeline on some posts with a link preview (thanks @ivanminutillo)
+- 🐛 The Mastodon API answers a JSON error instead of a web page for paths it doesn't serve (thanks @ivanminutillo)
+- 🐛 Posting through the Mastodon API keeps `scheduled_at`. A post with no `visibility` uses your default audience instead of becoming public (thanks @ivanminutillo)
+- 🐛 The list of direct messages shows previews as plain text instead of raw markdown (thanks @ivanminutillo)
+- 🐛 The reply composer names the author of the post you're replying to (thanks @ivanminutillo)
+- ♿ Closing a modal or a post preview puts keyboard focus back on the button that opened it. Skip to main content now moves focus (thanks @ivanminutillo)
+- ♿ Screen readers announce which sort, time and origin option a feed menu has selected, and the keyboard can reach the origin options (thanks @ivanminutillo)
+- 🐛 In the mobile drawer, the logo, instance name and domain are aligned on one row (thanks @ivanminutillo)
 
 ## Bonfire [1.1 (2026-11-18)]
 
