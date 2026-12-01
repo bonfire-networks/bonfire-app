@@ -18,7 +18,10 @@ config :bonfire,
       :request,
       :quote_request,
       :follow_request,
-      :join_request
+      :join_request,
+      :rsvp_going,
+      :rsvp_interested,
+      :rsvp_not_going
     ]
   ]
 

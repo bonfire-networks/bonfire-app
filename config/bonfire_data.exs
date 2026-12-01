@@ -282,6 +282,24 @@ common_assocs = %{
           where: [table_id: "300STANN0VNCERESHARESH0VTS"]
         )
     ),
+  going_count:
+    quote(
+      do:
+        has_one(:going_count, unquote(EdgeTotal),
+          foreign_key: :id,
+          references: :id,
+          where: [table_id: "5ATTENDANCEG01NG0000000000"]
+        )
+    ),
+  interested_count:
+    quote(
+      do:
+        has_one(:interested_count, unquote(EdgeTotal),
+          foreign_key: :id,
+          references: :id,
+          where: [table_id: "5ATTENDANCE1NTERESTED00000"]
+        )
+    ),
 
   ### Multimixins
 
@@ -1163,7 +1181,23 @@ config :bonfire_gatherings, Bonfire.Gatherings.Event,
        # when and where: reusable mixins from other extensions
        has_one(:time_span, Bonfire.Data.Time.TimeSpan, foreign_key: :id)
        has_one(:primary_geolocation, Bonfire.Geolocate.PrimaryGeolocation, foreign_key: :id)
+
+       # how many answered going and interested (see `Bonfire.Gatherings.RSVPs`)
+       unquote_splicing(common.([:going_count, :interested_count]))
      end)
+
+# the answers to an event are edges, with the same mixins as a like
+for rsvp <- [
+      Bonfire.Gatherings.RSVP.Going,
+      Bonfire.Gatherings.RSVP.Interested,
+      Bonfire.Gatherings.RSVP.NotGoing
+    ] do
+  config :bonfire_gatherings, rsvp,
+    code:
+      (quote do
+         (unquote_splicing(edges))
+       end)
+end
 
 config :bonfire_data_social, PostContent,
   code:
