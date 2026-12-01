@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC0-1.0
 
 # Changelog: past releases
 
-## Unreleased
+## Bonfire [1.1.1 (2026-12-01)]
 
 ### Added
 
