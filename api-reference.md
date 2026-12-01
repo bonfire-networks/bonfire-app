@@ -1,4 +1,4 @@
-# Bonfire v1.1.1-community-rc.4 - API Reference
+# Bonfire v1.1.1-community - API Reference
 
 ## Modules
 
