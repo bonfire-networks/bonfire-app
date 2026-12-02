@@ -95,6 +95,7 @@ SPDX-License-Identifier: CC0-1.0
 
 ### Fixed
 
+- 💅 Less jumping while pages load: the sidebar, the Join, Follow and Reply buttons, and like, boost and reply counts keep their place (thanks @ivanminutillo)
 - 🐛 Mentions and hashtags in posts made on Bonfire no longer show a link preview on Mastodon [#1754](https://github.com/bonfire-networks/bonfire-app/issues/1754) (thanks @mayel and @ivanminutillo)
 - 🔒 More checks for uploads that risk leaking the location where they were taken (thanks @mayel):
   - GIFs, WebP images, custom emoji, and JPEGs with an unusual extension (`.jpe`, `.jfif` or none) lose their metadata, including GPS, without re-encoding. Before, they were stored exactly as sent
