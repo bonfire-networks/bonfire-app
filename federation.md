@@ -724,7 +724,7 @@ A request is signed with Ed25519 or ML-DSA only for a host known to verify it, i
 
 1. The `alg` parameters of its `Accept-Signature` response header (eg. `sig1=("@method" "@target-uri" "content-digest");alg="ml-dsa-44"`).
 2. The `alg` of RFC 9421 requests it sends us that verify.
-3. The Ed25519 and ML-DSA Multikeys its actors publish in `assertionMethod` (only keys the actor itself is `controller` of).
+3. The ML-DSA Multikeys its actors publish in `assertionMethod` (only keys the actor itself is `controller` of). Not their Ed25519 Multikeys, because many servers publish one for object integrity proofs ([FEP-8b32][fep-8b32]) but don't verify Ed25519 HTTP signatures.
 
 For a host that verifies ML-DSA, the instance's level is used when the host takes it, else the lowest higher level it takes (that key is made then), never a lower one. A host that verifies Ed25519 and no suitable ML-DSA level gets Ed25519. Signed fetches follow the same choice.
 
