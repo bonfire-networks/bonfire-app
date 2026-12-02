@@ -47,6 +47,33 @@ config :bonfire_common, Bonfire.Common.Localise.Cldr,
   force_locale_download: Mix.env() == :prod,
   generate_docs: true
 
+# structs that hold one value, which `Bonfire.Common.Enums.nested_structs_to_maps/1` keeps as they are (read at compile time); geometries keep their own JSON encoder, which writes GeoJSON
+config :bonfire_common, Bonfire.Common.Enums,
+  value_structs: [
+    DateTime,
+    NaiveDateTime,
+    Date,
+    Time,
+    Decimal,
+    Geo.Point,
+    Geo.PointZ,
+    Geo.PointM,
+    Geo.PointZM,
+    Geo.LineString,
+    Geo.LineStringM,
+    Geo.LineStringZ,
+    Geo.LineStringZM,
+    Geo.Polygon,
+    Geo.PolygonZ,
+    Geo.MultiPoint,
+    Geo.MultiPointZ,
+    Geo.MultiLineString,
+    Geo.MultiLineStringZ,
+    Geo.MultiPolygon,
+    Geo.MultiPolygonZ,
+    Geo.GeometryCollection
+  ]
+
 config :ex_cldr_units,
   default_backend: Bonfire.Common.Localise.Cldr
 

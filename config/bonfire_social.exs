@@ -21,7 +21,8 @@ config :bonfire,
       :join_request,
       :rsvp_going,
       :rsvp_interested,
-      :rsvp_not_going
+      :rsvp_not_going,
+      :rsvp_invited
     ]
   ]
 

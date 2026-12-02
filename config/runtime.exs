@@ -348,6 +348,12 @@ oban_dispatch_cooldown = System.get_env("OBAN_DISPATCH_COOLDOWN_MS", "5") |> Str
 oban_rescue_after =
   to_timeout(minute: String.to_integer(System.get_env("OBAN_RESCUE_AFTER_MINUTES", "60")))
 
+# finished jobs are kept this many hours, at least 72 (or 74 to be safe): a unique job only stays unique while its row exists, and payment gateways resend a notification for up to 3 days
+oban_prune_after =
+  to_timeout(
+    hour: max(String.to_integer(System.get_env("OBAN_PRUNE_AFTER_HOURS", "74")), 74)
+  )
+
 # Set OBAN_TESTING=inline to run jobs synchronously on insert (useful for e2e tests — makes federation between servers effectively instant so tests don't need to poll and wait).
 # Set to "manual" to disable automatic job execution entirely (useful for unit tests).
 oban_testing =
@@ -389,8 +395,8 @@ config :bonfire, Oban,
     scheduled: String.to_integer(System.get_env("QUEUE_SIZE_SCHEDULED", "1"))
   ],
   plugins: [
-    # delete job history after 6 hours
-    {Oban.Plugins.Pruner, max_age: 60 * 60 * 6},
+    # delete job history after `OBAN_PRUNE_AFTER_HOURS` (in seconds here)
+    {Oban.Plugins.Pruner, max_age: div(oban_prune_after, 1000)},
     # rescue orphaned jobs
     {Oban.Plugins.Lifeline, rescue_after: oban_rescue_after},
     {Oban.Plugins.Cron,
