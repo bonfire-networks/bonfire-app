@@ -9,6 +9,10 @@ SPDX-License-Identifier: CC0-1.0
 
 ## Bonfire [1.1.2 (2026-12-03)]
 
+### Security
+
+- 🔒 An activity carrying a valid Linked Data signature (RsaSignature2017) could be altered and still verify, as data the JSON-LD processing drops didn't change the signed hash. Only instances verifying LD signatures were affected (`incoming_signatures: [ld_signatures: :verify]`, off by default since 1.1.1) [GHSA-857j-v5vv-64pp] (thanks Ozgun Kultekin (wakefield.co) for the report, and Marcel Otto for help adding a safe mode to the `json_ld` library)
+
 ### Added
 
 - ✨ Federation Status now shows extra notes on activities that went through but deserve a look. For an incoming activity, the note flags a proof or signature that failed or couldn't be checked, one that covered only part of the activity, or one accepted only because the instance is configured to accept unsigned or invalid activities. A refused activity now says why in its error details, eg. which signature check failed (thanks @mayel)
