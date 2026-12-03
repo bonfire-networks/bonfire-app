@@ -7,6 +7,27 @@ SPDX-License-Identifier: CC0-1.0
 
 # Changelog: past releases
 
+## Bonfire [1.1.2 (2026-12-03)]
+
+### Added
+
+- ✨ Federation Status now shows extra notes on activities that went through but deserve a look. For an incoming activity, the note flags a proof or signature that failed or couldn't be checked, one that covered only part of the activity, or one accepted only because the instance is configured to accept unsigned or invalid activities. A refused activity now says why in its error details, eg. which signature check failed (thanks @mayel)
+
+### Changed
+
+- 🚀 Bonfire logs much less when it compiles, starts and loads pages: debug traces of normal results, supervisor start-up reports and per-request settings lookups are gone, and many compiler warnings are fixed at their cause, so real problems stand out (thanks @mayel)
+
+### Fixed
+
+- 🐛 Some servers refused activities from Bonfire 1.1.1 because it signed them with an Ed25519 key they can't check. Many servers publish an Ed25519 key only to sign object proofs on their own posts, so this instance no longer reads that key as a sign that they check Ed25519 signatures. They get the usual RSA signature, unless they sign to us with Ed25519 or say they accept it [#2655](https://github.com/bonfire-networks/bonfire-app/issues/2655) (thanks @cranioisthinking and @mayel)
+- 🐛 An RSS or Atom feed link with a page cursor the feed can't use, such as one from a feed sorted another way or one a crawler made up, caused a server error. The server now answers it with "bad request" (thanks @mayel)
+- 🐛 RSS and Atom feeds ignored the sort in their link, so a feed sorted by most liked, boosted or replied came out by date. They now keep that sort, and their next pages work (thanks @mayel)
+- 🐛 A research paper preview whose author was given as an object with its own details, eg. a journal with a biography, broke the feed it was in. The preview now shows the author's name (thanks @mayel)
+- 🐛 On Erlang/OTP 29.1.2, which can't store post-quantum (ML-DSA) keys, sending to servers that check them failed. On that version, this instance now signs with the usual RSA key. Use OTP 29.1.3 or later to sign with ML-DSA. The Docker images already do (thanks @mayel)
+- 🐛 An upgrade step in 1.1.1 that merged duplicate circles could also undo some sharing added to posts or groups after they were published, so people they were shared with lost access. It now only merges circles (thanks @mayel)
+- 🐛 Signed in to an account without a profile selected, you saw the instance's or browser's language instead of the one set on your account (thanks @mayel)
+- 🐛 With the open science extension, fetching a link's details (eg. a DOI or ORCID work link) sometimes failed (thanks @mayel)
+
 ## Bonfire [1.1.1 (2026-12-01)]
 
 ### Added

@@ -169,7 +169,7 @@ config :bonfire, Bonfire.Common.TestInstanceRepo,
 
 config :logger,
   handle_otp_reports: true,
-  handle_sasl_reports: true
+  handle_sasl_reports: false
 
 config :logger, :console,
   format: "$time $metadata[$level] $message\n",
@@ -313,10 +313,24 @@ end
 # federation library
 import_config "activity_pub.exs"
 
-# include Bonfire-specific config files
+# apps in this build (empty until deps are fetched, eg. on a fresh checkout, in which case every config file is included)
+build_apps =
+  if Code.ensure_loaded?(Mix.Project) and Mix.Project.get() != nil and
+       File.ls("deps") not in [{:ok, []}, {:error, :enoent}],
+     do: Mix.Project.deps_paths() |> Map.keys() |> Enum.map(&to_string/1),
+     else: nil
+
+# include Bonfire-specific config files, except those of an extension (i.e. a dir in `extensions/` or `forks/`) that is not part of this build, to avoid warnings about configuring an app that is not available
 for config <- "bonfire_*.exs" |> Path.expand(__DIR__) |> Path.wildcard() do
+  app = Path.basename(config, ".exs")
+
+  skip? =
+    build_apps && app not in build_apps &&
+      (File.dir?(Path.join(project_root, "extensions/#{app}")) or
+         File.dir?(Path.join(project_root, "forks/#{app}")))
+
   # System.get_env("MIX_QUIET") || IO.inspect(include_config: config)
-  import_config config
+  if !skip?, do: import_config(config)
 end
 
 IO.puts("Extensions compile-time configs prepared")

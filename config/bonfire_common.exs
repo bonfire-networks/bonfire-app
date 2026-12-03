@@ -19,6 +19,7 @@ locales =
 
 config :bonfire_common,
   otp_app: :bonfire,
+  app_module: Bonfire.Application,
   localisation_path: "priv/localisation",
   ecto_repos: [Bonfire.Common.Repo]
 
