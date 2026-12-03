@@ -7,11 +7,12 @@ This guide explains how to create, read, and update settings in Bonfire, coverin
 1. [Architecture Overview](#architecture-overview)
 2. [Settings Hierarchy](#settings-hierarchy)
 3. [Core Settings API](#core-settings-api)
-4. [Creating Settings Components](#creating-settings-components)
-5. [Settings UI Integration](#settings-ui-integration)
-6. [Practical Examples](#practical-examples)
-7. [Best Practices](#best-practices)
-8. [Troubleshooting](#troubleshooting)
+4. [Declaring Settings](#declaring-settings)
+5. [Creating Settings Components](#creating-settings-components)
+6. [Settings UI Integration](#settings-ui-integration)
+7. [Practical Examples](#practical-examples)
+8. [Best Practices](#best-practices)
+9. [Troubleshooting](#troubleshooting)
 
 ## Architecture Overview
 
@@ -105,6 +106,50 @@ The `scope` parameter determines where settings are stored:
 - `:instance` - System-wide settings (admin only)
 - `%User{}` - Specific user object
 - `%Account{}` - Specific account object
+
+## Declaring Settings
+
+A setting is declared where it is read: `declare_and_get/4` takes a declaration, then exactly `get/3`'s arguments, and reads the value exactly as `get/3` does. One read site per key declares it; the other reads stay `get/3`.
+
+```elixir
+Settings.declare_and_get(
+  [category: :appearance, name: l("Accent"), scopes: [:user, :instance],
+   type: {:enum, ~w(blue ember moss plum ink)}],
+  [:ui, :theme, :accent], nil, context
+)
+
+# a setting read from the app config (eg. shown to guests)
+Config.declare_and_get(
+  [category: :branding, name: l("Header layout"), scopes: [:instance],
+   type: {:enum, ~w(minimal logo_left masthead)}],
+  [:ui, :theme, :guest_header], "minimal"
+)
+
+# keys built at runtime, in the module body: `:*` stands for any one segment (not the first)
+Settings.declare_key([Bonfire.UI.Social.HomeLive, :include, :*], type: :boolean, scopes: [:user, :instance])
+
+# a category, in the module body
+Settings.declare_settings_category(:branding, name: l("Branding"))
+```
+
+The module must `use Bonfire.Common.Settings` (or `Config`), or the declaration is a compile error. The declaration is metadata (`name:`, `description:`, `category:`, `group:`, `keywords:`) and two rules every write of the key goes through (`put/3`, `put_raw/3`, `set/2`, the settings forms):
+
+- `type:` - the value is cast to it and checked: `:boolean`, `:integer`, `:string`, `:text`, `{:enum, values}`, `:atom`, `{:list, type}`, `:link`, `:map`, with `min:` and `max:` where they apply (see `Bonfire.Common.Settings.ValueType`). An enum value is stored as declared. A list replaces what is stored rather than merging into it, so `put(replace: true)` isn't needed for it.
+- `scopes:` - the scopes the key may be stored at; a write at another one is refused (`:user` also allows the account).
+
+A write with a value its declaration refuses is refused whole, before anything is stored, with an `{:error, message}` naming each key.
+
+A read site can say a key is not a setting with `declare: false` in its options (internal plumbing). Every other key nobody declares is a gap.
+
+### The registry
+
+`Bonfire.Common.ConfigSettingsRegistry` puts every read site and declaration together, one entry per key normalised with `Config.keys_tree/1` (otp_app first). It is built on first use. `declared/0`, `undeclared/0`, `locate/1`, `categories/0` and `warnings/0` read it; declaration strings are translated when read.
+
+```bash
+just mix bonfire.settings.gaps          # counts of declared, opted-out and undeclared keys, and warnings
+just mix bonfire.settings.gaps --strict # fails on declarations that are duplicated, conflict, or can't be enforced (for CI)
+just mix bonfire.settings.locate "[:ui, :theme, :accent]"
+```
 
 ## Creating Settings Components
 
@@ -436,7 +481,7 @@ Choose appropriate scopes:
 ### Security
 
 - Instance settings require admin permissions
-- Avoid storing secrets in settings (use environment variables)
+- A secret (an API key) is read with `type: :secret` (`Settings.get(keys, nil, type: :secret)` returns a `Bonfire.Common.Secret`): every write of the key is then encrypted with `Bonfire.Common.Vault`. Never store one as a plain setting
 - Validate and sanitize user input
 - Consider privacy implications of settings data
 
