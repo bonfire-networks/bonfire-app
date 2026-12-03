@@ -70,6 +70,10 @@ OAUTH_1_DISPLAY_NAME=Your Provider Name
 OAUTH_1_ENABLE_SIGNUP=false
 ```
 
+#### Keeping a provider's tokens
+
+By default the tokens a provider returns at sign-in are used once and not stored. ORCID and Zenodo keep theirs on the user's link, because Bonfire calls them later for the user (to add works to an ORCID record, to publish to Zenodo). If an extension needs to do the same with a custom provider, set `OPENID_1_STORE_TOKENS=true` or `OAUTH_1_STORE_TOKENS=true`. The API never returns stored tokens to clients.
+
 > **Note:**  
 > If you set `OAUTH_1_ENABLE_SIGNUP=true` or `OPENID_1_ENABLE_SIGNUP=true`, users will be offered to sign up for Bonfire using this SSO provider, even if they do not already have a Bonfire account.  
 > 
