@@ -90,6 +90,10 @@ Used to serve the schema (SDL), which is only for signed-in users unless public 
 Callback required by Plug that initializes the router
 for serving web requests.
 
+# `instance_configure_required`
+
+# `instance_preview_as_guest`
+
 # `load_authorization`
 
 # `load_current_auth`
