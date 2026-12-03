@@ -63,10 +63,10 @@ defmodule Bonfire.Federate.ActivityPub.LoadTesting do
         end)
       end,
       "just create local-only post" => fn ->
-        post = Fake.fake_post!(local_me[:user], "local")
+        Fake.fake_post!(local_me[:user], "local")
       end,
       "just create public post" => fn ->
-        post = Fake.fake_post!(local_me[:user], "public")
+        Fake.fake_post!(local_me[:user], "public")
       end
       # "fetch post remotely by URL" => fn ->
       #     local_post = Fake.fake_post!(local_me[:user], "public") 

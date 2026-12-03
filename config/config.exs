@@ -177,7 +177,7 @@ config :logger, :console,
 
 config :elixir, :dbg_callback, {Untangle, :custom_dbg, []}
 
-config :untangle, env: config_env()
+config :untangle, env: config_env(), time: System.get_env("UNTANGLE_TIME") in yes?
 
 config :surface, :compiler,
   warn_on_undefined_props: false,
