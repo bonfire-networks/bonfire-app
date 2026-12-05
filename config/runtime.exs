@@ -467,31 +467,32 @@ config :activity_pub, ActivityPub.Federator.HTTP.RateLimit,
   scale_ms: String.to_integer(System.get_env("AP_RATELIMIT_PER_MS", "10000")),
   limit: String.to_integer(System.get_env("AP_RATELIMIT_NUM", "20"))
 
-case System.get_env("GRAPH_DB_URL") do
-  nil ->
-    nil
-
-  url ->
-    pool_size =
-      case System.get_env("POOL_SIZE") do
-        pool when is_binary(pool) and pool not in ["", "0"] ->
-          String.to_integer(pool)
-
-        # default to twice the number of CPU cores
-        _ ->
-          System.schedulers_online() * 2
-      end
-
-    # config :bolt_sips, Bolt,
-    #   url: url,
-    #   basic_auth: [username: "memgraph", password: "memgraph"],
-    #   pool_size: pool_size
-
-    config :boltx, Bolt,
-      uri: url,
-      auth: [username: "memgraph", password: "memgraph"],
-      pool_size: pool_size
-end
+# TODO: delete, nothing reads `config :boltx, Bolt`: bonfire_social_graph configures the graph DB pool itself under `:boltx, Boltx` in its `runtime_config.exs`
+# case System.get_env("GRAPH_DB_URL") do
+#   nil ->
+#     nil
+#
+#   url ->
+#     pool_size =
+#       case System.get_env("POOL_SIZE") do
+#         pool when is_binary(pool) and pool not in ["", "0"] ->
+#           String.to_integer(pool)
+#
+#         # default to twice the number of CPU cores
+#         _ ->
+#           System.schedulers_online() * 2
+#       end
+#
+#     # config :bolt_sips, Bolt,
+#     #   url: url,
+#     #   basic_auth: [username: "memgraph", password: "memgraph"],
+#     #   pool_size: pool_size
+#
+#     config :boltx, Bolt,
+#       uri: url,
+#       auth: [username: "memgraph", password: "memgraph"],
+#       pool_size: pool_size
+# end
 
 if (config_env() == :prod or System.get_env("OTEL_ENABLED") in yes?) and
      (System.get_env("OTEL_EXPORTER_OTLP_ENDPOINT") ||

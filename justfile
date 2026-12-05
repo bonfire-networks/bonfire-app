@@ -1114,6 +1114,7 @@ _pre-contrib-hooks: config_follow_symlinks
 	-ex +%s,/extensions/,/deps/,e -scwq config/deps.hooks.js
 	rm -rf forks/*/data/uploads/favicons/
 	rm -rf extensions/*/data/uploads/favicons/
+	rm -rf extensions/bonfire_*/config/current_flavour/assets
 # -sed -i '' 's,/extensions/,/deps/,' config/deps.hooks.js
 
 icons-uniq:
