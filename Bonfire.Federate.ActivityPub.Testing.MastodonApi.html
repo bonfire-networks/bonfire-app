@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Federate.ActivityPub.Testing.MastodonApi — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Federate.<wbr />ActivityPub.<wbr />Testing.<wbr />MastodonApi</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Federate.ActivityPub.Testing.MastodonApi.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L3" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>A small client for acting as a person on a remote server that speaks the Mastodon-compatible API (Mastodon, GoToSocial, Akkoma, Pleroma, Sharkey, Firefish, Mitra), for the live account tests: look an account up, follow it, read the timelines, post and delete.</p><p>A client is built from a base URL and an access token. <a href="#from_env/1"><code class="inline">from_env/1</code></a> reads them from <code class="inline">LIVE_TEST_&lt;NAME&gt;_URL</code> and <code class="inline">LIVE_TEST_&lt;NAME&gt;_TOKEN</code> (<code class="inline">.env</code> is git-ignored, so that is where they belong), and gives <code class="inline">nil</code> when either is unset, so a test can skip itself. The token needs the <code class="inline">read</code>, <code class="inline">write</code> and <code class="inline">follow</code> scopes.</p><p>Every call returns <code class="inline">{:ok, decoded_json}</code>, or <code class="inline">{:error, {status, body}}</code> for a refusal so a failing run says why, or <code class="inline">{:error, reason}</code> when the request never got an answer.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-types summary">
+  <h3>
+    <a href="#types">Types</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:t/0" data-no-tooltip="" translate="no">t()</a>
+
+      </div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#account_statuses/3" data-no-tooltip="" translate="no">account_statuses(client, account_id, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The statuses of an account, newest first. Options: <code class="inline">:limit</code> (default 40).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete_status/2" data-no-tooltip="" translate="no">delete_status(client, status_id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#entries_showing/3" data-no-tooltip="" translate="no">entries_showing(client, ap_id, group_url)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The home-timeline entries that show the post <code class="inline">ap_id</code> as a post in the group (<a href="#shows_post?/3"><code class="inline">shows_post?/3</code></a>): <code class="inline">[]</code> when it is not there, <code class="inline">nil</code> on a failed read, so <code class="inline">Interop.await/2</code> tries again.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#follow/2" data-no-tooltip="" translate="no">follow(client, account_id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#from_env/1" data-no-tooltip="" translate="no">from_env(name)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The client for <code class="inline">LIVE_TEST_&lt;NAME&gt;_URL</code> and <code class="inline">LIVE_TEST_&lt;NAME&gt;_TOKEN</code>, or <code class="inline">nil</code> if either is not set.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#home_timeline/2" data-no-tooltip="" translate="no">home_timeline(client, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The home timeline, newest first. Options: <code class="inline">:limit</code> (default 40).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#new/2" data-no-tooltip="" translate="no">new(base_url, token)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A client for <code class="inline">base_url</code>, acting as the owner of <code class="inline">token</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#post_status/3" data-no-tooltip="" translate="no">post_status(client, text, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Posts a status. Options: <code class="inline">:in_reply_to_id</code>, <code class="inline">:visibility</code> (default <code class="inline">&quot;public&quot;</code>), <code class="inline">:spoiler_text</code>, <code class="inline">:quoted_status_id</code> (Mastodon 4.5+ quotes).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#relationship/2" data-no-tooltip="" translate="no">relationship(client, account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The relationship of the token's account with <code class="inline">account_id</code> (is it following, is it waiting for approval).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#resolve_account/2" data-no-tooltip="" translate="no">resolve_account(client, handle)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Finds the account for <code class="inline">handle</code> (<code class="inline">@name@host</code>, <code class="inline">name@host</code>, or its URL), making the server fetch it from its home if it does not know it yet (<code class="inline">resolve=true</code>). Another account the search returns along with it is not taken for it: no match is <code class="inline">{:error, :not_found}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#resolve_status/2" data-no-tooltip="" translate="no">resolve_status(client, uri)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Finds the status for a post's <code class="inline">uri</code> (its ActivityPub id), making the server fetch it from its home if it does not know it yet (<code class="inline">resolve=true</code>). Another status the search returns along with it is not taken for it: no match is <code class="inline">{:error, :not_found}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#shown_post/1" data-no-tooltip="" translate="no">shown_post(entry)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The post itself: inside the boost when the timeline entry is one, else the entry.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#shows_post?/3" data-no-tooltip="" translate="no">shows_post?(entry, ap_id, group_url)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a home timeline <code class="inline">entry</code> is the post <code class="inline">ap_id</code> as a follower of the group <code class="inline">group_url</code> sees it. Servers differ: most show a boost by the group, while one that files a relayed post under the group itself (Mitra) shows the post as its author's status with a <code class="inline">group</code> field. Both count; a post with no group, or in another one, does not.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#shows_status_text?/3" data-no-tooltip="" translate="no">shows_status_text?(client, ap_id, text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the home timeline holds the status with this AP id (<code class="inline">uri</code>) with <code class="inline">text</code> in its content; <code class="inline">false</code> when it does not, or on a failed read, so <code class="inline">Interop.await/2</code> tries again. For a post that is not in a group (<a href="#shows_text?/4"><code class="inline">shows_text?/4</code></a> is for one that is).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#shows_text?/4" data-no-tooltip="" translate="no">shows_text?(client, ap_id, group_url, text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the home timeline shows the post <code class="inline">ap_id</code> in the group with <code class="inline">text</code> in its content; <code class="inline">false</code> on a failed read, so <code class="inline">Interop.await/2</code> tries again.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#status/2" data-no-tooltip="" translate="no">status(client, status_id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#status_context/2" data-no-tooltip="" translate="no">status_context(client, status_id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#timeline_dump/1" data-no-tooltip="" translate="no">timeline_dump(client)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What the home timeline holds, for a failure message: who posted each status, its URI, what it boosts, and the group it is filed in. A server that shows a post some other way than as a boost shows up here.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unfollow/2" data-no-tooltip="" translate="no">unfollow(client, account_id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verify_credentials/1" data-no-tooltip="" translate="no">verify_credentials(client)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The token's own account (its <code class="inline">acct</code>, <code class="inline">url</code>, <code class="inline">id</code>), for a test that needs to say who it is acting as.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="types" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#types">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Types</span>
+    </h2>
+
+    <div class="types-list">
+<section class="detail" id="t:t/0">
+
+  <div class="detail-header">
+    <a href="#t:t/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">t()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L16" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> t() :: %Bonfire.Federate.ActivityPub.Testing.MastodonApi{
+  base: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(),
+  token: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()
+}</pre>
+
+      </div>
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="account_statuses/3">
+
+    <span id="account_statuses/2"></span>
+
+  <div class="detail-header">
+    <a href="#account_statuses/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">account_statuses(client, account_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L138" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The statuses of an account, newest first. Options: <code class="inline">:limit</code> (default 40).</p>
+  </section>
+</section>
+<section class="detail" id="delete_status/2">
+
+  <div class="detail-header">
+    <a href="#delete_status/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete_status(client, status_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L173" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="entries_showing/3">
+
+  <div class="detail-header">
+    <a href="#entries_showing/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">entries_showing(client, ap_id, group_url)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L85" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The home-timeline entries that show the post <code class="inline">ap_id</code> as a post in the group (<a href="#shows_post?/3"><code class="inline">shows_post?/3</code></a>): <code class="inline">[]</code> when it is not there, <code class="inline">nil</code> on a failed read, so <code class="inline">Interop.await/2</code> tries again.</p>
+  </section>
+</section>
+<section class="detail" id="follow/2">
+
+  <div class="detail-header">
+    <a href="#follow/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">follow(client, account_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L58" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="from_env/1">
+
+  <div class="detail-header">
+    <a href="#from_env/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">from_env(name)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The client for <code class="inline">LIVE_TEST_&lt;NAME&gt;_URL</code> and <code class="inline">LIVE_TEST_&lt;NAME&gt;_TOKEN</code>, or <code class="inline">nil</code> if either is not set.</p>
+  </section>
+</section>
+<section class="detail" id="home_timeline/2">
+
+    <span id="home_timeline/1"></span>
+
+  <div class="detail-header">
+    <a href="#home_timeline/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">home_timeline(client, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L73" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The home timeline, newest first. Options: <code class="inline">:limit</code> (default 40).</p>
+  </section>
+</section>
+<section class="detail" id="new/2">
+
+  <div class="detail-header">
+    <a href="#new/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">new(base_url, token)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L19" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A client for <code class="inline">base_url</code>, acting as the owner of <code class="inline">token</code>.</p>
+  </section>
+</section>
+<section class="detail" id="post_status/3">
+
+    <span id="post_status/2"></span>
+
+  <div class="detail-header">
+    <a href="#post_status/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">post_status(client, text, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L163" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Posts a status. Options: <code class="inline">:in_reply_to_id</code>, <code class="inline">:visibility</code> (default <code class="inline">&quot;public&quot;</code>), <code class="inline">:spoiler_text</code>, <code class="inline">:quoted_status_id</code> (Mastodon 4.5+ quotes).</p>
+  </section>
+</section>
+<section class="detail" id="relationship/2">
+
+  <div class="detail-header">
+    <a href="#relationship/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">relationship(client, account_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L65" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The relationship of the token's account with <code class="inline">account_id</code> (is it following, is it waiting for approval).</p>
+  </section>
+</section>
+<section class="detail" id="resolve_account/2">
+
+  <div class="detail-header">
+    <a href="#resolve_account/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">resolve_account(client, handle)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Finds the account for <code class="inline">handle</code> (<code class="inline">@name@host</code>, <code class="inline">name@host</code>, or its URL), making the server fetch it from its home if it does not know it yet (<code class="inline">resolve=true</code>). Another account the search returns along with it is not taken for it: no match is <code class="inline">{:error, :not_found}</code>.</p>
+  </section>
+</section>
+<section class="detail" id="resolve_status/2">
+
+  <div class="detail-header">
+    <a href="#resolve_status/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">resolve_status(client, uri)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L150" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Finds the status for a post's <code class="inline">uri</code> (its ActivityPub id), making the server fetch it from its home if it does not know it yet (<code class="inline">resolve=true</code>). Another status the search returns along with it is not taken for it: no match is <code class="inline">{:error, :not_found}</code>.</p>
+  </section>
+</section>
+<section class="detail" id="shown_post/1">
+
+  <div class="detail-header">
+    <a href="#shown_post/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">shown_post(entry)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L115" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The post itself: inside the boost when the timeline entry is one, else the entry.</p>
+  </section>
+</section>
+<section class="detail" id="shows_post?/3">
+
+  <div class="detail-header">
+    <a href="#shows_post?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">shows_post?(entry, ap_id, group_url)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L79" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a home timeline <code class="inline">entry</code> is the post <code class="inline">ap_id</code> as a follower of the group <code class="inline">group_url</code> sees it. Servers differ: most show a boost by the group, while one that files a relayed post under the group itself (Mitra) shows the post as its author's status with a <code class="inline">group</code> field. Both count; a post with no group, or in another one, does not.</p>
+  </section>
+</section>
+<section class="detail" id="shows_status_text?/3">
+
+  <div class="detail-header">
+    <a href="#shows_status_text?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">shows_status_text?(client, ap_id, text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L104" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the home timeline holds the status with this AP id (<code class="inline">uri</code>) with <code class="inline">text</code> in its content; <code class="inline">false</code> when it does not, or on a failed read, so <code class="inline">Interop.await/2</code> tries again. For a post that is not in a group (<a href="#shows_text?/4"><code class="inline">shows_text?/4</code></a> is for one that is).</p>
+  </section>
+</section>
+<section class="detail" id="shows_text?/4">
+
+  <div class="detail-header">
+    <a href="#shows_text?/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">shows_text?(client, ap_id, group_url, text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the home timeline shows the post <code class="inline">ap_id</code> in the group with <code class="inline">text</code> in its content; <code class="inline">false</code> on a failed read, so <code class="inline">Interop.await/2</code> tries again.</p>
+  </section>
+</section>
+<section class="detail" id="status/2">
+
+  <div class="detail-header">
+    <a href="#status/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">status(client, status_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L141" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="status_context/2">
+
+  <div class="detail-header">
+    <a href="#status_context/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">status_context(client, status_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L144" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="timeline_dump/1">
+
+  <div class="detail-header">
+    <a href="#timeline_dump/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">timeline_dump(client)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L118" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What the home timeline holds, for a failure message: who posted each status, its URI, what it boosts, and the group it is filed in. A server that shows a post some other way than as a boost shows up here.</p>
+  </section>
+</section>
+<section class="detail" id="unfollow/2">
+
+  <div class="detail-header">
+    <a href="#unfollow/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unfollow(client, account_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L61" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="verify_credentials/1">
+
+  <div class="detail-header">
+    <a href="#verify_credentials/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verify_credentials(client)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L55" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The token's own account (its <code class="inline">acct</code>, <code class="inline">url</code>, <code class="inline">id</code>), for a test that needs to say who it is acting as.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

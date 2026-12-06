@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Iconify — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Iconify</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Iconify.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Phoenix helpers for using 100,000+ SVG icons from 100+ icon sets compiled by <a rel="nofollow" href="https://icon-sets.iconify.design">Iconify</a> (visit that site to browse the sets available and preview the icons)</p><p>It copies only the icons you use from the iconify library into your project, preparing them on-the-fly when you first use an icon in a view or component (either at compile time if using the Surface component, or on the first run during development).</p><p>It can be configured to embed the icons one of three ways:</p><ul><li><code class="inline">css</code> (default): generate a single CSS file containing SVGs of all the icons used</li><li><code class="inline">img</code> (default for emojis): to create SVG files in your static assets, used to be included with <code class="inline">img</code> tags and loaded over HTTP (you may want to include <a rel="nofollow" href="https://github.com/iconfu/svg-inject">svg-inject</a> on your site to enable styling of the SVGs, e.g. to change their colour)</li><li><code class="inline">inline</code>: to generate a Phoenix Component for each icon used, used to embed the icons as <code class="inline">svg</code> tags inline in the HTML of your views (meaning the SVG will be included in LiveView diffs)</li><li><code class="inline">set</code>: to generate an SVG sprite set for each family, and reference icons with a <code class="inline">use</code> tag inside of inline SVGs.</li></ul><p>There is also an optional integration of <a rel="nofollow" href="https://github.com/BartOtten/phoenix_live_favicon">phoenix_live_favicon</a> so you can set an icon (or emoji) as favicon on a page with <code class="inline">Iconify.maybe_set_favicon(socket, icon_name_or_emoji)</code>.</p><h2 id="module-installation" class="section-heading"><a href="#module-installation" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Installation</span></h2><pre><code class="makeup elixir" translate="no"><span class="kd">def</span><span class="w"> </span><span class="nf">deps</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
+  </span><span class="p" data-group-id="group-2">[</span><span class="w">
+    </span><span class="p" data-group-id="group-3">{</span><span class="ss">:iconify_ex</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;~&gt; 0.1.0&quot;</span><span class="p" data-group-id="group-3">}</span><span class="w">
+  </span><span class="p" data-group-id="group-2">]</span><span class="w">
+</span><span class="k" data-group-id="group-1">end</span></code></pre><p>After running <a href="https://mix.hexdocs.pm/Mix.Tasks.Deps.Get.html"><code class="inline">mix deps.get</code></a> you need to fetch the latest <a rel="nofollow" href="https://github.com/iconify/icon-sets">iconify icon sets</a> by running something like:</p><pre><code class="makeup bash" translate="no"><span class="">cd deps/iconify_ex/assets &amp;&amp; yarn &amp;&amp; cd -
+</span></code></pre><h2 id="module-usage" class="section-heading"><a href="#module-usage" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Usage</span></h2><ol><li><p>Add <code class="inline">import Iconify</code> in your Phoenix or LiveView module where you want to use it (or just once in the macros in your Web module).</p></li><li><p>Set one of these options in config to choose which approach you want to use (see above for explanations):</p></li></ol><ul><li><code class="inline">config :iconify_ex, :mode, :css</code></li><li><code class="inline">config :iconify_ex, :mode, :img</code></li><li><code class="inline">config :iconify_ex, :mode, :inline</code></li><li><code class="inline">config :iconify_ex, :mode, :set</code></li></ul><p>Along with this <code class="inline">config :iconify_ex, :env, config_env()</code> so the library knows when to prepare icons (only when not in prod env).</p><p>If using CSS mode, you'll need to include the CSS file in your layout (e.g. <code class="inline">&lt;link phx-track-static rel=&quot;stylesheet&quot; href={~p&quot;/images/icons/icons.css&quot;} /&gt;</code> in your app's equivalent of <code class="inline">lib/my_app_web/components/layouts/root.html.heex</code>) and set some default styles that will be applied to all icons, by adding something like this to your app's main CSS (e.g. <code class="inline">assets/css/app.css</code>):</p><pre><code class="css">[iconify] {
+  background-color: currentColor;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  min-width: 0.5rem;
+  min-height: 0.5rem;
+}</code></pre><blockquote><p>Note: when using the CSS mode, there's sometimes a race condition that adds an icon several times. Until a fix is found you can run something like <code class="inline">sort -u -o icons_dir/icons.css icons_dir/icons.css</code> to clean up the CSS file.</p></blockquote><p>Other configurations include:</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:iconify_ex</span><span class="p">,</span><span class="w"> </span><span class="ss">:fallback_icon</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;heroicons-solid:question-mark-circle&quot;</span><span class="w"> </span><span class="c1"># when an icon is not found</span><span class="w">
+</span><span class="n">config</span><span class="w"> </span><span class="ss">:iconify_ex</span><span class="p">,</span><span class="w"> </span><span class="ss">:generated_icon_modules_path</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;./lib/web/icons&quot;</span><span class="w"> </span><span class="c1"># for :inline mode</span><span class="w">
+</span><span class="n">config</span><span class="w"> </span><span class="ss">:iconify_ex</span><span class="p">,</span><span class="w"> </span><span class="ss">:generated_icon_static_path</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;./priv/static/images/icons&quot;</span><span class="w"> </span><span class="c1"># where CSS and images are stored</span><span class="w">
+</span><span class="n">config</span><span class="w"> </span><span class="ss">:iconify_ex</span><span class="p">,</span><span class="w"> </span><span class="ss">:generated_icon_static_url</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/images/icons/&quot;</span><span class="w"> </span><span class="c1"># where CSS and images are served from</span></code></pre><ol start="3"><li>In all three cases, usage is the same (meaning you can easily switch between modes at any time) by including a component:</li></ol><p>Embed an icon using default classes (copy the icon name from the <a rel="nofollow" href="https://icon-sets.iconify.design">iconify website</a>):</p><pre><code class="html">&lt;.iconify icon=&quot;heroicons:collection-solid&quot; /&gt;</code></pre><p>Specify custom classes:</p><pre><code class="html">&lt;.iconify icon=&quot;heroicons:collection-solid&quot; class=&quot;w-8 h-8 text-base-content&quot; /&gt;</code></pre><p>Or if you use <a rel="nofollow" href="https://surface-ui.org">Surface</a>, it is highly recommended to use the macro component which means icons will be prepared at compile time rather than runtime:</p><p>Add <code class="inline">alias Iconify.Icon</code> to your Web module, and then:</p><pre><code class="html">&lt;#Icon iconify=&quot;heroicons:collection-solid&quot; /&gt;</code></pre><p>If your icon is dynamic, you'll still want to use the first form:</p><pre><code class="html">&lt;.iconify icon={@my_icon} /&gt;</code></pre><p><strong>Special handling for Heroicons:</strong> This library supports Heroicons v2 with backwards compatibility for v1 names:</p><ul><li><strong>v2 naming</strong> (recommended): <code class="inline">heroicons:icon-name</code> (24px outline), <code class="inline">heroicons:icon-name-solid</code> (24px solid), <code class="inline">heroicons:icon-name-20-solid</code> (20px mini), <code class="inline">heroicons:icon-name-16-solid</code> (16px micro)</li><li><strong>v1 naming</strong> (backwards compatible): <code class="inline">heroicons-solid:icon-name</code> (auto-translates to v2 24px solid), <code class="inline">heroicons-outline:icon-name</code> (auto-translates to v2 24px outline)</li></ul>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#add_icon_to_css/2" data-no-tooltip="" translate="no">add_icon_to_css(icon_css_name, svg_code)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#complex?/1" data-no-tooltip="" translate="no">complex?(icon)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if the icon is part of a known emoji set or any set shouldn't use CSS mode (eg. includes color or animation).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#emoji?/1" data-no-tooltip="" translate="no">emoji?(icon)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if the icon is part of a known emoji set</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fallback_icon/0" data-no-tooltip="" translate="no">fallback_icon()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the fallback icon name.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#generate_css_from_components/0" data-no-tooltip="" translate="no">generate_css_from_components()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates CSS icons from existing components.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#generate_css_from_static_files/0" data-no-tooltip="" translate="no">generate_css_from_static_files()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates CSS icons from existing static files.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#generate_sets_from_components/0" data-no-tooltip="" translate="no">generate_sets_from_components()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates icon sets from existing components.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#generate_weight_variant_css/1" data-no-tooltip="" translate="no">generate_weight_variant_css(opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Backfills the weight-variant stylesheets (see <a href="#weight_variants_config/0"><code class="inline">weight_variants_config/0</code></a>) for every icon
+already present in <code class="inline">icons.css</code>. Idempotent: only missing rules are appended. Run via
+<a href="Mix.Tasks.Iconify.WeightVariants.html"><code class="inline">mix iconify.weight_variants</code></a> after enabling or changing the <code class="inline">:weight_variants</code> config
+(newly used icons are kept in sync automatically at compile time).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#iconify/1" data-no-tooltip="" translate="no">iconify(assigns)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Renders an icon as a <a href="https://phoenix-live-view.hexdocs.pm/1.2.15/Phoenix.Component.html"><code class="inline">Phoenix.Component</code></a> based on the given assigns.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_all_existing/0" data-no-tooltip="" translate="no">list_all_existing()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists all existing icons (components and CSS).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_components/0" data-no-tooltip="" translate="no">list_components()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists all available icon components.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_entire_icon_family/1" data-no-tooltip="" translate="no">list_entire_icon_family(family_name)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_icons_in_css/0" data-no-tooltip="" translate="no">list_icons_in_css()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists all icons defined in the CSS file.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_icons_in_images/0" data-no-tooltip="" translate="no">list_icons_in_images()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#manual/2" data-no-tooltip="" translate="no">manual(icon, opts \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Prepares and renders an icon.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_phx_live_set_dynamic/3" data-no-tooltip="" translate="no">maybe_phx_live_set_dynamic(socket, icon, type \\ &quot;svg&quot;)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_set_favicon/2" data-no-tooltip="" translate="no">maybe_set_favicon(socket, icon)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets the favicon for a Phoenix LiveView socket.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#path/0" data-no-tooltip="" translate="no">path()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the configured path for generated icon modules.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preparation_enabled?/0" data-no-tooltip="" translate="no">preparation_enabled?()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare/2" data-no-tooltip="" translate="no">prepare(assigns, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Prepares an icon based on the given assigns and mode (such as CSS, inline SVG, or image URL).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare_entire_icon_family/2" data-no-tooltip="" translate="no">prepare_entire_icon_family(family_name, mode \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Prepares an entire icon family for a particular mode.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare_name!/2" data-no-tooltip="" translate="no">prepare_name!(assigns, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#static_path/0" data-no-tooltip="" translate="no">static_path()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the configured path for generated static icon assets.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#static_url/0" data-no-tooltip="" translate="no">static_url()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the configured URL for generated static icon assets.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#translate_heroicons_v1_to_v2/2" data-no-tooltip="" translate="no">translate_heroicons_v1_to_v2(family_name, icon_name)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Translates Heroicons v1 naming to v2 naming for backwards compatibility.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#using_svg_inject?/0" data-no-tooltip="" translate="no">using_svg_inject?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if SVG injection is enabled in config.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#weight_variants_config/0" data-no-tooltip="" translate="no">weight_variants_config()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Per-family alternative icon weights for which scoped override stylesheets are generated,
+configured as e.g. <code class="inline">config :iconify_ex, :weight_variants, %{&quot;ph&quot; =&gt; [&quot;thin&quot;, &quot;duotone&quot;]}</code>.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="add_icon_to_css/2">
+
+  <div class="detail-header">
+    <a href="#add_icon_to_css/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">add_icon_to_css(icon_css_name, svg_code)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L767" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="complex?/1">
+
+  <div class="detail-header">
+    <a href="#complex?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">complex?(icon)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L299" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if the icon is part of a known emoji set or any set shouldn't use CSS mode (eg. includes color or animation).</p><h2 id="complex?/1-examples" class="section-heading"><a href="#complex?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">complex?</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;twemoji:smile&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">complex?</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="emoji?/1">
+
+  <div class="detail-header">
+    <a href="#emoji?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">emoji?(icon)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L286" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if the icon is part of a known emoji set</p><h2 id="emoji?/1-examples" class="section-heading"><a href="#emoji?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">emoji?</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;twemoji:smile&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">emoji?</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="fallback_icon/0">
+
+  <div class="detail-header">
+    <a href="#fallback_icon/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fallback_icon()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L174" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the fallback icon name.</p><h2 id="fallback_icon/0-examples" class="section-heading"><a href="#fallback_icon/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">fallback_icon</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;heroicons:question-mark-circle-solid&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="generate_css_from_components/0">
+
+  <div class="detail-header">
+    <a href="#generate_css_from_components/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">generate_css_from_components()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1580" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates CSS icons from existing components.</p><h2 id="generate_css_from_components/0-examples" class="section-heading"><a href="#generate_css_from_components/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">generate_css_from_components</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:ok</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="generate_css_from_static_files/0">
+
+  <div class="detail-header">
+    <a href="#generate_css_from_static_files/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">generate_css_from_static_files()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1559" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates CSS icons from existing static files.</p><h2 id="generate_css_from_static_files/0-examples" class="section-heading"><a href="#generate_css_from_static_files/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">generate_css_from_static_files</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:ok</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="generate_sets_from_components/0">
+
+  <div class="detail-header">
+    <a href="#generate_sets_from_components/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">generate_sets_from_components()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1535" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates icon sets from existing components.</p><h2 id="generate_sets_from_components/0-examples" class="section-heading"><a href="#generate_sets_from_components/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">generate_sets_from_components</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="generate_weight_variant_css/1">
+
+    <span id="generate_weight_variant_css/0"></span>
+
+  <div class="detail-header">
+    <a href="#generate_weight_variant_css/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">generate_weight_variant_css(opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L709" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Backfills the weight-variant stylesheets (see <a href="#weight_variants_config/0"><code class="inline">weight_variants_config/0</code></a>) for every icon
+already present in <code class="inline">icons.css</code>. Idempotent: only missing rules are appended. Run via
+<a href="Mix.Tasks.Iconify.WeightVariants.html"><code class="inline">mix iconify.weight_variants</code></a> after enabling or changing the <code class="inline">:weight_variants</code> config
+(newly used icons are kept in sync automatically at compile time).</p>
+  </section>
+</section>
+<section class="detail" id="iconify/1">
+
+  <div class="detail-header">
+    <a href="#iconify/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">iconify(assigns)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L24" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Renders an icon as a <a href="https://phoenix-live-view.hexdocs.pm/1.2.15/Phoenix.Component.html"><code class="inline">Phoenix.Component</code></a> based on the given assigns.</p><h2 id="iconify/1-examples" class="section-heading"><a href="#iconify/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">assigns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="group-1">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">class</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;size-6&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">__changed__</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-1">}</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">iconify</span><span class="p" data-group-id="group-2">(</span><span class="n">assigns</span><span class="p" data-group-id="group-2">)</span><span class="w"> </span><span class="c1"># Returns rendered icon HTML</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">assigns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons-solid:user&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">class</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;size-6&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">__changed__</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-3">}</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">iconify</span><span class="p" data-group-id="group-4">(</span><span class="n">assigns</span><span class="p" data-group-id="group-4">)</span><span class="w"> </span><span class="c1"># Returns rendered icon HTML (v1 backwards compat)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_all_existing/0">
+
+  <div class="detail-header">
+    <a href="#list_all_existing/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_all_existing()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1514" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists all existing icons (components and CSS).</p><h2 id="list_all_existing/0-examples" class="section-heading"><a href="#list_all_existing/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">list_all_existing</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">%{</span><span class="w">
+  </span><span class="s">&quot;HeroiconsSolid&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="nc">Iconify.HeroiconsSolid.User</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;user&quot;</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w">
+  </span><span class="s">&quot;HeroiconsOutline&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="nc">Iconify.HeroiconsOutline.User</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;user&quot;</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-4">]</span><span class="w">
+</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_components/0">
+
+  <div class="detail-header">
+    <a href="#list_components/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_components()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1423" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists all available icon components.</p><h2 id="list_components/0-examples" class="section-heading"><a href="#list_components/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">list_components</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">%{</span><span class="w">
+  </span><span class="s">&quot;HeroiconsSolid&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="nc">Iconify.HeroiconsSolid.User</span><span class="p">,</span><span class="w"> </span><span class="nc">Iconify.HeroiconsSolid.Star</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w">
+  </span><span class="s">&quot;HeroiconsOutline&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="nc">Iconify.HeroiconsOutline.User</span><span class="p">,</span><span class="w"> </span><span class="nc">Iconify.HeroiconsOutline.Star</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-4">]</span><span class="w">
+</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_entire_icon_family/1">
+
+  <div class="detail-header">
+    <a href="#list_entire_icon_family/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_entire_icon_family(family_name)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1403" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="list_icons_in_css/0">
+
+  <div class="detail-header">
+    <a href="#list_icons_in_css/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_icons_in_css()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1455" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists all icons defined in the CSS file.</p><h2 id="list_icons_in_css/0-examples" class="section-heading"><a href="#list_icons_in_css/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">list_icons_in_css</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">%{</span><span class="w">
+  </span><span class="s">&quot;HeroiconsSolid&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;user&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;star&quot;</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w">
+  </span><span class="s">&quot;HeroiconsOutline&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="s">&quot;user&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;star&quot;</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-4">]</span><span class="w">
+</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_icons_in_images/0">
+
+  <div class="detail-header">
+    <a href="#list_icons_in_images/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_icons_in_images()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1485" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="manual/2">
+
+    <span id="manual/1"></span>
+
+  <div class="detail-header">
+    <a href="#manual/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">manual(icon, opts \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L150" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Prepares and renders an icon.</p><h2 id="manual/2-examples" class="section-heading"><a href="#manual/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">%</span><span class="nc" data-group-id="group-1">Phoenix.LiveView.Rendered</span><span class="p" data-group-id="group-1">{</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">manual</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">mode</span><span class="p">:</span><span class="w"> </span><span class="ss">:css</span><span class="p" data-group-id="group-2">)</span><span class="w"> </span><span class="c1"># Returns rendered icon HTML or data</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_phx_live_set_dynamic/3">
+
+    <span id="maybe_phx_live_set_dynamic/2"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_phx_live_set_dynamic/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_phx_live_set_dynamic(socket, icon, type \\ &quot;svg&quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1317" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_set_favicon/2">
+
+  <div class="detail-header">
+    <a href="#maybe_set_favicon/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_set_favicon(socket, icon)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1293" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets the favicon for a Phoenix LiveView socket.</p><h2 id="maybe_set_favicon/2-examples" class="section-heading"><a href="#maybe_set_favicon/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="group-1">%</span><span class="nc" data-group-id="group-1">Phoenix.LiveView.Socket</span><span class="p" data-group-id="group-1">{</span><span class="p" data-group-id="group-1">}</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Phoenix.LiveView.Socket</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">maybe_set_favicon</span><span class="p" data-group-id="group-3">(</span><span class="n">socket</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;heroicons:star-solid&quot;</span><span class="p" data-group-id="group-3">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="path/0">
+
+  <div class="detail-header">
+    <a href="#path/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">path()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L199" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the configured path for generated icon modules.</p><h2 id="path/0-examples" class="section-heading"><a href="#path/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">path</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;./lib/web/icons&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="preparation_enabled?/0">
+
+  <div class="detail-header">
+    <a href="#preparation_enabled?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preparation_enabled?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L178" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="prepare/2">
+
+    <span id="prepare/1"></span>
+
+  <div class="detail-header">
+    <a href="#prepare/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare(assigns, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L57" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Prepares an icon based on the given assigns and mode (such as CSS, inline SVG, or image URL).</p><p>Heroicons v1 names (heroicons-solid:<em>, heroicons-outline:</em>) are automatically translated to v2 equivalents.</p><h2 id="prepare/2-examples" class="section-heading"><a href="#prepare/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="ss">:css</span><span class="p">,</span><span class="w"> </span><span class="c">_function</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">class</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;size-4&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">icon_name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">prepare</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">__changed__</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-4">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:css</span><span class="p" data-group-id="group-3">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-5">{</span><span class="ss">:inline</span><span class="p">,</span><span class="w"> </span><span class="c">_fun</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">prepare</span><span class="p" data-group-id="group-7">(</span><span class="p" data-group-id="group-8">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">__changed__</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-8">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:inline</span><span class="p" data-group-id="group-7">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-9">{</span><span class="ss">:img</span><span class="p">,</span><span class="w"> </span><span class="c">_fun</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-10">%{</span><span class="ss">src</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/images/icons/heroicons/user-solid.svg&quot;</span><span class="p" data-group-id="group-10">}</span><span class="p" data-group-id="group-9">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">prepare</span><span class="p" data-group-id="group-11">(</span><span class="p" data-group-id="group-12">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">__changed__</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-12">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:img</span><span class="p" data-group-id="group-11">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-13">{</span><span class="ss">:set</span><span class="p">,</span><span class="w"> </span><span class="c">_fun</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-14">%{</span><span class="ss">href</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/images/icons/heroicons.svg#user-solid&quot;</span><span class="p" data-group-id="group-14">}</span><span class="p" data-group-id="group-13">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">prepare</span><span class="p" data-group-id="group-15">(</span><span class="p" data-group-id="group-16">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons:user-solid&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">__changed__</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-16">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:set</span><span class="p" data-group-id="group-15">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-17">{</span><span class="ss">:img</span><span class="p">,</span><span class="w"> </span><span class="c">_fun</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-18">%{</span><span class="ss">src</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/images/icons/twemoji/rabbit.svg&quot;</span><span class="p" data-group-id="group-18">}</span><span class="p" data-group-id="group-17">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">prepare</span><span class="p" data-group-id="group-19">(</span><span class="p" data-group-id="group-20">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;twemoji:rabbit&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">__changed__</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-20">}</span><span class="p" data-group-id="group-19">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-21">{</span><span class="ss">:css</span><span class="p">,</span><span class="w"> </span><span class="c">_fun</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-22">%{</span><span class="ss">icon_name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;heroicons:question-mark-circle-solid&quot;</span><span class="p" data-group-id="group-22">}</span><span class="p" data-group-id="group-21">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">prepare</span><span class="p" data-group-id="group-23">(</span><span class="p" data-group-id="group-24">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;non-existent-icon&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">__changed__</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-24">}</span><span class="p" data-group-id="group-23">)</span><span class="w">
+
+ </span><span class="o">&gt;</span><span class="w"> </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">prepare</span><span class="p" data-group-id="group-25">(</span><span class="p" data-group-id="group-26">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;svg&gt;...&lt;/svg&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">__changed__</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-26">}</span><span class="p" data-group-id="group-25">)</span><span class="w">
+</span><span class="p" data-group-id="group-27">{</span><span class="ss">:inline</span><span class="p">,</span><span class="w"> </span><span class="c">_fun</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-28">%{</span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;svg&gt;...&lt;/svg&gt;&quot;</span><span class="p" data-group-id="group-28">}</span><span class="p" data-group-id="group-27">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="prepare_entire_icon_family/2">
+
+    <span id="prepare_entire_icon_family/1"></span>
+
+  <div class="detail-header">
+    <a href="#prepare_entire_icon_family/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare_entire_icon_family(family_name, mode \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1389" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Prepares an entire icon family for a particular mode.</p><h2 id="prepare_entire_icon_family/2-examples" class="section-heading"><a href="#prepare_entire_icon_family/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">prepare_entire_icon_family</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;heroicons&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">:inline</span><span class="p" data-group-id="group-1">)</span><span class="w"> </span><span class="c1"># creates a Phoenix.Component module file for each icon in the set</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="prepare_name!/2">
+
+    <span id="prepare_name!/1"></span>
+
+  <div class="detail-header">
+    <a href="#prepare_name!/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare_name!(assigns, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L80" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="static_path/0">
+
+  <div class="detail-header">
+    <a href="#static_path/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">static_path()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L209" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the configured path for generated static icon assets.</p><h2 id="static_path/0-examples" class="section-heading"><a href="#static_path/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">static_path</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;./priv/static/images/icons&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="static_url/0">
+
+  <div class="detail-header">
+    <a href="#static_url/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">static_url()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L225" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the configured URL for generated static icon assets.</p><h2 id="static_url/0-examples" class="section-heading"><a href="#static_url/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">static_url</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;/images/icons&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="translate_heroicons_v1_to_v2/2">
+
+  <div class="detail-header">
+    <a href="#translate_heroicons_v1_to_v2/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">translate_heroicons_v1_to_v2(family_name, icon_name)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L1147" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Translates Heroicons v1 naming to v2 naming for backwards compatibility.</p><h2 id="translate_heroicons_v1_to_v2/2-examples" class="section-heading"><a href="#translate_heroicons_v1_to_v2/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">translate_heroicons_v1_to_v2</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;heroicons-solid&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;camera&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="s">&quot;heroicons&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;camera-solid&quot;</span><span class="p" data-group-id="group-2">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">translate_heroicons_v1_to_v2</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;heroicons-outline&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;camera&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">{</span><span class="s">&quot;heroicons&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;camera&quot;</span><span class="p" data-group-id="group-4">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">translate_heroicons_v1_to_v2</span><span class="p" data-group-id="group-5">(</span><span class="s">&quot;other-family&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;icon&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="p" data-group-id="group-6">{</span><span class="s">&quot;other-family&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;icon&quot;</span><span class="p" data-group-id="group-6">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="using_svg_inject?/0">
+
+  <div class="detail-header">
+    <a href="#using_svg_inject?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">using_svg_inject?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L241" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if SVG injection is enabled in config.</p><h2 id="using_svg_inject?/0-examples" class="section-heading"><a href="#using_svg_inject?/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Iconify</span><span class="o">.</span><span class="n">using_svg_inject?</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="weight_variants_config/0">
+
+  <div class="detail-header">
+    <a href="#weight_variants_config/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">weight_variants_config()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/iconify_ex/blob/main/lib/iconify.ex#L618" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Per-family alternative icon weights for which scoped override stylesheets are generated,
+configured as e.g. <code class="inline">config :iconify_ex, :weight_variants, %{&quot;ph&quot; =&gt; [&quot;thin&quot;, &quot;duotone&quot;]}</code>.</p><p>For each configured weight an <code class="inline">icons-&lt;weight&gt;.css</code> is maintained next to <code class="inline">icons.css</code>,
+holding one rule per icon of that family:</p><pre><code class="makeup elixir" translate="no"><span class="p" data-group-id="group-1">[</span><span class="n">data</span><span class="o">-</span><span class="n">icon</span><span class="o">-</span><span class="n">weight</span><span class="o">=</span><span class="s">&quot;thin&quot;</span><span class="p" data-group-id="group-1">]</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="n">iconify</span><span class="o">=</span><span class="s">&quot;ph:gear-fill&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-3">{</span><span class="o">--</span><span class="nc">Iy</span><span class="ss">:url</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;...thin svg...&quot;</span><span class="p" data-group-id="group-4">)</span><span class="p" data-group-id="group-3">}</span></code></pre><p>Only the <code class="inline">--Iy</code> variable is overridden: the base rule in <code class="inline">icons.css</code> already applies
+<code class="inline">mask-image:var(--Iy)</code>, and the extra ancestor selector gives the override higher
+specificity regardless of stylesheet order. Setting <code class="inline">data-icon-weight</code> on <code class="inline">&lt;html&gt;</code>
+(with the matching stylesheet loaded) switches every icon of the family to that
+weight without touching any markup.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

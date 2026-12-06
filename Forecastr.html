@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.2-community">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
 
 
-    <title>Forecastr — Bonfire v1.1.2-community</title>
+    <title>Forecastr — Bonfire v1.1.3-community-alpha.1</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-D9272156.js"></script>
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.2-community
+          v1.1.3-community-alpha.1
         </div>
       </div>
     </div>
@@ -51,7 +51,7 @@ Bonfire
 
 <output role="status" id="toast"></output>
 
-<main class="content page-extra" id="main" data-type="extras">
+<main class="content page-module" id="main" data-type="modules">
   <div id="content" class="content-inner">
     <div class="top-search">
       <div class="search-settings">
@@ -96,7 +96,11 @@ Bonfire
 
 <div id="top-content">
   <div class="heading-with-actions top-heading">
-    <h1>Forecastr <img src="https://secure.travis-ci.org/kpanic/forecastr.png?branch=master" alt="Build Status" title="Build Status"/> <img src="https://img.shields.io/hexpm/v/forecastr.svg" alt="Package Version" title="Package Version"/> <img src="https://img.shields.io/hexpm/l/forecastr.svg" alt="License" title="License"/></h1>
+    <h1>
+      <span translate="no">Forecastr</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
 
 <a href="Forecastr.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
   <i class="ri-markdown-line" aria-hidden="true"></i>
@@ -104,7 +108,8 @@ Bonfire
 </a>
 
 
-      <a href="https://github.com/bonfire-networks/forecastr/blob/main/README.md#L1" title="View Source" class="icon-action" rel="help nofollow">
+
+      <a href="https://github.com/bonfire-networks/forecastr/blob/main/lib/forecastr.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -112,66 +117,179 @@ Bonfire
   </div>
 
 
-<p>Forecastr is an open source Weather API wrapper for OpenWeatherMap and PirateWeather API.</p><p>Forecastr is an Elixir flavour of <a rel="nofollow" href="http://wttr.in">http://wttr.in</a> that talks directly to one of
-the aforementioned weather services.</p><p>Aim of the project is to provide a website similar to wttr.in written entirely in elixir</p><p><strong>Project status: beta</strong></p><h2 id="installation" class="section-heading"><a href="#installation" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Installation</span></h2><p>The package can be installed by adding <code class="inline">forecastr</code> to your list of dependencies
-in <code class="inline">mix.exs</code>:</p><pre><code class="makeup elixir" translate="no"><span class="kd">def</span><span class="w"> </span><span class="nf">deps</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
-  </span><span class="p" data-group-id="group-2">[</span><span class="w">
-    </span><span class="p" data-group-id="group-3">{</span><span class="ss">:forecastr</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;~&gt; 0.3&quot;</span><span class="p" data-group-id="group-3">}</span><span class="w">
-  </span><span class="p" data-group-id="group-2">]</span><span class="w">
-</span><span class="k" data-group-id="group-1">end</span></code></pre><p>The documentation can be found at
-<a href="https://hexdocs.pm/forecastr">https://hexdocs.pm/forecastr</a>.</p><p><strong>NOTE</strong>
-If you want to play with this project you have to obtain an api key from
-<a rel="nofollow" href="http://openweathermap.org/">http://openweathermap.org/</a> or <a rel="nofollow" href="https://darksky.net/">https://darksky.net/</a> and:</p><pre><code class="makeup bash" translate="no"><span class="">export FORECASTR_API_KEY=YOUR_API_KEY
-</span></code></pre><p>Also put in your <code class="inline">config/config.exs</code></p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:forecastr</span><span class="p">,</span><span class="w">
-  </span><span class="ss">appid</span><span class="p">:</span><span class="w"> </span><span class="nc">System</span><span class="o">.</span><span class="n">get_env</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;FORECASTR_API_KEY&quot;</span><span class="p" data-group-id="group-1">)</span><span class="p">,</span><span class="w">
-  </span><span class="ss">backend</span><span class="p">:</span><span class="w"> </span><span class="nc">Forecastr.OWM</span><span class="p">,</span><span class="w">
-  </span><span class="c1"># 10 minutes by default</span><span class="w">
-  </span><span class="ss">ttl</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60_000</span></code></pre><p>If you want to use the DarkSky API put <code class="inline">backend: Forecastr.Darksky</code></p><p>Samples of output for today's forecast:</p><pre><code class="makeup elixir" translate="no"><span class="nc">Forecastr</span><span class="o">.</span><span class="n">forecast</span><span class="p" data-group-id="group-1">(</span><span class="ss">:today</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;lima&quot;</span><span class="p" data-group-id="group-1">)</span></code></pre><p><img src="today.png" alt="today"/>
-<img src="berlin.png" alt="berlin"/></p><p>Sample output with the OWM backend (the number of days is different depending on the backend used):</p><pre><code class="makeup elixir" translate="no"><span class="nc">Forecastr</span><span class="o">.</span><span class="n">forecast</span><span class="p" data-group-id="group-1">(</span><span class="ss">:next_days</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;lima&quot;</span><span class="p" data-group-id="group-1">)</span></code></pre><p><img src="in_five_days.png" alt="in 5 days"/></p><blockquote><p>&quot;<em>All the ducks are swimming in the water
-Fal de ral de ral do</em>&quot; (Lemon Jelly cit.)</p></blockquote><p><img src="duck_with_sunglasses.jpg" alt="duck with sunglasses"/></p><p>If you want <em>gifs</em> back with your weather forecast from <strong>Giphy</strong> call the giphy
-renderer:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Forecastr</span><span class="o">.</span><span class="n">forecast</span><span class="p" data-group-id="group-1">(</span><span class="ss">:today</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;berlin&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">units</span><span class="p">:</span><span class="w"> </span><span class="ss">:metric</span><span class="p">,</span><span class="w"> </span><span class="ss">renderer</span><span class="p">:</span><span class="w"> </span><span class="nc">Forecastr.Renderer.Giphy</span><span class="p" data-group-id="group-1">)</span><span class="w">
-</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w">
- </span><span class="p" data-group-id="group-3">%{</span><span class="w">
-   </span><span class="s">&quot;coordinates&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="s">&quot;lat&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mf">52.5170365</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;lon&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mf">13.3888599</span><span class="p" data-group-id="group-4">}</span><span class="p">,</span><span class="w">
-   </span><span class="s">&quot;country&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;Deutschland&quot;</span><span class="p">,</span><span class="w">
-   </span><span class="s">&quot;description&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;Mostly Cloudy&quot;</span><span class="p">,</span><span class="w">
-   </span><span class="s">&quot;giphy_pic&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;https://i.giphy.com/media/XqL0uC2RUx9Hq/200.gif&quot;</span><span class="p">,</span><span class="w">
-   </span><span class="s">&quot;id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;partly-cloudy-day&quot;</span><span class="p">,</span><span class="w">
-   </span><span class="s">&quot;name&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;Berlin&quot;</span><span class="p">,</span><span class="w">
-   </span><span class="s">&quot;temp&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mf">9.77</span><span class="p">,</span><span class="w">
-   </span><span class="s">&quot;temp_max&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mf">9.77</span><span class="p">,</span><span class="w">
-   </span><span class="s">&quot;temp_min&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mf">9.77</span><span class="w">
- </span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span></code></pre><p>This works also by calling <code class="inline">Forecastr.forecast</code> with the <code class="inline">:next_days</code> atom to
-get the weather forecast for the next days.</p><h1>TODO</h1><ul><li>[X] Travis</li><li>[X] JSON renderer</li><li>[X] PNG Renderer with transparency (it's there but needs some love)</li><li>[X] Integrate <a rel="nofollow" href="https://forecast.io">https://forecast.io</a> (now DarkSky) as a backend.</li><li>[X] Giphy renderer</li><li>[ ] Tests! (some coverage, good enough for now ™, however if someone feels like to add more.. ;))</li><li>[ ] Correct ASCII Art for the renderers that supports that (In progress)</li></ul><h1>Thank yous</h1><ul><li>The <a rel="nofollow" href="https://wttr.in">https://wttr.in</a> project for inspiration</li><li><img src="https://github.com/schachmat/wego" alt="wego"/> for the amazing ASCII art</li></ul>
+    <section id="moduledoc">
+<p>Forecastr is an application that queries the Open Weather Map API</p><p>The Forecastr user API is exposed in this way:</p><h1>Query the backend weather API for today's weather</h1><p>Forecastr.forecast(:today, query, renderer: Forecastr.Renderer.ASCII )</p><h1>Query the backend weather API for the forecast in the next days</h1><p>Forecastr.forecast(:next_days, query, renderer: Forecastr.Renderer.ASCII )</p><p>For example:</p><p>Forecastr.forecast(:today, &quot;Berlin&quot;)</p><p>Forecastr.forecast(:next_days, &quot;Berlin&quot;, units: :imperial)</p><p>Forecastr.forecast(:today, &quot;Lima&quot;, units: :imperial, renderer: Forecastr.Renderer.PNG)</p>
+    </section>
 
 </div>
 
-<div class="bottom-actions" id="bottom-actions">
-  <div class="bottom-actions-item">
-
-      <a href="Bonfire.Notify.html" class="bottom-actions-button" rel="prev">
-        <span class="subheader">
-          ← Previous Page
-        </span>
-        <span class="title">
-Bonfire.Notify
-        </span>
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
       </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-types summary">
+  <h3>
+    <a href="#types">Types</a>
+  </h3>
 
-  </div>
-  <div class="bottom-actions-item">
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:renderer/0" data-no-tooltip="" translate="no">renderer()</a>
 
-      <a href="ActivityPub.html" class="bottom-actions-button" rel="next">
-        <span class="subheader">
-          Next Page →
-        </span>
-        <span class="title">
-ActivityPub for Elixir
-        </span>
-      </a>
+      </div>
 
-  </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:when_to_forecast/0" data-no-tooltip="" translate="no">when_to_forecast()</a>
+
+      </div>
+
+    </div>
+
 </div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#forecast/3" data-no-tooltip="" translate="no">forecast(when_to_forecast, query, params \\ [units: :metric])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Forecastr.forecast(:today, &quot;Berlin&quot;)</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="types" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#types">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Types</span>
+    </h2>
+
+    <div class="types-list">
+<section class="detail" id="t:renderer/0">
+
+  <div class="detail-header">
+    <a href="#t:renderer/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">renderer()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/forecastr/blob/main/lib/forecastr.ex#L27" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> renderer() ::
+  Forecastr.Renderer.ASCII
+  | Forecastr.Renderer.ANSI
+  | Forecastr.Renderer.HTML
+  | Forecastr.Renderer.JSON
+  | Forecastr.Renderer.PNG</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:when_to_forecast/0">
+
+  <div class="detail-header">
+    <a href="#t:when_to_forecast/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">when_to_forecast()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/forecastr/blob/main/lib/forecastr.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> when_to_forecast() :: :today | :next_days</pre>
+
+      </div>
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="forecast/3">
+
+    <span id="forecast/2"></span>
+
+  <div class="detail-header">
+    <a href="#forecast/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">forecast(when_to_forecast, query, params \\ [units: :metric])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/forecastr/blob/main/lib/forecastr.ex#L36" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> forecast(<a href="#t:when_to_forecast/0">when_to_forecast</a>(), query :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), params :: <a href="https://elixir.hexdocs.pm/Keyword.html#t:t/0">Keyword.t</a>()) ::
+  {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()} | {:ok, [<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()]} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">atom</a>()}</pre>
+
+      </div>
+
+<p>Forecastr.forecast(:today, &quot;Berlin&quot;)</p><p>Forecastr.forecast(:today, &quot;Mexico city&quot;, renderer: Forecastr.Renderer.ANSI)</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
     <footer class="footer">
 
         <p>

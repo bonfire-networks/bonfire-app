@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.API.MastoCompat.Mappers.Status — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />API.<wbr />MastoCompat.<wbr />Mappers.<wbr />Status</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.API.MastoCompat.Mappers.Status.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/mastodon_compat/mappers/status.ex#L2" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Maps Bonfire Activity/Post objects to Mastodon Status format.</p><p>This module consolidates all status transformation logic that was previously
+scattered across multiple prepare_* functions. It handles:</p><ul><li>Timeline statuses (from Activity objects)</li><li>Reblog/boost statuses (nested Post objects)</li><li>Notification statuses</li><li>Fallback statuses (when object data is incomplete)</li></ul><h2 id="module-usage" class="section-heading"><a href="#module-usage" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Usage</span></h2><pre><code class="makeup elixir" translate="no"><span class="c1"># Timeline status</span><span class="w">
+</span><span class="nc">Mappers.Status</span><span class="o">.</span><span class="n">from_activity</span><span class="p" data-group-id="group-1">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-1">)</span><span class="w">
+
+</span><span class="c1"># Reblog (nested in a boost)</span><span class="w">
+</span><span class="nc">Mappers.Status</span><span class="o">.</span><span class="n">from_post</span><span class="p" data-group-id="group-2">(</span><span class="n">post</span><span class="p">,</span><span class="w"> </span><span class="ss">is_reblog</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-2">)</span><span class="w">
+
+</span><span class="c1"># Notification status</span><span class="w">
+</span><span class="nc">Mappers.Status</span><span class="o">.</span><span class="n">from_post</span><span class="p" data-group-id="group-3">(</span><span class="n">post</span><span class="p">,</span><span class="w"> </span><span class="ss">for_notification</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-3">)</span></code></pre>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#build_regular_status/2" data-no-tooltip="" translate="no">build_regular_status(context, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#from_activity/2" data-no-tooltip="" translate="no">from_activity(activity, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Transform a Bonfire Activity into a Mastodon Status.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#from_activity_object/2" data-no-tooltip="" translate="no">from_activity_object(activity, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The status an activity is about: its object, completed by the activity itself. An activity's media, counts and thread are its object's (they join on <code class="inline">object_id</code>), so they describe the post whether the activity is its creation or a like, boost or edit of it. The author is the object's creator, never the activity's subject, who on a like is the one who liked it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#from_graphql/2" data-no-tooltip="" translate="no">from_graphql(node, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Transform a GraphQL <code class="inline">:post</code> node map (from <code class="inline">Absinthe.run</code>, string-keyed) into a
+Mastodon Status. GraphQL-output mapper for REST-on-GraphQL endpoints
+(GRAPHQL_FIRST_MASTO_PLAN.md Phases 5–8): the query aliases its selections to
+snake_case keys matching the struct field names (<code class="inline">post_content</code>, <code class="inline">liked_by_me</code>, …)
+so the shared builders read them via <code class="inline">Helpers.get_field/2</code> with no shape-specific
+branching, letting struct-shaped <a href="#from_post/2"><code class="inline">from_post/2</code></a> callers collapse into this shape.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#from_graphql_activity/2" data-no-tooltip="" translate="no">from_graphql_activity(node, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <a href="#from_graphql/2"><code class="inline">from_graphql/2</code></a> but for an activity-shaped GraphQL node (feed or single-status
+resolver). Delegates to <a href="#from_activity/2"><code class="inline">from_activity/2</code></a>, which handles the boost/reblog wrapper. Use
+for timelines/single-status reads (boost must render as a reblog); use <a href="#from_graphql/2"><code class="inline">from_graphql/2</code></a>
+for post-shaped nodes (favourites).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#from_post/2" data-no-tooltip="" translate="no">from_post(post, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Transform a Bonfire Post into a Mastodon Status.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="build_regular_status/2">
+
+  <div class="detail-header">
+    <a href="#build_regular_status/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">build_regular_status(context, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/mastodon_compat/mappers/status.ex#L306" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="from_activity/2">
+
+    <span id="from_activity/1"></span>
+
+  <div class="detail-header">
+    <a href="#from_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">from_activity(activity, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/mastodon_compat/mappers/status.ex#L62" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Transform a Bonfire Activity into a Mastodon Status.</p><h2 id="from_activity/2-options" class="section-heading"><a href="#from_activity/2-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:current_user</code> - The current user (for interaction states)</li><li><code class="inline">:for_notification</code> - Set true when building status for notification</li><li><code class="inline">:fallback</code> - Set true when object data may be incomplete</li></ul><h2 id="from_activity/2-examples" class="section-heading"><a href="#from_activity/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">from_activity</span><span class="p" data-group-id="group-1">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">%{</span><span class="s">&quot;id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;content&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;Hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="from_activity_object/2">
+
+    <span id="from_activity_object/1"></span>
+
+  <div class="detail-header">
+    <a href="#from_activity_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">from_activity_object(activity, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/mastodon_compat/mappers/status.ex#L114" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The status an activity is about: its object, completed by the activity itself. An activity's media, counts and thread are its object's (they join on <code class="inline">object_id</code>), so they describe the post whether the activity is its creation or a like, boost or edit of it. The author is the object's creator, never the activity's subject, who on a like is the one who liked it.</p><p>Whether the reader liked, boosted or bookmarked it comes from the object's own flags (<code class="inline">Fragments.object_interactions/0</code>), not from the activity's <code class="inline">*_by_me</code>, which are keyed by the activity's id and so, on a boost, describe the boost.</p>
+  </section>
+</section>
+<section class="detail" id="from_graphql/2">
+
+    <span id="from_graphql/1"></span>
+
+  <div class="detail-header">
+    <a href="#from_graphql/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">from_graphql(node, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/mastodon_compat/mappers/status.ex#L134" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Transform a GraphQL <code class="inline">:post</code> node map (from <code class="inline">Absinthe.run</code>, string-keyed) into a
+Mastodon Status. GraphQL-output mapper for REST-on-GraphQL endpoints
+(GRAPHQL_FIRST_MASTO_PLAN.md Phases 5–8): the query aliases its selections to
+snake_case keys matching the struct field names (<code class="inline">post_content</code>, <code class="inline">liked_by_me</code>, …)
+so the shared builders read them via <code class="inline">Helpers.get_field/2</code> with no shape-specific
+branching, letting struct-shaped <a href="#from_post/2"><code class="inline">from_post/2</code></a> callers collapse into this shape.</p>
+  </section>
+</section>
+<section class="detail" id="from_graphql_activity/2">
+
+    <span id="from_graphql_activity/1"></span>
+
+  <div class="detail-header">
+    <a href="#from_graphql_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">from_graphql_activity(node, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/mastodon_compat/mappers/status.ex#L144" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <a href="#from_graphql/2"><code class="inline">from_graphql/2</code></a> but for an activity-shaped GraphQL node (feed or single-status
+resolver). Delegates to <a href="#from_activity/2"><code class="inline">from_activity/2</code></a>, which handles the boost/reblog wrapper. Use
+for timelines/single-status reads (boost must render as a reblog); use <a href="#from_graphql/2"><code class="inline">from_graphql/2</code></a>
+for post-shaped nodes (favourites).</p>
+  </section>
+</section>
+<section class="detail" id="from_post/2">
+
+    <span id="from_post/1"></span>
+
+  <div class="detail-header">
+    <a href="#from_post/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">from_post(post, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/mastodon_compat/mappers/status.ex#L103" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Transform a Bonfire Post into a Mastodon Status.</p><p>Used for reblog scenarios where we have a Post object without the outer Activity.</p><h2 id="from_post/2-options" class="section-heading"><a href="#from_post/2-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:is_reblog</code> - Set true when this Post is being nested in a reblog field</li><li><code class="inline">:for_notification</code> - Set true when building status for notification</li><li><code class="inline">:current_user</code> - The current user (for interaction states)</li></ul>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

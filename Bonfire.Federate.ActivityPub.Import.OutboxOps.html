@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Federate.ActivityPub.Import.OutboxOps — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Federate.<wbr />ActivityPub.<wbr />Import.<wbr />OutboxOps</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Federate.ActivityPub.Import.OutboxOps.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/import/outbox_ops.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>The import ops for an ActivityPub outbox (posts, and boosts when asked for) and profile, from an account archive or an outbox JSON file, in the op role of <a href="Bonfire.Common.ImportModule.html"><code class="inline">Bonfire.Common.ImportModule</code></a>: <a href="Bonfire.Common.Import.html"><code class="inline">Bonfire.Common.Import</code></a>'s worker hands each job to <a href="#perform_import/3"><code class="inline">perform_import/3</code></a>. The likes and boosts themselves are done by <a href="Bonfire.Social.ImportOps.html"><code class="inline">Bonfire.Social.ImportOps</code></a>.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#count_addressed_to_nobody/1" data-no-tooltip="" translate="no">count_addressed_to_nobody(outbox_data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How many of an outbox's posts are addressed to nobody, so they'd come in visible only to the importer: for saying so before importing. Has no side effects.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#import_from_json/4" data-no-tooltip="" translate="no">import_from_json(type, user_id, outbox_data, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Import user's outbox from parsed JSON data: queues one job per activity (see <a href="#outbox_job/2"><code class="inline">outbox_job/2</code></a>), and returns how many were queued, plus the report's notes and what was left out.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#import_from_json_file/4" data-no-tooltip="" translate="no">import_from_json_file(type, user, path, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Import user's outbox (posts and activities) from a JSON file.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#import_profile/3" data-no-tooltip="" translate="no">import_profile(user, actor, staged_dir)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Imports the old account's profile, from its actor document: only what this profile doesn't have yet, never the name, and the avatar and banner from the archive's own copies.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#outbox_job/2" data-no-tooltip="" translate="no">outbox_job(outbox_data, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The import job for an outbox's activities (an <code class="inline">ImportModule</code> job, see <code class="inline">Bonfire.Common.ImportModule.materialize/3</code>), with the report's notes (posts that come in visible only to the importer) and what's left out (the boosts, unless <code class="inline">include_boosts: true</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#perform_import/3" data-no-tooltip="" translate="no">perform_import(op, identifier, scope)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Imports one outbox activity, for the scope: called by <a href="Bonfire.Common.Import.html"><code class="inline">Bonfire.Common.Import</code></a>'s worker for each queued job of an op in <code class="inline">import_ops/0</code>.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="count_addressed_to_nobody/1">
+
+  <div class="detail-header">
+    <a href="#count_addressed_to_nobody/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count_addressed_to_nobody(outbox_data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/import/outbox_ops.ex#L127" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How many of an outbox's posts are addressed to nobody, so they'd come in visible only to the importer: for saying so before importing. Has no side effects.</p>
+  </section>
+</section>
+<section class="detail" id="import_from_json/4">
+
+    <span id="import_from_json/3"></span>
+
+  <div class="detail-header">
+    <a href="#import_from_json/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">import_from_json(type, user_id, outbox_data, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/import/outbox_ops.ex#L56" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Import user's outbox from parsed JSON data: queues one job per activity (see <a href="#outbox_job/2"><code class="inline">outbox_job/2</code></a>), and returns how many were queued, plus the report's notes and what was left out.</p>
+  </section>
+</section>
+<section class="detail" id="import_from_json_file/4">
+
+    <span id="import_from_json_file/3"></span>
+
+  <div class="detail-header">
+    <a href="#import_from_json_file/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">import_from_json_file(type, user, path, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/import/outbox_ops.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Import user's outbox (posts and activities) from a JSON file.</p><h2 id="import_from_json_file/4-examples" class="section-heading"><a href="#import_from_json_file/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">import_from_json_file</span><span class="p" data-group-id="group-1">(</span><span class="ss">:outbox</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;path/to/outbox.json&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">%{</span><span class="ss">ok</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="ss">error</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">notes</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="ss">skipped</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="import_profile/3">
+
+  <div class="detail-header">
+    <a href="#import_profile/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">import_profile(user, actor, staged_dir)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/import/outbox_ops.ex#L163" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Imports the old account's profile, from its actor document: only what this profile doesn't have yet, never the name, and the avatar and banner from the archive's own copies.</p>
+  </section>
+</section>
+<section class="detail" id="outbox_job/2">
+
+    <span id="outbox_job/1"></span>
+
+  <div class="detail-header">
+    <a href="#outbox_job/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">outbox_job(outbox_data, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/import/outbox_ops.ex#L77" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The import job for an outbox's activities (an <code class="inline">ImportModule</code> job, see <code class="inline">Bonfire.Common.ImportModule.materialize/3</code>), with the report's notes (posts that come in visible only to the importer) and what's left out (the boosts, unless <code class="inline">include_boosts: true</code>).</p><p>Before that, the old account's actor (<code class="inline">actor:</code>, from an archive) is created when its server no longer answers, so each post finds its author already known rather than each falling back to the service actor.</p>
+  </section>
+</section>
+<section class="detail" id="perform_import/3">
+
+  <div class="detail-header">
+    <a href="#perform_import/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">perform_import(op, identifier, scope)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/import/outbox_ops.ex#L211" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Imports one outbox activity, for the scope: called by <a href="Bonfire.Common.Import.html"><code class="inline">Bonfire.Common.Import</code></a>'s worker for each queued job of an op in <code class="inline">import_ops/0</code>.</p><h2 id="perform_import/3-examples" class="section-heading"><a href="#perform_import/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">perform_import</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;outbox_creations_import&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

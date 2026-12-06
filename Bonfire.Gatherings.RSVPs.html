@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Gatherings.RSVPs — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Gatherings.<wbr />RSVPs</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Gatherings.RSVPs.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Answering an event (going, interested, not going): one answer per person and event, which a new answer replaces. The answers (<a href="Bonfire.Gatherings.RSVP.Going.html"><code class="inline">Bonfire.Gatherings.RSVP.Going</code></a>, <code class="inline">Interested</code> and <code class="inline">NotGoing</code>) are each an <code class="inline">Edge</code> from the person to the event, with the answer's own table id, and at most one per person and event (a unique index across the three). They are seen only by the person who gave them (the <code class="inline">mentions</code> boundary, as a like is), so the organiser's list reads them without a boundary check.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#accept_request/3" data-no-tooltip="" translate="no">accept_request(decider, request_or_id, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Accepts someone's request to attend the event, as its organiser (or someone who may moderate it): records the person as going on their behalf (<a href="#answer_for/5"><code class="inline">answer_for/5</code></a>) and takes the request away, and for a person elsewhere sends the <code class="inline">Accept</code> of their <code class="inline">Join</code>. Returns <code class="inline">{:ok, answer}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#answer/4" data-no-tooltip="" translate="no">answer(user, event, answer, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Records the person's answer to the event, in place of any earlier one.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#answer_for/5" data-no-tooltip="" translate="no">answer_for(decider, person, event, answer, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Records the person's answer to the event on their behalf, as the organiser's decision (accepting someone's request to attend is one). Only someone who may moderate the event (its creator, or one the boundary lets <code class="inline">:mediate</code>) may; anyone else gets an error. The person's pending request to attend, if any, goes, as this answers it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#counts/1" data-no-tooltip="" translate="no">counts(events)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How many are going and how many are interested, as <code class="inline">%{going: n, interested: n}</code>: one query on the edge totals. Not going has no count.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#decline_request/3" data-no-tooltip="" translate="no">decline_request(decider, request_or_id, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Declines someone's request to attend the event, as its organiser (or someone who may moderate it): it is marked ignored and nothing is sent to the person, who may ask again. Returns <code class="inline">:not_for_events</code> for any request that is not to attend an event.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#grants_invitation?/2" data-no-tooltip="" translate="no">grants_invitation?(inviter, event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether an invitation from the person to the event grants the invitee access (the event is hosted here, only invited people may attend it, and the person may invite), as opposed to being a nudge.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#invite/4" data-no-tooltip="" translate="no">invite(inviter, invitee, event, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Invites the person to the event, as <code class="inline">inviter</code>, and tells them. Returns <code class="inline">{:ok, invited}</code> (an <code class="inline">Invited</code> with its <code class="inline">edge</code>: the invited person is the edge's subject, and the inviter the subject of its activity), or <code class="inline">{:ok, answer}</code> with their answer when they have answered already, in which case nothing is done. Inviting again is the same one invitation.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_for_organiser/2" data-no-tooltip="" translate="no">list_for_organiser(user, event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Every answer to the event, as <code class="inline">{:ok, [%{answer: answer, person: user}]}</code>, for the event's creator (the organiser) only; anyone else gets an error. Read without a boundary check, since the answers are seen only by those who gave them.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_requests_for_organiser/2" data-no-tooltip="" translate="no">list_requests_for_organiser(user, event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The pending requests to attend the event, as <code class="inline">{:ok, [%{request: request, person: user}]}</code>, for its organiser (or someone who may moderate it) only; anyone else gets an error.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#my_answer/2" data-no-tooltip="" translate="no">my_answer(user, event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The person's answer to the event: <code class="inline">:going</code>, <code class="inline">:interested</code>, <code class="inline">:not_going</code>, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#my_answers/2" data-no-tooltip="" translate="no">my_answers(user, events_or_ids)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The person's answers to many events (or their ids) in one query, as <code class="inline">%{event_id =&gt; :going | :interested | :not_going}</code>. Events they have not answered are left out; no person, or no events, is <code class="inline">%{}</code> with no query.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#possible_answers/0" data-no-tooltip="" translate="no">possible_answers()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The schemas an edge between a person and an event can have (the answers, and the invitation): at most one of them per person and event.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#remove/2" data-no-tooltip="" translate="no">remove(user, event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Takes the person's answer to the event back, so they have none (which is not the same as &quot;not going&quot;), and the organiser's notification of it goes too. Returns <code class="inline">{:ok, answer}</code> with the answer that was removed, or <code class="inline">{:ok, nil}</code> when there was none.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#requested?/2" data-no-tooltip="" translate="no">requested?(person, event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the person has a request to attend the event that is waiting for the organiser.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#requested_ids/2" data-no-tooltip="" translate="no">requested_ids(person, events_or_ids)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The events (of those given, or their ids) the person has a request to attend waiting for the organiser, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a> of their ids, in one query. No person, or no events, is an empty set with no query.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="accept_request/3">
+
+    <span id="accept_request/2"></span>
+
+  <div class="detail-header">
+    <a href="#accept_request/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">accept_request(decider, request_or_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L298" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Accepts someone's request to attend the event, as its organiser (or someone who may moderate it): records the person as going on their behalf (<a href="#answer_for/5"><code class="inline">answer_for/5</code></a>) and takes the request away, and for a person elsewhere sends the <code class="inline">Accept</code> of their <code class="inline">Join</code>. Returns <code class="inline">{:ok, answer}</code>.</p><p><code class="inline">request_or_id</code> is a request to join; <code class="inline">:not_for_events</code> is returned for any other, which belongs to whatever else asks (a group's join request), so a caller that handles every kind of request can hand it on.</p>
+  </section>
+</section>
+<section class="detail" id="answer/4">
+
+    <span id="answer/3"></span>
+
+  <div class="detail-header">
+    <a href="#answer/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">answer(user, event, answer, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L38" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Records the person's answer to the event, in place of any earlier one.</p><p>Refused (<code class="inline">{:error, message}</code>) if the person cannot read the event, or may not <code class="inline">:join</code> it, whether it is hosted here or elsewhere (its membership grants that: <code class="inline">open</code> to everyone, <code class="inline">local:members</code> to people of this instance; for an event hosted elsewhere only when its host takes answers over ActivityPub). Answering the same again changes nothing; a different answer deletes the earlier edge and its activity, and inserts the new one, in one transaction. The event's creator is notified of the answer, unless they gave it.</p><p>The answer to an event hosted elsewhere is sent to its organiser alone (see <a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>), once it is stored. The answer to an event hosted here is not federated.</p><p>An event hosted here that people ask to attend (its membership grants <code class="inline">:request</code> and not <code class="inline">:join</code>) takes going as a request to the organiser, who accepts or declines it (<a href="#accept_request/3"><code class="inline">accept_request/3</code></a>, <a href="#decline_request/3"><code class="inline">decline_request/3</code></a>); the answer is recorded when they accept. Interested and not going need no approval, so they are recorded at once.</p><p>Returns <code class="inline">{:ok, answer}</code>, the answer's struct with its <code class="inline">edge</code>: the same whether the answer is new, or already given. Returns <code class="inline">{:ok, :requested}</code> when going was sent as a request to attend, which is also the answer when it was already pending.</p>
+  </section>
+</section>
+<section class="detail" id="answer_for/5">
+
+    <span id="answer_for/4"></span>
+
+  <div class="detail-header">
+    <a href="#answer_for/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">answer_for(decider, person, event, answer, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L70" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Records the person's answer to the event on their behalf, as the organiser's decision (accepting someone's request to attend is one). Only someone who may moderate the event (its creator, or one the boundary lets <code class="inline">:mediate</code>) may; anyone else gets an error. The person's pending request to attend, if any, goes, as this answers it.</p><p>Not federated, and <code class="inline">:join</code> is not asked of the person, as the organiser decided. Returns what <a href="#answer/4"><code class="inline">answer/4</code></a> does for an answer given.</p>
+  </section>
+</section>
+<section class="detail" id="counts/1">
+
+  <div class="detail-header">
+    <a href="#counts/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">counts(events)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L515" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How many are going and how many are interested, as <code class="inline">%{going: n, interested: n}</code>: one query on the edge totals. Not going has no count.</p><p>Given a list of events, answers a map of their ids to such counts, still in one query.</p>
+  </section>
+</section>
+<section class="detail" id="decline_request/3">
+
+    <span id="decline_request/2"></span>
+
+  <div class="detail-header">
+    <a href="#decline_request/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">decline_request(decider, request_or_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L323" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Declines someone's request to attend the event, as its organiser (or someone who may moderate it): it is marked ignored and nothing is sent to the person, who may ask again. Returns <code class="inline">:not_for_events</code> for any request that is not to attend an event.</p>
+  </section>
+</section>
+<section class="detail" id="grants_invitation?/2">
+
+  <div class="detail-header">
+    <a href="#grants_invitation?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">grants_invitation?(inviter, event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L137" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether an invitation from the person to the event grants the invitee access (the event is hosted here, only invited people may attend it, and the person may invite), as opposed to being a nudge.</p>
+  </section>
+</section>
+<section class="detail" id="invite/4">
+
+    <span id="invite/3"></span>
+
+  <div class="detail-header">
+    <a href="#invite/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">invite(inviter, invitee, event, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L104" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Invites the person to the event, as <code class="inline">inviter</code>, and tells them. Returns <code class="inline">{:ok, invited}</code> (an <code class="inline">Invited</code> with its <code class="inline">edge</code>: the invited person is the edge's subject, and the inviter the subject of its activity), or <code class="inline">{:ok, answer}</code> with their answer when they have answered already, in which case nothing is done. Inviting again is the same one invitation.</p><p>The inviter must be able to read the event, and not be the invitee. Then it depends on the event:</p><ul><li>An event hosted here that only invited people may attend (membership <code class="inline">invite_only</code>): the inviter must hold <code class="inline">:invite</code> on it (its creator always does), or the invitation is refused. The invitee is granted <code class="inline">:see</code>, <code class="inline">:read</code> and <code class="inline">:join</code> on the event's own ACL, and <code class="inline">:invite</code> too as the event's <a href="Bonfire.Gatherings.WhoCanInvite.html"><code class="inline">Bonfire.Gatherings.WhoCanInvite</code></a> level says: not at all for <code class="inline">organisers</code>, only when the inviter is the organiser or holds <code class="inline">:administer</code> or <code class="inline">:mediate</code> on the event for <code class="inline">one_level</code>, always for <code class="inline">chain</code>.</li><li>Any other event: a nudge. It is recorded and told, and nothing is granted, as the invitee could read and answer already. Someone who cannot read the event is refused (an error naming them), as there is nothing to nudge them to.</li></ul><p>The person's answer replaces the invitation. It is not counted. A new invitation to someone on another instance is sent on, once stored (<a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>, verb <code class="inline">:invite</code>), unless <code class="inline">skip_federation: true</code>; one to a person here is not.</p>
+  </section>
+</section>
+<section class="detail" id="list_for_organiser/2">
+
+  <div class="detail-header">
+    <a href="#list_for_organiser/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_for_organiser(user, event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L544" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Every answer to the event, as <code class="inline">{:ok, [%{answer: answer, person: user}]}</code>, for the event's creator (the organiser) only; anyone else gets an error. Read without a boundary check, since the answers are seen only by those who gave them.</p>
+  </section>
+</section>
+<section class="detail" id="list_requests_for_organiser/2">
+
+  <div class="detail-header">
+    <a href="#list_requests_for_organiser/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_requests_for_organiser(user, event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L363" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The pending requests to attend the event, as <code class="inline">{:ok, [%{request: request, person: user}]}</code>, for its organiser (or someone who may moderate it) only; anyone else gets an error.</p>
+  </section>
+</section>
+<section class="detail" id="my_answer/2">
+
+  <div class="detail-header">
+    <a href="#my_answer/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">my_answer(user, event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L494" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The person's answer to the event: <code class="inline">:going</code>, <code class="inline">:interested</code>, <code class="inline">:not_going</code>, or nil.</p>
+  </section>
+</section>
+<section class="detail" id="my_answers/2">
+
+  <div class="detail-header">
+    <a href="#my_answers/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">my_answers(user, events_or_ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L499" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The person's answers to many events (or their ids) in one query, as <code class="inline">%{event_id =&gt; :going | :interested | :not_going}</code>. Events they have not answered are left out; no person, or no events, is <code class="inline">%{}</code> with no query.</p>
+  </section>
+</section>
+<section class="detail" id="possible_answers/0">
+
+  <div class="detail-header">
+    <a href="#possible_answers/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">possible_answers()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L25" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The schemas an edge between a person and an event can have (the answers, and the invitation): at most one of them per person and event.</p>
+  </section>
+</section>
+<section class="detail" id="remove/2">
+
+  <div class="detail-header">
+    <a href="#remove/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remove(user, event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L450" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Takes the person's answer to the event back, so they have none (which is not the same as &quot;not going&quot;), and the organiser's notification of it goes too. Returns <code class="inline">{:ok, answer}</code> with the answer that was removed, or <code class="inline">{:ok, nil}</code> when there was none.</p><p>Only the person's own answer is touched, so no boundary is checked. Nothing is federated: this is for an answer that was itself received over ActivityPub, being withdrawn.</p>
+  </section>
+</section>
+<section class="detail" id="requested?/2">
+
+  <div class="detail-header">
+    <a href="#requested?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">requested?(person, event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L269" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the person has a request to attend the event that is waiting for the organiser.</p>
+  </section>
+</section>
+<section class="detail" id="requested_ids/2">
+
+  <div class="detail-header">
+    <a href="#requested_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">requested_ids(person, events_or_ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L275" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The events (of those given, or their ids) the person has a request to attend waiting for the organiser, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a> of their ids, in one query. No person, or no events, is an empty set with no query.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

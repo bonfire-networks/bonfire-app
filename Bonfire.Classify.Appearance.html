@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Classify.Appearance — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Classify.<wbr />Appearance</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Classify.Appearance.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>The colour and the icon of a group, topic or label (a <a href="Bonfire.Classify.Category.html"><code class="inline">Bonfire.Classify.Category</code></a>), kept in its own settings (<code class="inline">[:ui, :colour]</code> and <code class="inline">[:ui, :icon]</code>, scoped to the category).</p><p>The colour is a swatch name (<a href="Bonfire.Common.Swatches.html"><code class="inline">Bonfire.Common.Swatches</code></a>). <a href="#colour/1"><code class="inline">colour/1</code></a> is the category's own, else its parent's (a topic or a group, going up), else a swatch hashed from its id, so every category has one and the same one every time. The icon is the category's own only, or nil.</p><p>These only read what is on the struct, never loading it, so a category whose <code class="inline">:settings</code> (or <code class="inline">:parent_category</code>) are not preloaded is as if it had none set: callers that want them preload first (<a href="#preload/1"><code class="inline">preload/1</code></a>).</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#can_edit?/2" data-no-tooltip="" translate="no">can_edit?(user, category)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the user may change the category's colour and icon: whoever may edit the category's other settings (<a href="Bonfire.Classify.html#ensure_update_allowed/2"><code class="inline">Bonfire.Classify.ensure_update_allowed/2</code></a>: its creator, those who can edit or moderate it, and the instance's admins).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#colour/1" data-no-tooltip="" translate="no">colour(category)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The swatch name the category shows: its own, else its parent's (and the parent's parent's, as far as they are loaded), else the one hashed from its id. nil only for no category.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#icon/1" data-no-tooltip="" translate="no">icon(category)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The icon name the category has set, if any.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#own_colour/1" data-no-tooltip="" translate="no">own_colour(category)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The swatch name the category has set itself, if any (a name outside the set counts as none).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preload/1" data-no-tooltip="" translate="no">preload(categories)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Preloads what a lookup reads (<a href="#preloads/0"><code class="inline">preloads/0</code></a>): one batched query for each level, for a list too.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preloads/0" data-no-tooltip="" translate="no">preloads()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The preloads a lookup reads: the settings and the parent's settings (it works on a pointer with its mixins too, as an event's tags are).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reset_colour/2" data-no-tooltip="" translate="no">reset_colour(category, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Removes the category's own colour, so its parent's or the hashed one shows again.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reset_icon/2" data-no-tooltip="" translate="no">reset_icon(category, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Removes the category's own icon.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#set_colour/3" data-no-tooltip="" translate="no">set_colour(category, swatch, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets the category's colour to a swatch of the set (<code class="inline">opts</code> as for <a href="Bonfire.Common.Settings.html#put/3"><code class="inline">Bonfire.Common.Settings.put/3</code></a>, with the <code class="inline">current_user</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#set_icon/3" data-no-tooltip="" translate="no">set_icon(category, icon, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets the category's icon to a name like <code class="inline">ph:music-notes-fill</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#settings_loaded?/1" data-no-tooltip="" translate="no">settings_loaded?(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the category's settings are loaded: if not, what <a href="#colour/1"><code class="inline">colour/1</code></a> and <a href="#icon/1"><code class="inline">icon/1</code></a> give is only the fallback, so a caller that would rather show nothing than a fallback checks this.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="can_edit?/2">
+
+  <div class="detail-header">
+    <a href="#can_edit?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can_edit?(user, category)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L51" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the user may change the category's colour and icon: whoever may edit the category's other settings (<a href="Bonfire.Classify.html#ensure_update_allowed/2"><code class="inline">Bonfire.Classify.ensure_update_allowed/2</code></a>: its creator, those who can edit or moderate it, and the instance's admins).</p>
+  </section>
+</section>
+<section class="detail" id="colour/1">
+
+  <div class="detail-header">
+    <a href="#colour/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">colour(category)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The swatch name the category shows: its own, else its parent's (and the parent's parent's, as far as they are loaded), else the one hashed from its id. nil only for no category.</p>
+  </section>
+</section>
+<section class="detail" id="icon/1">
+
+  <div class="detail-header">
+    <a href="#icon/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">icon(category)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L42" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The icon name the category has set, if any.</p>
+  </section>
+</section>
+<section class="detail" id="own_colour/1">
+
+  <div class="detail-header">
+    <a href="#own_colour/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">own_colour(category)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L39" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The swatch name the category has set itself, if any (a name outside the set counts as none).</p>
+  </section>
+</section>
+<section class="detail" id="preload/1">
+
+  <div class="detail-header">
+    <a href="#preload/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preload(categories)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L21" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Preloads what a lookup reads (<a href="#preloads/0"><code class="inline">preloads/0</code></a>): one batched query for each level, for a list too.</p>
+  </section>
+</section>
+<section class="detail" id="preloads/0">
+
+  <div class="detail-header">
+    <a href="#preloads/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preloads()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L18" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The preloads a lookup reads: the settings and the parent's settings (it works on a pointer with its mixins too, as an event's tags are).</p>
+  </section>
+</section>
+<section class="detail" id="reset_colour/2">
+
+  <div class="detail-header">
+    <a href="#reset_colour/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reset_colour(category, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L75" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Removes the category's own colour, so its parent's or the hashed one shows again.</p>
+  </section>
+</section>
+<section class="detail" id="reset_icon/2">
+
+  <div class="detail-header">
+    <a href="#reset_icon/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reset_icon(category, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L78" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Removes the category's own icon.</p>
+  </section>
+</section>
+<section class="detail" id="set_colour/3">
+
+  <div class="detail-header">
+    <a href="#set_colour/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set_colour(category, swatch, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L58" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets the category's colour to a swatch of the set (<code class="inline">opts</code> as for <a href="Bonfire.Common.Settings.html#put/3"><code class="inline">Bonfire.Common.Settings.put/3</code></a>, with the <code class="inline">current_user</code>).</p>
+  </section>
+</section>
+<section class="detail" id="set_icon/3">
+
+  <div class="detail-header">
+    <a href="#set_icon/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set_icon(category, icon, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L67" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets the category's icon to a name like <code class="inline">ph:music-notes-fill</code>.</p>
+  </section>
+</section>
+<section class="detail" id="settings_loaded?/1">
+
+  <div class="detail-header">
+    <a href="#settings_loaded?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">settings_loaded?(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/appearance.ex#L34" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the category's settings are loaded: if not, what <a href="#colour/1"><code class="inline">colour/1</code></a> and <a href="#icon/1"><code class="inline">icon/1</code></a> give is only the fallback, so a caller that would rather show nothing than a fallback checks this.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>ActivityPub.Safety.IntegrityProofs.Proof — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">ActivityPub.<wbr />Safety.<wbr />IntegrityProofs.<wbr />Proof</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="ActivityPub.Safety.IntegrityProofs.Proof.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/proof.ex#L2" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>What a Data Integrity proof signs: the bytes that <code class="inline">eddsa-jcs-2022</code> and <code class="inline">mldsa44-jcs-2024</code> both sign, and no more.</p><p>The two JCS cryptosuites share one construction (<a rel="nofollow" href="https://www.w3.org/TR/vc-di-eddsa/#hashing-eddsa-jcs-2022">https://www.w3.org/TR/vc-di-eddsa/#hashing-eddsa-jcs-2022</a>): canonicalise the proof configuration, canonicalise the document without its proof, hash each with SHA-256, and join the two hashes, the configuration's first. Only the signature algorithm differs, and that is in <a href="ActivityPub.Safety.IntegrityProofs.Cryptosuites.html"><code class="inline">ActivityPub.Safety.IntegrityProofs.Cryptosuites</code></a>.</p><h2 id="module-the-context-of-the-proof-configuration" class="section-heading"><a href="#module-the-context-of-the-proof-configuration" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">The <code class="inline">@context</code> of the proof configuration</span></h2><p>The proof configuration is the proof without its <code class="inline">proofValue</code>. Whether the document's <code class="inline">@context</code> goes into it is the one place where signers disagree, and each way is in use:</p><ol><li>The proof carries its own <code class="inline">@context</code>, the document's. This is what <code class="inline">eddsa-jcs-2022</code> says a signer does (&quot;If unsecuredDocument.@context is present, set proof.@context&quot;), and how its verifier reads it: the proof as it is, and the document taken with the proof's <code class="inline">@context</code>. The FEP-8b32 and vc-di-eddsa vectors are made this way.</li><li>The proof has no <code class="inline">@context</code>, and none is added when hashing. The spec calls step 1 &quot;strongly advised&quot; and notes that some implementers skip it. Mitra does, on every activity it sends (checked against three of its activities).</li><li>The proof has no <code class="inline">@context</code>, but the signer hashed the document's as if it had one. The ML-DSA vectors of the quantum-resistant cryptosuites draft are made this way.</li></ol><p>So a proof that carries a <code class="inline">@context</code> is read as given (way 1), and one that does not is tried as given (way 2) and then with the document's context put in (way 3). Each is a signature over bytes that include the whole document, so accepting either lets nothing through that the key's owner did not sign.</p><p>This module knows nothing about ActivityPub, actors or keys, so it can move into a package of its own.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#canonicalize/1" data-no-tooltip="" translate="no">canonicalize(term)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The canonical form of some JSON data (RFC 8785), or <code class="inline">{:error, :uncanonicalizable}</code> when it has none.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#hash_candidates/2" data-no-tooltip="" translate="no">hash_candidates(document, proof)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Every hash a proof might have been signed over, in the order to try them.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#hash_data/3" data-no-tooltip="" translate="no">hash_data(document, proof, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The 64 bytes that get signed: the hash of the proof configuration, then the hash of the unsecured document.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#proof_config/3" data-no-tooltip="" translate="no">proof_config(proof, document, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The proof configuration: the proof without its <code class="inline">proofValue</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unsecured/1" data-no-tooltip="" translate="no">unsecured(document)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The document as it was before any proof was added: without <code class="inline">proof</code>, and without a legacy <code class="inline">signature</code> (FEP-8b32: a linked data signature is added after the proof, so it is left out when checking it).</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="canonicalize/1">
+
+  <div class="detail-header">
+    <a href="#canonicalize/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">canonicalize(term)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/proof.ex#L29" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> canonicalize(<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()) :: {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()} | {:error, :uncanonicalizable}</pre>
+
+      </div>
+
+<p>The canonical form of some JSON data (RFC 8785), or <code class="inline">{:error, :uncanonicalizable}</code> when it has none.</p><p>Two things have no canonical form: an integer a double cannot hold exactly (past 2^53, where a JavaScript signer would have hashed a rounded number), and a string holding a Unicode noncharacter (I-JSON forbids them). Both are rare in ActivityPub documents. The caller decides what to do: a signer sends the document unsigned, a verifier treats the proof as one it cannot check.</p>
+  </section>
+</section>
+<section class="detail" id="hash_candidates/2">
+
+  <div class="detail-header">
+    <a href="#hash_candidates/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">hash_candidates(document, proof)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/proof.ex#L90" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> hash_candidates(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()) ::
+  {:ok, [<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()]} | {:error, :uncanonicalizable | :context_mismatch}</pre>
+
+      </div>
+
+<p>Every hash a proof might have been signed over, in the order to try them.</p><ul><li>a proof with a <code class="inline">@context</code>: the one way, as given. The spec requires its <code class="inline">@context</code> to start the document's, in the same order, and <code class="inline">{:error, :context_mismatch}</code> says it does not.</li><li>a proof without: as given, then with the document's <code class="inline">@context</code> in it. Just the first when the document has none.</li></ul>
+  </section>
+</section>
+<section class="detail" id="hash_data/3">
+
+    <span id="hash_data/2"></span>
+
+  <div class="detail-header">
+    <a href="#hash_data/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">hash_data(document, proof, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/proof.ex#L67" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> hash_data(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) ::
+  {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()} | {:error, :uncanonicalizable}</pre>
+
+      </div>
+
+<p>The 64 bytes that get signed: the hash of the proof configuration, then the hash of the unsecured document.</p><p>When the configuration has a <code class="inline">@context</code>, the document is hashed with that <code class="inline">@context</code> in place of its own, as the verification algorithm of <code class="inline">eddsa-jcs-2022</code> has it. They are the same unless the proof names fewer contexts than the document.</p><p>Options: <code class="inline">context: :document</code>, see <a href="#proof_config/3"><code class="inline">proof_config/3</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="proof_config/3">
+
+    <span id="proof_config/2"></span>
+
+  <div class="detail-header">
+    <a href="#proof_config/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">proof_config(proof, document, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/proof.ex#L50" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> proof_config(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()</pre>
+
+      </div>
+
+<p>The proof configuration: the proof without its <code class="inline">proofValue</code>.</p><p>With <code class="inline">context: :document</code>, the document's <code class="inline">@context</code> is put into it (way 3 above). By default it is left as the proof has it.</p>
+  </section>
+</section>
+<section class="detail" id="unsecured/1">
+
+  <div class="detail-header">
+    <a href="#unsecured/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unsecured(document)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/proof.ex#L42" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> unsecured(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()</pre>
+
+      </div>
+
+<p>The document as it was before any proof was added: without <code class="inline">proof</code>, and without a legacy <code class="inline">signature</code> (FEP-8b32: a linked data signature is added after the proof, so it is left out when checking it).</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

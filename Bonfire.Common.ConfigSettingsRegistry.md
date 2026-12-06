@@ -1,0 +1,163 @@
+# `Bonfire.Common.ConfigSettingsRegistry`
+[🔗](https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L2)
+
+Registry for configuration and settings keys: every read site of `Bonfire.Common.Config` and `Bonfire.Common.Settings`, and every declaration (`declare_and_get/4`, `Settings.declare_key/2`, `Settings.declare_settings_category/2`), collected at compile time and put together here, one entry per key.
+
+Keys are normalised with `Bonfire.Common.Config.keys_tree/1` (otp_app first), as reads and writes resolve them, so `[:ui, :theme, :accent]` and `[:bonfire, :ui, :theme, :accent]` are one entry. A key is a setting (rather than config) when it is declared or read with `Settings.get`, whichever macro reads it elsewhere.
+
+Built at boot (a child in `Bonfire.Application`), or on first use when it isn't (mix tasks, a failed boot build, see `cached_data/0`), and kept in a `:persistent_term`. Declaration strings (`l("...")`) are kept untranslated, and translated when read (`declared/0`, `locate/1`, `categories/0`, `format_registry/0`), so they come back in the reader's language rather than in that of whoever built the registry.
+
+# `all`
+
+Get all keys (both config and settings)
+
+# `any_declared?`
+
+Whether any key is declared, so a write can skip looking for declared keys when none is.
+
+# `cached_data`
+
+Access the cached data, or re-populate if not available
+
+# `categories`
+
+The declared settings categories, by name, translated.
+
+# `category`
+
+A category's declaration, translated: the declared one, or for a category only named by declarations, a `name:` made from it.
+
+# `category_access`
+
+Who may open a category's instance settings page, worked out from the `access:` of the instance-scope keys in it and in every category under it, when the registry is built: `edit:` the verbs that let a role change at least one of them (`:configure` for a key that names none), `read:` those that let it see at least one. Holding one alternative is enough; an alternative may be a list of verbs, all needed, so ask each with `Bonfire.Common.Settings.instance_granted?/2`. `nil` for a category with no instance-scope key.
+
+    category_access(:discussions)
+    #=> [edit: [:configure, :mediate], read: [:configure, :mediate]]
+
+# `category_tree`
+
+The categories as a tree, by slug: each a map with its `parent:`, its `path:` (the slugs from the root down to itself, or `nil` when it has no way up to a root) and its `children:`. Built with the registry.
+
+# `child_spec`
+
+Returns a specification to start this module under a supervisor.
+
+See `Supervisor`.
+
+# `config`
+
+Get all configuration keys and their metadata
+
+# `declaration`
+
+The declaration of a key (with the otp_app first, as `Bonfire.Common.Config.keys_tree/1` gives it), untranslated, or `nil`: the exact key's, else that of a pattern with `:*` segments that matches it (a `:*` matches any one segment, an atom or a string). Used on every write of a declared key, so it reads only the cached lookup.
+
+# `declared`
+
+The declared keys (settings and config), each with its entry, the declaration translated.
+
+# `evaluate_ast`
+
+# `format_registry`
+
+Format the registry for display/documentation
+
+# `hidden`
+
+The keys a read site opts out with `declare: false` (internal, not a setting).
+
+# `in_category`
+
+The declared settings of a category that may be stored at `scope` (`:user`, `:account` or `:instance`, as `Bonfire.Common.Settings.scope_allowed?/2` decides), for a settings page to render: `{keys, declaration, access}`, the declaration translated, sorted by `name:` (the code-fallback order, until a stored order exists). Keys with a `:*` segment are left out: they have no single value to show.
+
+`access` is what the viewer may do with the row: `:edit`, or `:read` to show it without a control. At `:instance` scope a row is `:edit` when the viewer holds one of its key's `access:` `edit:` verbs (`:configure` when it names none), `:read` when they hold its `read:` verb, and left out otherwise; at the other scopes every row is `:edit`, since `access:` applies at instance scope only. Options, as for `search/3`:
+
+  * `current_user:` and `current_account:`, or `socket:` - the viewer, asked with `Bonfire.Common.Settings.instance_granted?/2`. With no viewer, an instance page has no rows.
+  * `granted:` - a function of the verbs that answers for the viewer instead.
+  * `skip_boundary_check: true` - every row `:edit`, for a caller that has checked already.
+  * `entries:` - the settings to list instead of the registry's (`prepare_data_for_cache/1`'s `settings`, for tests).
+
+# `init`
+
+# `instance_tab_access`
+
+Who may open an instance settings tab declared with `Bonfire.Common.Settings.declare_instance_tab/2`: its `access:` as declared, or `nil` for a tab nobody declared that way.
+
+    instance_tab_access(:flags)
+    #=> [edit: :mediate]
+
+# `instance_tabs`
+
+The slugs of the instance settings tabs declared with `Bonfire.Common.Settings.declare_instance_tab/2`.
+
+# `localise`
+
+Translates a declaration's display strings (`name:`, `description:`, `keywords:`), kept untranslated in the registry, with `Bonfire.Common.Localise.Gettext.Helpers.localise_tree/3` and the gettext domain of the module that declared them (`declared_in:`).
+
+# `locate`
+
+The entry of a key (normalised with `Bonfire.Common.Config.keys_tree/1`): where it is declared and read, with its declaration translated, or `nil`.
+
+# `populate`
+
+Rebuild the config/settings registry
+
+# `prepare_data_for_cache`
+
+Prepare data structure for the cache.
+
+# `search`
+
+The declared settings, and the categories that hold them, that match `term` and may be stored at `scope` (`:user`, `:account` or `:instance`), best match first.
+
+    search("nest", :user)
+    #=> [%{kind: :setting, keys: [:bonfire, :ui, :thread, :max_visual_depth], name: "Max nesting depth", description: "...", category: :discussions, category_path: [discussions: "Discussions"], declared_in: Bonfire.UI.Social.ThreadBranchLive}]
+
+A result matches when every word of `term` is part of its name, keywords, description or key path, whatever the case. Results whose name matches come first, then keywords, then description, then key path, and by name within each. A category's result has `kind: :category` and no `keys:`. `category_path:` is the result's categories from the root down, each with its name, or `nil` when it has none. Strings are in the reader's language. A blank term gives `[]`.
+
+At `:instance` scope a result is kept only when the viewer holds one of the permissions that change or read it. Options:
+
+  * `current_user:` and `current_account:` (or a `context:` holding them) - the viewer, asked with `Bonfire.Common.Settings.instance_granted?/2`. With no viewer, nothing is found.
+  * `granted:` - a function of the verbs that answers for the viewer instead, for a caller that already knows.
+  * `skip_boundary_check: true` - keep everything, for a caller that has checked already.
+  * `data:` - a registry build to search instead of the cached one (`prepare_data_for_cache/1`, for tests); it is translated on each call.
+
+The cached registry's documents are translated once per language and kept (`search_index/1`), so a search translates nothing and reads no declaration.
+
+# `secret?`
+
+Whether the key (with the otp_app first) is declared secret.
+
+# `secrets`
+
+The settings keys declared secret at a read site (`Settings.get(keys, default, type: :secret, ...)`), as a map of key, with the otp_app first, to the options of the read sites. Read from the cached registry, which is built at boot, or on first use if it is not yet, so a `Settings.set` can never run before the registry knows what is secret.
+
+# `settings`
+
+Get all settings keys and their metadata
+
+# `start_link`
+
+```elixir
+@spec start_link(ignored :: term()) :: GenServer.on_start()
+```
+
+# `strict_warnings`
+
+The warnings that make `mix bonfire.settings.gaps --strict` fail: every kind but `:default_drift`, ie. a declaration that is duplicated, conflicts with a `declare: false` opt-out, or can't be enforced.
+
+# `tracked?`
+
+Whether `Bonfire.Common.Settings.Baseline` records that the instance overrides the key (with the otp_app first) even when no lower layer holds a value: it is declared with `track_overrides: true` at a read site, or is a secret (which implies it).
+
+# `undeclared`
+
+The keys nobody declares, other than those a read site opts out with `declare: false`: the gaps (`mix bonfire.settings.gaps`).
+
+# `warnings`
+
+What the registry found wrong when it was built: each a map with `kind:` (`:duplicate_declaration`, `:declared_and_hidden`, `:invalid_declaration`, `:unknown_type`, `:wildcard_first_segment`, `:duplicate_category`, `:category_cycle`, `:unknown_parent`, `:default_drift`), the `keys:` and where (`at:`). Stored with the registry and counted, not logged.
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

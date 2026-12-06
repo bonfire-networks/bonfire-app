@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.E — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />E</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.E.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L2" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Helper to extract data nested in an object.</p><p>Two ways in, and the difference matters: <a href="#e/2"><code class="inline">e/2</code></a> and up are <strong>macros</strong> that compile the keys into a <a href="https://pathex.hexdocs.pm/2.6.1/Pathex.html"><code class="inline">Pathex</code></a> path, while <a href="#ed/2"><code class="inline">ed/2</code></a> and up are plain functions that walk the data at runtime.</p><p>Reach for <code class="inline">e</code> by default. Reach for <code class="inline">ed</code> in two cases:</p><ul><li><p><strong>The keys you look up with might not match the keys in the data</strong>, in either direction: an atom over a string-keyed map, or a string over an atom-keyed one. <code class="inline">ed</code> tries both, <code class="inline">e</code> looks up only what you wrote, so <code class="inline">e(%{&quot;title&quot; =&gt; &quot;hi&quot;}, :title, nil)</code> and <code class="inline">e(%{title: &quot;hi&quot;}, &quot;title&quot;, nil)</code> are both nil where <code class="inline">ed</code> finds the value. A mismatch is the norm for anything that has been through JSON: a decoded request body, an Oban job's arguments, a webhook payload.</p></li><li><p><strong>The key is not known until runtime.</strong> <code class="inline">e</code> needs its keys written in the code, since it compiles them; a key held in a variable is <code class="inline">ed</code>'s job.</p></li></ul>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#e/2" data-no-tooltip="" translate="no">e(val, fallback \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#e/3" data-no-tooltip="" translate="no">e(object, key1, fallback)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Extracts a value from a map or other data structure, or returns a fallback if not present or empty.
+If additional arguments are provided, it searches for nested data structures, with the last argument always being the fallback.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#e/4" data-no-tooltip="" translate="no">e(object, key1, key2, fallback)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#e/5" data-no-tooltip="" translate="no">e(object, key1, key2, key3, fallback)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#e/6" data-no-tooltip="" translate="no">e(object, key1, key2, key3, key4, fallback)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#e/7" data-no-tooltip="" translate="no">e(object, key1, key2, key3, key4, key5, fallback)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#e/8" data-no-tooltip="" translate="no">e(object, key1, key2, key3, key4, key5, key6, fallback)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#e_fallback_ed/3" data-no-tooltip="" translate="no">e_fallback_ed(object, keys, fallback)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ed/2" data-no-tooltip="" translate="no">ed(val, fallback \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a value if it is not empty, or a fallback value if it is empty.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ed/3" data-no-tooltip="" translate="no">ed(map, key, fallback)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Extracts a value from a map or other data structure, or returns a fallback if not present or empty.
+If additional arguments are provided, it searches for nested data structures, with the last argument always being the fallback.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ed/4" data-no-tooltip="" translate="no">ed(object, key1, key2, fallback)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a value from a nested map, or a fallback if not present.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ed/5" data-no-tooltip="" translate="no">ed(object, key1, key2, key3, fallback)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a value from a nested map, or a fallback if not present.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ed/6" data-no-tooltip="" translate="no">ed(object, key1, key2, key3, key4, fallback)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ed/7" data-no-tooltip="" translate="no">ed(object, key1, key2, key3, key4, key5, fallback)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ed/8" data-no-tooltip="" translate="no">ed(object, key1, key2, key3, key4, key5, key6, fallback)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#handle_fallback/4" data-no-tooltip="" translate="no">handle_fallback(object, keys, val, fallback)</a>
+
+      </div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="e/2">
+
+    <span id="e/1"></span>
+
+  <div class="detail-header">
+    <a href="#e/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">e(val, fallback \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L318" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="e/3">
+
+  <div class="detail-header">
+    <a href="#e/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">e(object, key1, fallback)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L104" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Extracts a value from a map or other data structure, or returns a fallback if not present or empty.
+If additional arguments are provided, it searches for nested data structures, with the last argument always being the fallback.</p><p>A macro, so the keys are compiled into a <a href="https://pathex.hexdocs.pm/2.6.1/Pathex.html"><code class="inline">Pathex</code></a> path and looked up exactly as written. An atom key therefore does not find a string key: <code class="inline">e(%{&quot;title&quot; =&gt; &quot;hi&quot;}, :title, nil)</code> is nil. Use <a href="#ed/3"><code class="inline">ed/3</code></a> for a map that may have string keys, such as an Oban job's arguments or a decoded request body, and for a key that is only known at runtime.</p><h2 id="e/3-examples" class="section-heading"><a href="#e/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="s">&quot;key&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;key&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-7">(</span><span class="p" data-group-id="group-8">%{</span><span class="s">&quot;key&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-8">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-9">(</span><span class="p" data-group-id="group-10">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-10">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;key&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-9">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-11">(</span><span class="p" data-group-id="group-12">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-12">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-11">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-13">(</span><span class="p" data-group-id="group-14">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-14">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:missing_key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-13">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-15">(</span><span class="p" data-group-id="group-16">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-17">%</span><span class="nc" data-group-id="group-17">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-17">{</span><span class="p" data-group-id="group-17">}</span><span class="p" data-group-id="group-16">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-15">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-18">(</span><span class="p" data-group-id="group-19">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-20">%</span><span class="nc" data-group-id="group-20">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-20">{</span><span class="p" data-group-id="group-20">}</span><span class="p" data-group-id="group-19">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="ss">:nil!</span><span class="p" data-group-id="group-18">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Required value not found for keys :key in object</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-21">(</span><span class="p" data-group-id="group-22">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-23">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-23">}</span><span class="p" data-group-id="group-22">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-21">)</span><span class="w"> 
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-24">(</span><span class="p" data-group-id="group-25">%{</span><span class="ss">__context__</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-26">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;context_value&quot;</span><span class="p" data-group-id="group-26">}</span><span class="p" data-group-id="group-25">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-24">)</span><span class="w"> 
+</span><span class="s">&quot;context_value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-27">(</span><span class="p" data-group-id="group-28">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-29">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-29">}</span><span class="p" data-group-id="group-28">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-27">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-30">(</span><span class="p" data-group-id="group-31">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-32">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-33">%</span><span class="nc" data-group-id="group-33">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-33">{</span><span class="p" data-group-id="group-33">}</span><span class="p" data-group-id="group-32">}</span><span class="p" data-group-id="group-31">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-30">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-34">(</span><span class="p" data-group-id="group-35">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-36">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-37">%</span><span class="nc" data-group-id="group-37">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-37">{</span><span class="p" data-group-id="group-37">}</span><span class="p" data-group-id="group-36">}</span><span class="p" data-group-id="group-35">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:nil!</span><span class="p" data-group-id="group-34">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Required value not found for keys [:a, :b] in object</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-38">(</span><span class="p" data-group-id="group-39">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-40">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-41">%</span><span class="nc" data-group-id="group-41">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-41">{</span><span class="p" data-group-id="group-41">}</span><span class="p" data-group-id="group-40">}</span><span class="p" data-group-id="group-39">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="ss">:nil!</span><span class="p" data-group-id="group-38">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Required value not found for keys [:a, :b, :c] in object</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-42">(</span><span class="p" data-group-id="group-43">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-44">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-44">}</span><span class="p" data-group-id="group-43">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-42">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-45">(</span><span class="p" data-group-id="group-46">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-47">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-48">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-48">}</span><span class="p" data-group-id="group-47">}</span><span class="p" data-group-id="group-46">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-45">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-49">(</span><span class="p" data-group-id="group-50">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-51">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-52">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-52">}</span><span class="p" data-group-id="group-51">}</span><span class="p" data-group-id="group-50">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="ss">:d</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-49">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-53">(</span><span class="p" data-group-id="group-54">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-55">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-56">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-57">%{</span><span class="ss">d</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-57">}</span><span class="p" data-group-id="group-56">}</span><span class="p" data-group-id="group-55">}</span><span class="p" data-group-id="group-54">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="ss">:d</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-53">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-58">(</span><span class="p" data-group-id="group-59">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-60">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-61">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-62">%{</span><span class="ss">d</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-62">}</span><span class="p" data-group-id="group-61">}</span><span class="p" data-group-id="group-60">}</span><span class="p" data-group-id="group-59">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="ss">:d</span><span class="p">,</span><span class="w"> </span><span class="ss">:ed</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-58">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">e</span><span class="p" data-group-id="group-63">(</span><span class="p" data-group-id="group-64">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-65">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-66">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-67">%{</span><span class="ss">d</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-68">%{</span><span class="ss">e</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-68">}</span><span class="p" data-group-id="group-67">}</span><span class="p" data-group-id="group-66">}</span><span class="p" data-group-id="group-65">}</span><span class="p" data-group-id="group-64">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="ss">:d</span><span class="p">,</span><span class="w"> </span><span class="ss">:e</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-63">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="e/4">
+
+  <div class="detail-header">
+    <a href="#e/4" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">e(object, key1, key2, fallback)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L120" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="e/5">
+
+  <div class="detail-header">
+    <a href="#e/5" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">e(object, key1, key2, key3, fallback)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L146" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="e/6">
+
+  <div class="detail-header">
+    <a href="#e/6" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">e(object, key1, key2, key3, key4, fallback)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L177" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="e/7">
+
+  <div class="detail-header">
+    <a href="#e/7" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">e(object, key1, key2, key3, key4, key5, fallback)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L209" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="e/8">
+
+  <div class="detail-header">
+    <a href="#e/8" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">e(object, key1, key2, key3, key4, key5, key6, fallback)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L244" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="e_fallback_ed/3">
+
+  <div class="detail-header">
+    <a href="#e_fallback_ed/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">e_fallback_ed(object, keys, fallback)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L549" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="ed/2">
+
+    <span id="ed/1"></span>
+
+  <div class="detail-header">
+    <a href="#ed/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ed(val, fallback \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L313" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a value if it is not empty, or a fallback value if it is empty.</p><p>This function delegates to <a href="Bonfire.Common.Enums.html#filter_empty/2"><code class="inline">Bonfire.Common.Enums.filter_empty/2</code></a> to determine if <code class="inline">val</code> is empty and returns <code class="inline">fallback</code> if so.</p><h2 id="ed/2-examples" class="section-heading"><a href="#ed/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;non-empty value&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;non-empty value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-3">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="ed/3">
+
+  <div class="detail-header">
+    <a href="#ed/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ed(map, key, fallback)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L392" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Extracts a value from a map or other data structure, or returns a fallback if not present or empty.
+If additional arguments are provided, it searches for nested data structures, with the last argument always being the fallback.</p><h2 id="ed/3-examples" class="section-heading"><a href="#ed/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-4">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:missing_key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-7">(</span><span class="p" data-group-id="group-8">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-9">%</span><span class="nc" data-group-id="group-9">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-9">{</span><span class="p" data-group-id="group-9">}</span><span class="p" data-group-id="group-8">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-10">(</span><span class="p" data-group-id="group-11">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-12">%</span><span class="nc" data-group-id="group-12">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-12">{</span><span class="p" data-group-id="group-12">}</span><span class="p" data-group-id="group-11">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="ss">:nil!</span><span class="p" data-group-id="group-10">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Required value not found for keys :key in object</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-13">(</span><span class="p" data-group-id="group-14">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-15">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-15">}</span><span class="p" data-group-id="group-14">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-13">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-16">(</span><span class="p" data-group-id="group-17">%{</span><span class="ss">__context__</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-18">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;context_value&quot;</span><span class="p" data-group-id="group-18">}</span><span class="p" data-group-id="group-17">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-16">)</span><span class="w">
+</span><span class="s">&quot;context_value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-19">(</span><span class="p" data-group-id="group-20">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-21">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-21">}</span><span class="p" data-group-id="group-20">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-19">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-22">(</span><span class="p" data-group-id="group-23">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-24">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-25">%</span><span class="nc" data-group-id="group-25">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-25">{</span><span class="p" data-group-id="group-25">}</span><span class="p" data-group-id="group-24">}</span><span class="p" data-group-id="group-23">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-22">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-26">(</span><span class="p" data-group-id="group-27">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-28">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-29">%</span><span class="nc" data-group-id="group-29">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-29">{</span><span class="p" data-group-id="group-29">}</span><span class="p" data-group-id="group-28">}</span><span class="p" data-group-id="group-27">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:nil!</span><span class="p" data-group-id="group-26">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Required value not found for keys [:a, :b] in object</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-30">(</span><span class="p" data-group-id="group-31">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-32">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-33">%</span><span class="nc" data-group-id="group-33">Ecto.Association.NotLoaded</span><span class="p" data-group-id="group-33">{</span><span class="p" data-group-id="group-33">}</span><span class="p" data-group-id="group-32">}</span><span class="p" data-group-id="group-31">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w">  </span><span class="ss">:nil!</span><span class="p" data-group-id="group-30">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Required value not found for keys [:a, :b, :c] in object</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-34">(</span><span class="p" data-group-id="group-35">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-36">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-36">}</span><span class="p" data-group-id="group-35">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-37">[</span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p" data-group-id="group-37">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-34">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-38">(</span><span class="p" data-group-id="group-39">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-40">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-40">}</span><span class="p" data-group-id="group-39">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-38">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="nc">An</span><span class="w"> </span><span class="n">empty</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="n">counts</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">absent</span><span class="p">,</span><span class="w"> </span><span class="n">like</span><span class="w"> </span><span class="err">`</span><span class="no">nil</span><span class="err">`</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="err">`</span><span class="s">&quot;&quot;</span><span class="err">`</span><span class="o">.</span><span class="w"> </span><span class="nc">Callers</span><span class="w"> </span><span class="n">gate</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="n">these</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">plain</span><span class="w"> </span><span class="n">truthiness</span><span class="w"> </span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="err">`</span><span class="p" data-group-id="group-41">[</span><span class="p" data-group-id="group-41">]</span><span class="err">`</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">truthy</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nc">Elixir</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">returning</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">would</span><span class="w"> </span><span class="n">have</span><span class="w"> </span><span class="n">them</span><span class="w"> </span><span class="n">treat</span><span class="w"> </span><span class="s">&quot;no recipients&quot;</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s">&quot;no tags&quot;</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="s">&quot;some&quot;</span><span class="o">.</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-42">(</span><span class="p" data-group-id="group-43">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-44">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-45">[</span><span class="p" data-group-id="group-45">]</span><span class="p" data-group-id="group-44">}</span><span class="p" data-group-id="group-43">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-42">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-46">(</span><span class="p" data-group-id="group-47">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-48">[</span><span class="p" data-group-id="group-48">]</span><span class="p" data-group-id="group-47">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-46">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-49">(</span><span class="p" data-group-id="group-50">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-51">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-52">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-52">}</span><span class="p" data-group-id="group-51">}</span><span class="p" data-group-id="group-50">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-49">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-53">(</span><span class="p" data-group-id="group-54">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-55">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-56">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-56">}</span><span class="p" data-group-id="group-55">}</span><span class="p" data-group-id="group-54">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="ss">:d</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-53">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-57">(</span><span class="p" data-group-id="group-58">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-59">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-60">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-61">%{</span><span class="ss">d</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-61">}</span><span class="p" data-group-id="group-60">}</span><span class="p" data-group-id="group-59">}</span><span class="p" data-group-id="group-58">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="ss">:d</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-57">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-62">(</span><span class="p" data-group-id="group-63">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-64">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-65">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-66">%{</span><span class="ss">d</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-66">}</span><span class="p" data-group-id="group-65">}</span><span class="p" data-group-id="group-64">}</span><span class="p" data-group-id="group-63">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="ss">:d</span><span class="p">,</span><span class="w"> </span><span class="ss">:ed</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-62">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-67">(</span><span class="p" data-group-id="group-68">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-69">%{</span><span class="ss">b</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-70">%{</span><span class="ss">c</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-71">%{</span><span class="ss">d</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-72">%{</span><span class="ss">e</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-72">}</span><span class="p" data-group-id="group-71">}</span><span class="p" data-group-id="group-70">}</span><span class="p" data-group-id="group-69">}</span><span class="p" data-group-id="group-68">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p">,</span><span class="w"> </span><span class="ss">:c</span><span class="p">,</span><span class="w"> </span><span class="ss">:d</span><span class="p">,</span><span class="w"> </span><span class="ss">:e</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-67">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="ed/4">
+
+  <div class="detail-header">
+    <a href="#ed/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ed(object, key1, key2, fallback)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L486" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a value from a nested map, or a fallback if not present.</p><p>A key part-way down can hold a list rather than a map — JSON-LD does this constantly, since an
+<code class="inline">@graph</code> or a page describing several entities arrives as an array. Each key is then looked for
+in the entries, like <a href="#ed/3"><code class="inline">ed/3</code></a> does.</p><h2 id="ed/4-examples" class="section-heading"><a href="#ed/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="s">&quot;b&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">%{</span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-6">%{</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="s">&quot;fallback&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-7">(</span><span class="p" data-group-id="group-8">%{</span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-9">[</span><span class="p" data-group-id="group-10">%{</span><span class="s">&quot;@type&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;BreadcrumbList&quot;</span><span class="p" data-group-id="group-10">}</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-8">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;image&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="no">nil</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-11">(</span><span class="p" data-group-id="group-12">%{</span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-13">[</span><span class="p" data-group-id="group-14">%{</span><span class="s">&quot;@type&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;BreadcrumbList&quot;</span><span class="p" data-group-id="group-14">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-15">%{</span><span class="s">&quot;image&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;cover.jpg&quot;</span><span class="p" data-group-id="group-15">}</span><span class="p" data-group-id="group-13">]</span><span class="p" data-group-id="group-12">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;image&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-11">)</span><span class="w">
+</span><span class="s">&quot;cover.jpg&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="ed/5">
+
+  <div class="detail-header">
+    <a href="#ed/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ed(object, key1, key2, key3, fallback)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L509" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a value from a nested map, or a fallback if not present.</p><p>Handles a list part-way down, as <a href="#ed/4"><code class="inline">ed/4</code></a> does.</p><h2 id="ed/5-examples" class="section-heading"><a href="#ed/5-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="s">&quot;m&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-5">%{</span><span class="s">&quot;@type&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;BreadcrumbList&quot;</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;m&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;image&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">nil</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">ed</span><span class="p" data-group-id="group-6">(</span><span class="p" data-group-id="group-7">%{</span><span class="s">&quot;m&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-9">[</span><span class="p" data-group-id="group-10">%{</span><span class="s">&quot;image&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;cover.jpg&quot;</span><span class="p" data-group-id="group-10">}</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;m&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;image&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="s">&quot;cover.jpg&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="ed/6">
+
+  <div class="detail-header">
+    <a href="#ed/6" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ed(object, key1, key2, key3, key4, fallback)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L519" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="ed/7">
+
+  <div class="detail-header">
+    <a href="#ed/7" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ed(object, key1, key2, key3, key4, key5, fallback)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L529" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="ed/8">
+
+  <div class="detail-header">
+    <a href="#ed/8" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ed(object, key1, key2, key3, key4, key5, key6, fallback)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L539" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="handle_fallback/4">
+
+  <div class="detail-header">
+    <a href="#handle_fallback/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">handle_fallback(object, keys, val, fallback)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/e.ex#L587" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

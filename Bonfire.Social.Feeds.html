@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Social.Feeds — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Social.<wbr />Feeds</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Social.Feeds.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Helpers to create or query (though that's usually done through <a href="Bonfire.Social.FeedActivities.html"><code class="inline">Bonfire.Social.FeedActivities</code></a>) feeds.</p><p>This is the <a href="https://hexdocs.pm/phoenix/contexts.html">context</a> for <a href="Bonfire.Data.Social.Feed.html"><code class="inline">Bonfire.Data.Social.Feed</code></a>, a virtual schema with just one field:</p><ul><li>id</li></ul>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-types summary">
+  <h3>
+    <a href="#types">Types</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:feed_name/0" data-no-tooltip="" translate="no">feed_name()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Names a predefined feed attached to a user</p></div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#admin_notifications/1" data-no-tooltip="" translate="no">admin_notifications(admin)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#admins_notifications/0" data-no-tooltip="" translate="no">admins_notifications()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the notifications feed IDs for all admins.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#admins_notifications/1" data-no-tooltip="" translate="no">admins_notifications(admins)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the notifications feed IDs for the provided admin(s).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fan_out_feed_ids/6" data-no-tooltip="" translate="no">fan_out_feed_ids(creator, boundary, mentions \\ [], reply_to_creator \\ nil, thread_id \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>THE single source of truth for &quot;boundary + context → feed ids&quot;. Both <a href="#feed_ids_to_publish/4"><code class="inline">feed_ids_to_publish/4</code></a>
+(the Epic Act path, from the epic's <code class="inline">assigns</code>) and <a href="#target_feeds/3"><code class="inline">target_feeds/3</code></a> (the publish/federation-ingest
+path, from a changeset or object) extract their context — mentions, reply_to_creator, thread_id —
+and delegate here, so the two can never drift apart again (plan: local-remote-feeds.md Phase 0).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fan_out_feeds/6" data-no-tooltip="" translate="no">fan_out_feeds(creator, boundary, mentions \\ [], reply_to_creator \\ nil, thread_id \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Same as <a href="#fan_out_feed_ids/6"><code class="inline">fan_out_feed_ids/6</code></a>, but also returns which of those feeds are notifications-class.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#feed_id/2" data-no-tooltip="" translate="no">feed_id(type, object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets the feed ID for a given feed name and subject.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#feed_id!/2" data-no-tooltip="" translate="no">feed_id!(feed_name, for_subject)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets the feed ID for a given feed name and subject, raising an error if not found.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#feed_ids/2" data-no-tooltip="" translate="no">feed_ids(feed_name, for_subjects)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves a list of feed IDs based on the feed name and subjects.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#feed_ids_to_publish/4" data-no-tooltip="" translate="no">feed_ids_to_publish(me, boundary, assigns, notify_feeds \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Determines the feed IDs to publish based on the provided parameters.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#feed_names/1" data-no-tooltip="" translate="no">feed_names(atom)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The feed NAMES (atoms) that make up each multi-bucket feed concept. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#feed_preset_if_permitted/2" data-no-tooltip="" translate="no">feed_preset_if_permitted(name, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#feed_presets/1" data-no-tooltip="" translate="no">feed_presets(opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#feed_presets_permitted/1" data-no-tooltip="" translate="no">feed_presets_permitted(opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The presets to offer somebody, which is not every preset that exists.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#inbox_of_obj_creator/1" data-no-tooltip="" translate="no">inbox_of_obj_creator(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets the inbox feed ID of the creator of the given object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#locality_feed_ids/0" data-no-tooltip="" translate="no">locality_feed_ids()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The origin×boundary bucket ids that the origin filter (<code class="inline">Activities.maybe_filter/3 :origin</code>) covers.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_create_feed/2" data-no-tooltip="" translate="no">maybe_create_feed(type, for_subject)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates a feed for the given subject if it doesn't already exist.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_creator_notification/3" data-no-tooltip="" translate="no">maybe_creator_notification(subject, object_creator, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a creator notification should be sent for a subject.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_custom_feeds/1" data-no-tooltip="" translate="no">maybe_custom_feeds(preset_and_custom_boundary)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves custom feeds if specified in the options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_my_outbox_feed_id/2" data-no-tooltip="" translate="no">maybe_my_outbox_feed_id(me, boundary)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the feed ID of the outbox depending on the boundary. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_widget_local_only/2" data-no-tooltip="" translate="no">maybe_widget_local_only(query, refs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Leaves out of <code class="inline">query</code> what came from another instance, per <a href="#widget_origin_local?/0"><code class="inline">widget_origin_local?/0</code></a>, for a content widget whose query is not a feed: each <code class="inline">{binding, field}</code> is an id (eg. the object, its creator) that must not be a remote one, ie. have no <code class="inline">Peered</code> row.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#my_feed_id/2" data-no-tooltip="" translate="no">my_feed_id(type, other)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the feed ID for a given type and subject.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#my_home_feed_ids/2" data-no-tooltip="" translate="no">my_home_feed_ids(socket_or_opts, extra_feeds \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates the home feed IDs for a user, including extra feeds if specified.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#named_feed_id/2" data-no-tooltip="" translate="no">named_feed_id(name, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets the feed ID for a named feed.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#named_feed_ids/2" data-no-tooltip="" translate="no">named_feed_ids(feed_name, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The plural of <a href="#named_feed_id/2"><code class="inline">named_feed_id/2</code></a>: resolves a feed NAME to its feed id(s), use it for feeds that map to a list of buckets (e.g. <code class="inline">:local</code> → <code class="inline">[:local, :local_public, :local_instance_only]</code>). Returns a list of feed ids or an empty list if none are found.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#normalize_feed_name/1" data-no-tooltip="" translate="no">normalize_feed_name(name)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Normalizes string and legacy atom feed names for comparison.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#notifications_class_ids/1" data-no-tooltip="" translate="no">notifications_class_ids(user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The feeds whose arrivals are <em>delivered</em> to somebody: their notifications feed, and their inbox.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#notifications_feeds_of_this/5" data-no-tooltip="" translate="no">notifications_feeds_of_this(me, boundary, mentions, reply_to_creator, to_circles \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates a list of notification feed IDs based on mentions and replies.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#schema_module/0" data-no-tooltip="" translate="no">schema_module()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.QueryModule.html#c:schema_module/0"><code class="inline">Bonfire.Common.QueryModule.schema_module/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#subscription_topics/2" data-no-tooltip="" translate="no">subscription_topics(args, current_user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resolve the PubSub topic(s) for a <code class="inline">feedActivity</code> GraphQL subscription, given the
+subscription args (<code class="inline">%{feed_name: ...}</code> or <code class="inline">%{thread_id: ...}</code>) and the current
+user. Returns a list of feed/thread ids matching what <code class="inline">LivePush</code> broadcasts to</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#target_feeds/3" data-no-tooltip="" translate="no">target_feeds(changeset_or_object, creator, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Determines the target feeds for a given changeset, creator, and options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#target_feeds_classified/3" data-no-tooltip="" translate="no">target_feeds_classified(changeset, creator, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Same as <a href="#target_feeds/3"><code class="inline">target_feeds/3</code></a>, but keeps the notifications-class subset (see <a href="#fan_out_feeds/6"><code class="inline">fan_out_feeds/6</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#to_notify_of_this/6" data-no-tooltip="" translate="no">to_notify_of_this(me, boundary, mentions, reply_to_creator, to_circles \\ [], opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#user_named_or_feed_id/2" data-no-tooltip="" translate="no">user_named_or_feed_id(name, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#users_to_notify_of_this/6" data-no-tooltip="" translate="no">users_to_notify_of_this(me, boundary, mentions, reply_to_creator, to_circles \\ [], opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The users a post notifies, boundary-filtered, before they are reduced to feed ids: whoever it replies to, whoever it mentions, and whoever enabled a bell (<a href="Bonfire.Notify.Bells.html"><code class="inline">Bonfire.Notify.Bells</code></a>): for a new post, on its author or on a group it is posted in (<code class="inline">opts[:in]</code>); for a reply, on its thread (<code class="inline">opts[:thread_id]</code>, the thread's first post).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#widget_origin_filters/0" data-no-tooltip="" translate="no">widget_origin_filters()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The filters a content widget adds to its feed, per <a href="#widget_origin_local?/0"><code class="inline">widget_origin_local?/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#widget_origin_key/0" data-no-tooltip="" translate="no">widget_origin_key()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The part of a content widget's cache key that its origin setting changes, so a change shows at once.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#widget_origin_local?/0" data-no-tooltip="" translate="no">widget_origin_local?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether content widgets (top discussions, recent articles, polls, the spotlight…) show only what was posted on this instance. An instance setting, so that each widget's list can stay cached once for everyone.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="types" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#types">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Types</span>
+    </h2>
+
+    <div class="types-list">
+<section class="detail" id="t:feed_name/0">
+
+  <div class="detail-header">
+    <a href="#t:feed_name/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">feed_name()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1134" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> feed_name() :: :inbox | :outbox | :notifications</pre>
+
+      </div>
+
+<p>Names a predefined feed attached to a user</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="admin_notifications/1">
+
+  <div class="detail-header">
+    <a href="#admin_notifications/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">admin_notifications(admin)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1230" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="admins_notifications/0">
+
+  <div class="detail-header">
+    <a href="#admins_notifications/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">admins_notifications()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1206" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the notifications feed IDs for all admins.</p>
+  </section>
+</section>
+<section class="detail" id="admins_notifications/1">
+
+  <div class="detail-header">
+    <a href="#admins_notifications/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">admins_notifications(admins)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1227" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the notifications feed IDs for the provided admin(s).</p><h2 id="admins_notifications/1-examples" class="section-heading"><a href="#admins_notifications/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="admins_notifications/1-for-an-admin" class="section-heading"><a href="#admins_notifications/1-for-an-admin" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For an admin:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">admin_notifications</span><span class="p" data-group-id="group-1">(</span><span class="n">admin</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Notifications feed ID for the admin</span></code></pre><h3 id="admins_notifications/1-for-a-list-of-admins" class="section-heading"><a href="#admins_notifications/1-for-a-list-of-admins" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For a list of admins:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">admins_notifications</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="n">admin1</span><span class="p">,</span><span class="w"> </span><span class="n">admin2</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># List of notifications feed IDs for the admins</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="fan_out_feed_ids/6">
+
+    <span id="fan_out_feed_ids/2"></span>
+
+    <span id="fan_out_feed_ids/3"></span>
+
+    <span id="fan_out_feed_ids/4"></span>
+
+    <span id="fan_out_feed_ids/5"></span>
+
+  <div class="detail-header">
+    <a href="#fan_out_feed_ids/6" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fan_out_feed_ids(creator, boundary, mentions \\ [], reply_to_creator \\ nil, thread_id \\ nil, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L275" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>THE single source of truth for &quot;boundary + context → feed ids&quot;. Both <a href="#feed_ids_to_publish/4"><code class="inline">feed_ids_to_publish/4</code></a>
+(the Epic Act path, from the epic's <code class="inline">assigns</code>) and <a href="#target_feeds/3"><code class="inline">target_feeds/3</code></a> (the publish/federation-ingest
+path, from a changeset or object) extract their context — mentions, reply_to_creator, thread_id —
+and delegate here, so the two can never drift apart again (plan: local-remote-feeds.md Phase 0).</p><p><code class="inline">boundary</code> is a boundary preset name. <code class="inline">opts</code> may carry <code class="inline">:notify_feeds</code> (precomputed notify feeds
+that OVERRIDE the computed ones — the Act passes these) and <code class="inline">:to_feeds</code> (extra custom feeds, via
+<a href="#maybe_custom_feeds/1"><code class="inline">maybe_custom_feeds/1</code></a>). The notify pipeline is <a href="#notifications_feeds_of_this/4"><code class="inline">notifications_feeds_of_this/4</code></a>
+(boundary-aware <code class="inline">within_boundary</code> filtering + uniform user resolution), and the creator's own
+notifications feed is always dropped (no self-notify).</p>
+  </section>
+</section>
+<section class="detail" id="fan_out_feeds/6">
+
+    <span id="fan_out_feeds/2"></span>
+
+    <span id="fan_out_feeds/3"></span>
+
+    <span id="fan_out_feeds/4"></span>
+
+    <span id="fan_out_feeds/5"></span>
+
+  <div class="detail-header">
+    <a href="#fan_out_feeds/6" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fan_out_feeds(creator, boundary, mentions \\ [], reply_to_creator \\ nil, thread_id \\ nil, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L296" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Same as <a href="#fan_out_feed_ids/6"><code class="inline">fan_out_feed_ids/6</code></a>, but also returns which of those feeds are notifications-class.</p><p>The fan-out already knows: notifying is two of the entries it concatenates. Keeping the answer
+saves every later reader from working it out again, whether that is the notify job deciding
+whether there is anyone to notify at all, or a caller wanting to publish without
+notifying. Returns <code class="inline">%{all: [feed_id], notifications: [feed_id]}</code>, where <code class="inline">notifications</code> is a
+subset of <code class="inline">all</code>.</p>
+  </section>
+</section>
+<section class="detail" id="feed_id/2">
+
+  <div class="detail-header">
+    <a href="#feed_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">feed_id(type, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1070" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets the feed ID for a given feed name and subject.</p><h2 id="feed_id/2-examples" class="section-heading"><a href="#feed_id/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="feed_id/2-for-a-character" class="section-heading"><a href="#feed_id/2-for-a-character" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For a character:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">feed_id</span><span class="p" data-group-id="group-1">(</span><span class="ss">:notifications</span><span class="p">,</span><span class="w"> </span><span class="n">character</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Feed ID for notifications of the character</span></code></pre><h3 id="feed_id/2-for-a-binary-feed-name" class="section-heading"><a href="#feed_id/2-for-a-binary-feed-name" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For a binary feed name:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">feed_id</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;notifications&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">subject</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Feed ID for notifications</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="feed_id!/2">
+
+  <div class="detail-header">
+    <a href="#feed_id!/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">feed_id!(feed_name, for_subject)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1128" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets the feed ID for a given feed name and subject, raising an error if not found.</p><h2 id="feed_id!/2-examples" class="section-heading"><a href="#feed_id!/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="feed_id!/2-for-a-valid-feed" class="section-heading"><a href="#feed_id!/2-for-a-valid-feed" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For a valid feed:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">feed_id!</span><span class="p" data-group-id="group-1">(</span><span class="ss">:notifications</span><span class="p">,</span><span class="w"> </span><span class="n">subject</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Feed ID for notifications</span></code></pre><h3 id="feed_id!/2-for-an-invalid-feed" class="section-heading"><a href="#feed_id!/2-for-an-invalid-feed" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For an invalid feed:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">feed_id!</span><span class="p" data-group-id="group-1">(</span><span class="ss">:invalid</span><span class="p">,</span><span class="w"> </span><span class="n">subject</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Expected feed name and user or character, got :invalid</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="feed_ids/2">
+
+  <div class="detail-header">
+    <a href="#feed_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">feed_ids(feed_name, for_subjects)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1040" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves a list of feed IDs based on the feed name and subjects.</p><h2 id="feed_ids/2-examples" class="section-heading"><a href="#feed_ids/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="feed_ids/2-for-a-list-of-subjects" class="section-heading"><a href="#feed_ids/2-for-a-list-of-subjects" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For a list of subjects:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">feed_ids</span><span class="p" data-group-id="group-1">(</span><span class="ss">:notifications</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="n">subject1</span><span class="p">,</span><span class="w"> </span><span class="n">subject2</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># List of notification feed IDs for the subjects</span></code></pre><h3 id="feed_ids/2-for-a-single-subject" class="section-heading"><a href="#feed_ids/2-for-a-single-subject" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For a single subject:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">feed_ids</span><span class="p" data-group-id="group-1">(</span><span class="ss">:notifications</span><span class="p">,</span><span class="w"> </span><span class="n">subject</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="n">feed_id</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="feed_ids_to_publish/4">
+
+    <span id="feed_ids_to_publish/3"></span>
+
+  <div class="detail-header">
+    <a href="#feed_ids_to_publish/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">feed_ids_to_publish(me, boundary, assigns, notify_feeds \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L244" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Determines the feed IDs to publish based on the provided parameters.</p><h2 id="feed_ids_to_publish/4-examples" class="section-heading"><a href="#feed_ids_to_publish/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="feed_ids_to_publish/4-when-called-with-the-admins-boundary" class="section-heading"><a href="#feed_ids_to_publish/4-when-called-with-the-admins-boundary" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When called with the <code class="inline">&quot;admins&quot;</code> boundary:</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">feed_ids_to_publish</span><span class="p" data-group-id="group-1">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;admins&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="w"> </span><span class="c1"># List of admin feed IDS</span></code></pre><h3 id="feed_ids_to_publish/4-when-called-with-a-different-boundary-and-some-optional-feeds" class="section-heading"><a href="#feed_ids_to_publish/4-when-called-with-a-different-boundary-and-some-optional-feeds" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When called with a different boundary and some optional feeds:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">feed_ids_to_publish</span><span class="p" data-group-id="group-1">(</span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">reply_to</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="n">some_feed_id</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-4">]</span><span class="w"> </span><span class="c1"># List of feed IDs for the provided boundary</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="feed_names/1">
+
+  <div class="detail-header">
+    <a href="#feed_names/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">feed_names(atom)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L452" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The feed NAMES (atoms) that make up each multi-bucket feed concept. </p><p>Note the singular <code class="inline">named_feed_id</code> gives the ONE legacy id for a name (<code class="inline">named_feed_id(:local)</code> = 3SERS), so it and <code class="inline">feed_names(:local)</code> (= all local buckets) are complementary, not the same thing.</p><ul><li><code class="inline">:local</code> — legacy <code class="inline">:local</code> ∪ local buckets</li><li><code class="inline">:remote</code> — legacy <code class="inline">:activity_pub</code> ∪ remote buckets</li><li><code class="inline">:public</code> — guest-visible: legacy <code class="inline">:guest</code> ∪ the public buckets</li><li><code class="inline">:custom_boundaries</code> — custom content, both origins (local <code class="inline">to_circles</code>/<code class="inline">mentions</code> ∪ non-public remote ingests)</li><li><code class="inline">:explore</code> — all activities: guest ∪ local ∪ remote</li></ul>
+  </section>
+</section>
+<section class="detail" id="feed_preset_if_permitted/2">
+
+  <div class="detail-header">
+    <a href="#feed_preset_if_permitted/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">feed_preset_if_permitted(name, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L127" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="feed_presets/1">
+
+  <div class="detail-header">
+    <a href="#feed_presets/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">feed_presets(opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L65" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="feed_presets_permitted/1">
+
+  <div class="detail-header">
+    <a href="#feed_presets_permitted/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">feed_presets_permitted(opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L115" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The presets to offer somebody, which is not every preset that exists.</p><p>A preset declared <code class="inline">hidden: true</code> is for code to ask for by name, not for a person to pick: the notifications-class feed is one query the Mastodon API needs and nothing anybody would choose from a list. <a href="#feed_preset_if_permitted/2"><code class="inline">feed_preset_if_permitted/2</code></a> still finds it, so hiding it costs nothing but its place in the pickers.</p>
+  </section>
+</section>
+<section class="detail" id="inbox_of_obj_creator/1">
+
+  <div class="detail-header">
+    <a href="#inbox_of_obj_creator/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">inbox_of_obj_creator(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1189" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets the inbox feed ID of the creator of the given object.</p><h2 id="inbox_of_obj_creator/1-examples" class="section-heading"><a href="#inbox_of_obj_creator/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="inbox_of_obj_creator/1-for-an-object" class="section-heading"><a href="#inbox_of_obj_creator/1-for-an-object" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For an object:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">inbox_of_obj_creator</span><span class="p" data-group-id="group-1">(</span><span class="n">object</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Inbox feed ID of the object&#39;s creator</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="locality_feed_ids/0">
+
+  <div class="detail-header">
+    <a href="#locality_feed_ids/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">locality_feed_ids()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L465" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The origin×boundary bucket ids that the origin filter (<code class="inline">Activities.maybe_filter/3 :origin</code>) covers.</p><p>When a feed query carries BOTH an <code class="inline">origin</code> filter and an explicit feed-id list, these ids are stripped
+from the list (the origin filter already scopes locality), leaving only non-locality ids (e.g. a group
+outbox) to apply alongside the origin filter. See <code class="inline">FeedLoader.feed_query/3</code>.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_create_feed/2">
+
+  <div class="detail-header">
+    <a href="#maybe_create_feed/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_create_feed(type, for_subject)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1250" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates a feed for the given subject if it doesn't already exist.</p><h2 id="maybe_create_feed/2-examples" class="section-heading"><a href="#maybe_create_feed/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="maybe_create_feed/2-for-a-new-feed" class="section-heading"><a href="#maybe_create_feed/2-for-a-new-feed" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For a new feed:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">maybe_create_feed</span><span class="p" data-group-id="group-1">(</span><span class="ss">:notifications</span><span class="p">,</span><span class="w"> </span><span class="n">subject</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">feed_id</span><span class="p" data-group-id="group-2">}</span></code></pre><h3 id="maybe_create_feed/2-for-an-existing-feed" class="section-heading"><a href="#maybe_create_feed/2-for-an-existing-feed" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For an existing feed:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">maybe_create_feed</span><span class="p" data-group-id="group-1">(</span><span class="ss">:notifications</span><span class="p">,</span><span class="w"> </span><span class="n">existing_subject</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">existing_feed_id</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_creator_notification/3">
+
+    <span id="maybe_creator_notification/2"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_creator_notification/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_creator_notification(subject, object_creator, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1163" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a creator notification should be sent for a subject.</p><h2 id="maybe_creator_notification/3-examples" class="section-heading"><a href="#maybe_creator_notification/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="maybe_creator_notification/3-when-creator-is-different" class="section-heading"><a href="#maybe_creator_notification/3-when-creator-is-different" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When creator is different:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">maybe_creator_notification</span><span class="p" data-group-id="group-1">(</span><span class="n">subject</span><span class="p">,</span><span class="w"> </span><span class="n">other_creator</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">{</span><span class="ss">:notifications</span><span class="p">,</span><span class="w"> </span><span class="n">other_creator</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">]</span></code></pre><h3 id="maybe_creator_notification/3-when-creator-is-the-same" class="section-heading"><a href="#maybe_creator_notification/3-when-creator-is-the-same" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When creator is the same:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">maybe_creator_notification</span><span class="p" data-group-id="group-1">(</span><span class="n">subject</span><span class="p">,</span><span class="w"> </span><span class="n">subject</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_custom_feeds/1">
+
+  <div class="detail-header">
+    <a href="#maybe_custom_feeds/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_custom_feeds(preset_and_custom_boundary)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L777" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves custom feeds if specified in the options.</p><h2 id="maybe_custom_feeds/1-examples" class="section-heading"><a href="#maybe_custom_feeds/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="maybe_custom_feeds/1-with-custom-feeds-specified" class="section-heading"><a href="#maybe_custom_feeds/1-with-custom-feeds-specified" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">With custom feeds specified:</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">maybe_custom_feeds</span><span class="p" data-group-id="group-1">(</span><span class="ss">to_feeds</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;custom_feed_id&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;custom_feed_id&quot;</span><span class="p" data-group-id="group-3">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_my_outbox_feed_id/2">
+
+  <div class="detail-header">
+    <a href="#maybe_my_outbox_feed_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_my_outbox_feed_id(me, boundary)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L383" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the feed ID of the outbox depending on the boundary. </p><h2 id="maybe_my_outbox_feed_id/2-examples" class="section-heading"><a href="#maybe_my_outbox_feed_id/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="maybe_my_outbox_feed_id/2-when-the-boundary-is-public" class="section-heading"><a href="#maybe_my_outbox_feed_id/2-when-the-boundary-is-public" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When the boundary is <code class="inline">&quot;public&quot;</code>:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">maybe_my_outbox_feed_id</span><span class="p" data-group-id="group-1">(</span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Feed ID of the outbox</span></code></pre><h3 id="maybe_my_outbox_feed_id/2-when-the-boundary-is-mentions-or-admins" class="section-heading"><a href="#maybe_my_outbox_feed_id/2-when-the-boundary-is-mentions-or-admins" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When the boundary is <code class="inline">&quot;mentions&quot;</code> or <code class="inline">&quot;admins&quot;</code>:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">maybe_my_outbox_feed_id</span><span class="p" data-group-id="group-1">(</span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;mentions&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_widget_local_only/2">
+
+  <div class="detail-header">
+    <a href="#maybe_widget_local_only/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_widget_local_only(query, refs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L51" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Leaves out of <code class="inline">query</code> what came from another instance, per <a href="#widget_origin_local?/0"><code class="inline">widget_origin_local?/0</code></a>, for a content widget whose query is not a feed: each <code class="inline">{binding, field}</code> is an id (eg. the object, its creator) that must not be a remote one, ie. have no <code class="inline">Peered</code> row.</p>
+  </section>
+</section>
+<section class="detail" id="my_feed_id/2">
+
+  <div class="detail-header">
+    <a href="#my_feed_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">my_feed_id(type, other)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1013" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the feed ID for a given type and subject.</p><h2 id="my_feed_id/2-examples" class="section-heading"><a href="#my_feed_id/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="my_feed_id/2-for-a-user" class="section-heading"><a href="#my_feed_id/2-for-a-user" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For a user:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">my_feed_id</span><span class="p" data-group-id="group-1">(</span><span class="ss">:notifications</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Feed ID for notifications of the user</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="my_home_feed_ids/2">
+
+    <span id="my_home_feed_ids/1"></span>
+
+  <div class="detail-header">
+    <a href="#my_home_feed_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">my_home_feed_ids(socket_or_opts, extra_feeds \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L1" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates the home feed IDs for a user, including extra feeds if specified.</p><h2 id="my_home_feed_ids/2-examples" class="section-heading"><a href="#my_home_feed_ids/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="my_home_feed_ids/2-with-socket-options-and-extra-feeds" class="section-heading"><a href="#my_home_feed_ids/2-with-socket-options-and-extra-feeds" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">With socket options and extra feeds:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">my_home_feed_ids</span><span class="p" data-group-id="group-1">(</span><span class="n">socket_or_opts</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="n">extra_feed_id</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># List of home feed IDs including extra feeds</span></code></pre><h3 id="my_home_feed_ids/2-without-socket-options" class="section-heading"><a href="#my_home_feed_ids/2-without-socket-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Without socket options:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">my_home_feed_ids</span><span class="p" data-group-id="group-1">(</span><span class="bp">_</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="n">extra_feed_id</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># List of home feed IDs including extra feeds</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="named_feed_id/2">
+
+    <span id="named_feed_id/1"></span>
+
+  <div class="detail-header">
+    <a href="#named_feed_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">named_feed_id(name, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L846" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets the feed ID for a named feed.</p><h2 id="named_feed_id/2-examples" class="section-heading"><a href="#named_feed_id/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="named_feed_id/2-for-an-existing-named-feed" class="section-heading"><a href="#named_feed_id/2-for-an-existing-named-feed" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For an existing named feed:</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">named_feed_id</span><span class="p" data-group-id="group-1">(</span><span class="ss">:notifications</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Feed ID for notifications</span></code></pre><h3 id="named_feed_id/2-for-a-binary-name" class="section-heading"><a href="#named_feed_id/2-for-a-binary-name" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">For a binary name:</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">named_feed_id</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;notifications&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Feed ID for notifications</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="named_feed_ids/2">
+
+    <span id="named_feed_ids/1"></span>
+
+  <div class="detail-header">
+    <a href="#named_feed_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">named_feed_ids(feed_name, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L877" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The plural of <a href="#named_feed_id/2"><code class="inline">named_feed_id/2</code></a>: resolves a feed NAME to its feed id(s), use it for feeds that map to a list of buckets (e.g. <code class="inline">:local</code> → <code class="inline">[:local, :local_public, :local_instance_only]</code>). Returns a list of feed ids or an empty list if none are found.</p>
+  </section>
+</section>
+<section class="detail" id="normalize_feed_name/1">
+
+  <div class="detail-header">
+    <a href="#normalize_feed_name/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">normalize_feed_name(name)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L94" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Normalizes string and legacy atom feed names for comparison.</p><h2 id="normalize_feed_name/1-examples" class="section-heading"><a href="#normalize_feed_name/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">normalize_feed_name</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;  Test &quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;test&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">normalize_feed_name</span><span class="p" data-group-id="group-2">(</span><span class="ss">:test</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;test&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">normalize_feed_name</span><span class="p" data-group-id="group-3">(</span><span class="no">nil</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="notifications_class_ids/1">
+
+  <div class="detail-header">
+    <a href="#notifications_class_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">notifications_class_ids(user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L996" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The feeds whose arrivals are <em>delivered</em> to somebody: their notifications feed, and their inbox.</p><p>Two feeds rather than one because a direct message lands in the inbox and is still pushed, and because Mastodon models a DM as a <code class="inline">mention</code> notification, so its API has to see both or a DM is missing from the list and a fetch by its id answers &quot;not found&quot;.</p><p><strong>Not what the notification centre counts.</strong> Bonfire keeps direct messages in <code class="inline">/messages</code>, with their own unread state, and the bell counts the notifications feed alone. So this answers &quot;would this reach them as a notification&quot;, not &quot;does this belong in their notifications feed&quot;, and the two have deliberately different answers.</p>
+  </section>
+</section>
+<section class="detail" id="notifications_feeds_of_this/5">
+
+    <span id="notifications_feeds_of_this/4"></span>
+
+  <div class="detail-header">
+    <a href="#notifications_feeds_of_this/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">notifications_feeds_of_this(me, boundary, mentions, reply_to_creator, to_circles \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L482" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates a list of notification feed IDs based on mentions and replies.</p><h2 id="notifications_feeds_of_this/5-examples" class="section-heading"><a href="#notifications_feeds_of_this/5-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="notifications_feeds_of_this/5-when-there-are-mentions-and-a-reply-to-creator" class="section-heading"><a href="#notifications_feeds_of_this/5-when-there-are-mentions-and-a-reply-to-creator" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When there are mentions and a reply to creator:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">notifications_feeds_of_this</span><span class="p" data-group-id="group-1">(</span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;mention1&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;creator_id&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># List of notification feed IDs</span></code></pre><h3 id="notifications_feeds_of_this/5-when-no-mentions-and-no-reply-to-creator" class="section-heading"><a href="#notifications_feeds_of_this/5-when-no-mentions-and-no-reply-to-creator" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When no mentions and no reply to creator:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">notifications_feeds_of_this</span><span class="p" data-group-id="group-1">(</span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># List of notification feed IDs for local boundary</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="schema_module/0">
+
+  <div class="detail-header">
+    <a href="#schema_module/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">schema_module()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L29" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.QueryModule.html#c:schema_module/0"><code class="inline">Bonfire.Common.QueryModule.schema_module/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="subscription_topics/2">
+
+  <div class="detail-header">
+    <a href="#subscription_topics/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">subscription_topics(args, current_user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L801" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resolve the PubSub topic(s) for a <code class="inline">feedActivity</code> GraphQL subscription, given the
+subscription args (<code class="inline">%{feed_name: ...}</code> or <code class="inline">%{thread_id: ...}</code>) and the current
+user. Returns a list of feed/thread ids matching what <code class="inline">LivePush</code> broadcasts to:</p><ul><li>a <code class="inline">thread_id</code> → that thread's topic</li><li><code class="inline">feed_name: &quot;my&quot;</code> → the viewer's home feeds (<a href="#my_home_feed_ids/1"><code class="inline">my_home_feed_ids/1</code></a>)</li><li>any other <code class="inline">feed_name</code> (<code class="inline">notifications</code>, <code class="inline">local</code>, <code class="inline">remote</code>, …) → its feed id</li></ul><p>Empty list when nothing resolves (e.g. a user feed requested without a user).</p>
+  </section>
+</section>
+<section class="detail" id="target_feeds/3">
+
+  <div class="detail-header">
+    <a href="#target_feeds/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">target_feeds(changeset_or_object, creator, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L701" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Determines the target feeds for a given changeset, creator, and options.</p><h2 id="target_feeds/3-examples" class="section-heading"><a href="#target_feeds/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h3 id="target_feeds/3-when-given-a-changeset" class="section-heading"><a href="#target_feeds/3-when-given-a-changeset" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When given a changeset:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">target_feeds</span><span class="p" data-group-id="group-1">(</span><span class="n">changeset</span><span class="p">,</span><span class="w"> </span><span class="n">creator</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># List of target feed IDs based on the changeset</span></code></pre><h3 id="target_feeds/3-when-given-an-object" class="section-heading"><a href="#target_feeds/3-when-given-an-object" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">When given an object:</span></h3><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Social.Feeds</span><span class="o">.</span><span class="n">target_feeds</span><span class="p" data-group-id="group-1">(</span><span class="n">object</span><span class="p">,</span><span class="w"> </span><span class="n">creator</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># List of target feed IDs based on the object</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="target_feeds_classified/3">
+
+  <div class="detail-header">
+    <a href="#target_feeds_classified/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">target_feeds_classified(changeset, creator, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L710" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Same as <a href="#target_feeds/3"><code class="inline">target_feeds/3</code></a>, but keeps the notifications-class subset (see <a href="#fan_out_feeds/6"><code class="inline">fan_out_feeds/6</code></a>).</p><p>What publishes and what notifies are different questions, and the fan-out answers both at once, so
+a caller that needs to know whether anyone is being notified doesn't have to ask again.</p>
+  </section>
+</section>
+<section class="detail" id="to_notify_of_this/6">
+
+    <span id="to_notify_of_this/4"></span>
+
+    <span id="to_notify_of_this/5"></span>
+
+  <div class="detail-header">
+    <a href="#to_notify_of_this/6" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">to_notify_of_this(me, boundary, mentions, reply_to_creator, to_circles \\ [], opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L588" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="user_named_or_feed_id/2">
+
+  <div class="detail-header">
+    <a href="#user_named_or_feed_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">user_named_or_feed_id(name, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L783" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="users_to_notify_of_this/6">
+
+    <span id="users_to_notify_of_this/4"></span>
+
+    <span id="users_to_notify_of_this/5"></span>
+
+  <div class="detail-header">
+    <a href="#users_to_notify_of_this/6" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">users_to_notify_of_this(me, boundary, mentions, reply_to_creator, to_circles \\ [], opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L502" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The users a post notifies, boundary-filtered, before they are reduced to feed ids: whoever it replies to, whoever it mentions, and whoever enabled a bell (<a href="Bonfire.Notify.Bells.html"><code class="inline">Bonfire.Notify.Bells</code></a>): for a new post, on its author or on a group it is posted in (<code class="inline">opts[:in]</code>); for a reply, on its thread (<code class="inline">opts[:thread_id]</code>, the thread's first post).</p><p>The one place both publishing paths ask (the Act's <a href="#to_notify_of_this/6"><code class="inline">to_notify_of_this/6</code></a>, and <a href="#fan_out_feeds/6"><code class="inline">fan_out_feeds/6</code></a> for everything else), so bells reach notifications feeds and delivery alike. Bell subscribers go through the same boundary filter as mentions.</p><p>Callers that only want somewhere to write rows take <a href="#notifications_feeds_of_this/5"><code class="inline">notifications_feeds_of_this/5</code></a>;
+this exists because whoever is going to notify these people needs the people, and resolving them
+once here is cheaper than turning feed ids back into users later.</p>
+  </section>
+</section>
+<section class="detail" id="widget_origin_filters/0">
+
+  <div class="detail-header">
+    <a href="#widget_origin_filters/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">widget_origin_filters()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The filters a content widget adds to its feed, per <a href="#widget_origin_local?/0"><code class="inline">widget_origin_local?/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="widget_origin_key/0">
+
+  <div class="detail-header">
+    <a href="#widget_origin_key/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">widget_origin_key()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L46" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The part of a content widget's cache key that its origin setting changes, so a change shows at once.</p>
+  </section>
+</section>
+<section class="detail" id="widget_origin_local?/0">
+
+  <div class="detail-header">
+    <a href="#widget_origin_local?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">widget_origin_local?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feeds.ex#L32" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether content widgets (top discussions, recent articles, polls, the spotlight…) show only what was posted on this instance. An instance setting, so that each widget's list can stay cached once for everyone.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

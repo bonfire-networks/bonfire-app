@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.Localise.Gettext.Helpers — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />Localise.<wbr />Gettext.<wbr />Helpers</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.Localise.Gettext.Helpers.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/gettext.ex#L190" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>A module providing Internationalization with a gettext-based API.</p><p>By using <a href="https://hexdocs.pm/gettext">Gettext</a>,
+your module gains a set of macros for translations, for example:</p><h1>Simple translation</h1><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">l</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Hello&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">l</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Hello %{name}&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Bookchin&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Hello Bookchin&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">l</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;Hi&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;test context&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;Hi&quot;</span></code></pre><h1>Plural translation</h1><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">lp</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Hi friend&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hi friends&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Hi friends&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">lp</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Hiya %{user_or_users}&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hiyas %{user_or_users}&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">user_or_users</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Bookchin&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;test context&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Hiya Bookchin&quot;</span></code></pre><p>See the <a href="https://hexdocs.pm/gettext">Gettext Docs</a> for details.</p><h2 id="module-how-a-translation-is-found" class="section-heading"><a href="#module-how-a-translation-is-found" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">How a translation is found</span></h2><p>A .po entry is identified by <strong>three</strong> things, all of which must match between where a string is extracted and where it is looked up. Get any of them wrong and there is no error, the string simply renders in English, in every locale.</p><ul><li><strong>domain</strong> — one .po file per extension (<code class="inline">bonfire_boundaries.po</code>, <code class="inline">bonfire_social.po</code>). Derived from the calling module's OTP app, so <code class="inline">l(&quot;Follow&quot;)</code> in a <code class="inline">bonfire_boundaries</code> module is a <em>different entry</em> from <code class="inline">l(&quot;Follow&quot;)</code> in a <code class="inline">bonfire_ui_boundaries</code> one. A lookup only ever searches its own domain.</li><li><strong>msgid</strong> — the English source string, byte for byte, including whitespace and punctuation.</li><li><strong>msgctxt</strong> — an optional context, see below.</li></ul><p>The domain rule has a practical consequence worth stating plainly: <strong>never localise a string that another extension declares.</strong> Route it through a helper that extension exports (<a href="Bonfire.Boundaries.Verbs.html#verb_name/1"><code class="inline">Bonfire.Boundaries.Verbs.verb_name/1</code></a>, <a href="Bonfire.Common.Types.html#object_type_display/1"><code class="inline">Bonfire.Common.Types.object_type_display/1</code></a>), so the domain stays with the owner. Passing <code class="inline">__MODULE__</code> from the rendering component asks the wrong .po file and silently yields English.</p><h2 id="module-contexts-lc-4-vs-l-4" class="section-heading"><a href="#module-contexts-lc-4-vs-l-4" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Contexts: <a href="#lc/4"><code class="inline">lc/4</code></a> vs <a href="#l/4"><code class="inline">l/4</code></a></span></h2><p>Use <a href="#lc/4"><code class="inline">lc/4</code></a> when the same English word means different things in different places, the classic case being words that are both a noun and a verb (&quot;Post&quot; the button vs &quot;Post&quot; the page). Each context gets its own independently translatable entry.</p><p>Name the <strong>use site, not the part of speech</strong>. A developer can pick a use-site label without grammatical analysis, and it tells the translator what to actually do; <code class="inline">&quot;noun&quot;</code> tells them nothing, <code class="inline">&quot;object&quot;</code> carries a real instruction. The vocabulary is kept deliberately small, here it is taken through one verb, &quot;Boost&quot;, with French alongside to show what English hides:</p><ul><li><em>(no context)</em> — a capability name in the boundaries matrix, naming what a permission grants. EN &quot;Boost&quot; / FR &quot;Partager&quot; (infinitive). This is the base sense, so it stays as the bare entry</li><li><code class="inline">&quot;object&quot;</code> — a kind of thing, reading mid-sentence (&quot;report this <strong>post</strong>&quot;); lowercase, takes the language's own noun casing. EN &quot;post&quot; / FR &quot;publication&quot;</li><li><code class="inline">&quot;verb: action&quot;</code> — a control the user activates to do it: a button, menu item or link. EN &quot;Boost&quot; / FR &quot;Partager&quot;, &quot;Partagez&quot; or &quot;Partage&quot;, depending on house style</li><li><code class="inline">&quot;verb: past tense&quot;</code> — a feed activity line, third-person plural, landing after a name. EN &quot;boosted&quot; / FR &quot;a partagé&quot;</li></ul><p><strong>English cannot show three distinct verb forms</strong>, as an English imperative <em>is</em> the bare form, so the permission name and the control are spelled identically and only past tense differs. That collapse is the reason the context is needed. The point is <em>not</em> that a translator must render the two differently: French controls often take the infinitive, so &quot;Partager&quot; may well be right for both. It is that sharing a single .po entry takes the decision away from them, they cannot tell which occurrence names a permission and which asks the reader to do something, and so cannot diverge where a language or a house style calls for it. Past tense carries a sharper trap: a translator seeing a bare &quot;Boosted&quot; cannot tell it follows a name.</p><p><strong>Only the diverging senses carry a context.</strong> A context disambiguates <em>within one domain</em>, and inside <code class="inline">bonfire_boundaries.po</code> nothing competes with the bare verbs — they simply are the permission list, while the buttons live in other extensions' .po files that a boundaries lookup never opens. So the permission name stays bare, which also keeps its existing translations attached rather than orphaning them, and gives <code class="inline">&quot;verb: action&quot;</code> and <code class="inline">&quot;verb: past tense&quot;</code> something to fall back to until they are filled in.</p><p>Note this is also why the labels avoid naming grammatical forms: <code class="inline">&quot;verb: imperative&quot;</code> would prescribe a form the translator may not want, where <code class="inline">&quot;verb: action&quot;</code> describes where the string appears and leaves the form to them. <code class="inline">&quot;verb: past tense&quot;</code> is the deliberate exception: there the form is a requirement rather than a style choice, so stating it is the useful thing to do.</p><p>The <code class="inline">&quot;verb: …&quot;</code> values are namespaced so refinements of one family sort together for translators. Add a new value only when a concrete collision appears, and only for the sense that diverges, so the composer's <strong>Post</strong> button takes <code class="inline">&quot;verb: action&quot;</code> while the posts page heading stays as the bare entry.</p><p>A context is for <em>disambiguation</em>. When instead you need to tell a translator something they cannot infer (a length limit, what a <code class="inline">%{binding}</code> will contain, where on screen it lands), use <a href="#gettext_comment/1"><code class="inline">gettext_comment/1</code></a>, which attaches a <code class="inline">#.</code> note to the next extracted message.</p><h2 id="module-runtime-only-strings" class="section-heading"><a href="#module-runtime-only-strings" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Runtime-only strings</span></h2><p><a href="#localise_dynamic/3"><code class="inline">localise_dynamic/3</code></a> handles strings not known until runtime (object type names, activity verbs). Because there is no <code class="inline">l(...)</code> call for <a href="https://gettext.hexdocs.pm/1.0.2/Mix.Tasks.Gettext.Extract.html"><code class="inline">mix gettext.extract</code></a> to find, these must <em>also</em> be enumerated at compile time and handed to <a href="#localise_strings/3"><code class="inline">localise_strings/3</code></a>, see <a href="Bonfire.Common.Localise.html#localise_object_type_names/0"><code class="inline">Bonfire.Common.Localise.localise_object_type_names/0</code></a>. The two sides must agree on domain <em>and</em> context, or the lookup misses.</p><h2 id="module-do-not-concatenate" class="section-heading"><a href="#module-do-not-concatenate" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Do not concatenate</span></h2><p><code class="inline">l(&quot;Welcome to &quot;) &lt;&gt; name</code> freezes English word order and punctuation for every locale, and languages differ on both (French puts a space before <code class="inline">:</code>; many invert adjective/noun order). Use one interpolated msgid instead: <code class="inline">l(&quot;Welcome to %{name}&quot;, name: name)</code>, so the translator controls the whole string. Appending a purely dynamic value that carries no translatable text (an error reason, an ID) after a complete sentence is fine.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#gettext_comment/1" data-no-tooltip="" translate="no">gettext_comment(comment)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Registers a translator comment (a <code class="inline">#.</code> line in the .po) for the next message extracted in this module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#l/4" data-no-tooltip="" translate="no">l(original_text_or_id, bindings \\ [], context \\ nil, domain \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Translates a string with optional bindings, context, and domain.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#lc/4" data-no-tooltip="" translate="no">lc(context, msgid, bindings \\ [], domain \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Localises a string under a gettext context (<code class="inline">msgctxt</code>), so that the same English word can carry a different translation per use site.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#localise_dynamic/3" data-no-tooltip="" translate="no">localise_dynamic(msgid, module \\ nil, context \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Dynamically localises a text. This function is useful for localising strings only known at runtime (when you can't use the <code class="inline">l</code> or <code class="inline">lp</code> macros).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#localise_strings/3" data-no-tooltip="" translate="no">localise_strings(strings, caller_module \\ nil, context \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Localizes a list of strings at compile time.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#localise_tree/4" data-no-tooltip="" translate="no">localise_tree(data, module \\ nil, keys \\ [:name, :label, :description, :help, :tooltip, :disabled, :page_title, :feed_title, :feedback_title, :feedback_message], context \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Recursively re-localises the values of known display-string <code class="inline">keys</code> within a (possibly deeply
+nested) data structure of maps, keyword lists, and lists, via <a href="#localise_dynamic/2"><code class="inline">localise_dynamic/2</code></a> (domain derived
+from <code class="inline">module</code>). Structs, non-string values, and values under other keys are left untouched.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#lp/6" data-no-tooltip="" translate="no">lp(original_text_or_id, msgid_plural, n, bindings \\ [], context \\ nil, domain \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Translates a plural text with optional bindings, context, and domain.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#translate_with_context/4" data-no-tooltip="" translate="no">translate_with_context(domain, context, msgid, bindings \\ %{})</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Looks a msgid up under <code class="inline">context</code> first, falling back to the context-less entry in the same domain, and finally to the msgid itself.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="gettext_comment/1">
+
+  <div class="detail-header">
+    <a href="#gettext_comment/1" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">gettext_comment(comment)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/gettext.ex#L834" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Registers a translator comment (a <code class="inline">#.</code> line in the .po) for the next message extracted in this module.</p><p>Re-exported from <a href="https://gettext.hexdocs.pm/1.0.2/Gettext.Macros.html"><code class="inline">Gettext.Macros</code></a>: it is imported <em>into</em> this module by <code class="inline">use Gettext</code>, but not re-exported to modules that only <code class="inline">import Bonfire.Common.Localise.Gettext.Helpers</code>, which is most of them.</p><p>Reach for this instead of a context when the ambiguity is not about <em>which</em> entry a string is, but about what a translator needs to know to translate it well — length constraints, what the <code class="inline">%{}</code> bindings will contain, or where on screen it lands.</p><pre><code class="makeup elixir" translate="no"><span class="n">gettext_comment</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Shown in a 200px-wide sidebar; keep under 20 characters&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="n">l</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Recent activity&quot;</span><span class="p" data-group-id="group-2">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="l/4">
+
+    <span id="l/1"></span>
+
+    <span id="l/2"></span>
+
+    <span id="l/3"></span>
+
+  <div class="detail-header">
+    <a href="#l/4" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">l(original_text_or_id, bindings \\ [], context \\ nil, domain \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/gettext.ex#L290" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Translates a string with optional bindings, context, and domain.</p><p>This macro provides translation capabilities based on Gettext. It determines the appropriate domain and context for the translation.</p><h2 id="l/4-examples" class="section-heading"><a href="#l/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">l</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Hello&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">l</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Hello %{name}&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Bookchin&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Hello Bookchin&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">l</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;Hi&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;test context&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;Hi&quot;</span></code></pre><h2 id="l/4-parameters" class="section-heading"><a href="#l/4-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">msgid</code> - The text or message ID to be translated.</li><li><code class="inline">bindings</code> - (Optional) A list or map of bindings to interpolate in the message.</li><li><code class="inline">context</code> - (Optional) A context for the translation.</li><li><code class="inline">domain</code> - (Optional) A domain for the translation.</li></ul>
+  </section>
+</section>
+<section class="detail" id="lc/4">
+
+    <span id="lc/2"></span>
+
+    <span id="lc/3"></span>
+
+  <div class="detail-header">
+    <a href="#lc/4" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">lc(context, msgid, bindings \\ [], domain \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/gettext.ex#L612" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Localises a string under a gettext context (<code class="inline">msgctxt</code>), so that the same English word can carry a different translation per use site.</p><p>Takes the context first, which avoids <a href="#l/3"><code class="inline">l/3</code></a>'s awkward empty-bindings call (<code class="inline">l(&quot;Post&quot;, [], &quot;verb&quot;)</code>).</p><p>See the module docs for when to reach for a context and which value to use as the vocabulary is defined there, worked through one verb in English and French.</p><p>Only the contextual msgid is registered for extraction, so translators see one unit per string rather than two. At runtime the lookup falls back to the context-less entry, see <a href="#translate_with_context/4"><code class="inline">translate_with_context/4</code></a>, including why that fallback is meant to be temporary.</p><p>The context string must be byte-identical between here and any other reference to the same entry; a mismatch is silent, degrading to the context-less translation.</p><p>The gettext domain defaults to the calling module's extension, and the fourth argument overrides it with an OTP app, a module, or a domain string. Domains are as strict as contexts: a lookup in one never sees a msgid extracted into another.</p><p>Use the override to give a shared label <strong>one canonical entry</strong>. A &quot;Follow&quot; button rendered from several extensions should be <code class="inline">lc(&quot;verb: action&quot;, &quot;Follow&quot;, [], :bonfire_social)</code> at each site, so all of them extract to and look up the same unit, rather than each declaring its own copy that translators must translate repeatedly and keep in step.</p><p>Where the string is not a literal (verb names, object types resolved at runtime), an override cannot help, since there is nothing for the extractor to see. Those need a helper exported by the declaring extension plus an enumeration, as <a href="Bonfire.Boundaries.Verbs.html#verb_name/1"><code class="inline">Bonfire.Boundaries.Verbs.verb_name/1</code></a> and <a href="Bonfire.Social.Localise.html"><code class="inline">Bonfire.Social.Localise</code></a> do.</p><h2 id="lc/4-examples" class="section-heading"><a href="#lc/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">lc</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;verb: action&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Post&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Post&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">lc</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;verb: action&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Follow %{name}&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Bookchin&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Follow Bookchin&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="localise_dynamic/3">
+
+    <span id="localise_dynamic/1"></span>
+
+    <span id="localise_dynamic/2"></span>
+
+  <div class="detail-header">
+    <a href="#localise_dynamic/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">localise_dynamic(msgid, module \\ nil, context \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/gettext.ex#L664" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Dynamically localises a text. This function is useful for localising strings only known at runtime (when you can't use the <code class="inline">l</code> or <code class="inline">lp</code> macros).</p><h2 id="localise_dynamic/3-examples" class="section-heading"><a href="#localise_dynamic/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">localise_dynamic</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;some_message_id&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;some_message_id&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">localise_dynamic</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;some_message_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="nc">MyApp.MyModule</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;some_message_id&quot;</span></code></pre><h2 id="localise_dynamic/3-parameters" class="section-heading"><a href="#localise_dynamic/3-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">msgid</code> - The message id to be localized.</li><li><code class="inline">caller_module</code> - (Optional) The module from which the call originates.</li></ul>
+  </section>
+</section>
+<section class="detail" id="localise_strings/3">
+
+    <span id="localise_strings/1"></span>
+
+    <span id="localise_strings/2"></span>
+
+  <div class="detail-header">
+    <a href="#localise_strings/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">localise_strings(strings, caller_module \\ nil, context \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/gettext.ex#L796" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Localizes a list of strings at compile time.</p><p>This macro evaluates the list of strings and localizes each string based on the domain derived from the caller module. This is useful if you want to provide a list of strings at compile time that will later be used at runtime by <a href="#localise_dynamic/2"><code class="inline">localise_dynamic/2</code></a>.</p><h2 id="localise_strings/3-examples" class="section-heading"><a href="#localise_strings/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">localise_strings</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;world&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;world&quot;</span><span class="p" data-group-id="group-3">]</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">localise_strings</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">[</span><span class="s">&quot;hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;world&quot;</span><span class="p" data-group-id="group-5">]</span><span class="p">,</span><span class="w"> </span><span class="nc">MyApp.MyModule</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="p" data-group-id="group-6">[</span><span class="s">&quot;hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;world&quot;</span><span class="p" data-group-id="group-6">]</span></code></pre><h2 id="localise_strings/3-parameters" class="section-heading"><a href="#localise_strings/3-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">strings</code> - A list of strings to be localized.</li><li><code class="inline">caller_module</code> - (Optional) The module from which the call originates.</li></ul>
+  </section>
+</section>
+<section class="detail" id="localise_tree/4">
+
+    <span id="localise_tree/1"></span>
+
+    <span id="localise_tree/2"></span>
+
+    <span id="localise_tree/3"></span>
+
+  <div class="detail-header">
+    <a href="#localise_tree/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">localise_tree(data, module \\ nil, keys \\ [:name, :label, :description, :help, :tooltip, :disabled, :page_title, :feed_title, :feedback_title, :feedback_message], context \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/gettext.ex#L749" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Recursively re-localises the values of known display-string <code class="inline">keys</code> within a (possibly deeply
+nested) data structure of maps, keyword lists, and lists, via <a href="#localise_dynamic/2"><code class="inline">localise_dynamic/2</code></a> (domain derived
+from <code class="inline">module</code>). Structs, non-string values, and values under other keys are left untouched.</p><p>This is the single point of translation for user-facing strings sourced from a
+<code class="inline">ConfigModule.config/0</code>: those are wrapped in <a href="#l/1"><code class="inline">l/1</code></a>, but <code class="inline">config/0</code> is evaluated once at boot under
+the default locale (so the value is effectively the untranslated msgid), and they must be
+re-translated per-request at the point of display — which is what this does.</p><p>A list of strings under one of those keys (eg. a setting's search <code class="inline">keywords:</code>) has each string translated.</p><p>Selection is by key name (a fixed default set, overridable via the <code class="inline">keys</code> arg), which is a
+deliberate convention: it keeps call sites terse, but a binary stored under e.g. a non-display
+<code class="inline">:name</code> key <em>would</em> be sent through gettext. When a structure mixes display and identifier values
+under these names, pass an
+explicit <code class="inline">keys</code> list scoped to the display fields.</p><h2 id="localise_tree/4-examples" class="section-heading"><a href="#localise_tree/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">localise_tree</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">label</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Hi&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">opts</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">help</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Yo&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">n</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">:label</span><span class="p">,</span><span class="w"> </span><span class="ss">:help</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">%{</span><span class="ss">label</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Hi&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">icon</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">opts</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="ss">help</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Yo&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">n</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-5">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="lp/6">
+
+    <span id="lp/3"></span>
+
+    <span id="lp/4"></span>
+
+    <span id="lp/5"></span>
+
+  <div class="detail-header">
+    <a href="#lp/6" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">lp(original_text_or_id, msgid_plural, n, bindings \\ [], context \\ nil, domain \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/gettext.ex#L431" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Translates a plural text with optional bindings, context, and domain.</p><p>This macro provides plural translation capabilities based on Gettext. It determines the appropriate domain and context for the translation.</p><h2 id="lp/6-examples" class="section-heading"><a href="#lp/6-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">lp</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Hi friend&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hi friends&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Hi friends&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">lp</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Hiya %{user_or_users}&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hiyas %{user_or_users}&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">user_or_users</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Bookchin&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;test context&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Hiya Bookchin&quot;</span></code></pre><h2 id="lp/6-parameters" class="section-heading"><a href="#lp/6-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">msgid</code> - The singular message id to be translated.</li><li><code class="inline">msgid_plural</code> - The plural message id to be translated.</li><li><code class="inline">n</code> - The number used to determine singular or plural form.</li><li><code class="inline">bindings</code> - (Optional) A list or map of bindings to interpolate in the message.</li><li><code class="inline">context</code> - (Optional) A context for the translation.</li><li><code class="inline">domain</code> - (Optional) A domain for the translation.</li></ul>
+  </section>
+</section>
+<section class="detail" id="translate_with_context/4">
+
+    <span id="translate_with_context/3"></span>
+
+  <div class="detail-header">
+    <a href="#translate_with_context/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">translate_with_context(domain, context, msgid, bindings \\ %{})</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/gettext.ex#L693" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Looks a msgid up under <code class="inline">context</code> first, falling back to the context-less entry in the same domain, and finally to the msgid itself.</p><p>This is what makes a context safe to add to an already-translated string: the contextual entry starts out untranslated in every locale, and until a translator fills it in the existing context-less translation keeps rendering. Only <code class="inline">Gettext.Backend.lgettext/5</code> can distinguish those cases — <a href="https://gettext.hexdocs.pm/1.0.2/Gettext.html#dpgettext/5"><code class="inline">Gettext.dpgettext/5</code></a> always returns a binary (the msgid on a miss), so a <code class="inline">dpgettext(...) || dpgettext(...)</code> form can never fall through.</p><p>Note the trade-off this buys: where the context-less entry carries the <em>wrong</em> sense for this call site, the fallback renders that wrong sense rather than English. Filling in the contextual entry is what resolves it.</p><section role="note" class="admonition warning"><h4 class="admonition-title warning">Intended to be temporary</h4><p>This fallback exists to carry existing translations across the introduction of contexts. Once the contextual entries are translated across the locales we ship, it is dead weight — and worse, it is the only thing that can silently render a wrong-sense translation. Remove it (and this function, folding callers back onto plain <code class="inline">dpgettext</code>) once that migration has landed.</p></section>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

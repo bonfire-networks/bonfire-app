@@ -1,0 +1,83 @@
+# `Bonfire.Federate.ActivityPub.Instances`
+[🔗](https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L1)
+
+Federated instances
+Context for `Bonfire.Data.ActivityPub.Peer`
+
+# `add_to_allowlist`
+
+# `count`
+
+Counts all known federated instances.
+
+# `count_instances_followed_by_local`
+
+Counts distinct instances where local actors follow remote actors.
+
+# `count_instances_following_local`
+
+Counts distinct instances whose actors follow local actors.
+
+# `count_users_by_peer_ids`
+
+Counts users/actors from each instance via `Peered` association.
+Returns a map of %{peer_id => count}.
+
+# `federated_follows_query`
+
+Query for instances involved in federated follows.
+`:incoming` = instances whose actors follow local actors.
+`:outgoing` = instances where local actors follow remote actors.
+
+# `get`
+
+# `get_by_domain`
+
+# `get_by_id`
+
+# `get_instance_circle`
+
+# `get_instance_circles`
+
+Batch version of `get_instance_circle/1`: returns a `%{host => circle}` map for a list of hosts (to pre-resolve allowlist circles and avoid n+1 in the MRF filter).
+
+# `get_or_create`
+
+# `get_or_create_instance_circle`
+
+# `instance_allowlisted?`
+
+# `instance_blocked?`
+
+# `last_activity_by_peer_ids`
+
+Finds the most recent activity timestamp for users from each instance.
+Returns a map of %{peer_id => datetime}.
+
+# `list`
+
+# `list_allowlist`
+
+# `list_by_domains`
+
+# `list_instances_followed_by_local`
+
+Lists distinct instances where local actors follow remote actors.
+
+# `list_instances_following_local`
+
+Lists distinct instances whose actors follow local actors.
+
+# `list_paginated`
+
+# `list_query`
+
+# `list_unblocked_hostnames`
+
+Hostnames of the known instances, leaving out those blocked instance-wide (ghosted or silenced), as Mastodon's peers list leaves out suspended domains. Three queries: the hostnames, their instance circles, which of those circles a block circle holds (the batch form of `instance_blocked?/3`).
+
+# `remove_from_allowlist`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

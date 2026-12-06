@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Social.Threads — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Social.<wbr />Threads</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Social.Threads.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Handle mutating and querying discussion threads and replies.</p><p>Provides functionality for managing threaded discussions, including creating replies, querying threads, and handling participants.</p><p>It is the context module for <a href="Bonfire.Data.Social.Replied.html"><code class="inline">Bonfire.Data.Social.Replied</code></a> which contains these fields:</p><ul><li>id: object</li><li>reply_to: what object or activity are we replying to</li><li>thread: what discussion thread we're in, if any (usually same as the ID of the original object that started the thread)</li><li>direct_replies_count: number of direct replies to this object (automatically counted and updated)</li><li>nested_replies_count: number of nested replies to this object and any replies to it (automatically aggregated, counted and updated)</li><li>total_replies_count: direct replies + nested replies (automatically summed)</li><li>path: breadcrumbs leading from the <code class="inline">reply_to</code> all the way to the original object that started the thread. Powered by <a href="https://ecto-materialized-path.hexdocs.pm/0.3.0/EctoMaterializedPath.html"><code class="inline">EctoMaterializedPath</code></a>.</li></ul>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#adopt_orphaned_replies/2" data-no-tooltip="" translate="no">adopt_orphaned_replies(parent, ap_object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Moves the replies that reached us before <code class="inline">parent</code> under it, now that it has arrived.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ap_prepare/2" data-no-tooltip="" translate="no">ap_prepare(object_or_thread_or_reply_to_id, key \\ :thread_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Prepares a thread or reply for federation with ActivityPub.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ap_prepare_context_and_reply_to/1" data-no-tooltip="" translate="no">ap_prepare_context_and_reply_to(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The AP ids of the thread (<code class="inline">context</code>) and of what an outgoing object replies to (<code class="inline">reply_to</code>), as <code class="inline">{context, reply_to}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ap_receive_comments_enabled/4" data-no-tooltip="" translate="no">ap_receive_comments_enabled(result, creator, object_data, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Applies an incoming object's <code class="inline">commentsEnabled</code>, which is how the threadiverse states a thread's reply status ON THE OBJECT, where a <code class="inline">Lock</code> activity states a change to it. Both mean the same thing locally, so both end in the same <code class="inline">:lock</code> block, and reading the field is what makes an already-closed thread arrive closed (a backfill, or a first fetch of an old thread).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ap_receive_reply_to/2" data-no-tooltip="" translate="no">ap_receive_reply_to(activity_data, post_data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What an incoming AP object replies to, as <code class="inline">{reply_to_ap_object, thread_under_id}</code>, for any object type.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#arrange_replies/2" data-no-tooltip="" translate="no">arrange_replies(replies, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Arranges replies.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#arrange_replies_tree/2" data-no-tooltip="" translate="no">arrange_replies_tree(replies, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Arranges replies into a tree structure.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#attach_participants/2" data-no-tooltip="" translate="no">attach_participants(edges, current_user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Attaches up to 3 of each thread's participants (<code class="inline">:participants</code>), and how many others there are (<code class="inline">:participants_more_count</code>), to each <code class="inline">%{activity: …}</code> edge, with one batched query for each, and one for the threads' authors. The author is left out, since the post shows them.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#base_query/0" data-no-tooltip="" translate="no">base_query()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cast/4" data-no-tooltip="" translate="no">cast(changeset, attrs, user, preset_or_custom_boundary)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Casts a changeset with reply_to and threading info.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#changeset/2" data-no-tooltip="" translate="no">changeset(replied \\ %Replied{}, attrs)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#compute_include_path_ids/2" data-no-tooltip="" translate="no">compute_include_path_ids(reply, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#count_participants/2" data-no-tooltip="" translate="no">count_participants(thread_id, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Counts participants in a thread.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#count_participants_for_threads/2" data-no-tooltip="" translate="no">count_participants_for_threads(thread_ids, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Counts the distinct people who posted in each permitted thread.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#count_replies/1" data-no-tooltip="" translate="no">count_replies(thread_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the stored total number of direct and nested replies for a thread.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#create_parent_replied/3" data-no-tooltip="" translate="no">create_parent_replied(changeset, replied, replied_attrs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates a parent replied record within a changeset.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#determine_thread_path/2" data-no-tooltip="" translate="no">determine_thread_path(comment_id, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#distinct_by_thread/1" data-no-tooltip="" translate="no">distinct_by_thread(query)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Keeps one entry per thread in an activity query (needs the <code class="inline">:activity</code> binding): the thread root's own entry when the root is in the query, otherwise the earliest entry, so a thread whose root predates the feed (e.g. a discussion older than the group it was later continued in) is represented by its first reply. Order the result with <a href="#order_by_latest_activity/1"><code class="inline">order_by_latest_activity/1</code></a>, usually after wrapping it in a subquery.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fetch_thread_id/2" data-no-tooltip="" translate="no">fetch_thread_id(comment_id, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#filter/3" data-no-tooltip="" translate="no">filter(arg1, thread_id, query)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Filters query results for threads.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_reply_to/2" data-no-tooltip="" translate="no">find_reply_to(attrs, user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Finds the object being replied to.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_thread/2" data-no-tooltip="" translate="no">find_thread(attrs, user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Finds the thread for a reply.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#init_parent_replied/1" data-no-tooltip="" translate="no">init_parent_replied(replied_attrs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Initializes a parent replied record.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#latest_activity_pagination_opts/0" data-no-tooltip="" translate="no">latest_activity_pagination_opts()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Keyset pagination opts matching <a href="#order_by_latest_activity/1"><code class="inline">order_by_latest_activity/1</code></a>: by the thread's latest activity, then the entry's own id as tie-breaker. The cursor uses the same key as the ORDER BY so the next page continues where this one ended, including when an old thread holds the newest activity.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_flat_replies/3" data-no-tooltip="" translate="no">list_flat_replies(thread_or_comment_id, paginate_opts, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_nested_replies/2" data-no-tooltip="" translate="no">list_nested_replies(thread_or_comment, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Paginates replies directly, rather than selecting branches first. Readable ancestors are fetched separately and may increase the returned page size; continuation cursors still refer to the original reply query.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_participants/3" data-no-tooltip="" translate="no">list_participants(activity_or_object, thread_or_object_id \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists participants of a thread or individual object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_participants_for_threads/2" data-no-tooltip="" translate="no">list_participants_for_threads(edges, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Batch-loads participants for multiple threads in a single query,
+returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_replies/2" data-no-tooltip="" translate="no">list_replies(thread_or_comment, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists replies in a thread.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_trending/3" data-no-tooltip="" translate="no">list_trending(current_user, limit, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The most-replied discussions of the last few days (<code class="inline">:trending_discussions</code> feed preset), for the &quot;Top discussions&quot; widget. Cached per limit for 1h, once for guests and once for everyone signed in, each loaded as that circle (<a href="Bonfire.Boundaries.Circles.html#query_as_circle/1"><code class="inline">Bonfire.Boundaries.Circles.query_as_circle/1</code></a>) rather than as one user, so nobody's restricted discussions reach anyone else; the widget then drops what each viewer may not see, eg. from someone they blocked. The key is built once by <a href="#trending_cache_key/2"><code class="inline">trending_cache_key/2</code></a> so the load and any reset always agree. Pass the standard <code class="inline">:cache</code> opt (<code class="inline">cache: :refresh</code> busts + recomputes — what the widget's refresh button calls).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mark_all_seen/2" data-no-tooltip="" translate="no">mark_all_seen(filters, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Marks all unseen replies as seen.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_publish_in/3" data-no-tooltip="" translate="no">maybe_publish_in(reply_to \\ nil, attrs, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Where an object should be published: the group the caller named, or the one its thread is already in.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_with_pins/3" data-no-tooltip="" translate="no">maybe_with_pins(query, thread_id, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#nomad/4" data-no-tooltip="" translate="no">nomad(action, post_uri, reply_uri, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs <code class="inline">action</code> as the <code class="inline">current_user</code> in <code class="inline">opts</code> through <a href="Bonfire.Federate.ActivityPub.Nomad.html"><code class="inline">Bonfire.Federate.ActivityPub.Nomad</code></a>: <code class="inline">:thread_contains?</code> as <a href="#thread_contains?/3"><code class="inline">thread_contains?/3</code></a> does, for the posts we hold at the two URIs (never fetched: what we never received is in no thread of ours), or through the Mastodon API of a user from elsewhere with a token for it (<code class="inline">mastodon_api_token</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#order_by_latest_activity/1" data-no-tooltip="" translate="no">order_by_latest_activity(query)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Orders a query of one entry per thread (see <a href="#distinct_by_thread/1"><code class="inline">distinct_by_thread/1</code></a>) by each thread's latest activity, newest first, and selects that sort key onto Pointer rows so <a href="#latest_activity_pagination_opts/0"><code class="inline">latest_activity_pagination_opts/0</code></a> can build the cursor from it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#participants_names/2" data-no-tooltip="" translate="no">participants_names(participants, joiner \\ &quot; &amp; &quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Joins participant display names with <code class="inline">&amp;</code> (used for thread titles and search).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#permalink/2" data-no-tooltip="" translate="no">permalink(object, replied \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Where a post is shown within its thread, as feeds link it: <code class="inline">/discussion/&lt;thread id&gt;/reply/&lt;level&gt;/&lt;id&gt;</code> for a reply, the level being how many posts are above it, and the post's own page for the start of a thread or anything not in one.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#place_placeholder/2" data-no-tooltip="" translate="no">place_placeholder(id, opener_id \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Where a placeholder (<code class="inline">placeholder/1</code>) stands in its thread: under the thread's opener when we hold it, as the post it stands for is somewhere below it, otherwise as the opener of a thread of its own. Its own parent isn't known, so it is no one's reply.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#placeholder_filled/1" data-no-tooltip="" translate="no">placeholder_filled(id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A placeholder's post has arrived, created under its id (<a href="Bonfire.Federate.ActivityPub.Incoming.html"><code class="inline">Bonfire.Federate.ActivityPub.Incoming</code></a>): the replies that were waiting under it already point at it, so only what depends on where the post itself landed is put right. Its reply counts, as its <code class="inline">Replied</code> is new, and the <code class="inline">thread_id</code> and <code class="inline">path</code> of everything under it, which follow where it landed rather than where its placeholder stood.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare_replies_tree/2" data-no-tooltip="" translate="no">prepare_replies_tree(replies, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query/2" data-no-tooltip="" translate="no">query(filters, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Builds a query for thread replies.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query_creator_ids_in_reply_path/1" data-no-tooltip="" translate="no">query_creator_ids_in_reply_path(post)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A query of the ids of the creators of <code class="inline">post</code> and of every post up its thread (its <code class="inline">Replied.path</code>). Not boundarised: for a caller that composes it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query_maybe_time_limit_by_latest_activity/2" data-no-tooltip="" translate="no">query_maybe_time_limit_by_latest_activity(query, time_limit)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Thread-aware time window: keeps entries whose thread has activity within the last <code class="inline">time_limit</code> days, counting its latest reply and the entry itself (a fresh boost of an old object counts), so an old thread with recent replies stays in. A <code class="inline">time_limit</code> of 0 or nil applies no window.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query_module/0" data-no-tooltip="" translate="no">query_module()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.QueryModule.html#c:query_module/0"><code class="inline">Bonfire.Common.QueryModule.query_module/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#read/2" data-no-tooltip="" translate="no">read(object_id, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Reads a thread by its ID.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reply_counts_per_subject/2" data-no-tooltip="" translate="no">reply_counts_per_subject(thread_id, arg2 \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a map of <code class="inline">%{subject_id =&gt; reply_count}</code> for all participants in a thread.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reply_to_ap_id/2" data-no-tooltip="" translate="no">reply_to_ap_id(activity_data, post_data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The AP id of what an incoming object replies to, if anything.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reply_to_ap_object/2" data-no-tooltip="" translate="no">reply_to_ap_object(activity_data, post_data)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#rescue_orphaned_replies/2" data-no-tooltip="" translate="no">rescue_orphaned_replies(replies, root_id \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Adds stub parent nodes for replies whose parent is missing from <code class="inline">replies</code>. Callers must resolve readable ancestors first (as the reply listing functions do); absence from an arbitrary page does not imply deletion or denied access.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#schema_module/0" data-no-tooltip="" translate="no">schema_module()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.QueryModule.html#c:schema_module/0"><code class="inline">Bonfire.Common.QueryModule.schema_module/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#thread_ancestors_path/2" data-no-tooltip="" translate="no">thread_ancestors_path(reply, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#thread_contains?/3" data-no-tooltip="" translate="no">thread_contains?(post, reply, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether <code class="inline">reply</code> is in the thread of <code class="inline">post</code>: a reply to it, in the thread it opens, or anywhere below it (its <code class="inline">Replied.path</code>). One <code class="inline">exists?</code> query, not boundarised.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#trending_cache_key/2" data-no-tooltip="" translate="no">trending_cache_key(current_user, limit)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Cache key for <a href="#list_trending/3"><code class="inline">list_trending/3</code></a>, the same for everyone signed in, and another for guests. Used by both the loader and any reset, so they can't drift.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unplace_placeholder/1" data-no-tooltip="" translate="no">unplace_placeholder(id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Takes away where a placeholder stood (<a href="#place_placeholder/2"><code class="inline">place_placeholder/2</code></a>), before the post it stands for is created under its id with a <code class="inline">Replied</code> of its own. The replies under it keep pointing at it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unseen_count/2" data-no-tooltip="" translate="no">unseen_count(filters, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Counts unseen replies.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unseen_query/2" data-no-tooltip="" translate="no">unseen_query(filters, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Builds a query for unseen replies.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="adopt_orphaned_replies/2">
+
+  <div class="detail-header">
+    <a href="#adopt_orphaned_replies/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">adopt_orphaned_replies(parent, ap_object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L429" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Moves the replies that reached us before <code class="inline">parent</code> under it, now that it has arrived.</p><p>A federated reply whose parent we could not fetch starts a thread of its own (see <code class="inline">cast_replied/3</code>). Once the parent arrives (its <code class="inline">ap_object</code> is linked to it), each such reply, found by its AP <code class="inline">inReplyTo</code>, becomes a reply to <code class="inline">parent</code> in <code class="inline">parent</code>'s thread, and the replies under it move along. The <code class="inline">Replied</code> trigger recounts the replies as the rows move. A reply whose author may not reply to <code class="inline">parent</code> stays a thread of its own, as it would have if the two had arrived in order.</p><p>Returns <code class="inline">{:ok, ids}</code> of the replies moved.</p>
+  </section>
+</section>
+<section class="detail" id="ap_prepare/2">
+
+    <span id="ap_prepare/1"></span>
+
+  <div class="detail-header">
+    <a href="#ap_prepare/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ap_prepare(object_or_thread_or_reply_to_id, key \\ :thread_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2214" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Prepares a thread or reply for federation with ActivityPub.</p><h2 id="ap_prepare/2-parameters" class="section-heading"><a href="#ap_prepare/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">object_or_thread_or_reply_to_id</code>: The object, thread, or reply ID</li><li><code class="inline">key</code>: The key to use for preparation (<code class="inline">:thread_id</code> or <code class="inline">:reply_to_id</code>, default is <code class="inline">:thread_id</code>)</li></ul><h2 id="ap_prepare/2-examples" class="section-heading"><a href="#ap_prepare/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">ap_prepare</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;thread_123&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;https://example.com/ap/objects/thread_123&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="ap_prepare_context_and_reply_to/1">
+
+  <div class="detail-header">
+    <a href="#ap_prepare_context_and_reply_to/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ap_prepare_context_and_reply_to(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2252" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The AP ids of the thread (<code class="inline">context</code>) and of what an outgoing object replies to (<code class="inline">reply_to</code>), as <code class="inline">{context, reply_to}</code>.</p><p>Works for any object type with a <code class="inline">replied</code> (preloaded, or loaded here when missing), so each type federating a reply calls this rather than working it out itself.</p>
+  </section>
+</section>
+<section class="detail" id="ap_receive_comments_enabled/4">
+
+    <span id="ap_receive_comments_enabled/3"></span>
+
+  <div class="detail-header">
+    <a href="#ap_receive_comments_enabled/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ap_receive_comments_enabled(result, creator, object_data, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2353" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Applies an incoming object's <code class="inline">commentsEnabled</code>, which is how the threadiverse states a thread's reply status ON THE OBJECT, where a <code class="inline">Lock</code> activity states a change to it. Both mean the same thing locally, so both end in the same <code class="inline">:lock</code> block, and reading the field is what makes an already-closed thread arrive closed (a backfill, or a first fetch of an old thread).</p><p>No authority check belongs here, and the asymmetry with <code class="inline">Lock</code> is the point: a <code class="inline">Lock</code> is one actor's claim about someone else's object, while this is the object's own origin describing the object, which ingest containment has already checked.</p><p>Called from the type-agnostic ingest seam (<a href="Bonfire.Federate.ActivityPub.Incoming.html"><code class="inline">Bonfire.Federate.ActivityPub.Incoming</code></a>), not from each context module, because this is a property of any threaded object rather than of posts: a <code class="inline">Post</code>, an <code class="inline">Article</code>, a poll <code class="inline">Question</code>, and the <code class="inline">Media</code> that a threadiverse LINK post becomes (most of what Lemmy federates) all reach it the same way.</p><p>Takes the created object or its id, since context modules do not all return the same struct.</p>
+  </section>
+</section>
+<section class="detail" id="ap_receive_reply_to/2">
+
+  <div class="detail-header">
+    <a href="#ap_receive_reply_to/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ap_receive_reply_to(activity_data, post_data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2283" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What an incoming AP object replies to, as <code class="inline">{reply_to_ap_object, thread_under_id}</code>, for any object type.</p><p><code class="inline">reply_to_ap_object</code> is what we hold of it (or nil). <code class="inline">thread_under_id</code> is the id to thread the new object under: the pointer of that, or a placeholder for it when it can't be fetched, which the real object fills when it arrives (nil when it replies to nothing). Whether the new object is a message still goes by what we actually hold, so callers deciding that use <code class="inline">reply_to_ap_object</code>.</p>
+  </section>
+</section>
+<section class="detail" id="arrange_replies/2">
+
+    <span id="arrange_replies/1"></span>
+
+  <div class="detail-header">
+    <a href="#arrange_replies/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">arrange_replies(replies, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2040" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Arranges replies.</p><p>TODOC: how is it different than <a href="#arrange_replies_tree/2"><code class="inline">arrange_replies_tree/2</code></a>?</p><h2 id="arrange_replies/2-parameters" class="section-heading"><a href="#arrange_replies/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">replies</code>: List of replies</li><li><code class="inline">opts</code>: Arrangement options</li></ul><h2 id="arrange_replies/2-examples" class="section-heading"><a href="#arrange_replies/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">arrange_replies</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-5">[</span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-5">]</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-6">%{</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">children</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-9">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-10">[</span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-10">]</span><span class="p" data-group-id="group-9">}</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="arrange_replies_tree/2">
+
+    <span id="arrange_replies_tree/1"></span>
+
+  <div class="detail-header">
+    <a href="#arrange_replies_tree/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">arrange_replies_tree(replies, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1904" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Arranges replies into a tree structure.</p><p>Powered by <a rel="nofollow" href="https://github.com/bonfire-networks/ecto_materialized_path">https://github.com/bonfire-networks/ecto_materialized_path</a></p><h2 id="arrange_replies_tree/2-parameters" class="section-heading"><a href="#arrange_replies_tree/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">replies</code>: List of replies</li><li><code class="inline">opts</code>: Arrangement options</li></ul><h2 id="arrange_replies_tree/2-examples" class="section-heading"><a href="#arrange_replies_tree/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">arrange_replies_tree</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">reply_to_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">%{</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-6">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">direct_replies</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">[</span><span class="p" data-group-id="group-8">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">reply_to_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">]</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="attach_participants/2">
+
+  <div class="detail-header">
+    <a href="#attach_participants/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">attach_participants(edges, current_user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2422" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Attaches up to 3 of each thread's participants (<code class="inline">:participants</code>), and how many others there are (<code class="inline">:participants_more_count</code>), to each <code class="inline">%{activity: …}</code> edge, with one batched query for each, and one for the threads' authors. The author is left out, since the post shows them.</p>
+  </section>
+</section>
+<section class="detail" id="base_query/0">
+
+  <div class="detail-header">
+    <a href="#base_query/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">base_query()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L46" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="cast/4">
+
+  <div class="detail-header">
+    <a href="#cast/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cast(changeset, attrs, user, preset_or_custom_boundary)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L89" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Casts a changeset with reply_to and threading info.</p><p>If it's not a reply or the user is not permitted to reply to the thing, a new thread will be created.</p><h2 id="cast/4-parameters" class="section-heading"><a href="#cast/4-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">changeset</code>: The changeset to be updated</li><li><code class="inline">attrs</code>: Attributes for the reply</li><li><code class="inline">user</code>: The user creating the reply</li><li><code class="inline">_preset_or_custom_boundary</code>: Boundary setting (currently unused)</li></ul><h2 id="cast/4-examples" class="section-heading"><a href="#cast/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">cast</span><span class="p" data-group-id="group-1">(</span><span class="n">changeset</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">reply_to_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">Ecto.Changeset</span><span class="p" data-group-id="group-3">{</span><span class="p" data-group-id="group-3">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="changeset/2">
+
+    <span id="changeset/1"></span>
+
+  <div class="detail-header">
+    <a href="#changeset/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">changeset(replied \\ %Replied{}, attrs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L532" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="compute_include_path_ids/2">
+
+    <span id="compute_include_path_ids/1"></span>
+
+  <div class="detail-header">
+    <a href="#compute_include_path_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">compute_include_path_ids(reply, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L698" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="count_participants/2">
+
+    <span id="count_participants/1"></span>
+
+  <div class="detail-header">
+    <a href="#count_participants/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count_participants(thread_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1113" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Counts participants in a thread.</p><h2 id="count_participants/2-parameters" class="section-heading"><a href="#count_participants/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">thread_id</code>: The ID of the thread</li><li><code class="inline">opts</code>: Additional options, should contain <code class="inline">current_user</code> to check for permission</li></ul><h2 id="count_participants/2-examples" class="section-heading"><a href="#count_participants/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">count_participants</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;thread_123&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="mi">5</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="count_participants_for_threads/2">
+
+    <span id="count_participants_for_threads/1"></span>
+
+  <div class="detail-header">
+    <a href="#count_participants_for_threads/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count_participants_for_threads(thread_ids, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L932" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Counts the distinct people who posted in each permitted thread.</p>
+  </section>
+</section>
+<section class="detail" id="count_replies/1">
+
+  <div class="detail-header">
+    <a href="#count_replies/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count_replies(thread_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L601" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the stored total number of direct and nested replies for a thread.</p>
+  </section>
+</section>
+<section class="detail" id="create_parent_replied/3">
+
+  <div class="detail-header">
+    <a href="#create_parent_replied/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">create_parent_replied(changeset, replied, replied_attrs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L381" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates a parent replied record within a changeset.</p><h2 id="create_parent_replied/3-parameters" class="section-heading"><a href="#create_parent_replied/3-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">changeset</code> or <code class="inline">object</code>: The changeset to update</li><li><code class="inline">replied</code>: The replied struct</li><li><code class="inline">replied_attrs</code>: Attributes for the replied record</li></ul><h2 id="create_parent_replied/3-examples" class="section-heading"><a href="#create_parent_replied/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">create_parent_replied</span><span class="p" data-group-id="group-1">(</span><span class="n">changeset</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Replied</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;789&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">thread_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;456&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">%</span><span class="nc" data-group-id="group-4">Ecto.Changeset</span><span class="p" data-group-id="group-4">{</span><span class="p" data-group-id="group-4">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="determine_thread_path/2">
+
+    <span id="determine_thread_path/1"></span>
+
+  <div class="detail-header">
+    <a href="#determine_thread_path/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">determine_thread_path(comment_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L623" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="distinct_by_thread/1">
+
+  <div class="detail-header">
+    <a href="#distinct_by_thread/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">distinct_by_thread(query)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1258" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Keeps one entry per thread in an activity query (needs the <code class="inline">:activity</code> binding): the thread root's own entry when the root is in the query, otherwise the earliest entry, so a thread whose root predates the feed (e.g. a discussion older than the group it was later continued in) is represented by its first reply. Order the result with <a href="#order_by_latest_activity/1"><code class="inline">order_by_latest_activity/1</code></a>, usually after wrapping it in a subquery.</p>
+  </section>
+</section>
+<section class="detail" id="fetch_thread_id/2">
+
+    <span id="fetch_thread_id/1"></span>
+
+  <div class="detail-header">
+    <a href="#fetch_thread_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch_thread_id(comment_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L615" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="filter/3">
+
+  <div class="detail-header">
+    <a href="#filter/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">filter(arg1, thread_id, query)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1213" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Filters query results for threads.</p><h2 id="filter/3-examples" class="section-heading"><a href="#filter/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">filter</span><span class="p" data-group-id="group-1">(</span><span class="ss">:in_thread</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;thread_123&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">query</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Ecto.Query</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">filter</span><span class="p" data-group-id="group-3">(</span><span class="ss">:distinct</span><span class="p">,</span><span class="w"> </span><span class="ss">:threads</span><span class="p">,</span><span class="w"> </span><span class="n">query</span><span class="p" data-group-id="group-3">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="find_reply_to/2">
+
+  <div class="detail-header">
+    <a href="#find_reply_to/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_reply_to(attrs, user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L171" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Finds the object being replied to.</p><h2 id="find_reply_to/2-parameters" class="section-heading"><a href="#find_reply_to/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">attrs</code>: Attributes containing reply information</li><li><code class="inline">user</code>: The user attempting to reply</li></ul><h2 id="find_reply_to/2-returns" class="section-heading"><a href="#find_reply_to/2-returns" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Returns</span></h2><ul><li><code class="inline">{:ok, reply}</code> if the reply object is found and the user has permission</li><li><code class="inline">{:error, reason}</code> otherwise, where reason may be <code class="inline">:not_found</code> or <code class="inline">:not_permitted</code></li></ul><h2 id="find_reply_to/2-examples" class="section-heading"><a href="#find_reply_to/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">find_reply_to</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">reply_to_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="find_thread/2">
+
+  <div class="detail-header">
+    <a href="#find_thread/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_thread(attrs, user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L194" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Finds the thread for a reply.</p><h2 id="find_thread/2-parameters" class="section-heading"><a href="#find_thread/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">attrs</code>: Attributes containing thread information</li><li><code class="inline">user</code>: The user attempting to access the thread</li></ul><h2 id="find_thread/2-examples" class="section-heading"><a href="#find_thread/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">find_thread</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">thread_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;456&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;456&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="init_parent_replied/1">
+
+  <div class="detail-header">
+    <a href="#init_parent_replied/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">init_parent_replied(replied_attrs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L363" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Initializes a parent replied record.</p><h2 id="init_parent_replied/1-parameters" class="section-heading"><a href="#init_parent_replied/1-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">replied_attrs</code>: Attributes for the replied record</li></ul><h2 id="init_parent_replied/1-examples" class="section-heading"><a href="#init_parent_replied/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">init_parent_replied</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;789&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">thread_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;456&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%</span><span class="nc" data-group-id="group-4">Replied</span><span class="p" data-group-id="group-4">{</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="latest_activity_pagination_opts/0">
+
+  <div class="detail-header">
+    <a href="#latest_activity_pagination_opts/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">latest_activity_pagination_opts()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1305" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Keyset pagination opts matching <a href="#order_by_latest_activity/1"><code class="inline">order_by_latest_activity/1</code></a>: by the thread's latest activity, then the entry's own id as tie-breaker. The cursor uses the same key as the ORDER BY so the next page continues where this one ended, including when an old thread holds the newest activity.</p>
+  </section>
+</section>
+<section class="detail" id="list_flat_replies/3">
+
+  <div class="detail-header">
+    <a href="#list_flat_replies/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_flat_replies(thread_or_comment_id, paginate_opts, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1580" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="list_nested_replies/2">
+
+    <span id="list_nested_replies/1"></span>
+
+  <div class="detail-header">
+    <a href="#list_nested_replies/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_nested_replies(thread_or_comment, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1560" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Paginates replies directly, rather than selecting branches first. Readable ancestors are fetched separately and may increase the returned page size; continuation cursors still refer to the original reply query.</p>
+  </section>
+</section>
+<section class="detail" id="list_participants/3">
+
+    <span id="list_participants/1"></span>
+
+    <span id="list_participants/2"></span>
+
+  <div class="detail-header">
+    <a href="#list_participants/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_participants(activity_or_object, thread_or_object_id \\ nil, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L841" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists participants of a thread or individual object.</p><h2 id="list_participants/3-parameters" class="section-heading"><a href="#list_participants/3-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">activity_or_object</code>: The activity or object to list participants for</li><li><code class="inline">thread_or_object_id</code>: Optional thread or object ID</li><li><code class="inline">opts</code>: Additional options</li></ul><h2 id="list_participants/3-examples" class="section-heading"><a href="#list_participants/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">list_participants</span><span class="p" data-group-id="group-1">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;thread_123&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_participants_for_threads/2">
+
+    <span id="list_participants_for_threads/1"></span>
+
+  <div class="detail-header">
+    <a href="#list_participants_for_threads/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_participants_for_threads(edges, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L710" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Batch-loads participants for multiple threads in a single query,
+returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]}</code>.</p>
+  </section>
+</section>
+<section class="detail" id="list_replies/2">
+
+    <span id="list_replies/1"></span>
+
+  <div class="detail-header">
+    <a href="#list_replies/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_replies(thread_or_comment, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1374" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists replies in a thread.</p><h2 id="list_replies/2-parameters" class="section-heading"><a href="#list_replies/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">thread</code>: The thread or thread ID</li><li><code class="inline">opts</code>: Additional options</li></ul><h2 id="list_replies/2-examples" class="section-heading"><a href="#list_replies/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">list_replies</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;thread_123&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">%{</span><span class="ss">edges</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;reply1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-4">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;reply2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_trending/3">
+
+    <span id="list_trending/2"></span>
+
+  <div class="detail-header">
+    <a href="#list_trending/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_trending(current_user, limit, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2388" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The most-replied discussions of the last few days (<code class="inline">:trending_discussions</code> feed preset), for the &quot;Top discussions&quot; widget. Cached per limit for 1h, once for guests and once for everyone signed in, each loaded as that circle (<a href="Bonfire.Boundaries.Circles.html#query_as_circle/1"><code class="inline">Bonfire.Boundaries.Circles.query_as_circle/1</code></a>) rather than as one user, so nobody's restricted discussions reach anyone else; the widget then drops what each viewer may not see, eg. from someone they blocked. The key is built once by <a href="#trending_cache_key/2"><code class="inline">trending_cache_key/2</code></a> so the load and any reset always agree. Pass the standard <code class="inline">:cache</code> opt (<code class="inline">cache: :refresh</code> busts + recomputes — what the widget's refresh button calls).</p>
+  </section>
+</section>
+<section class="detail" id="mark_all_seen/2">
+
+  <div class="detail-header">
+    <a href="#mark_all_seen/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_all_seen(filters, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1836" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Marks all unseen replies as seen.</p><h2 id="mark_all_seen/2-parameters" class="section-heading"><a href="#mark_all_seen/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">filters</code>: Filter criteria</li><li><code class="inline">opts</code>: Additional options</li></ul><h2 id="mark_all_seen/2-examples" class="section-heading"><a href="#mark_all_seen/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">mark_all_seen</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="ss">thread_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-5">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;reply1&quot;</span><span class="p" data-group-id="group-5">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;reply2&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-3">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_publish_in/3">
+
+    <span id="maybe_publish_in/2"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_publish_in/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_publish_in(reply_to \\ nil, attrs, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2329" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Where an object should be published: the group the caller named, or the one its thread is already in.</p><p>A group only shows an object once the GROUP boosts it, and <a href="Bonfire.Tag.Acts.Tag.html"><code class="inline">Bonfire.Tag.Acts.Tag</code></a> decides what to boost into. Arranging that used to be the composer's job alone, so anything created through the Mastodon API, through GraphQL, or arriving over ActivityPub never reached the group it belonged to. The Tag act asks this instead, which covers every object type that runs it rather than each epic separately.</p><p><strong>Not only for replies.</strong> A caller publishing straight into a group passes <code class="inline">publish_in</code> and nothing is looked up — the composer holds the group in its assigns for free, so it should say so rather than make us re-derive it. Deriving from the thread is the fallback, for callers that know only what they are replying to.</p><p>⚠️ <strong>Only from a reply target the epic ACCEPTED</strong>: <code class="inline">assigns[:reply_to]</code>, which <a href="Bonfire.Social.Acts.Threaded.html"><code class="inline">Bonfire.Social.Acts.Threaded</code></a> sets after resolving and boundary-checking it, or the <code class="inline">changes.replied</code> it wrote on the changeset. Deliberately NOT the caller's raw <code class="inline">attrs.reply_to_id</code>: <code class="inline">Threaded</code> leaves those assigns unset when it refuses a target (unreadable, or replying not permitted), and taking the id anyway would derive a group from a thread this author was just refused entry to.</p><p>A happy consequence: whoever accepted the reply already holds the object, so it is passed in and nothing is fetched here. Returns <code class="inline">{:ok, object_or_nil, group_or_nil}</code>, passing the lookup's answer through, so on the rare path that does load something the object comes back rather than being dropped.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_with_pins/3">
+
+  <div class="detail-header">
+    <a href="#maybe_with_pins/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_with_pins(query, thread_id, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1695" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="nomad/4">
+
+  <div class="detail-header">
+    <a href="#nomad/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">nomad(action, post_uri, reply_uri, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L660" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs <code class="inline">action</code> as the <code class="inline">current_user</code> in <code class="inline">opts</code> through <a href="Bonfire.Federate.ActivityPub.Nomad.html"><code class="inline">Bonfire.Federate.ActivityPub.Nomad</code></a>: <code class="inline">:thread_contains?</code> as <a href="#thread_contains?/3"><code class="inline">thread_contains?/3</code></a> does, for the posts we hold at the two URIs (never fetched: what we never received is in no thread of ours), or through the Mastodon API of a user from elsewhere with a token for it (<code class="inline">mastodon_api_token</code>).</p>
+  </section>
+</section>
+<section class="detail" id="order_by_latest_activity/1">
+
+  <div class="detail-header">
+    <a href="#order_by_latest_activity/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">order_by_latest_activity(query)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1278" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Orders a query of one entry per thread (see <a href="#distinct_by_thread/1"><code class="inline">distinct_by_thread/1</code></a>) by each thread's latest activity, newest first, and selects that sort key onto Pointer rows so <a href="#latest_activity_pagination_opts/0"><code class="inline">latest_activity_pagination_opts/0</code></a> can build the cursor from it.</p>
+  </section>
+</section>
+<section class="detail" id="participants_names/2">
+
+    <span id="participants_names/1"></span>
+
+  <div class="detail-header">
+    <a href="#participants_names/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">participants_names(participants, joiner \\ &quot; &amp; &quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L815" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Joins participant display names with <code class="inline">&amp;</code> (used for thread titles and search).</p>
+  </section>
+</section>
+<section class="detail" id="permalink/2">
+
+    <span id="permalink/1"></span>
+
+  <div class="detail-header">
+    <a href="#permalink/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">permalink(object, replied \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L53" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Where a post is shown within its thread, as feeds link it: <code class="inline">/discussion/&lt;thread id&gt;/reply/&lt;level&gt;/&lt;id&gt;</code> for a reply, the level being how many posts are above it, and the post's own page for the start of a thread or anything not in one.</p><p><code class="inline">replied</code> is the post's thread info, when it is loaded somewhere other than on the post (on its activity, say).</p>
+  </section>
+</section>
+<section class="detail" id="place_placeholder/2">
+
+    <span id="place_placeholder/1"></span>
+
+  <div class="detail-header">
+    <a href="#place_placeholder/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">place_placeholder(id, opener_id \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L282" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Where a placeholder (<code class="inline">placeholder/1</code>) stands in its thread: under the thread's opener when we hold it, as the post it stands for is somewhere below it, otherwise as the opener of a thread of its own. Its own parent isn't known, so it is no one's reply.</p>
+  </section>
+</section>
+<section class="detail" id="placeholder_filled/1">
+
+  <div class="detail-header">
+    <a href="#placeholder_filled/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">placeholder_filled(id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L298" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A placeholder's post has arrived, created under its id (<a href="Bonfire.Federate.ActivityPub.Incoming.html"><code class="inline">Bonfire.Federate.ActivityPub.Incoming</code></a>): the replies that were waiting under it already point at it, so only what depends on where the post itself landed is put right. Its reply counts, as its <code class="inline">Replied</code> is new, and the <code class="inline">thread_id</code> and <code class="inline">path</code> of everything under it, which follow where it landed rather than where its placeholder stood.</p>
+  </section>
+</section>
+<section class="detail" id="prepare_replies_tree/2">
+
+    <span id="prepare_replies_tree/1"></span>
+
+  <div class="detail-header">
+    <a href="#prepare_replies_tree/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare_replies_tree(replies, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1883" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="query/2">
+
+  <div class="detail-header">
+    <a href="#query/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query(filters, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1609" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Builds a query for thread replies.</p><h2 id="query/2-parameters" class="section-heading"><a href="#query/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">filter</code>: Filter criteria (e.g., <code class="inline">[thread_id: &quot;123&quot;]</code>)</li><li><code class="inline">opts</code>: Additional query options</li></ul><h2 id="query/2-examples" class="section-heading"><a href="#query/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">query</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="ss">thread_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="ss">preload</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">:posts</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">%</span><span class="nc" data-group-id="group-4">Ecto.Query</span><span class="p" data-group-id="group-4">{</span><span class="p" data-group-id="group-4">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="query_creator_ids_in_reply_path/1">
+
+  <div class="detail-header">
+    <a href="#query_creator_ids_in_reply_path/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query_creator_ids_in_reply_path(post)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L685" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A query of the ids of the creators of <code class="inline">post</code> and of every post up its thread (its <code class="inline">Replied.path</code>). Not boundarised: for a caller that composes it.</p>
+  </section>
+</section>
+<section class="detail" id="query_maybe_time_limit_by_latest_activity/2">
+
+  <div class="detail-header">
+    <a href="#query_maybe_time_limit_by_latest_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query_maybe_time_limit_by_latest_activity(query, time_limit)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1288" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Thread-aware time window: keeps entries whose thread has activity within the last <code class="inline">time_limit</code> days, counting its latest reply and the entry itself (a fresh boost of an old object counts), so an old thread with recent replies stays in. A <code class="inline">time_limit</code> of 0 or nil applies no window.</p>
+  </section>
+</section>
+<section class="detail" id="query_module/0">
+
+  <div class="detail-header">
+    <a href="#query_module/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query_module()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L44" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.QueryModule.html#c:query_module/0"><code class="inline">Bonfire.Common.QueryModule.query_module/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="read/2">
+
+  <div class="detail-header">
+    <a href="#read/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">read(object_id, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L591" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Reads a thread by its ID.</p><h2 id="read/2-parameters" class="section-heading"><a href="#read/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">object_id</code>: The ID of the object to read</li><li><code class="inline">opts</code>: should contain <code class="inline">current_user</code> to check for read permissions</li></ul><h2 id="read/2-returns" class="section-heading"><a href="#read/2-returns" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Returns</span></h2><ul><li><code class="inline">{:ok, object}</code> if the object is found and readable</li><li><code class="inline">{:error, reason}</code> otherwise</li></ul><h2 id="read/2-examples" class="section-heading"><a href="#read/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">read</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;123&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="reply_counts_per_subject/2">
+
+    <span id="reply_counts_per_subject/1"></span>
+
+  <div class="detail-header">
+    <a href="#reply_counts_per_subject/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reply_counts_per_subject(thread_id, arg2 \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1129" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a map of <code class="inline">%{subject_id =&gt; reply_count}</code> for all participants in a thread.</p>
+  </section>
+</section>
+<section class="detail" id="reply_to_ap_id/2">
+
+  <div class="detail-header">
+    <a href="#reply_to_ap_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reply_to_ap_id(activity_data, post_data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2304" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The AP id of what an incoming object replies to, if anything.</p>
+  </section>
+</section>
+<section class="detail" id="reply_to_ap_object/2">
+
+  <div class="detail-header">
+    <a href="#reply_to_ap_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reply_to_ap_object(activity_data, post_data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2269" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="rescue_orphaned_replies/2">
+
+    <span id="rescue_orphaned_replies/1"></span>
+
+  <div class="detail-header">
+    <a href="#rescue_orphaned_replies/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">rescue_orphaned_replies(replies, root_id \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1963" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Adds stub parent nodes for replies whose parent is missing from <code class="inline">replies</code>. Callers must resolve readable ancestors first (as the reply listing functions do); absence from an arbitrary page does not imply deletion or denied access.</p><p><code class="inline">Replied.arrange/2</code> only attaches a node under a parent present in the list (matched on the last <code class="inline">path</code> element at the next depth level). Stubs preserve the ancestry instead of relying on its fallback that appends unattached replies at the top level. Pagination belongs in the query: a second cap here would count stubs and discard fetched replies without a usable continuation cursor.</p><p>Stubs are plain maps flagged with <code class="inline">stub: true</code> (rather than <code class="inline">%Replied{}</code> structs, which could be confused with real rows) so the UI can render an &quot;unavailable&quot; placeholder while keeping orphans attached at their real depth.</p><p><code class="inline">root_id</code> is the id the replies were queried under — the thread root, or a mid-thread comment when loading a branch's deeper replies. Ancestors at or above the query root are absent <em>by design</em> (they're rendered elsewhere or already on the page), so the upward walk stops there; without it, loading a subtree would wrap every result in bogus &quot;unavailable&quot; stubs for its own ancestors. The thread root (the only element of a depth-1 <code class="inline">path</code>) is likewise never stubbed.</p><h2 id="rescue_orphaned_replies/2-examples" class="section-heading"><a href="#rescue_orphaned_replies/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">rescue_orphaned_replies</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="s">&quot;thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;thread&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">[</span><span class="p" data-group-id="group-6">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">[</span><span class="s">&quot;thread&quot;</span><span class="p" data-group-id="group-7">]</span><span class="p">,</span><span class="w"> </span><span class="ss">stub</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-9">[</span><span class="s">&quot;thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-5">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">rescue_orphaned_replies</span><span class="p" data-group-id="group-10">(</span><span class="p" data-group-id="group-11">[</span><span class="p" data-group-id="group-12">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-13">[</span><span class="s">&quot;thread&quot;</span><span class="p" data-group-id="group-13">]</span><span class="p" data-group-id="group-12">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-14">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-15">[</span><span class="s">&quot;thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p" data-group-id="group-15">]</span><span class="p" data-group-id="group-14">}</span><span class="p" data-group-id="group-11">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;thread&quot;</span><span class="p" data-group-id="group-10">)</span><span class="w">
+</span><span class="p" data-group-id="group-16">[</span><span class="p" data-group-id="group-17">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-18">[</span><span class="s">&quot;thread&quot;</span><span class="p" data-group-id="group-18">]</span><span class="p" data-group-id="group-17">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-19">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-20">[</span><span class="s">&quot;thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p" data-group-id="group-20">]</span><span class="p" data-group-id="group-19">}</span><span class="p" data-group-id="group-16">]</span><span class="w">
+
+</span><span class="c1"># a whole chain of missing ancestors is reconstructed (down to depth 1)</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">rescue_orphaned_replies</span><span class="p" data-group-id="group-21">(</span><span class="p" data-group-id="group-22">[</span><span class="p" data-group-id="group-23">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-24">[</span><span class="s">&quot;thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p" data-group-id="group-24">]</span><span class="p" data-group-id="group-23">}</span><span class="p" data-group-id="group-22">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;thread&quot;</span><span class="p" data-group-id="group-21">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="n">length</span><span class="p" data-group-id="group-25">(</span><span class="p" data-group-id="group-25">)</span><span class="w">
+</span><span class="mi">3</span><span class="w">
+
+</span><span class="c1"># but ancestors of the queried root are not stubbed when loading a branch&#39;s subtree</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">rescue_orphaned_replies</span><span class="p" data-group-id="group-26">(</span><span class="p" data-group-id="group-27">[</span><span class="p" data-group-id="group-28">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-29">[</span><span class="s">&quot;thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p" data-group-id="group-29">]</span><span class="p" data-group-id="group-28">}</span><span class="p" data-group-id="group-27">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p" data-group-id="group-26">)</span><span class="w">
+</span><span class="p" data-group-id="group-30">[</span><span class="p" data-group-id="group-31">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-32">[</span><span class="s">&quot;thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p" data-group-id="group-32">]</span><span class="p" data-group-id="group-31">}</span><span class="p" data-group-id="group-30">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="schema_module/0">
+
+  <div class="detail-header">
+    <a href="#schema_module/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">schema_module()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.QueryModule.html#c:schema_module/0"><code class="inline">Bonfire.Common.QueryModule.schema_module/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="thread_ancestors_path/2">
+
+    <span id="thread_ancestors_path/1"></span>
+
+  <div class="detail-header">
+    <a href="#thread_ancestors_path/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">thread_ancestors_path(reply, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L636" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="thread_contains?/3">
+
+    <span id="thread_contains?/2"></span>
+
+  <div class="detail-header">
+    <a href="#thread_contains?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">thread_contains?(post, reply, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L644" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether <code class="inline">reply</code> is in the thread of <code class="inline">post</code>: a reply to it, in the thread it opens, or anywhere below it (its <code class="inline">Replied.path</code>). One <code class="inline">exists?</code> query, not boundarised.</p>
+  </section>
+</section>
+<section class="detail" id="trending_cache_key/2">
+
+  <div class="detail-header">
+    <a href="#trending_cache_key/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">trending_cache_key(current_user, limit)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2486" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Cache key for <a href="#list_trending/3"><code class="inline">list_trending/3</code></a>, the same for everyone signed in, and another for guests. Used by both the loader and any reset, so they can't drift.</p>
+  </section>
+</section>
+<section class="detail" id="unplace_placeholder/1">
+
+  <div class="detail-header">
+    <a href="#unplace_placeholder/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unplace_placeholder(id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L291" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Takes away where a placeholder stood (<a href="#place_placeholder/2"><code class="inline">place_placeholder/2</code></a>), before the post it stands for is created under its id with a <code class="inline">Replied</code> of its own. The replies under it keep pointing at it.</p>
+  </section>
+</section>
+<section class="detail" id="unseen_count/2">
+
+  <div class="detail-header">
+    <a href="#unseen_count/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unseen_count(filters, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1817" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Counts unseen replies.</p><h2 id="unseen_count/2-parameters" class="section-heading"><a href="#unseen_count/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">filters</code>: Filter criteria</li><li><code class="inline">opts</code>: Additional options</li></ul><h2 id="unseen_count/2-examples" class="section-heading"><a href="#unseen_count/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">unseen_count</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="ss">thread_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="mi">5</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="unseen_query/2">
+
+  <div class="detail-header">
+    <a href="#unseen_query/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unseen_query(filters, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1784" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Builds a query for unseen replies.</p><h2 id="unseen_query/2-parameters" class="section-heading"><a href="#unseen_query/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">filters</code>: Filter criteria</li><li><code class="inline">opts</code>: Additional query options</li></ul><h2 id="unseen_query/2-returns" class="section-heading"><a href="#unseen_query/2-returns" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Returns</span></h2><ul><li><code class="inline">{:ok, query}</code> if the query can be built</li><li><code class="inline">{:error, reason}</code> otherwise</li></ul><h2 id="unseen_query/2-examples" class="section-heading"><a href="#unseen_query/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">unseen_query</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="ss">thread_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;123&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">user</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%</span><span class="nc" data-group-id="group-4">Ecto.Query</span><span class="p" data-group-id="group-4">{</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span></code></pre>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

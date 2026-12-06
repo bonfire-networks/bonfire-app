@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.2-community">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
 
 
-    <title>Bonfire.Epics — Bonfire v1.1.2-community</title>
+    <title>Bonfire.Epics — Bonfire v1.1.3-community-alpha.1</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-D9272156.js"></script>
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.2-community
+          v1.1.3-community-alpha.1
         </div>
       </div>
     </div>
@@ -51,7 +51,7 @@ Bonfire
 
 <output role="status" id="toast"></output>
 
-<main class="content page-extra" id="main" data-type="extras">
+<main class="content page-module" id="main" data-type="modules">
   <div id="content" class="content-inner">
     <div class="top-search">
       <div class="search-settings">
@@ -96,7 +96,11 @@ Bonfire
 
 <div id="top-content">
   <div class="heading-with-actions top-heading">
-    <h1>Bonfire.Epics</h1>
+    <h1>
+      <span translate="no">Bonfire.<wbr />Epics</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
 
 <a href="Bonfire.Epics.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
   <i class="ri-markdown-line" aria-hidden="true"></i>
@@ -104,7 +108,8 @@ Bonfire
 </a>
 
 
-      <a href="https://github.com/bonfire-networks/bonfire_epics/blob/main/README.md#L1" title="View Source" class="icon-action" rel="help nofollow">
+
+      <a href="https://github.com/bonfire-networks/bonfire_epics/blob/main/lib/epics.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -112,7 +117,8 @@ Bonfire
   </div>
 
 
-<p>Epics are a extensible way of structuring tasks.</p><p>This library is designed to provide a structured way to define and execute complex workflows in Elixir applications. It introduces the concept of &quot;Epics&quot; and &quot;Acts&quot; to organize and run sequences of operations.</p><h2 id="key-components-and-concepts" class="section-heading"><a href="#key-components-and-concepts" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Key components and concepts:</span></h2><ul><li><a href="./Bonfire.Epics.Epic.html"><code class="inline">Bonfire.Epics.Epic</code></a>: An Epic represents a complete workflow or process. It's a container that holds a sequence of Acts to be executed, along with state information, errors, and assigned values.</li><li><a href="./Bonfire.Epics.Act.html"><code class="inline">Bonfire.Epics.Act</code></a>: An Act is an individual step or operation within an Epic. Each Act is typically a module that implements a specific task or functionality.</li><li>Execution Flow &amp; Parallel Execution: Epics are executed by running their Acts in sequence. The library provides mechanisms to define, modify, and run these sequences. The library supports running multiple Acts in parallel for improved performance in certain scenarios.</li><li>Shared State: An Epic can maintain state throughout its execution using the 'assigns' map, allowing data to be passed between Acts.</li><li>Configurable: Epics can be defined in configuration, including at runtime, making it easy to set up and modify workflows without changing code.</li><li>Database Transactions: See the <a href="./Bonfire.Ecto.html"><code class="inline">Bonfire.Ecto</code></a> library for helpers to queue changeset operations within Acts and then run them all together in a single transaction: <a rel="nofollow" href="https://github.com/bonfire-networks/bonfire_ecto">https://github.com/bonfire-networks/bonfire_ecto</a></li><li>Error Handling: The library includes built-in error handling, allowing errors to be captured and associated with specific Acts within an Epic.</li></ul><p>This library is particularly useful for applications that need to manage complex, multi-step tasks with error handling and state management. It provides a flexible and extensible way to define, configure, and execute these processes, making it easier to maintain and modify complex workflows.</p><h2 id="how-it-works" class="section-heading"><a href="#how-it-works" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">How it works</span></h2><ol><li>Each Act is implemented as a module with a <code class="inline">run/2</code> function that performs a specific task.</li><li>Users define an Epic, either in code or configuration, as sequences of Acts.</li><li>When the Epic is run, it executes each Act in sequence (or with some Acts optionally running in parallel), maintaining state and handling errors along the way. Acts can update the Epic's state, adding errors, and assigning values that can be used by subsequent Acts.</li><li>After all Acts are executed, the final state of the Epic is returned, including any errors or assigned values.</li></ol><h2 id="1-how-to-write-an-act" class="section-heading"><a href="#1-how-to-write-an-act" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">1. How to write an Act</span></h2><p>Write a module with a <code class="inline">run/2</code> function that takes an Epic and an Act, performs a specific task, and returns an Epic.</p><pre><code class="makeup elixir" translate="no"><span class="kd">defmodule</span><span class="w"> </span><span class="nc">Bonfire.Label.Acts.LabelObject</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
+    <section id="moduledoc">
+<p>Epics are a extensible way of structuring tasks.</p><p>This library is designed to provide a structured way to define and execute complex workflows in Elixir applications. It introduces the concept of &quot;Epics&quot; and &quot;Acts&quot; to organize and run sequences of operations.</p><h2 id="module-key-components-and-concepts" class="section-heading"><a href="#module-key-components-and-concepts" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Key components and concepts:</span></h2><ul><li><a href="Bonfire.Epics.Epic.html"><code class="inline">Bonfire.Epics.Epic</code></a>: An Epic represents a complete workflow or process. It's a container that holds a sequence of Acts to be executed, along with state information, errors, and assigned values.</li><li><a href="Bonfire.Epics.Act.html"><code class="inline">Bonfire.Epics.Act</code></a>: An Act is an individual step or operation within an Epic. Each Act is typically a module that implements a specific task or functionality.</li><li>Execution Flow &amp; Parallel Execution: Epics are executed by running their Acts in sequence. The library provides mechanisms to define, modify, and run these sequences. The library supports running multiple Acts in parallel for improved performance in certain scenarios.</li><li>Shared State: An Epic can maintain state throughout its execution using the 'assigns' map, allowing data to be passed between Acts.</li><li>Configurable: Epics can be defined in configuration, including at runtime, making it easy to set up and modify workflows without changing code.</li><li>Database Transactions: See the <a href="Bonfire.Ecto.html"><code class="inline">Bonfire.Ecto</code></a> library for helpers to queue changeset operations within Acts and then run them all together in a single transaction: <a rel="nofollow" href="https://github.com/bonfire-networks/bonfire_ecto">https://github.com/bonfire-networks/bonfire_ecto</a></li><li>Error Handling: The library includes built-in error handling, allowing errors to be captured and associated with specific Acts within an Epic.</li></ul><p>This library is particularly useful for applications that need to manage complex, multi-step tasks with error handling and state management. It provides a flexible and extensible way to define, configure, and execute these processes, making it easier to maintain and modify complex workflows.</p><h2 id="module-how-it-works" class="section-heading"><a href="#module-how-it-works" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">How it works</span></h2><ol><li>Each Act is implemented as a module with a <code class="inline">run/2</code> function that performs a specific task.</li><li>Users define an Epic, either in code or configuration, as sequences of Acts.</li><li>When the Epic is run, it executes each Act in sequence (or with some Acts optionally running in parallel), maintaining state and handling errors along the way. Acts can update the Epic's state, adding errors, and assigning values that can be used by subsequent Acts.</li><li>After all Acts are executed, the final state of the Epic is returned, including any errors or assigned values.</li></ol><h2 id="module-1-how-to-write-an-act" class="section-heading"><a href="#module-1-how-to-write-an-act" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">1. How to write an Act</span></h2><p>Write a module with a <code class="inline">run/2</code> function that takes an Epic and an Act, performs a specific task, and returns an Epic.</p><pre><code class="makeup elixir" translate="no"><span class="kd">defmodule</span><span class="w"> </span><span class="nc">Bonfire.Label.Acts.LabelObject</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
   </span><span class="na">@moduledoc</span><span class="w"> </span><span class="s">&quot;&quot;&quot;
   Takes an object and label and returns a changeset for labeling that object. 
   Implements `Bonfire.Epics.Act`.
@@ -170,7 +176,7 @@ Bonfire
         </span><span class="o">|&gt;</span><span class="w"> </span><span class="nc">Bonfire.Ecto.Acts.Work</span><span class="o">.</span><span class="n">add</span><span class="p" data-group-id="group-25">(</span><span class="ss">:label</span><span class="p" data-group-id="group-25">)</span><span class="w">
     </span><span class="k" data-group-id="group-6">end</span><span class="w">
   </span><span class="k" data-group-id="group-3">end</span><span class="w">
-</span><span class="k" data-group-id="group-1">end</span></code></pre><h2 id="2-how-to-define-an-epic" class="section-heading"><a href="#2-how-to-define-an-epic" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">2. How to define an Epic</span></h2><h3 id="simple-epic-where-each-act-executes-sequentially" class="section-heading"><a href="#simple-epic-where-each-act-executes-sequentially" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Simple Epic where each Act executes sequentially</span></h3><pre><code class="makeup elixir" translate="no"><span class="w">     </span><span class="na">@page_act_opts</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="ss">on</span><span class="p">:</span><span class="w"> </span><span class="ss">:page</span><span class="p">,</span><span class="w"> </span><span class="ss">attrs</span><span class="p">:</span><span class="w"> </span><span class="ss">:page_attrs</span><span class="p" data-group-id="group-1">]</span><span class="w">
+</span><span class="k" data-group-id="group-1">end</span></code></pre><h2 id="module-2-how-to-define-an-epic" class="section-heading"><a href="#module-2-how-to-define-an-epic" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">2. How to define an Epic</span></h2><h3 id="module-simple-epic-where-each-act-executes-sequentially" class="section-heading"><a href="#module-simple-epic-where-each-act-executes-sequentially" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Simple Epic where each Act executes sequentially</span></h3><pre><code class="makeup elixir" translate="no"><span class="w">     </span><span class="na">@page_act_opts</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="ss">on</span><span class="p">:</span><span class="w"> </span><span class="ss">:page</span><span class="p">,</span><span class="w"> </span><span class="ss">attrs</span><span class="p">:</span><span class="w"> </span><span class="ss">:page_attrs</span><span class="p" data-group-id="group-1">]</span><span class="w">
 
      </span><span class="n">config</span><span class="w"> </span><span class="ss">:bonfire_pages</span><span class="p">,</span><span class="w"> </span><span class="nc">Bonfire.Pages</span><span class="p">,</span><span class="w">
       </span><span class="ss">epics</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="w">
@@ -201,7 +207,7 @@ Bonfire
           </span><span class="c1"># Enqueue for indexing by meilisearch</span><span class="w">
           </span><span class="p" data-group-id="group-12">{</span><span class="nc">Bonfire.Search.Acts.Queue</span><span class="p">,</span><span class="w"> </span><span class="na">@page_act_opts</span><span class="p" data-group-id="group-12">}</span><span class="w">
         </span><span class="p" data-group-id="group-3">]</span><span class="w">
-      </span><span class="p" data-group-id="group-2">]</span></code></pre><h3 id="advanced-epic-where-some-acts-execute-in-parallel" class="section-heading"><a href="#advanced-epic-where-some-acts-execute-in-parallel" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Advanced Epic, where some Acts execute in parallel</span></h3><pre><code class="makeup elixir" translate="no"><span class="w">    </span><span class="n">config</span><span class="w"> </span><span class="ss">:bonfire_posts</span><span class="p">,</span><span class="w"> </span><span class="nc">Bonfire.Posts</span><span class="p">,</span><span class="w">
+      </span><span class="p" data-group-id="group-2">]</span></code></pre><h3 id="module-advanced-epic-where-some-acts-execute-in-parallel" class="section-heading"><a href="#module-advanced-epic-where-some-acts-execute-in-parallel" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Advanced Epic, where some Acts execute in parallel</span></h3><pre><code class="makeup elixir" translate="no"><span class="w">    </span><span class="n">config</span><span class="w"> </span><span class="ss">:bonfire_posts</span><span class="p">,</span><span class="w"> </span><span class="nc">Bonfire.Posts</span><span class="p">,</span><span class="w">
       </span><span class="ss">epics</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="w">
         </span><span class="ss">publish</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="w">
           </span><span class="c1"># Create a changeset for insertion</span><span class="w">
@@ -264,42 +270,187 @@ Bonfire
           </span><span class="c1"># Once the activity/object exists (depends on federation being done)</span><span class="w">
           </span><span class="p" data-group-id="group-20">{</span><span class="nc">Bonfire.Tags.Acts.AutoBoost</span><span class="p">,</span><span class="w"> </span><span class="ss">on</span><span class="p">:</span><span class="w"> </span><span class="ss">:post</span><span class="p" data-group-id="group-20">}</span><span class="w">
         </span><span class="p" data-group-id="group-2">]</span><span class="w">
-      </span><span class="p" data-group-id="group-1">]</span></code></pre><h2 id="3-how-to-run-an-epic" class="section-heading"><a href="#3-how-to-run-an-epic" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">3. How to run an Epic</span></h2><pre><code class="makeup elixir" translate="no"><span class="nc">Bonfire.Epics</span><span class="o">.</span><span class="n">run_epic</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Posts</span><span class="p">,</span><span class="w"> </span><span class="ss">:publish</span><span class="p">,</span><span class="w"> </span><span class="ss">on</span><span class="p">:</span><span class="w"> </span><span class="ss">:post</span><span class="p" data-group-id="group-1">)</span></code></pre><h2 id="copyright-and-license" class="section-heading"><a href="#copyright-and-license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Copyright and License</span></h2><p>Copyright (c) 2022 Bonfire Contributors</p><p>Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+      </span><span class="p" data-group-id="group-1">]</span></code></pre><h2 id="module-3-how-to-run-an-epic" class="section-heading"><a href="#module-3-how-to-run-an-epic" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">3. How to run an Epic</span></h2><pre><code class="makeup elixir" translate="no"><span class="nc">Bonfire.Epics</span><span class="o">.</span><span class="n">run_epic</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Posts</span><span class="p">,</span><span class="w"> </span><span class="ss">:publish</span><span class="p">,</span><span class="w"> </span><span class="ss">on</span><span class="p">:</span><span class="w"> </span><span class="ss">:post</span><span class="p" data-group-id="group-1">)</span></code></pre><h2 id="module-copyright-and-license" class="section-heading"><a href="#module-copyright-and-license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Copyright and License</span></h2><p>Copyright (c) 2022 Bonfire Contributors</p><p>Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at</p><p>   <a rel="nofollow" href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a></p><p>Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.</p>
+    </section>
 
 </div>
 
-<div class="bottom-actions" id="bottom-actions">
-  <div class="bottom-actions-item">
-
-      <a href="Bonfire.Common.html" class="bottom-actions-button" rel="prev">
-        <span class="subheader">
-          ← Previous Page
-        </span>
-        <span class="title">
-Bonfire.Common
-        </span>
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
       </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
 
-  </div>
-  <div class="bottom-actions-item">
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_debug/3" data-no-tooltip="" translate="no">maybe_debug(act_or_epic, thing, label \\ nil)</a>
 
-      <a href="Bonfire.Ecto.html" class="bottom-actions-button" rel="next">
-        <span class="subheader">
-          Next Page →
-        </span>
-        <span class="title">
-Bonfire.Ecto
-        </span>
-      </a>
+      </div>
 
-  </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_debug/4" data-no-tooltip="" translate="no">maybe_debug(epic, act, thing, label)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#run_epic/3" data-no-tooltip="" translate="no">run_epic(config_key, type, options \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs a series of <a href="Bonfire.Epics.Epic.html"><code class="inline">Bonfire.Epics.Epic</code></a> operations based on configured Acts for this module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#smart/4" data-no-tooltip="" translate="no">smart(epic, act, thing, label \\ &quot;&quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <code class="inline">debug</code>, but will omit fully outputting the inspectable thing
+and still print the message if only <code class="inline">:debug</code> is set</p></div>
+
+    </div>
+
 </div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="maybe_debug/3">
+
+    <span id="maybe_debug/2"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_debug/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_debug(act_or_epic, thing, label \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_epics/blob/main/lib/epics.ex#L76" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_debug/4">
+
+  <div class="detail-header">
+    <a href="#maybe_debug/4" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_debug(epic, act, thing, label)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_epics/blob/main/lib/epics.ex#L65" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="run_epic/3">
+
+    <span id="run_epic/2"></span>
+
+  <div class="detail-header">
+    <a href="#run_epic/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">run_epic(config_key, type, options \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_epics/blob/main/lib/epics.ex#L27" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs a series of <a href="Bonfire.Epics.Epic.html"><code class="inline">Bonfire.Epics.Epic</code></a> operations based on configured Acts for this module.</p><h2 id="run_epic/3-parameters" class="section-heading"><a href="#run_epic/3-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">config_key</code>: The config key from which to load the Epic definition, such as a module name.</li><li><code class="inline">type</code>: The type of epic operation to run.</li><li><code class="inline">options</code>: Options for the epic operation, including <code class="inline">:on</code> for the key in the epic assigns to return on success (default to <code class="inline">:result</code>).</li></ul><h2 id="run_epic/3-returns" class="section-heading"><a href="#run_epic/3-returns" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Returns</span></h2><p><code class="inline">{:ok, result}</code> on success, <code class="inline">{:error, reason}</code> on failure.</p><h2 id="run_epic/3-examples" class="section-heading"><a href="#run_epic/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="c1"># runs an Epic defined in config at `config :bonfire_posts, Bonfire.Posts, epics: [publish: [...]]`</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Epics</span><span class="o">.</span><span class="n">run_epic</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Posts</span><span class="p">,</span><span class="w"> </span><span class="ss">:publish</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="ss">on</span><span class="p">:</span><span class="w"> </span><span class="ss">:post</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="smart/4">
+
+    <span id="smart/3"></span>
+
+  <div class="detail-header">
+    <a href="#smart/4" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">smart(epic, act, thing, label \\ &quot;&quot;)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_epics/blob/main/lib/epics.ex#L91" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <code class="inline">debug</code>, but will omit fully outputting the inspectable thing
+and still print the message if only <code class="inline">:debug</code> is set</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
     <footer class="footer">
 
         <p>

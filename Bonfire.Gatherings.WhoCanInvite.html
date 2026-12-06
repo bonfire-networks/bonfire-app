@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Gatherings.WhoCanInvite — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Gatherings.<wbr />WhoCanInvite</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Gatherings.WhoCanInvite.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Who may invite people to an event that only invited people may attend (membership <code class="inline">invite_only</code>), as the choice made when it was created. It is kept in the <code class="inline">info</code> map of the event's <code class="inline">extra_info</code> (<code class="inline">&quot;who_can_invite&quot;</code>), with the links, since it is one value that belongs to that event alone and is read only when someone invites.</p><p>The levels:</p><ul><li><code class="inline">&quot;organisers&quot;</code> - those who hold <code class="inline">:invite</code> on the event can invite (the organiser always does), and the people they invite do not get it</li><li><code class="inline">&quot;one_level&quot;</code> - the people invited by the organiser (or by someone who holds <code class="inline">:administer</code> or <code class="inline">:mediate</code> on the event) get <code class="inline">:invite</code>, and the people they invite do not (the default)</li><li><code class="inline">&quot;chain&quot;</code> - everyone invited gets <code class="inline">:invite</code></li></ul><p>The choice a person makes for events they create comes from the <code class="inline">[:bonfire_gatherings, :default_who_can_invite]</code> setting.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cast/1" data-no-tooltip="" translate="no">cast(level)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The level as a string if it is one, else nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#default/1" data-no-tooltip="" translate="no">default(user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The level a person's new events get: their (else the instance's) setting if it names a level, else <code class="inline">one_level</code>. A user whose settings are not loaded (as one who comes in over ActivityPub is) has them loaded.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get/1" data-no-tooltip="" translate="no">get(event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The level the event has, or the default one if none was kept.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#level?/1" data-no-tooltip="" translate="no">level?(level)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the value (a string, or an atom of one) is a level.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#levels/0" data-no-tooltip="" translate="no">levels()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The levels, in the order they are offered.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put/2" data-no-tooltip="" translate="no">put(event, level)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Keeps the level for the event, with any other value its <code class="inline">extra_info</code> holds. Returns <code class="inline">:ok</code>, or <code class="inline">{:error, reason}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#set_up/3" data-no-tooltip="" translate="no">set_up(event, creator, level \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets an invite-only event made here up for invitations: keeps its level (<code class="inline">level</code>, else the creator's default), and gives its creator <code class="inline">:invite</code> on the event's own ACL, which is made if it has none, so the invitations grant from it. Returns <code class="inline">:ok</code>, or <code class="inline">{:error, reason}</code>; nothing is done for a creator on another instance, whose host takes care of its invitations.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#setting_keys/0" data-no-tooltip="" translate="no">setting_keys()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The setting that holds the default level.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="cast/1">
+
+  <div class="detail-header">
+    <a href="#cast/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cast(level)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L34" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The level as a string if it is one, else nil.</p>
+  </section>
+</section>
+<section class="detail" id="default/1">
+
+  <div class="detail-header">
+    <a href="#default/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">default(user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The level a person's new events get: their (else the instance's) setting if it names a level, else <code class="inline">one_level</code>. A user whose settings are not loaded (as one who comes in over ActivityPub is) has them loaded.</p>
+  </section>
+</section>
+<section class="detail" id="get/1">
+
+  <div class="detail-header">
+    <a href="#get/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get(event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L46" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The level the event has, or the default one if none was kept.</p>
+  </section>
+</section>
+<section class="detail" id="level?/1">
+
+  <div class="detail-header">
+    <a href="#level?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">level?(level)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the value (a string, or an atom of one) is a level.</p>
+  </section>
+</section>
+<section class="detail" id="levels/0">
+
+  <div class="detail-header">
+    <a href="#levels/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">levels()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L28" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The levels, in the order they are offered.</p>
+  </section>
+</section>
+<section class="detail" id="put/2">
+
+  <div class="detail-header">
+    <a href="#put/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put(event, level)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L84" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Keeps the level for the event, with any other value its <code class="inline">extra_info</code> holds. Returns <code class="inline">:ok</code>, or <code class="inline">{:error, reason}</code>.</p>
+  </section>
+</section>
+<section class="detail" id="set_up/3">
+
+    <span id="set_up/2"></span>
+
+  <div class="detail-header">
+    <a href="#set_up/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set_up(event, creator, level \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L59" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets an invite-only event made here up for invitations: keeps its level (<code class="inline">level</code>, else the creator's default), and gives its creator <code class="inline">:invite</code> on the event's own ACL, which is made if it has none, so the invitations grant from it. Returns <code class="inline">:ok</code>, or <code class="inline">{:error, reason}</code>; nothing is done for a creator on another instance, whose host takes care of its invitations.</p>
+  </section>
+</section>
+<section class="detail" id="setting_keys/0">
+
+  <div class="detail-header">
+    <a href="#setting_keys/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">setting_keys()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L25" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The setting that holds the default level.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

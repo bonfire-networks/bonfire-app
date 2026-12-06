@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.Extend — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />Extend</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.Extend.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Helpers for using and managing the extensibility of Bonfire, such as checking if a module or extension is enabled or hot-swapped, or loading code or docs. See also <a href="Bonfire.Common.Extensions.html"><code class="inline">Bonfire.Common.Extensions</code></a>.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#application_for_module/1" data-no-tooltip="" translate="no">application_for_module(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the OTP application associated with a given module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#beam_file_from_object_code/1" data-no-tooltip="" translate="no">beam_file_from_object_code(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the beam file path from the object code of a module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cached_loaded_applications_map/0" data-no-tooltip="" translate="no">cached_loaded_applications_map()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the cached list of loaded applications, or nil if none was recorded, unlike <a href="#loaded_applications_map/1"><code class="inline">loaded_applications_map/1</code></a> which falls back to reading them.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#clear_modularity_cache/0" data-no-tooltip="" translate="no">clear_modularity_cache()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Clears all Process-level modularity cache entries.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#clear_modularity_cache/1" data-no-tooltip="" translate="no">clear_modularity_cache(module_or_extension)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Clears the Process-level modularity cache for a specific module or extension, for every scope.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#deps_tree/0" data-no-tooltip="" translate="no">deps_tree()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#deps_tree_flat/1" data-no-tooltip="" translate="no">deps_tree_flat(tree \\ deps_tree())</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#disabled_value?/1" data-no-tooltip="" translate="no">disabled_value?(value)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a value indicates that a module or extension is disabled.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#enabled_value?/1" data-no-tooltip="" translate="no">enabled_value?(value)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a value explicitly indicates that a module or extension is enabled.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#extend_module/1" data-no-tooltip="" translate="no">extend_module(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Extend a module by defining <code class="inline">defdelegate</code> and <code class="inline">defoverridable</code> for all functions from the source module in the current module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#extend_struct/2" data-no-tooltip="" translate="no">extend_struct(struct_module, keyword)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#extension_enabled?/2" data-no-tooltip="" translate="no">extension_enabled?(module_or_otp_app, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if an Elixir module or extension/OTP app is present and not disabled.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#extension_loaded?/1" data-no-tooltip="" translate="no">extension_loaded?(module_or_otp_app)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether an Elixir module or extension / OTP app is present</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fetch_docs_as_markdown/1" data-no-tooltip="" translate="no">fetch_docs_as_markdown(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fetches the <code class="inline">@moduledoc</code> of a module as a markdown string.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fetch_docs_as_markdown/2" data-no-tooltip="" translate="no">fetch_docs_as_markdown(module, function)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fetches <code class="inline">module</code>.<code class="inline">function</code>'s @doc as a markdown string</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#file_code/1" data-no-tooltip="" translate="no">file_code(code_file)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the content of a code file.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#function_ast/3" data-no-tooltip="" translate="no">function_ast(module, fun, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the AST of a specific function from a module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#function_code/3" data-no-tooltip="" translate="no">function_code(module, fun, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the code of a specific function from a module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#function_line_number/3" data-no-tooltip="" translate="no">function_line_number(module, fun, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the line number of the first line where a function is defined in a module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#function_line_numbers/3" data-no-tooltip="" translate="no">function_line_numbers(module, fun, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Return the numbers (as a tuple) of the first and last lines of a function's definition in a module</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#generate_reverse_router!/0" data-no-tooltip="" translate="no">generate_reverse_router!()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates an updated reverse router based on enabled/disabled extensions.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#has_extension_config?/1" data-no-tooltip="" translate="no">has_extension_config?(module_or_otp_app)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks whether an Elixir module or extension / OTP app has any configuration available.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#import_if_enabled/3" data-no-tooltip="" translate="no">import_if_enabled(module, opts \\ [], fallback_module \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Conditionally imports a module if it's enabled, with an optional fallback.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#inject_function/3" data-no-tooltip="" translate="no">inject_function(module, fun, target_module \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Copies the code defining a function from its original module to a target module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#invalidate_loaded_applications/0" data-no-tooltip="" translate="no">invalidate_loaded_applications()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Forgets any cached list of loaded applications, so the next read reflects what is actually loaded.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#kill_processes_started_by/1" data-no-tooltip="" translate="no">kill_processes_started_by(modules)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Kills every process that was started by one of the given modules, returning how many.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#known_extension?/1" data-no-tooltip="" translate="no">known_extension?(module_or_otp_app)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether <code class="inline">module_or_otp_app</code> names a Bonfire extension / OTP app that this flavour knows about, even one not compiled into the current build.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#known_extensions/0" data-no-tooltip="" translate="no">known_extensions()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The list of known extension / app names as strings (see <a href="#known_extension?/1"><code class="inline">known_extension?/1</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#loaded_applications_map/1" data-no-tooltip="" translate="no">loaded_applications_map(opts \\ [cache: false])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a map of loaded applications with their versions and descriptions.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#loaded_applications_names/1" data-no-tooltip="" translate="no">loaded_applications_names(opts \\ [cache: false])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a map of loaded applications names as keys.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#macro_inspect/1" data-no-tooltip="" translate="no">macro_inspect(fun)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Inspects a macro by expanding it and converting it to a string.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_extension_loaded/1" data-no-tooltip="" translate="no">maybe_extension_loaded(module_or_otp_app)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the OTP app name for a module or extension.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_extension_loaded!/1" data-no-tooltip="" translate="no">maybe_extension_loaded!(module_or_otp_app)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the OTP app name for a module or extension if available, and nil otherwise.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_module/2" data-no-tooltip="" translate="no">maybe_module(module, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Given an Elixir module, returns the module if available and not disabled, or its replacement if configured.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_module!/2" data-no-tooltip="" translate="no">maybe_module!(module, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the module if it is present and not disabled; raises an error if the module is disabled and no replacement is configured.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_module_loaded/1" data-no-tooltip="" translate="no">maybe_module_loaded(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a module exists and returns it, otherwise returns nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_schema_or_pointer/1" data-no-tooltip="" translate="no">maybe_schema_or_pointer(schema_module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the given schema module if it exists, otherwise returns <a href="Needle.Pointer.html"><code class="inline">Needle.Pointer</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_ast_normalize/3" data-no-tooltip="" translate="no">module_ast_normalize(module, ast, target \\ :ast)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Normalizes the AST of a module for use.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_available?/1" data-no-tooltip="" translate="no">module_available?(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if an Elixir module exists and is loaded and that it (or the extension/OTP app it belongs to) is not disabled. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_beam_code/2" data-no-tooltip="" translate="no">module_beam_code(module, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Re-creates a module's code from compiled Beam artifacts.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_behaviour?/2" data-no-tooltip="" translate="no">module_behaviour?(module, behaviour)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a module implements a specific behaviour.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_behaviours/1" data-no-tooltip="" translate="no">module_behaviours(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a list of behaviours implemented by a module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_code/2" data-no-tooltip="" translate="no">module_code(module, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the code of a module from the source.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_code_from_ast/3" data-no-tooltip="" translate="no">module_code_from_ast(module, ast, target \\ :ast)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the code of a module from its AST (Abstract Syntax Tree).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_code_from_object_code/1" data-no-tooltip="" translate="no">module_code_from_object_code(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the code of a module from its object code.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_enabled?/2" data-no-tooltip="" translate="no">module_enabled?(module, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if an Elixir module or the extension/OTP app it belongs to is available and not disabled. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_exists?/1" data-no-tooltip="" translate="no">module_exists?(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if an Elixir module exists and can be loaded.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_file/1" data-no-tooltip="" translate="no">module_file(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the file path of the module's source file.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_file_code/2" data-no-tooltip="" translate="no">module_file_code(module, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the source code of a module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_file_from_object_code/1" data-no-tooltip="" translate="no">module_file_from_object_code(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the file path of a module from its object code.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_not_disabled?/2" data-no-tooltip="" translate="no">module_not_disabled?(module, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if an Elixir module exists and that it (or the extension/OTP app it belongs to) is not disabled. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_object_byte_code/1" data-no-tooltip="" translate="no">module_object_byte_code(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the bytecode of a module's object code.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_object_code_tuple/1" data-no-tooltip="" translate="no">module_object_code_tuple(module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the object code tuple for a module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prettify_ast/1" data-no-tooltip="" translate="no">prettify_ast(value)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Prettify AST expressions for better readability.
+When storing module references, converts them to a string representation.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#project_metadata/2" data-no-tooltip="" translate="no">project_metadata(key, default \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#purge_modules/1" data-no-tooltip="" translate="no">purge_modules(modules)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Removes the given modules from the running VM, and ends the processes that were running them.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#quoted_import_if_enabled/4" data-no-tooltip="" translate="no">quoted_import_if_enabled(module, opts \\ [], fallback_module \\ nil, caller \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#quoted_require_if_enabled/4" data-no-tooltip="" translate="no">quoted_require_if_enabled(module, opts \\ [], fallback_module \\ nil, caller \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#quoted_use_if_enabled/4" data-no-tooltip="" translate="no">quoted_use_if_enabled(module, opts \\ [], fallback_module \\ nil, caller \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#quoted_use_many_if_enabled/1" data-no-tooltip="" translate="no">quoted_use_many_if_enabled(module_configs)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#require_if_enabled/3" data-no-tooltip="" translate="no">require_if_enabled(module, opts \\ [], fallback_module \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Conditionally requires a module if it's enabled, with an optional fallback.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reset_modularity_cache/2" data-no-tooltip="" translate="no">reset_modularity_cache(module_or_extension, value)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Clears the Process-level modularity cache for a module/extension after its modularity changed, so the next lookup reads the new value in its own scope.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#return_file/1" data-no-tooltip="" translate="no">return_file(raw)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a string given raw code data.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#simplify_ast/1" data-no-tooltip="" translate="no">simplify_ast(value)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Simplify info in AST to make them more human-readable.
+Removes meta information and converts module AST to simple atoms.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#tar_file_code/1" data-no-tooltip="" translate="no">tar_file_code(code_file)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the content of a code file within the source code tar file (available in Bonfire prod releases).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#uncached_loaded_applications_map/1" data-no-tooltip="" translate="no">uncached_loaded_applications_map(opts \\ [cache: false])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Reads the loaded applications directly, ignoring any cached list. Used to check whether the app set has changed since it was cached.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#use_if_enabled/3" data-no-tooltip="" translate="no">use_if_enabled(module, opts \\ [], fallback_module \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Conditionally uses a module if it's enabled, with an optional fallback.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#use_many_if_enabled/1" data-no-tooltip="" translate="no">use_many_if_enabled(module_configs)</a>
+
+      </div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="application_for_module/1">
+
+  <div class="detail-header">
+    <a href="#application_for_module/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">application_for_module(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the OTP application associated with a given module.</p><h2 id="application_for_module/1-examples" class="section-heading"><a href="#application_for_module/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">application_for_module</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:bonfire_common</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">application_for_module</span><span class="p" data-group-id="group-2">(</span><span class="nc">SomeUnknownModule</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="beam_file_from_object_code/1">
+
+  <div class="detail-header">
+    <a href="#beam_file_from_object_code/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">beam_file_from_object_code(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1270" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the beam file path from the object code of a module.</p><h2 id="beam_file_from_object_code/1-examples" class="section-heading"><a href="#beam_file_from_object_code/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">beam_file_from_object_code</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;/path/ebin/Elixir.Bonfire.Common.beam&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="cached_loaded_applications_map/0">
+
+  <div class="detail-header">
+    <a href="#cached_loaded_applications_map/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cached_loaded_applications_map()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L621" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the cached list of loaded applications, or nil if none was recorded, unlike <a href="#loaded_applications_map/1"><code class="inline">loaded_applications_map/1</code></a> which falls back to reading them.</p>
+  </section>
+</section>
+<section class="detail" id="clear_modularity_cache/0">
+
+  <div class="detail-header">
+    <a href="#clear_modularity_cache/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">clear_modularity_cache()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L458" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Clears all Process-level modularity cache entries.</p>
+  </section>
+</section>
+<section class="detail" id="clear_modularity_cache/1">
+
+  <div class="detail-header">
+    <a href="#clear_modularity_cache/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">clear_modularity_cache(module_or_extension)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L447" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Clears the Process-level modularity cache for a specific module or extension, for every scope.</p>
+  </section>
+</section>
+<section class="detail" id="deps_tree/0">
+
+  <div class="detail-header">
+    <a href="#deps_tree/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">deps_tree()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1534" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="deps_tree_flat/1">
+
+    <span id="deps_tree_flat/0"></span>
+
+  <div class="detail-header">
+    <a href="#deps_tree_flat/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">deps_tree_flat(tree \\ deps_tree())</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1540" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="disabled_value?/1">
+
+  <div class="detail-header">
+    <a href="#disabled_value?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">disabled_value?(value)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L398" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a value indicates that a module or extension is disabled.</p><h2 id="disabled_value?/1-examples" class="section-heading"><a href="#disabled_value?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">disabled_value?</span><span class="p" data-group-id="group-1">(</span><span class="ss">:disabled</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">disabled_value?</span><span class="p" data-group-id="group-2">(</span><span class="no">false</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">disabled_value?</span><span class="p" data-group-id="group-3">(</span><span class="no">nil</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">disabled_value?</span><span class="p" data-group-id="group-4">(</span><span class="ss">disabled</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="no">true</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="enabled_value?/1">
+
+  <div class="detail-header">
+    <a href="#enabled_value?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">enabled_value?(value)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L428" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a value explicitly indicates that a module or extension is enabled.</p><p>Note this is <em>not</em> simply the inverse of <a href="#disabled_value?/1"><code class="inline">disabled_value?/1</code></a>: a <code class="inline">nil</code> value means
+&quot;not configured&quot; (i.e. enabled by default) rather than an explicit enable flag, and a
+swapped-in replacement module is not a plain enable flag either. This only matches the
+explicit on switches (<code class="inline">true</code>, <code class="inline">:enable</code>/<code class="inline">:enabled</code>, and their <code class="inline">{key, true}</code>/<code class="inline">[key: true]</code> forms).</p><h2 id="enabled_value?/1-examples" class="section-heading"><a href="#enabled_value?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">enabled_value?</span><span class="p" data-group-id="group-1">(</span><span class="ss">:enabled</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">enabled_value?</span><span class="p" data-group-id="group-2">(</span><span class="no">true</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">enabled_value?</span><span class="p" data-group-id="group-3">(</span><span class="ss">enabled</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">enabled_value?</span><span class="p" data-group-id="group-4">(</span><span class="no">nil</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">enabled_value?</span><span class="p" data-group-id="group-5">(</span><span class="no">false</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">enabled_value?</span><span class="p" data-group-id="group-6">(</span><span class="nc">SomeReplacementModule</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="extend_module/1">
+
+  <div class="detail-header">
+    <a href="#extend_module/1" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">extend_module(module)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L25" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Extend a module by defining <code class="inline">defdelegate</code> and <code class="inline">defoverridable</code> for all functions from the source module in the current module.</p><h2 id="extend_module/1-examples" class="section-heading"><a href="#extend_module/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="nc">Bonfire.Common.Extend</span><span class="w">
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">extend_module</span><span class="w"> </span><span class="nc">Common.Text</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="extend_struct/2">
+
+  <div class="detail-header">
+    <a href="#extend_struct/2" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">extend_struct(struct_module, keyword)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L98" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="extension_enabled?/2">
+
+    <span id="extension_enabled?/1"></span>
+
+  <div class="detail-header">
+    <a href="#extension_enabled?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">extension_enabled?(module_or_otp_app, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L299" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if an Elixir module or extension/OTP app is present and not disabled.</p><p>For modules, checks also that the extension/OTP app it belongs is not disabled.</p><h2 id="extension_enabled?/2-examples" class="section-heading"><a href="#extension_enabled?/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">extension_enabled?</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">extension_enabled?</span><span class="p" data-group-id="group-2">(</span><span class="ss">:bonfire_common</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">extension_enabled?</span><span class="p" data-group-id="group-3">(</span><span class="nc">SomeOtherModule</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">extension_enabled?</span><span class="p" data-group-id="group-4">(</span><span class="ss">:non_existent_extension</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="extension_loaded?/1">
+
+  <div class="detail-header">
+    <a href="#extension_loaded?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">extension_loaded?(module_or_otp_app)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L478" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether an Elixir module or extension / OTP app is present</p>
+  </section>
+</section>
+<section class="detail" id="fetch_docs_as_markdown/1">
+
+  <div class="detail-header">
+    <a href="#fetch_docs_as_markdown/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch_docs_as_markdown(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1506" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> fetch_docs_as_markdown(<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">module</a>()) :: nil | <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()</pre>
+
+      </div>
+
+<p>Fetches the <code class="inline">@moduledoc</code> of a module as a markdown string.</p><h2 id="fetch_docs_as_markdown/1-examples" class="section-heading"><a href="#fetch_docs_as_markdown/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">fetch_docs_as_markdown</span><span class="p" data-group-id="group-1">(</span><span class="nc">SomeModule</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;This is the moduledoc for SomeModule&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="fetch_docs_as_markdown/2">
+
+  <div class="detail-header">
+    <a href="#fetch_docs_as_markdown/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch_docs_as_markdown(module, function)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1521" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> fetch_docs_as_markdown(<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">module</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">fun</a>()) :: nil | <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()</pre>
+
+      </div>
+
+<p>Fetches <code class="inline">module</code>.<code class="inline">function</code>'s @doc as a markdown string</p>
+  </section>
+</section>
+<section class="detail" id="file_code/1">
+
+  <div class="detail-header">
+    <a href="#file_code/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">file_code(code_file)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1120" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the content of a code file.</p><h2 id="file_code/1-examples" class="section-heading"><a href="#file_code/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">file_code</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;mix.ex&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;defmodule ... end&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="function_ast/3">
+
+    <span id="function_ast/2"></span>
+
+  <div class="detail-header">
+    <a href="#function_ast/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">function_ast(module, fun, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1420" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the AST of a specific function from a module.</p><h2 id="function_ast/3-examples" class="section-heading"><a href="#function_ast/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">function_ast</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p">,</span><span class="w"> </span><span class="ss">:some_function</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">{</span><span class="ss">:def</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="n">...</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">[</span><span class="n">...</span><span class="p" data-group-id="group-5">]</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="function_code/3">
+
+    <span id="function_code/2"></span>
+
+  <div class="detail-header">
+    <a href="#function_code/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">function_code(module, fun, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1314" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the code of a specific function from a module.</p><h2 id="function_code/3-examples" class="section-heading"><a href="#function_code/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">function_code</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p">,</span><span class="w"> </span><span class="ss">:some_function</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;def some_function do ... end&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="function_line_number/3">
+
+    <span id="function_line_number/2"></span>
+
+  <div class="detail-header">
+    <a href="#function_line_number/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">function_line_number(module, fun, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1384" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the line number of the first line where a function is defined in a module.</p><h2 id="function_line_number/3-examples" class="section-heading"><a href="#function_line_number/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">function_line_number</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p">,</span><span class="w"> </span><span class="ss">:some_function</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="mi">10</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="function_line_numbers/3">
+
+    <span id="function_line_numbers/2"></span>
+
+  <div class="detail-header">
+    <a href="#function_line_numbers/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">function_line_numbers(module, fun, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1332" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Return the numbers (as a tuple) of the first and last lines of a function's definition in a module</p><h2 id="function_line_numbers/3-examples" class="section-heading"><a href="#function_line_numbers/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">function_line_numbers</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p">,</span><span class="w"> </span><span class="ss">:some_function</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="generate_reverse_router!/0">
+
+  <div class="detail-header">
+    <a href="#generate_reverse_router!/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">generate_reverse_router!()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L977" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates an updated reverse router based on enabled/disabled extensions.</p><h2 id="generate_reverse_router!/0-examples" class="section-heading"><a href="#generate_reverse_router!/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">generate_reverse_router!</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:ok</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="has_extension_config?/1">
+
+  <div class="detail-header">
+    <a href="#has_extension_config?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">has_extension_config?(module_or_otp_app)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L745" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks whether an Elixir module or extension / OTP app has any configuration available.</p>
+  </section>
+</section>
+<section class="detail" id="import_if_enabled/3">
+
+    <span id="import_if_enabled/1"></span>
+
+    <span id="import_if_enabled/2"></span>
+
+  <div class="detail-header">
+    <a href="#import_if_enabled/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">import_if_enabled(module, opts \\ [], fallback_module \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L897" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Conditionally imports a module if it's enabled, with an optional fallback.</p><h2 id="import_if_enabled/3-examples" class="section-heading"><a href="#import_if_enabled/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="kd">defmodule</span><span class="w"> </span><span class="nc">MyModule</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
+  </span><span class="n">import_if_enabled</span><span class="w"> </span><span class="nc">SomeExtension</span><span class="w">
+  </span><span class="c1"># or</span><span class="w">
+  </span><span class="n">import_if_enabled</span><span class="w"> </span><span class="nc">SomeExtension</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="nc">FallbackModule</span><span class="w">
+</span><span class="k" data-group-id="group-1">end</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="inject_function/3">
+
+    <span id="inject_function/2"></span>
+
+  <div class="detail-header">
+    <a href="#inject_function/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">inject_function(module, fun, target_module \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1451" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Copies the code defining a function from its original module to a target module.</p><p>The target module can be specified, otherwise, the function will be injected into a default extension module.</p><h2 id="inject_function/3-examples" class="section-heading"><a href="#inject_function/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">inject_function</span><span class="p" data-group-id="group-1">(</span><span class="nc">Common.TextExtended</span><span class="p">,</span><span class="w"> </span><span class="ss">:blank?</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="invalidate_loaded_applications/0">
+
+  <div class="detail-header">
+    <a href="#invalidate_loaded_applications/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">invalidate_loaded_applications()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L614" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Forgets any cached list of loaded applications, so the next read reflects what is actually loaded.</p><p>Called by <a href="Bonfire.Common.ExtensionBehaviour.html#populate/0"><code class="inline">Bonfire.Common.ExtensionBehaviour.populate/0</code></a>, which caches this list while scanning and would otherwise rescan the very same stale list it is trying to replace.</p>
+  </section>
+</section>
+<section class="detail" id="kill_processes_started_by/1">
+
+  <div class="detail-header">
+    <a href="#kill_processes_started_by/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">kill_processes_started_by(modules)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L666" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Kills every process that was started by one of the given modules, returning how many.</p><p>Matches on the module that started each process rather than on links or supervision, so a process orphaned from whatever spawned it is caught too.</p><h2 id="kill_processes_started_by/1-examples" class="section-heading"><a href="#kill_processes_started_by/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">kill_processes_started_by</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="nc">Not.A.Real.Module</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="mi">0</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="known_extension?/1">
+
+  <div class="detail-header">
+    <a href="#known_extension?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">known_extension?(module_or_otp_app)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L556" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether <code class="inline">module_or_otp_app</code> names a Bonfire extension / OTP app that this flavour knows about, even one not compiled into the current build.</p><p>Backed by the curated <code class="inline">known_extension_names</code> list (the aggregate of <code class="inline">deps_prefixes</code> in the top-level <code class="inline">mix.exs</code>, threaded to runtime via <code class="inline">Bonfire.Application.project</code>). This is how <a href="#maybe_extension_loaded!/1"><code class="inline">maybe_extension_loaded!/1</code></a> recognises an extension by name when its app isn't loaded, so config keyed on that app still resolves to it rather than nesting under the top-level app. NOT exhaustive: only names listed in some <code class="inline">deps_prefixes</code> group are covered.</p>
+  </section>
+</section>
+<section class="detail" id="known_extensions/0">
+
+  <div class="detail-header">
+    <a href="#known_extensions/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">known_extensions()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L561" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The list of known extension / app names as strings (see <a href="#known_extension?/1"><code class="inline">known_extension?/1</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="loaded_applications_map/1">
+
+    <span id="loaded_applications_map/0"></span>
+
+  <div class="detail-header">
+    <a href="#loaded_applications_map/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">loaded_applications_map(opts \\ [cache: false])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L603" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a map of loaded applications with their versions and descriptions.</p><h2 id="loaded_applications_map/1-examples" class="section-heading"><a href="#loaded_applications_map/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">%{</span><span class="ss">bonfire_common</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">{</span><span class="c">_version</span><span class="p">,</span><span class="w"> </span><span class="c">_description</span><span class="p" data-group-id="group-2">}</span><span class="w"> </span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loaded_applications_map</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-3">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="loaded_applications_names/1">
+
+    <span id="loaded_applications_names/0"></span>
+
+  <div class="detail-header">
+    <a href="#loaded_applications_names/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">loaded_applications_names(opts \\ [cache: false])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L589" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a map of loaded applications names as keys.</p><h2 id="loaded_applications_names/1-examples" class="section-heading"><a href="#loaded_applications_names/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">%{</span><span class="ss">bonfire_common</span><span class="p">:</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loaded_applications_names</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-2">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="macro_inspect/1">
+
+  <div class="detail-header">
+    <a href="#macro_inspect/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">macro_inspect(fun)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1492" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Inspects a macro by expanding it and converting it to a string.</p><h2 id="macro_inspect/1-examples" class="section-heading"><a href="#macro_inspect/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">macro_inspect</span><span class="p" data-group-id="group-1">(</span><span class="k" data-group-id="group-2">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">quote</span><span class="w"> </span><span class="ss">do</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k" data-group-id="group-2">end</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;1 + 1&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_extension_loaded/1">
+
+  <div class="detail-header">
+    <a href="#maybe_extension_loaded/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_extension_loaded(module_or_otp_app)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L500" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the OTP app name for a module or extension.</p><h2 id="maybe_extension_loaded/1-examples" class="section-heading"><a href="#maybe_extension_loaded/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_extension_loaded</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:bonfire_common</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_extension_loaded</span><span class="p" data-group-id="group-2">(</span><span class="ss">:bonfire_common</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="ss">:bonfire_common</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_extension_loaded</span><span class="p" data-group-id="group-3">(</span><span class="ss">:non_existent_app</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="ss">:non_existent_app</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_extension_loaded!/1">
+
+  <div class="detail-header">
+    <a href="#maybe_extension_loaded!/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_extension_loaded!(module_or_otp_app)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the OTP app name for a module or extension if available, and nil otherwise.</p><h2 id="maybe_extension_loaded!/1-examples" class="section-heading"><a href="#maybe_extension_loaded!/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_extension_loaded!</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:bonfire_common</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_extension_loaded!</span><span class="p" data-group-id="group-2">(</span><span class="ss">:non_existent_app</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_module/2">
+
+    <span id="maybe_module/1"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_module/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_module(module, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L128" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Given an Elixir module, returns the module if available and not disabled, or its replacement if configured.</p><p>Checks both that module and the extension / OTP app it belongs to are available <em>and</em> not disabled (eg. by configuring something like <code class="inline">config :bonfire_common, Bonfire.Common.Text, modularity: :disabled</code>)</p><p>Important note: you should make sure to use the returned module after calling this function, as it can be different from the one you intended to call, as this allows for swapping out modules in config or user settings (eg. by configuring something like <code class="inline">config :bonfire_common, Bonfire.Common.Text, modularity: MyCustomExtension.Text</code>) </p><h2 id="maybe_module/2-examples" class="section-heading"><a href="#maybe_module/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_module</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="nc">Bonfire.Common</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_module</span><span class="p" data-group-id="group-2">(</span><span class="no">nil</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_module!/2">
+
+    <span id="maybe_module!/1"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_module!/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_module!(module, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L187" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the module if it is present and not disabled; raises an error if the module is disabled and no replacement is configured.</p><h2 id="maybe_module!/2-examples" class="section-heading"><a href="#maybe_module!/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_module!</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="nc">Bonfire.Common</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_module!</span><span class="p" data-group-id="group-2">(</span><span class="nc">SomeDisabledModule</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Module Elixir.SomeDisabledModule is disabled and no replacement was configured</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_module_loaded/1">
+
+  <div class="detail-header">
+    <a href="#maybe_module_loaded/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_module_loaded(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L763" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a module exists and returns it, otherwise returns nil.</p><h2 id="maybe_module_loaded/1-examples" class="section-heading"><a href="#maybe_module_loaded/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_module_loaded</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="nc">Bonfire.Common</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_module_loaded</span><span class="p" data-group-id="group-2">(</span><span class="nc">NonExistentModule</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_schema_or_pointer/1">
+
+  <div class="detail-header">
+    <a href="#maybe_schema_or_pointer/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_schema_or_pointer(schema_module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L778" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the given schema module if it exists, otherwise returns <a href="Needle.Pointer.html"><code class="inline">Needle.Pointer</code></a>.</p><h2 id="maybe_schema_or_pointer/1-examples" class="section-heading"><a href="#maybe_schema_or_pointer/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">maybe_schema_or_pointer</span><span class="p" data-group-id="group-1">(</span><span class="nc">SomeSchema</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="nc">SomeSchema</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_schema_or_pointer</span><span class="p" data-group-id="group-2">(</span><span class="nc">NonExistentSchema</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="nc">Needle.Pointer</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_ast_normalize/3">
+
+    <span id="module_ast_normalize/2"></span>
+
+  <div class="detail-header">
+    <a href="#module_ast_normalize/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_ast_normalize(module, ast, target \\ :ast)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1235" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Normalizes the AST of a module for use.</p><h2 id="module_ast_normalize/3-examples" class="section-heading"><a href="#module_ast_normalize/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_ast_normalize</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p">,</span><span class="w"> </span><span class="n">ast</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_available?/1">
+
+  <div class="detail-header">
+    <a href="#module_available?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_available?(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L244" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if an Elixir module exists and is loaded and that it (or the extension/OTP app it belongs to) is not disabled. </p><h2 id="module_available?/1-examples" class="section-heading"><a href="#module_available?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">module_available?</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">module_available?</span><span class="p" data-group-id="group-2">(</span><span class="nc">SomeOtherModule</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_beam_code/2">
+
+    <span id="module_beam_code/1"></span>
+
+  <div class="detail-header">
+    <a href="#module_beam_code/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_beam_code(module, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1176" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Re-creates a module's code from compiled Beam artifacts.</p><h2 id="module_beam_code/2-examples" class="section-heading"><a href="#module_beam_code/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">module_beam_code</span><span class="p" data-group-id="group-2">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-2">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_behaviour?/2">
+
+  <div class="detail-header">
+    <a href="#module_behaviour?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_behaviour?(module, behaviour)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L996" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a module implements a specific behaviour.</p><h2 id="module_behaviour?/2-examples" class="section-heading"><a href="#module_behaviour?/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_behaviour?</span><span class="p" data-group-id="group-1">(</span><span class="nc">MyModule</span><span class="p">,</span><span class="w"> </span><span class="nc">SomeBehaviour</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_behaviours/1">
+
+  <div class="detail-header">
+    <a href="#module_behaviours/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_behaviours(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1008" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a list of behaviours implemented by a module.</p><h2 id="module_behaviours/1-examples" class="section-heading"><a href="#module_behaviours/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_behaviours</span><span class="p" data-group-id="group-1">(</span><span class="nc">MyModule</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="nc">SomeBehaviour</span><span class="p">,</span><span class="w"> </span><span class="nc">AnotherBehaviour</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_code/2">
+
+    <span id="module_code/1"></span>
+
+  <div class="detail-header">
+    <a href="#module_code/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_code(module, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1163" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the code of a module from the source.</p><h2 id="module_code/2-examples" class="section-heading"><a href="#module_code/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_code</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;defmodule Bonfire.Common do ... end&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_code_from_ast/3">
+
+    <span id="module_code_from_ast/2"></span>
+
+  <div class="detail-header">
+    <a href="#module_code_from_ast/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_code_from_ast(module, ast, target \\ :ast)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1223" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the code of a module from its AST (Abstract Syntax Tree).</p><h2 id="module_code_from_ast/3-examples" class="section-heading"><a href="#module_code_from_ast/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_code_from_ast</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p">,</span><span class="w"> </span><span class="n">ast</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;defmodule Bonfire.Common do ... end&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_code_from_object_code/1">
+
+  <div class="detail-header">
+    <a href="#module_code_from_object_code/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_code_from_object_code(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1198" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the code of a module from its object code.</p><h2 id="module_code_from_object_code/1-examples" class="section-heading"><a href="#module_code_from_object_code/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_code_from_object_code</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;defmodule Bonfire.Common do ... end&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_enabled?/2">
+
+    <span id="module_enabled?/1"></span>
+
+  <div class="detail-header">
+    <a href="#module_enabled?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_enabled?(module, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L205" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if an Elixir module or the extension/OTP app it belongs to is available and not disabled. </p><h2 id="module_enabled?/2-examples" class="section-heading"><a href="#module_enabled?/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">module_enabled?</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">module_enabled?</span><span class="p" data-group-id="group-2">(</span><span class="nc">SomeDisabledModule</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_exists?/1">
+
+  <div class="detail-header">
+    <a href="#module_exists?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_exists?(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L262" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if an Elixir module exists and can be loaded.</p><h2 id="module_exists?/1-examples" class="section-heading"><a href="#module_exists?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">module_exists?</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">module_exists?</span><span class="p" data-group-id="group-2">(</span><span class="nc">SomeOtherModule</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_file/1">
+
+  <div class="detail-header">
+    <a href="#module_file/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_file(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1024" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the file path of the module's source file.</p><h2 id="module_file/1-examples" class="section-heading"><a href="#module_file/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_file</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;/path/lib/common.ex&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_file_code/2">
+
+    <span id="module_file_code/1"></span>
+
+  <div class="detail-header">
+    <a href="#module_file_code/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_file_code(module, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1054" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the source code of a module.</p><h2 id="module_file_code/2-examples" class="section-heading"><a href="#module_file_code/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_file_code</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;defmodule Bonfire.Common do ... end&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_file_from_object_code/1">
+
+  <div class="detail-header">
+    <a href="#module_file_from_object_code/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_file_from_object_code(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1253" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the file path of a module from its object code.</p><h2 id="module_file_from_object_code/1-examples" class="section-heading"><a href="#module_file_from_object_code/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_file_from_object_code</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_not_disabled?/2">
+
+    <span id="module_not_disabled?/1"></span>
+
+  <div class="detail-header">
+    <a href="#module_not_disabled?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_not_disabled?(module, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L224" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if an Elixir module exists and that it (or the extension/OTP app it belongs to) is not disabled. </p><h2 id="module_not_disabled?/2-examples" class="section-heading"><a href="#module_not_disabled?/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">module_enabled?</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">module_enabled?</span><span class="p" data-group-id="group-2">(</span><span class="nc">SomeDisabledModule</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_object_byte_code/1">
+
+  <div class="detail-header">
+    <a href="#module_object_byte_code/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_object_byte_code(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1285" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the bytecode of a module's object code.</p><h2 id="module_object_byte_code/1-examples" class="section-heading"><a href="#module_object_byte_code/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">module_object_byte_code</span><span class="p" data-group-id="group-1">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">&lt;&lt;</span><span class="n">...</span><span class="p" data-group-id="group-2">&gt;&gt;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="module_object_code_tuple/1">
+
+  <div class="detail-header">
+    <a href="#module_object_code_tuple/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_object_code_tuple(module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1302" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the object code tuple for a module.</p><h2 id="module_object_code_tuple/1-examples" class="section-heading"><a href="#module_object_code_tuple/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="nc">Bonfire.Common</span><span class="p">,</span><span class="w"> </span><span class="c">_bytecode</span><span class="p">,</span><span class="w"> </span><span class="c">_path</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">module_object_code_tuple</span><span class="p" data-group-id="group-2">(</span><span class="nc">Bonfire.Common</span><span class="p" data-group-id="group-2">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="prettify_ast/1">
+
+  <div class="detail-header">
+    <a href="#prettify_ast/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prettify_ast(value)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1555" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Prettify AST expressions for better readability.
+When storing module references, converts them to a string representation.</p>
+  </section>
+</section>
+<section class="detail" id="project_metadata/2">
+
+    <span id="project_metadata/1"></span>
+
+  <div class="detail-header">
+    <a href="#project_metadata/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">project_metadata(key, default \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L564" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="purge_modules/1">
+
+  <div class="detail-header">
+    <a href="#purge_modules/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">purge_modules(modules)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L635" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Removes the given modules from the running VM, and ends the processes that were running them.</p><p>Two steps, because neither catches everything on its own. <a href="https://www.erlang.org/doc/apps/kernel/code.html#purge/1"><code class="inline">:code.purge/1</code></a> terminates processes with the code <em>on their stack</em>, which is a process caught mid-call, so <a href="#kill_processes_started_by/1"><code class="inline">kill_processes_started_by/1</code></a> follows it to catch the idle ones, a parked <a href="https://elixir.hexdocs.pm/GenServer.html"><code class="inline">GenServer</code></a> holds its callback module as data rather than as a stack frame, so the purge walks straight past it.</p><p>Only durable in <strong>embedded</strong> code-loading mode, ie. in a release. In <code class="inline">:interactive</code> mode (dev/test) a purged module is reloaded from disk the next time it is called, so treat this as ending what is running rather than as making code unavailable.</p><h2 id="purge_modules/1-examples" class="section-heading"><a href="#purge_modules/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">purge_modules</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="nc">Not.A.Real.Module</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:ok</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="quoted_import_if_enabled/4">
+
+    <span id="quoted_import_if_enabled/1"></span>
+
+    <span id="quoted_import_if_enabled/2"></span>
+
+    <span id="quoted_import_if_enabled/3"></span>
+
+  <div class="detail-header">
+    <a href="#quoted_import_if_enabled/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">quoted_import_if_enabled(module, opts \\ [], fallback_module \\ nil, caller \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L900" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="quoted_require_if_enabled/4">
+
+    <span id="quoted_require_if_enabled/1"></span>
+
+    <span id="quoted_require_if_enabled/2"></span>
+
+    <span id="quoted_require_if_enabled/3"></span>
+
+  <div class="detail-header">
+    <a href="#quoted_require_if_enabled/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">quoted_require_if_enabled(module, opts \\ [], fallback_module \\ nil, caller \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L942" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="quoted_use_if_enabled/4">
+
+    <span id="quoted_use_if_enabled/1"></span>
+
+    <span id="quoted_use_if_enabled/2"></span>
+
+    <span id="quoted_use_if_enabled/3"></span>
+
+  <div class="detail-header">
+    <a href="#quoted_use_if_enabled/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">quoted_use_if_enabled(module, opts \\ [], fallback_module \\ nil, caller \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L796" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="quoted_use_many_if_enabled/1">
+
+  <div class="detail-header">
+    <a href="#quoted_use_many_if_enabled/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">quoted_use_many_if_enabled(module_configs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L861" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="require_if_enabled/3">
+
+    <span id="require_if_enabled/1"></span>
+
+    <span id="require_if_enabled/2"></span>
+
+  <div class="detail-header">
+    <a href="#require_if_enabled/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">require_if_enabled(module, opts \\ [], fallback_module \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L939" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Conditionally requires a module if it's enabled, with an optional fallback.</p><h2 id="require_if_enabled/3-examples" class="section-heading"><a href="#require_if_enabled/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="kd">defmodule</span><span class="w"> </span><span class="nc">MyModule</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
+  </span><span class="n">require_if_enabled</span><span class="w"> </span><span class="nc">SomeExtension</span><span class="w">
+  </span><span class="c1"># or</span><span class="w">
+  </span><span class="n">require_if_enabled</span><span class="w"> </span><span class="nc">SomeExtension</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="nc">FallbackModule</span><span class="w">
+</span><span class="k" data-group-id="group-1">end</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="reset_modularity_cache/2">
+
+  <div class="detail-header">
+    <a href="#reset_modularity_cache/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reset_modularity_cache(module_or_extension, value)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L469" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Clears the Process-level modularity cache for a module/extension after its modularity changed, so the next lookup reads the new value in its own scope.</p>
+  </section>
+</section>
+<section class="detail" id="return_file/1">
+
+  <div class="detail-header">
+    <a href="#return_file/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">return_file(raw)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1104" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a string given raw code data.</p>
+  </section>
+</section>
+<section class="detail" id="simplify_ast/1">
+
+  <div class="detail-header">
+    <a href="#simplify_ast/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">simplify_ast(value)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1587" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Simplify info in AST to make them more human-readable.
+Removes meta information and converts module AST to simple atoms.</p>
+  </section>
+</section>
+<section class="detail" id="tar_file_code/1">
+
+  <div class="detail-header">
+    <a href="#tar_file_code/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">tar_file_code(code_file)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L1141" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the content of a code file within the source code tar file (available in Bonfire prod releases).</p><h2 id="tar_file_code/1-examples" class="section-heading"><a href="#tar_file_code/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">tar_file_code</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;/mix.exs&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;defmodule ... end&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="uncached_loaded_applications_map/1">
+
+    <span id="uncached_loaded_applications_map/0"></span>
+
+  <div class="detail-header">
+    <a href="#uncached_loaded_applications_map/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">uncached_loaded_applications_map(opts \\ [cache: false])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L682" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Reads the loaded applications directly, ignoring any cached list. Used to check whether the app set has changed since it was cached.</p>
+  </section>
+</section>
+<section class="detail" id="use_if_enabled/3">
+
+    <span id="use_if_enabled/1"></span>
+
+    <span id="use_if_enabled/2"></span>
+
+  <div class="detail-header">
+    <a href="#use_if_enabled/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">use_if_enabled(module, opts \\ [], fallback_module \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L793" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Conditionally uses a module if it's enabled, with an optional fallback.</p><h2 id="use_if_enabled/3-examples" class="section-heading"><a href="#use_if_enabled/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="kd">defmodule</span><span class="w"> </span><span class="nc">MyModule</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
+  </span><span class="n">use_if_enabled</span><span class="w"> </span><span class="nc">SomeExtension</span><span class="w">
+  </span><span class="c1"># or</span><span class="w">
+  </span><span class="n">use_if_enabled</span><span class="w"> </span><span class="nc">SomeExtension</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="nc">FallbackModule</span><span class="w">
+</span><span class="k" data-group-id="group-1">end</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="use_many_if_enabled/1">
+
+  <div class="detail-header">
+    <a href="#use_many_if_enabled/1" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">use_many_if_enabled(module_configs)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extend.ex#L829" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

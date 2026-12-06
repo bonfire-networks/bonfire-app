@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Boundaries.Roles — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Boundaries.<wbr />Roles</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Boundaries.Roles.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p> Roles are groups of verbs associated with permissions. While not stored in the database, they are defined at the configuration level to enhance readability and user experience.</p><p>Here are some preset roles and their associated actions:</p><ul><li><strong>Read</strong>: can discover the content in lists (like feeds) and read it; request permission for another verb (e.g., request to follow).</li><li><strong>Interact</strong>: can read, plus like an object (and notify the author); follow a user or thread; boost an object (and notify the author); pin something to highlight it.</li><li><strong>Participate</strong>: can interact, plus reply to an activity or post; mention a user or object (and notify them); send a message.</li><li><strong>Contribute</strong>: can participate, plus create a post or other object; tag a user or object or publish in a topic.</li><li><strong>Caretaker</strong>: can perform all of the above actions and more, including actions like deletion.</li></ul><p>There are also negative roles, indicating actions which you specifically do not want to allow a particular circle or user to do, such as:</p><ul><li><strong>Cannot Read</strong>: not discoverable in lists or readable, and also can't interact or participate.</li><li><strong>Cannot Interact</strong>: cannot perform any actions related to interaction, including liking, following, boosting, and pinning, and also can't participate.</li><li><strong>Cannot Participate</strong>: cannot perform any actions related to participation, including replying, mentioning, and sending messages.</li></ul><p>Negative permissions always take precedence over positive or undefined permissions. For example, if you share something giving permission to anyone to read and reply to it, and you assign the <em>Cannot Participate</em> role to your <em>Likely to troll</em> circle, the people in that circle will be able to read the content but will not be able to reply to it.</p><blockquote><p>Note that these negative roles do not grant any additional permissions. Assigning the Cannot Participate role to someone who wouldn't otherwise be able to read the content does not mean they will now have the ability to do so. Negative roles simply limit or override any permissions defined elsewhere, ensuring that the specified actions are explicitly restricted.</p></blockquote>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cannot_role_from_verbs/5" data-no-tooltip="" translate="no">cannot_role_from_verbs(verbs, verb_field \\ :verb, all_role_verbs \\ role_verbs(:all), role_for_all \\ :read, verbs_field \\ :cannot_verbs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Determines a matching negative role (if any) from a list of verbs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#create/2" data-no-tooltip="" translate="no">create(attrs, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates a role with given attributes and options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#create/3" data-no-tooltip="" translate="no">create(name, usage, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates a role with a given name, usage, and options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete/2" data-no-tooltip="" translate="no">delete(old_name, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#edit_details/4" data-no-tooltip="" translate="no">edit_details(old_name, new_name, usage, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Edit a role with a given name and usage</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#edit_verb_permission/4" data-no-tooltip="" translate="no">edit_verb_permission(role_name, verb, value, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Edits a verb permission for a role</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get/2" data-no-tooltip="" translate="no">get(role_name, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the details of a role by <code class="inline">role_name</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_boundary_role_from_acl/1" data-no-tooltip="" translate="no">preset_boundary_role_from_acl(summary)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Determines the preset boundary role from an ACL summary or list of verbs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reset_instance_roles/0" data-no-tooltip="" translate="no">reset_instance_roles()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Clears instance-wide roles from config.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#role_from_grants/2" data-no-tooltip="" translate="no">role_from_grants(grants, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Determines the matching role (if any) from a list of verbs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#role_from_verb_names/1" data-no-tooltip="" translate="no">role_from_verb_names(verbs)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#role_from_verbs/5" data-no-tooltip="" translate="no">role_from_verbs(verbs, verb_field \\ :verb, all_role_verbs \\ role_verbs(:all), role_for_all \\ :administer, verbs_field \\ :can_verbs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Determines a matching positive role (if any) from a list of verbs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#role_name/2" data-no-tooltip="" translate="no">role_name(role, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the localised display name of a role, from the <code class="inline">label</code> declared alongside it in the <code class="inline">:role_verbs</code> config.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#role_verbs/2" data-no-tooltip="" translate="no">role_verbs(usage \\ :all, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves role verbs based on the given <code class="inline">usage</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#roles_for_dropdown/2" data-no-tooltip="" translate="no">roles_for_dropdown(usage \\ nil, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a list of roles to be used in a user's a dropdown menu.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#split_tuples_can_cannot/1" data-no-tooltip="" translate="no">split_tuples_can_cannot(tuples)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Splits a list of tuples into can and cannot categories.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verbs_for_role/2" data-no-tooltip="" translate="no">verbs_for_role(role, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a list of positive and negative verbs for the given role.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="cannot_role_from_verbs/5">
+
+    <span id="cannot_role_from_verbs/1"></span>
+
+    <span id="cannot_role_from_verbs/2"></span>
+
+    <span id="cannot_role_from_verbs/3"></span>
+
+    <span id="cannot_role_from_verbs/4"></span>
+
+  <div class="detail-header">
+    <a href="#cannot_role_from_verbs/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cannot_role_from_verbs(verbs, verb_field \\ :verb, all_role_verbs \\ role_verbs(:all), role_for_all \\ :read, verbs_field \\ :cannot_verbs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L247" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Determines a matching negative role (if any) from a list of verbs.</p><h2 id="cannot_role_from_verbs/5-examples" class="section-heading"><a href="#cannot_role_from_verbs/5-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">cannot_role_from_verbs</span><span class="p" data-group-id="group-1">(</span><span class="n">verbs</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="create/2">
+
+  <div class="detail-header">
+    <a href="#create/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">create(attrs, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L386" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates a role with given attributes and options.</p>
+  </section>
+</section>
+<section class="detail" id="create/3">
+
+  <div class="detail-header">
+    <a href="#create/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">create(name, usage, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L404" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates a role with a given name, usage, and options.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">create</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Mod&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">:ops</span><span class="p">,</span><span class="w"> </span><span class="ss">scope</span><span class="p">:</span><span class="w"> </span><span class="ss">:instance</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># creates a Mod role for the instance, that will not be shown in the dropdown when creating content</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">create</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Contributor&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">current_user</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="c1"># creates a Contributor role for the user</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="delete/2">
+
+  <div class="detail-header">
+    <a href="#delete/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete(old_name, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L438" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="edit_details/4">
+
+  <div class="detail-header">
+    <a href="#edit_details/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">edit_details(old_name, new_name, usage, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L419" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Edit a role with a given name and usage</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">edit_details</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Mod&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Moderator&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">:ops</span><span class="p">,</span><span class="w"> </span><span class="ss">scope</span><span class="p">:</span><span class="w"> </span><span class="ss">:instance</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># renames the moderator role for the instance, and ensure it will not be shown in the dropdown when creating content</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">edit_details</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Contributor&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Editor&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">current_user</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="c1"># renames the contributor role for the user</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="edit_verb_permission/4">
+
+  <div class="detail-header">
+    <a href="#edit_verb_permission/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">edit_verb_permission(role_name, verb, value, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L456" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Edits a verb permission for a role</p><h2 id="edit_verb_permission/4-examples" class="section-heading"><a href="#edit_verb_permission/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">edit_verb_permission</span><span class="p" data-group-id="group-1">(</span><span class="ss">:admin</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p">,</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># updates the read permission for the admin role to true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">edit_verb_permission</span><span class="p" data-group-id="group-2">(</span><span class="ss">:admin</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p">,</span><span class="w"> </span><span class="no">false</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="c1"># updates the read permission for the admin role to false</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">edit_verb_permission</span><span class="p" data-group-id="group-3">(</span><span class="ss">:admin</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="c1"># resets the read permission for the admin role to default</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="get/2">
+
+    <span id="get/1"></span>
+
+  <div class="detail-header">
+    <a href="#get/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get(role_name, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L63" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the details of a role by <code class="inline">role_name</code>.</p><h2 id="get/2-examples" class="section-heading"><a href="#get/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">get</span><span class="p" data-group-id="group-1">(</span><span class="ss">:admin</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># returns admin role details</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="preset_boundary_role_from_acl/1">
+
+  <div class="detail-header">
+    <a href="#preset_boundary_role_from_acl/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_boundary_role_from_acl(summary)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L363" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Determines the preset boundary role from an ACL summary or list of verbs.</p><p>Returns a 3-tuple <code class="inline">{role_atom, localized_role_name, verbs}</code> so callers can
+branch on the locale-stable atom without depending on the translated name or
+on whether a particular verb name is present in the verbs list.</p><h2 id="preset_boundary_role_from_acl/1-examples" class="section-heading"><a href="#preset_boundary_role_from_acl/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">preset_boundary_role_from_acl</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">verbs</span><span class="p">:</span><span class="w"> </span><span class="n">verbs</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">preset_boundary_role_from_acl</span><span class="p" data-group-id="group-3">(</span><span class="n">verbs</span><span class="p" data-group-id="group-3">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="reset_instance_roles/0">
+
+  <div class="detail-header">
+    <a href="#reset_instance_roles/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reset_instance_roles()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L508" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Clears instance-wide roles from config.</p>
+  </section>
+</section>
+<section class="detail" id="role_from_grants/2">
+
+  <div class="detail-header">
+    <a href="#role_from_grants/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">role_from_grants(grants, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L175" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Determines the matching role (if any) from a list of verbs.</p><h2 id="role_from_grants/2-examples" class="section-heading"><a href="#role_from_grants/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">role_from_grants</span><span class="p" data-group-id="group-1">(</span><span class="n">grants</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="role_from_verb_names/1">
+
+  <div class="detail-header">
+    <a href="#role_from_verb_names/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">role_from_verb_names(verbs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L160" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="role_from_verbs/5">
+
+    <span id="role_from_verbs/1"></span>
+
+    <span id="role_from_verbs/2"></span>
+
+    <span id="role_from_verbs/3"></span>
+
+    <span id="role_from_verbs/4"></span>
+
+  <div class="detail-header">
+    <a href="#role_from_verbs/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">role_from_verbs(verbs, verb_field \\ :verb, all_role_verbs \\ role_verbs(:all), role_for_all \\ :administer, verbs_field \\ :can_verbs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L264" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Determines a matching positive role (if any) from a list of verbs.</p><h2 id="role_from_verbs/5-examples" class="section-heading"><a href="#role_from_verbs/5-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">role_from_verbs</span><span class="p" data-group-id="group-1">(</span><span class="n">verbs</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="role_name/2">
+
+    <span id="role_name/1"></span>
+
+  <div class="detail-header">
+    <a href="#role_name/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">role_name(role, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L146" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the localised display name of a role, from the <code class="inline">label</code> declared alongside it in the <code class="inline">:role_verbs</code> config.</p><p>Use this rather than title-casing the role key at the call site: <code class="inline">Recase.to_title(to_string(role))</code> produces English that never reaches gettext, so every role except <code class="inline">:administer</code> rendered untranslated in every locale.</p><p>The label is re-localised here rather than trusted as-is, because config is evaluated once at boot: the <code class="inline">l/4</code> call in <code class="inline">RuntimeConfig</code> fixes the string under whichever locale was active then, so it has to go back through gettext per request. Same reason <code class="inline">localise_tree/4</code> exists for the preset metadata.</p><p>Roles with no configured label — including any an instance defines itself — fall back to the title-cased key. That is correct for instance-defined roles, whose names are the instance's own text rather than anything we ship.</p>
+  </section>
+</section>
+<section class="detail" id="role_verbs/2">
+
+    <span id="role_verbs/0"></span>
+
+    <span id="role_verbs/1"></span>
+
+  <div class="detail-header">
+    <a href="#role_verbs/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">role_verbs(usage \\ :all, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves role verbs based on the given <code class="inline">usage</code>.</p><h2 id="role_verbs/2-examples" class="section-heading"><a href="#role_verbs/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">role_verbs</span><span class="p" data-group-id="group-1">(</span><span class="ss">:all</span><span class="p">,</span><span class="w"> </span><span class="ss">scope</span><span class="p">:</span><span class="w"> </span><span class="ss">:instance</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># returns all instance-level role verbs</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">role_verbs</span><span class="p" data-group-id="group-2">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="c1"># returns my role verbs</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="roles_for_dropdown/2">
+
+    <span id="roles_for_dropdown/1"></span>
+
+  <div class="detail-header">
+    <a href="#roles_for_dropdown/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">roles_for_dropdown(usage \\ nil, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L111" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a list of roles to be used in a user's a dropdown menu.</p><h2 id="roles_for_dropdown/2-examples" class="section-heading"><a href="#roles_for_dropdown/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">roles_for_dropdown</span><span class="p" data-group-id="group-1">(</span><span class="ss">:ops</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="split_tuples_can_cannot/1">
+
+  <div class="detail-header">
+    <a href="#split_tuples_can_cannot/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">split_tuples_can_cannot(tuples)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L521" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Splits a list of tuples into can and cannot categories.</p><h2 id="split_tuples_can_cannot/1-examples" class="section-heading"><a href="#split_tuples_can_cannot/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">split_tuples_can_cannot</span><span class="p" data-group-id="group-1">(</span><span class="n">tuples</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># splits tuples into can and cannot categories</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="verbs_for_role/2">
+
+    <span id="verbs_for_role/1"></span>
+
+  <div class="detail-header">
+    <a href="#verbs_for_role/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verbs_for_role(role, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/roles.ex#L315" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a list of positive and negative verbs for the given role.</p><h2 id="verbs_for_role/2-examples" class="section-heading"><a href="#verbs_for_role/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">verbs_for_role</span><span class="p" data-group-id="group-1">(</span><span class="ss">:admin</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">positive_verbs</span><span class="p">,</span><span class="w"> </span><span class="n">negative_verbs</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>ActivityPub.Federator.Transformer — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">ActivityPub.<wbr />Federator.<wbr />Transformer</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="ActivityPub.Federator.Transformer.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>This module normalises outgoing data to conform with AS2/AP specs
+and handles incoming objects and activities</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#add_emoji_tags/1" data-no-tooltip="" translate="no">add_emoji_tags(object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#drop_stale_signatures/2" data-no-tooltip="" translate="no">drop_stale_signatures(fixed, original)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p><code class="inline">fixed</code>, a copy we changed of <code class="inline">original</code>, without the <code class="inline">proof</code> and <code class="inline">signature</code> of <code class="inline">original</code> when the change touched anything they cover.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_actor/1" data-no-tooltip="" translate="no">fix_actor(data)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_addressing/1" data-no-tooltip="" translate="no">fix_addressing(object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_attachments/1" data-no-tooltip="" translate="no">fix_attachments(object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_context/2" data-no-tooltip="" translate="no">fix_context(object, options)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_emoji/1" data-no-tooltip="" translate="no">fix_emoji(object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_in_reply_to/2" data-no-tooltip="" translate="no">fix_in_reply_to(object, options \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_language_maps/1" data-no-tooltip="" translate="no">fix_language_maps(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Derives each natural-language property from its AS2 language map (<code class="inline">nameMap</code> -&gt; <code class="inline">name</code>, <code class="inline">contentMap</code> -&gt; <code class="inline">content</code>, and so on), throughout the document.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_object/2" data-no-tooltip="" translate="no">fix_object(object, options \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Modifies an incoming AP object (in mastodon or other apps' flexible formats) to our internal simplified AP format.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_openness/1" data-no-tooltip="" translate="no">fix_openness(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fills in Mobilizon's <code class="inline">mz:openness</code> from AS2's <code class="inline">manuallyApprovesFollowers</code> when an actor states only the latter, so consumers read ONE field without losing detail.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_other_object/2" data-no-tooltip="" translate="no">fix_other_object(object, options)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_quote/2" data-no-tooltip="" translate="no">fix_quote(object, options \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_replies/2" data-no-tooltip="" translate="no">fix_replies(data, options)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_summary/1" data-no-tooltip="" translate="no">fix_summary(object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_tag/1" data-no-tooltip="" translate="no">fix_tag(object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fix_url/1" data-no-tooltip="" translate="no">fix_url(object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#format_input/3" data-no-tooltip="" translate="no">format_input(text, binary, options \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#handle_each_object/3" data-no-tooltip="" translate="no">handle_each_object(data, objects, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Handles an activity whose <code class="inline">object</code> is an ARRAY, by treating it as one activity per element.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#handle_incoming/2" data-no-tooltip="" translate="no">handle_incoming(data, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Handles incoming data, inserts it into the database and triggers side effects if the data is a supported activity type.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_handle_other_activity/2" data-no-tooltip="" translate="no">maybe_handle_other_activity(data, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_invalidate_reply_to_cache/1" data-no-tooltip="" translate="no">maybe_invalidate_reply_to_cache(arg1)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#original_object/1" data-no-tooltip="" translate="no">original_object(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What an <code class="inline">Announce</code> announces, as it reached us, when we hold it with its original (<code class="inline">data_received</code>, kept when its proof or LD signature held): an activity (a group relaying it) or an object (a boost of a post). <code class="inline">nil</code> for anything else. Looked up once, for <a href="#with_original_object/2"><code class="inline">with_original_object/2</code></a> to apply for each inbox.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare_outgoing/2" data-no-tooltip="" translate="no">prepare_outgoing(object, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Translates an Entity to an AP compatible format</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preserve_privacy_of_outgoing/3" data-no-tooltip="" translate="no">preserve_privacy_of_outgoing(other, target_instance_host \\ nil, target_actor_ids \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#relayed_activity_trust/0" data-no-tooltip="" translate="no">relayed_activity_trust()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How far to trust an activity handed to us by a relay (FEP-1b12), set with <code class="inline">config :activity_pub, :incoming_signatures, relayed: :trust | :verify</code> (formerly <code class="inline">config :activity_pub, :relayed_activity_trust</code>, still read when that is unset).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#replies/1" data-no-tooltip="" translate="no">replies(arg1)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#set_replies/1" data-no-tooltip="" translate="no">set_replies(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Serialized Mastodon-compatible <code class="inline">replies</code> collection.
+Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#take_emoji_tags/1" data-no-tooltip="" translate="no">take_emoji_tags(arg1)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#with_original_object/1" data-no-tooltip="" translate="no">with_original_object(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The original of what an <code class="inline">Announce</code> announces (see <a href="#original_object/1"><code class="inline">original_object/1</code></a>) in place of the copy built from what we stored, so the author's proof or signature still verifies for whoever gets it: the same whether the <code class="inline">Announce</code> is delivered or served at its own URL. After the privacy step, which would otherwise edit it (<code class="inline">cc</code>, URLs), and before signing, so ours covers it. Not even <code class="inline">bto</code>/<code class="inline">bcc</code> are taken out: that is the emitting instance's job, and would break the author's proof.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#with_original_object/2" data-no-tooltip="" translate="no">with_original_object(data, original)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#with_stored_signed_object/1" data-no-tooltip="" translate="no">with_stored_signed_object(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A <code class="inline">Create</code> or <code class="inline">Update</code> of a local object, served, carrying the object as it is stored with our proof (<code class="inline">data_received</code>, see <code class="inline">IntegrityProofs.Outgoing.sign_stored/1</code>) in place of the copy built from <code class="inline">data</code>, so that what is fetched verifies. A local object stored without one (its actor had no key yet, or it was stored before this) is left as built.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#wrapped_relay_data/1" data-no-tooltip="" translate="no">wrapped_relay_data(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Same as <a href="#wrapped_relay_data/1"><code class="inline">wrapped_relay_data/1</code></a>, without the &quot;is this a group relaying&quot; test.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#wrapped_relay_data/2" data-no-tooltip="" translate="no">wrapped_relay_data(arg1, data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The FEP-1b12 serialisation of a group's <code class="inline">Announce</code>, or nil when there is none to build.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="add_emoji_tags/1">
+
+  <div class="detail-header">
+    <a href="#add_emoji_tags/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">add_emoji_tags(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1142" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="drop_stale_signatures/2">
+
+  <div class="detail-header">
+    <a href="#drop_stale_signatures/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">drop_stale_signatures(fixed, original)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L512" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p><code class="inline">fixed</code>, a copy we changed of <code class="inline">original</code>, without the <code class="inline">proof</code> and <code class="inline">signature</code> of <code class="inline">original</code> when the change touched anything they cover.</p><p>A proof or LD signature covers the exact bytes its signer produced, so on a copy we normalised it would no longer verify, and a broken one is refused where an absent one is accepted. A document left alone keeps them. Verification has already run on the document as received.</p>
+  </section>
+</section>
+<section class="detail" id="fix_actor/1">
+
+  <div class="detail-header">
+    <a href="#fix_actor/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_actor(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L609" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_addressing/1">
+
+  <div class="detail-header">
+    <a href="#fix_addressing/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_addressing(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L537" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_attachments/1">
+
+  <div class="detail-header">
+    <a href="#fix_attachments/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_attachments(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L791" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_context/2">
+
+  <div class="detail-header">
+    <a href="#fix_context/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_context(object, options)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L746" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_emoji/1">
+
+  <div class="detail-header">
+    <a href="#fix_emoji/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_emoji(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L889" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_in_reply_to/2">
+
+    <span id="fix_in_reply_to/1"></span>
+
+  <div class="detail-header">
+    <a href="#fix_in_reply_to/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_in_reply_to(object, options \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L620" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_language_maps/1">
+
+  <div class="detail-header">
+    <a href="#fix_language_maps/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_language_maps(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L965" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Derives each natural-language property from its AS2 language map (<code class="inline">nameMap</code> -&gt; <code class="inline">name</code>, <code class="inline">contentMap</code> -&gt; <code class="inline">content</code>, and so on), throughout the document.</p><p>A sender may provide only the map, so without this every consumer would have to know both shapes: a cuisine.social recipe titles itself with <code class="inline">nameMap</code> and gives each of its ingredients one too. The maps are kept alongside, so nothing is lost.</p><p><code class="inline">content</code> and <code class="inline">summary</code> are markup, so a multi-language map keeps every translation in its own <code class="inline">lang</code>-tagged block, replacing the single-language <code class="inline">content</code> a sender may also have sent (Mastodon sends both). Other properties are not markup, where those blocks would land inside a heading or a label, so a multi-language map contributes one translation, unwrapped, and never displaces what the sender sent.</p>
+  </section>
+</section>
+<section class="detail" id="fix_object/2">
+
+    <span id="fix_object/1"></span>
+
+  <div class="detail-header">
+    <a href="#fix_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_object(object, options \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L472" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Modifies an incoming AP object (in mastodon or other apps' flexible formats) to our internal simplified AP format.</p>
+  </section>
+</section>
+<section class="detail" id="fix_openness/1">
+
+  <div class="detail-header">
+    <a href="#fix_openness/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_openness(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L595" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Fills in Mobilizon's <code class="inline">mz:openness</code> from AS2's <code class="inline">manuallyApprovesFollowers</code> when an actor states only the latter, so consumers read ONE field without losing detail.</p><p>Both answer &quot;may anyone in, or does someone approve?&quot;, in different vocabularies and about different acts: AS2 says it of FOLLOWING, Mobilizon of JOINING, a distinction only groups with real membership can draw. <code class="inline">openness</code> is the richer of the two (<code class="inline">open</code> / <code class="inline">moderated</code> / <code class="inline">invite_only</code>, where a boolean can only say &quot;approval or not&quot;), so the boolean fills it in rather than flattening it, as an invite-only group must not arrive looking like a request-to-join one. An actor that states <code class="inline">openness</code> keeps it untouched.</p>
+  </section>
+</section>
+<section class="detail" id="fix_other_object/2">
+
+  <div class="detail-header">
+    <a href="#fix_other_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_other_object(object, options)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L520" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_quote/2">
+
+    <span id="fix_quote/1"></span>
+
+  <div class="detail-header">
+    <a href="#fix_quote/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_quote(object, options \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L645" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_replies/2">
+
+  <div class="detail-header">
+    <a href="#fix_replies/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_replies(data, options)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1160" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_summary/1">
+
+  <div class="detail-header">
+    <a href="#fix_summary/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_summary(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L526" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_tag/1">
+
+  <div class="detail-header">
+    <a href="#fix_tag/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_tag(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L936" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="fix_url/1">
+
+  <div class="detail-header">
+    <a href="#fix_url/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fix_url(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L865" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="format_input/3">
+
+    <span id="format_input/2"></span>
+
+  <div class="detail-header">
+    <a href="#format_input/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">format_input(text, binary, options \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1118" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="handle_each_object/3">
+
+  <div class="detail-header">
+    <a href="#handle_each_object/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">handle_each_object(data, objects, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L3001" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Handles an activity whose <code class="inline">object</code> is an ARRAY, by treating it as one activity per element.</p><p>AS2 allows an array <code class="inline">object</code> on any activity, and the fan-out is the same every time, so it is written once here instead of per type. It also serves activities we produce locally (C2S clients may post one activity naming several objects), since those reach the same <a href="#handle_incoming/2"><code class="inline">handle_incoming/2</code></a>.</p><p><strong>Opt in per activity type, deliberately: for some types a list is ONE activity ABOUT several objects, not several activities.</strong> <code class="inline">Flag</code> is the standing example — Mastodon reports an account together with the offending statuses in a single report, and fanning that out would turn one report into several, each losing the others as context. So a clause calls this when per-element semantics hold, rather than a generic clause claiming every list.</p><p>Each element needs its own activity id: a batch arrives under ONE outer <code class="inline">id</code>, and reusing it makes every element after the first a duplicate of the first. The suffix is derived from the element's own id, so a redelivery derives the same ids rather than positional ones.</p><p>One bad element does not discard the rest: what arrived is kept and what failed is logged. A batch where nothing could be handled is still an error.</p>
+  </section>
+</section>
+<section class="detail" id="handle_incoming/2">
+
+    <span id="handle_incoming/1"></span>
+
+  <div class="detail-header">
+    <a href="#handle_incoming/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">handle_incoming(data, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1317" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Handles incoming data, inserts it into the database and triggers side effects if the data is a supported activity type.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_handle_other_activity/2">
+
+  <div class="detail-header">
+    <a href="#maybe_handle_other_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_handle_other_activity(data, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L2973" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_invalidate_reply_to_cache/1">
+
+  <div class="detail-header">
+    <a href="#maybe_invalidate_reply_to_cache/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_invalidate_reply_to_cache(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L316" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="original_object/1">
+
+  <div class="detail-header">
+    <a href="#original_object/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">original_object(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L168" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What an <code class="inline">Announce</code> announces, as it reached us, when we hold it with its original (<code class="inline">data_received</code>, kept when its proof or LD signature held): an activity (a group relaying it) or an object (a boost of a post). <code class="inline">nil</code> for anything else. Looked up once, for <a href="#with_original_object/2"><code class="inline">with_original_object/2</code></a> to apply for each inbox.</p>
+  </section>
+</section>
+<section class="detail" id="prepare_outgoing/2">
+
+    <span id="prepare_outgoing/1"></span>
+
+  <div class="detail-header">
+    <a href="#prepare_outgoing/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare_outgoing(object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L22" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Translates an Entity to an AP compatible format</p>
+  </section>
+</section>
+<section class="detail" id="preserve_privacy_of_outgoing/3">
+
+    <span id="preserve_privacy_of_outgoing/1"></span>
+
+    <span id="preserve_privacy_of_outgoing/2"></span>
+
+  <div class="detail-header">
+    <a href="#preserve_privacy_of_outgoing/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preserve_privacy_of_outgoing(other, target_instance_host \\ nil, target_actor_ids \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L350" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="relayed_activity_trust/0">
+
+  <div class="detail-header">
+    <a href="#relayed_activity_trust/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">relayed_activity_trust()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L2349" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How far to trust an activity handed to us by a relay (FEP-1b12), set with <code class="inline">config :activity_pub, :incoming_signatures, relayed: :trust | :verify</code> (formerly <code class="inline">config :activity_pub, :relayed_activity_trust</code>, still read when that is unset).</p><p>Lemmy, PieFed and NodeBB do NOT sign relayed activities (verified against real captures), so this governs all threadiverse content rather than some edge case.</p><p><code class="inline">:trust</code> (the default) takes the relayed copy at face value. This is 1b12 as designed, and what those implementations do themselves: the relay IS the delivery, so it keeps working when the origin won't serve us or has since deleted the object. The cost is that following a group means trusting that group about third parties.</p><p><code class="inline">:verify</code> refetches from the origin and stores that copy instead, refusing anything the origin says does not exist. A 404/410 is evidence against the relayed copy, and trusting it would let a forger guarantee acceptance by naming any nonexistent URL on the victim's host. An origin declining to answer us (401/403) is the one trusted failure, since it says nothing about whether the object exists.</p><p><strong>Neither mode applies when the relayed activity carries a signature that FAILS to verify.</strong> Those bytes are never stored: a broken signature is evidence against them. But the activity is not dropped either, since refusing outright loses a post the origin may be glad to serve, and the likeliest cause is a relay that reserialised the document rather than an attack — our own normalising ingest would do the same if we forwarded. So that case always refetches from the origin, and refuses only if the origin cannot answer at all.</p>
+  </section>
+</section>
+<section class="detail" id="replies/1">
+
+  <div class="detail-header">
+    <a href="#replies/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">replies(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1304" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="set_replies/1">
+
+  <div class="detail-header">
+    <a href="#set_replies/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set_replies(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1262" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Serialized Mastodon-compatible <code class="inline">replies</code> collection.
+Based on Mastodon's ActivityPub::NoteSerializer#replies.</p>
+  </section>
+</section>
+<section class="detail" id="take_emoji_tags/1">
+
+  <div class="detail-header">
+    <a href="#take_emoji_tags/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">take_emoji_tags(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1131" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="with_original_object/1">
+
+  <div class="detail-header">
+    <a href="#with_original_object/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">with_original_object(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L185" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The original of what an <code class="inline">Announce</code> announces (see <a href="#original_object/1"><code class="inline">original_object/1</code></a>) in place of the copy built from what we stored, so the author's proof or signature still verifies for whoever gets it: the same whether the <code class="inline">Announce</code> is delivered or served at its own URL. After the privacy step, which would otherwise edit it (<code class="inline">cc</code>, URLs), and before signing, so ours covers it. Not even <code class="inline">bto</code>/<code class="inline">bcc</code> are taken out: that is the emitting instance's job, and would break the author's proof.</p>
+  </section>
+</section>
+<section class="detail" id="with_original_object/2">
+
+  <div class="detail-header">
+    <a href="#with_original_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">with_original_object(data, original)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L187" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="with_stored_signed_object/1">
+
+  <div class="detail-header">
+    <a href="#with_stored_signed_object/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">with_stored_signed_object(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L204" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A <code class="inline">Create</code> or <code class="inline">Update</code> of a local object, served, carrying the object as it is stored with our proof (<code class="inline">data_received</code>, see <code class="inline">IntegrityProofs.Outgoing.sign_stored/1</code>) in place of the copy built from <code class="inline">data</code>, so that what is fetched verifies. A local object stored without one (its actor had no key yet, or it was stored before this) is left as built.</p><p>Only for serving. Not for delivering, which edits each inbox's copy (file URLs, hidden recipients) after this and so must sign that copy itself: <code class="inline">with_original_object/1,2</code> runs there.</p>
+  </section>
+</section>
+<section class="detail" id="wrapped_relay_data/1">
+
+  <div class="detail-header">
+    <a href="#wrapped_relay_data/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">wrapped_relay_data(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L146" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Same as <a href="#wrapped_relay_data/1"><code class="inline">wrapped_relay_data/1</code></a>, without the &quot;is this a group relaying&quot; test.</p><p>For SERVING: a request for the wrapped id has already said which shape it wants, so the only question left is whether one can be built.</p>
+  </section>
+</section>
+<section class="detail" id="wrapped_relay_data/2">
+
+  <div class="detail-header">
+    <a href="#wrapped_relay_data/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">wrapped_relay_data(arg1, data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L133" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The FEP-1b12 serialisation of a group's <code class="inline">Announce</code>, or nil when there is none to build.</p><p>A group relay has to go out as BOTH shapes: Lemmy accepts only <code class="inline">Announce{Activity}</code> (its <code class="inline">Page</code> variant is marked send-only and errors on receipt), while Akkoma, Misskey, Sharkey, Iceshrimp and GoToSocial all drop <code class="inline">Announce{Create}</code> and take only the object form. Mastodon copes either way by re-fetching. That is what Lemmy and NodeBB independently settled on, per the SWICG Forums task force.</p><p>We STORE the object form, which is what every existing query expects: <code class="inline">Queries.by_object_id/2</code> matches <code class="inline">coalesce(data-&gt;'object'-&gt;&gt;'id', data-&gt;&gt;'object')</code>, so storing the wrapped shape instead would hide the announce from <code class="inline">get_existing_announce/2</code>, and <code class="inline">unannounce/2</code> needs that to build an <code class="inline">Undo</code>. The wrapped form is therefore derived here, once per publish rather than per recipient.</p><p>Only for <code class="inline">Create</code>: there is no object form of an <code class="inline">Announce{Like}</code> or <code class="inline">Announce{Delete}</code>, since announcing the liked object instead would say something else, so those have one shape and need no pair.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

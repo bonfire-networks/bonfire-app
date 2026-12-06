@@ -1,4 +1,5 @@
-# ActivityPub for Elixir
+# `ActivityPub`
+[🔗](https://github.com/bonfire-networks/activity_pub/blob/main/lib/activity_pub.ex#L1)
 
 An Elixir library that enables a Phoenix app to federate with the fediverse over [ActivityPub](https://www.w3.org/TR/activitypub/). It is the federation layer used by [Bonfire](https://bonfirenetworks.org) and [kazarma](https://kazar.ma/), and it is built to be used by other apps too.
 
@@ -116,3 +117,149 @@ config :my_app, Oban, queues: [federator_incoming: 50, federator_outgoing: 50, r
 ```
 
 Now you should be able to compile and run your app and move over to integration.
+
+This module is the entrypoint to the ActivityPub API for processing incoming and outgoing federated objects (normalising, saving the the Object storage, passing them to the adapter, and queueing outgoing activities to be pushed out).
+
+In general, the functions in this module take object-like map.
+That includes a struct as the input for actor parameters.  Use the functions in the `ActivityPub.Actor` module (`ActivityPub.Actor.get_cached/1` for example) to retrieve those.
+
+# `accept`
+
+Generates and federates an Accept activity via the data passed through `params`.
+
+# `add`
+
+Generates and federates an `Add` activity adding `object` to the collection `target`.
+
+When `target` resolves to a collection this lib owns (per the minted
+`{owner}/collections/{type}` convention, see `ActivityPub.GenericCollectionStore`), the membership is recorded in the fallback store. Otherwise the side-effect is left to the host via `Adapter.maybe_handle_activity/2` (e.g. a future Pins extension).
+
+# `announce`
+
+# `authorize_quote`
+
+```elixir
+@spec authorize_quote(%{
+  :actor =&gt; ActivityPub.Actor.t(),
+  :quote_post_ap_id =&gt; binary(),
+  :quoted_object_ap_id =&gt; binary(),
+  optional(atom()) =&gt; any()
+}) :: {:ok, ActivityPub.Object.t()} | {:error, any()}
+```
+
+Generates a QuoteAuthorization stamp for an approved quote post.
+
+# `block`
+
+# `collection_owner_ap_id`
+
+The ap_id of the actor who owns a collection `target`: from its `attributedTo` when embedded, from the stored collection object, or from our minted `{base}/collections/{type}/{uuid}` id, whose uuid is the owner's (for a singleton collection not yet materialised, e.g. keyPackages). Nil when none can be found.
+
+# `create`
+
+Generates and federates a Create activity via the data passed through `params`.
+
+# `create_intransitive`
+
+Create an Object that is also an Activity (i.e. do not wrap in a Create activity) 
+
+# `delete`
+
+# `flag`
+
+# `follow`
+
+Generates and federates a Follow activity.
+
+Note: the follow should be reflected as a Follow on the host database side only after receiving an `Accept` activity in response (though you could register it as a Request if your app has that concept)
+
+# `invite`
+
+Generates and federates an `Invite` from `actor` to the actors in `to`, for `object` (eg. an `Event`).
+
+`object` may be an `ActivityPub.Object`, a map with an `"id"`, or an id. It is stored by its id, and goes out as the object we hold (so an `Event` is inside the `Invite`, for an invitee whose server has not seen it yet). `cc` and `bcc` are optional.
+
+# `join`
+
+Generates and federates a `Join` of a group.
+
+Like `follow/2`, the membership should be reflected on the host side only once the group answers with an `Accept`, unless the group declares that it admits anyone.
+
+# `leave`
+
+Generates and federates a `Leave` of a group.
+
+# `like`
+
+Record a Like
+
+# `lock`
+
+Closes a thread to further replies, as `Lock`.
+
+Lemmy's shape, which Mbin, PieFed and NodeBB read: the locked POST as `object`, the moderator's reason in `summary`, and the community in `audience` when a moderator acts for one. An author closing their own thread needs no `audience` — the actor IS the object's `attributedTo`, which any receiver can verify.
+
+Addressed like the object it closes, since the people who need to know a thread is shut are the ones who could see it.
+
+# `move`
+
+# `quote_authorization`
+
+# `quote_authorization`
+
+# `quote_request`
+
+Generates and federates a QuoteRequest activity.
+
+# `reject`
+
+Generates and federates a Reject activity via the data passed through `params`.
+
+# `remove`
+
+Generates and federates a `Remove` activity removing `object` from the collection `target`.
+See `add/2`.
+
+# `resolve_collection`
+
+Resolves a collection `target` (an `%Object{}`, ap_id, or map) to how its membership is handled: `{:store, collection}` for a lib-owned collection, `{:adapter, ap_id}` when an extension owns it, or `:unknown`.
+
+# `tentative_accept`
+
+Generates and federates a `TentativeAccept`, a provisional "yes" ("interested", "maybe") to what `object` is: an `Event` to answer for, or the id of the `Invite` being answered (as Hubzilla and Friendica have it).
+
+Unlike `accept/2`, it records no state on the object answered: that may be a remote one we hold no activity for. `object` may be an `ActivityPub.Object`, a map with an `"id"`, or an id; only its id is sent. `to` is who it is addressed to (eg. the organiser alone), with `cc` and `bcc` optional.
+
+# `unannounce`
+
+# `unblock`
+
+# `undelete`
+
+Takes back the latest `Delete` of `object`, as `Undo{Delete}`: how Lemmy restores a deleted (archived) community, whose `deleted` flag nothing else clears.
+
+# `undo`
+
+Generates and federates an `Undo` of an activity its `actor` sent earlier (a `Join`, `TentativeAccept`, `Accept`, `Reject`...), via the data passed through `params`.
+
+`object` is the activity undone, as an `ActivityPub.Object`, a map of its data, or its id (embedded when we hold it, else sent as the id). Unless `to` is given, the `Undo` goes to whoever the undone activity went to, with `cc` and `bcc` optional.
+
+# `unflag`
+
+Withdraws a report: an `Undo` of the stored `Flag`, from the actor who sent it and to whoever it went to, since only its sender may undo it.
+
+# `unfollow`
+
+Generates and federates an Unfollow activity.
+
+# `unlike`
+
+# `unlock`
+
+Reopens a thread closed by `lock/2`, as `Undo{Lock}` — the same shape Lemmy uses to reverse one.
+
+# `update`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

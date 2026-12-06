@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>ActivityPub.Federator.Adapter — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-behaviour" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">ActivityPub.<wbr />Federator.<wbr />Adapter</span> <small>behaviour</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="ActivityPub.Federator.Adapter.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Contract for ActivityPub module adapters</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-callbacks summary">
+  <h3>
+    <a href="#callbacks">Callbacks</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:activity_exists?/3" data-no-tooltip="" translate="no">activity_exists?(t, t, t)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the host app already records <code class="inline">actor_ap_id</code> as having performed a <code class="inline">type</code> activity on <code class="inline">object_ap_id</code>, still in effect (eg. <code class="inline">&quot;Announce&quot;</code>, <code class="inline">&quot;Like&quot;</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:adapter_handles?/1" data-no-tooltip="" translate="no">adapter_handles?(term)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the host adapter has a handler registered for the given <code class="inline">query</code> — a cheap registry lookup
+(no fetching). <code class="inline">query</code> can be a verb/object type string, a <code class="inline">{verb, object_type}</code> tuple, a
+<code class="inline">{:collection, type}</code> tuple, etc. Lets the lib infer routing without querying members — e.g.
+store-backed collections are those <em>no</em> adapter handles (<code class="inline">not adapter_handles?({:collection, type})</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:base_url/0" data-no-tooltip="" translate="no">base_url()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The base URL of the application serving <a href="ActivityPub.Web.Endpoint.html"><code class="inline">ActivityPub.Web.Endpoint</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:collection_items/2" data-no-tooltip="" translate="no">collection_items(t, keyword)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Read API for a collection's membership, returning a list of member <strong>ap_ids (URIs)</strong> (wire format).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:collection_total/2" data-no-tooltip="" translate="no">collection_total(t, keyword)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p><code class="inline">totalItems</code> companion to <a href="#collection_items/2"><code class="inline">collection_items/2</code></a>: the host adapter returns an integer for a
+collection it owns, or <code class="inline">nil</code> to defer to the lib's <code class="inline">GenericCollectionStore.member_count/1</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:count_followers/2" data-no-tooltip="" translate="no">count_followers(t, any)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Follower count (for collection <code class="inline">totalItems</code>). Optional callback — polyfilled as
+<code class="inline">length(get_follower_local_ids/2)</code> (adapters SHOULD <code class="inline">COUNT</code> in SQL).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:count_following/2" data-no-tooltip="" translate="no">count_following(t, any)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Number of actors the given <code class="inline">Actor</code> follows — see <a href="#count_followers/2"><code class="inline">count_followers/2</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:external_followers_for_activity/2" data-no-tooltip="" translate="no">external_followers_for_activity(t, t)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Compute and return a subset of followers that should receive a specific activity (optional).
+Accepts an optional <code class="inline">addressed_pointer_ids</code> list to exclude already-addressed recipients from lookups.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:external_followers_for_activity/3" data-no-tooltip="" translate="no">external_followers_for_activity(t, t, list)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:federation_allowed?/2" data-no-tooltip="" translate="no">federation_allowed?(arg1, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks whether federation with a given URI is allowed.
+Called before fetching remote objects/actors to prevent HTTP requests to disallowed hosts.
+Subsumes the config-based <code class="inline">SimplePolicy.check_reject/1</code> check.
+Return <code class="inline">true</code> to allow, <code class="inline">false</code> to deny.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:filter_federation_allowed/2" data-no-tooltip="" translate="no">filter_federation_allowed(list, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Keeps those of <code class="inline">subjects</code> that <a href="#federation_allowed?/2"><code class="inline">federation_allowed?/2</code></a> allows with the same <code class="inline">opts</code>, eg. the followers a post fans out to.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:forward_to_followers_of_actors/2" data-no-tooltip="" translate="no">forward_to_followers_of_actors(t, map)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whose followers get <code class="inline">received</code>, a reply to <code class="inline">post</code> (or an edit or deletion of one), forwarded to them (ActivityPub 7.1.2, see <a href="ActivityPub.Federator.Forwarder.html"><code class="inline">ActivityPub.Federator.Forwarder</code></a>): the local actors (the forward is signed as the first of them, any of whom will do, since a receiver trusts the author's own signature on it), or <code class="inline">:relayed_by_group</code> when a group of ours relays it already, or <code class="inline">[]</code> for nothing to forward. Optional: without it, the lib walks <code class="inline">inReplyTo</code> as far as it holds the posts, and takes their local authors.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_actor_ap_ids_by_ids/1" data-no-tooltip="" translate="no">get_actor_ap_ids_by_ids(list)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resolve host-app ids to bare actor ap_ids (URIs), in input order (unknown dropped). Collection
+pages need only URIs, so adapters SHOULD implement this without building full actors or warming
+the actor cache. Optional — polyfilled via <code class="inline">Actor.list_cached/1</code>, which does both.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_actor_by_ap_id/1" data-no-tooltip="" translate="no">get_actor_by_ap_id(ap_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fetch an <code class="inline">Actor</code> by its full ActivityPub ID.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_actor_by_id/1" data-no-tooltip="" translate="no">get_actor_by_id(t)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fetch an <code class="inline">Actor</code> by its ID in the host application database.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_actor_by_username/1" data-no-tooltip="" translate="no">get_actor_by_username(username)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fetch an <code class="inline">Actor</code> given its preferred username</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_actors_by_ids/1" data-no-tooltip="" translate="no">get_actors_by_ids(list)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Batch-fetch <code class="inline">Actor</code>s by their host-app ids (for <code class="inline">Actor.list_cached/2</code>, avoiding n+1). Optional
+adapter callback — <strong>polyfilled</strong> here to per-id <a href="#get_actor_by_id/1"><code class="inline">get_actor_by_id/1</code></a> when the host adapter doesn't
+implement a batch version (so it always works; adapters override for a true single-query batch).
+Returns a list of <code class="inline">%Actor{}</code> (order/coverage not guaranteed — callers map back by id).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_follower_local_ids/2" data-no-tooltip="" translate="no">get_follower_local_ids(t, boolean)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Get the host application IDs for all <code class="inline">Actor</code>s following the given <code class="inline">Actor</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_follower_local_ids/3" data-no-tooltip="" translate="no">get_follower_local_ids(t, any, t)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Paged variant of <a href="#get_follower_local_ids/2"><code class="inline">get_follower_local_ids/2</code></a> (<code class="inline">opts</code>: <code class="inline">page:</code>, <code class="inline">page_size:</code>), so serving one page
+never materialises the whole list. Optional callback — polyfilled by slicing (adapters SHOULD
+page in SQL).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_following_local_ids/2" data-no-tooltip="" translate="no">get_following_local_ids(t, boolean)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Get the host application IDs for all <code class="inline">Actor</code>s that the given <code class="inline">Actor</code> is following.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_following_local_ids/3" data-no-tooltip="" translate="no">get_following_local_ids(t, any, t)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Paged variant of <a href="#get_following_local_ids/2"><code class="inline">get_following_local_ids/2</code></a> — see <a href="#get_follower_local_ids/3"><code class="inline">get_follower_local_ids/3</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_locale/0" data-no-tooltip="" translate="no">get_locale()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Get the default locale of the host application.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_multi_tenant_context/0" data-no-tooltip="" translate="no">get_multi_tenant_context()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Captures multi-tenancy context from the current process for propagation into other processes (e.g. Cachex workers, Oban jobs).
+Returns an opaque map that can be passed to <a href="#set_multi_tenant_context/1"><code class="inline">set_multi_tenant_context/1</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_or_create_service_actor/0" data-no-tooltip="" translate="no">get_or_create_service_actor()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates an internal service actor by username, if missing.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:get_redirect_url/1" data-no-tooltip="" translate="no">get_redirect_url(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets local url of an AP object to redirect in browser. Can take pointer id or an actor username.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:handle_activity/1" data-no-tooltip="" translate="no">handle_activity(t)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Passes data to be handled by the host application</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:handle_activity/2" data-no-tooltip="" translate="no">handle_activity(t, keyword)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>As <a href="#handle_activity/1"><code class="inline">handle_activity/1</code></a>, with the options of the delivery (eg. <code class="inline">data_received:</code>, the activity as it reached our inbox). Optional: an adapter without it gets <a href="#handle_activity/1"><code class="inline">handle_activity/1</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:handle_remote_collection/2" data-no-tooltip="" translate="no">handle_remote_collection(map, list)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A collection of another instance that we fetched for the host to apply, eg. a group's members (see <a href="ActivityPub.Federator.Workers.RemoteFetcherWorker.html"><code class="inline">ActivityPub.Federator.Workers.RemoteFetcherWorker</code></a>, op <code class="inline">fetch_collection</code>). <code class="inline">collection</code> is a map of its <code class="inline">:id</code>, <code class="inline">:type</code> (as the caller named it), <code class="inline">:owner</code> (the AP id of whoever the collection belongs to) and <code class="inline">:user_id</code> (the local user it was read as), and <code class="inline">items</code> is what it lists, as it lists it. The host routes it by type to whoever claims that type. Optional callback, polyfilled as <code class="inline">{:ok, :ignored}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:items_listed?/3" data-no-tooltip="" translate="no">items_listed?(arg1, binary, arg3)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether to serve the items of a collection, or only how many there are (<code class="inline">totalItems</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:maybe_create_remote_actor/1" data-no-tooltip="" translate="no">maybe_create_remote_actor(t)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:maybe_publish_object/2" data-no-tooltip="" translate="no">maybe_publish_object(t, t)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:require_signed_fetch?/0" data-no-tooltip="" translate="no">require_signed_fetch?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the host requires every fetch of our objects to be signed, whatever <code class="inline">:reject_unsigned</code> says. Optional callback, polyfilled as <code class="inline">false</code>: Bonfire answers <code class="inline">true</code> in archipelago (allowlist-only) mode, where the signature is the only way to tell whether the asker is on the allowlist. See <a href="ActivityPub.Config.html#reject_unsigned?/0"><code class="inline">ActivityPub.Config.reject_unsigned?/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:set_multi_tenant_context/1" data-no-tooltip="" translate="no">set_multi_tenant_context(term)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Restores multi-tenancy context (captured by <a href="#get_multi_tenant_context/0"><code class="inline">get_multi_tenant_context/0</code></a>) into the current process.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:update_local_actor/2" data-no-tooltip="" translate="no">update_local_actor(t, t)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Commit new fields to the host application database for the given <code class="inline">Actor</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:update_remote_actor/1" data-no-tooltip="" translate="no">update_remote_actor(t)</a>
+
+      </div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#activity_exists?/3" data-no-tooltip="" translate="no">activity_exists?(type, actor_ap_id, object_ap_id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#adapter/0" data-no-tooltip="" translate="no">adapter()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#adapter_handles?/1" data-no-tooltip="" translate="no">adapter_handles?(query)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#base_url/0" data-no-tooltip="" translate="no">base_url()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#call_or/3" data-no-tooltip="" translate="no">call_or(fun, args \\ [], fallback \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Run function from adapter if defined, otherwise return fallback value</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#collection_items/2" data-no-tooltip="" translate="no">collection_items(collection, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#collection_total/2" data-no-tooltip="" translate="no">collection_total(collection, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#count_followers/2" data-no-tooltip="" translate="no">count_followers(actor, purpose_or_current_actor \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#count_following/2" data-no-tooltip="" translate="no">count_following(actor, purpose_or_current_actor \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#external_followers_for_activity/3" data-no-tooltip="" translate="no">external_followers_for_activity(actor, activity, addressed_pointer_ids \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#federate_actor?/3" data-no-tooltip="" translate="no">federate_actor?(actor, direction \\ nil, by_actor \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether this (local or remote) actor has federation enabled and/or is blocked on this instance</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#federation_allowed?/2" data-no-tooltip="" translate="no">federation_allowed?(uri, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#filter_federation_allowed/2" data-no-tooltip="" translate="no">filter_federation_allowed(subjects, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#forward_to_followers_of_actors/2" data-no-tooltip="" translate="no">forward_to_followers_of_actors(post, received)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_actor_ap_ids_by_ids/1" data-no-tooltip="" translate="no">get_actor_ap_ids_by_ids(ids)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_actor_by_ap_id/1" data-no-tooltip="" translate="no">get_actor_by_ap_id(id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_actor_by_id/1" data-no-tooltip="" translate="no">get_actor_by_id(id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_actor_by_username/1" data-no-tooltip="" translate="no">get_actor_by_username(username)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_actors_by_ids/1" data-no-tooltip="" translate="no">get_actors_by_ids(ids)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_follower_local_ids/2" data-no-tooltip="" translate="no">get_follower_local_ids(actor, purpose_or_current_actor \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_follower_local_ids/3" data-no-tooltip="" translate="no">get_follower_local_ids(actor, purpose_or_current_actor, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_following_local_ids/2" data-no-tooltip="" translate="no">get_following_local_ids(actor, purpose_or_current_actor \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_following_local_ids/3" data-no-tooltip="" translate="no">get_following_local_ids(actor, purpose_or_current_actor, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_locale/0" data-no-tooltip="" translate="no">get_locale()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_multi_tenant_context/0" data-no-tooltip="" translate="no">get_multi_tenant_context()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_or_create_service_actor/0" data-no-tooltip="" translate="no">get_or_create_service_actor()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_redirect_url/1" data-no-tooltip="" translate="no">get_redirect_url(id_or_username_or_object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#handle_activity/2" data-no-tooltip="" translate="no">handle_activity(activity, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#handle_remote_collection/2" data-no-tooltip="" translate="no">handle_remote_collection(collection, items)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#items_listed?/3" data-no-tooltip="" translate="no">items_listed?(subject, kind, requester \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_create_remote_actor/1" data-no-tooltip="" translate="no">maybe_create_remote_actor(actor)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_handle_activity/2" data-no-tooltip="" translate="no">maybe_handle_activity(activity, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_publish_object/2" data-no-tooltip="" translate="no">maybe_publish_object(object, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#require_signed_fetch?/0" data-no-tooltip="" translate="no">require_signed_fetch?()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#set_multi_tenant_context/1" data-no-tooltip="" translate="no">set_multi_tenant_context(context)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#transform_outgoing/3" data-no-tooltip="" translate="no">transform_outgoing(data, target_host \\ nil, target_actor_ids \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#update_local_actor/2" data-no-tooltip="" translate="no">update_local_actor(actor, params)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#update_remote_actor/1" data-no-tooltip="" translate="no">update_remote_actor(actor)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#update_remote_actor/2" data-no-tooltip="" translate="no">update_remote_actor(actor, data)</a>
+
+      </div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="callbacks" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#callbacks">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Callbacks</span>
+    </h2>
+
+    <div class="callbacks-list">
+<section class="detail" id="c:activity_exists?/3">
+
+  <div class="detail-header">
+    <a href="#c:activity_exists?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">activity_exists?(t, t, t)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L312" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> activity_exists?(<a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), <a href="ActivityPub.Object.html#t:t/0">ActivityPub.Object.t</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>()</pre>
+
+      </div>
+
+<p>Whether the host app already records <code class="inline">actor_ap_id</code> as having performed a <code class="inline">type</code> activity on <code class="inline">object_ap_id</code>, still in effect (eg. <code class="inline">&quot;Announce&quot;</code>, <code class="inline">&quot;Like&quot;</code>).</p><p>Optional callback, polyfilled as <code class="inline">false</code>, which simply means no early skip. A host answers only for the types it tracks as a lasting relationship; for anything else, a <code class="inline">Create</code> say, <code class="inline">false</code> is the right answer, and the caller decides which types are worth asking about.</p><p>&quot;Still in effect&quot; is the part that matters: an activity that was later undone must NOT suppress a genuine repeat, so hosts should answer from current state rather than from the activities they have stored.</p><p>Exists so a duplicate can be discarded before it costs anything. Lemmy and its family dual-emit, sending both <code class="inline">Announce{Create{…}}</code> and a compat <code class="inline">Announce{&lt;object&gt;}</code> for the same content, with different activity ids and nothing else in common, so the pair is only recognisable by actor plus type plus announced object. Without this the second copy survives until <code class="inline">Boosts.maybe_boost/3</code>, by which point we have ingested the inner activity, written a second <code class="inline">Announce</code> row and run two boundary checks.</p><p>Answer from LIVE state rather than from stored activities: one that was later undone must NOT suppress a genuine repeat, and <a href="ActivityPub.Object.html#get_existing_announce/2"><code class="inline">ActivityPub.Object.get_existing_announce/2</code></a> cannot tell those apart (it also scans, since <code class="inline">coalesce(data-&gt;'object'-&gt;&gt;'id', data-&gt;&gt;'object')</code> is unindexed).</p>
+  </section>
+</section>
+<section class="detail" id="c:adapter_handles?/1">
+
+  <div class="detail-header">
+    <a href="#c:adapter_handles?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">adapter_handles?(term)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L463" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> adapter_handles?(<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>()</pre>
+
+      </div>
+
+<p>Whether the host adapter has a handler registered for the given <code class="inline">query</code> — a cheap registry lookup
+(no fetching). <code class="inline">query</code> can be a verb/object type string, a <code class="inline">{verb, object_type}</code> tuple, a
+<code class="inline">{:collection, type}</code> tuple, etc. Lets the lib infer routing without querying members — e.g.
+store-backed collections are those <em>no</em> adapter handles (<code class="inline">not adapter_handles?({:collection, type})</code>).</p>
+  </section>
+</section>
+<section class="detail" id="c:base_url/0">
+
+  <div class="detail-header">
+    <a href="#c:base_url/0" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">base_url()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L475" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> base_url() :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()</pre>
+
+      </div>
+
+<p>The base URL of the application serving <a href="ActivityPub.Web.Endpoint.html"><code class="inline">ActivityPub.Web.Endpoint</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="c:collection_items/2">
+
+  <div class="detail-header">
+    <a href="#c:collection_items/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">collection_items(t, keyword)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L388" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> collection_items(<a href="ActivityPub.Object.html#t:t/0">ActivityPub.Object.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: [<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()] | nil</pre>
+
+      </div>
+
+<p>Read API for a collection's membership, returning a list of member <strong>ap_ids (URIs)</strong> (wire format).</p><p><code class="inline">collection</code> is a Collection <code class="inline">%Object{}</code>. When the host adapter implements <a href="#collection_items/2"><code class="inline">collection_items/2</code></a>
+it is used (so an extension that owns the data — e.g. a future Pins — supplies items without
+duplication); otherwise it falls back to the lib's <a href="ActivityPub.GenericCollectionStore.html"><code class="inline">ActivityPub.GenericCollectionStore</code></a>.</p><p>Note this is distinct from <a href="#get_follower_local_ids/2"><code class="inline">get_follower_local_ids/2</code></a> / <a href="#get_following_local_ids/2"><code class="inline">get_following_local_ids/2</code></a>, which return
+local host <em>pointer ids</em> for delivery targeting — a different shape and purpose.</p><p>The host adapter's <a href="#collection_items/2"><code class="inline">collection_items/2</code></a> only returns a list of items for collections <strong>it</strong> owns (e.g. a Pins extension serving <code class="inline">featured</code>); for any collection it doesn't own it returns nil, so this <strong>defers per-collection</strong> to the lib's <a href="ActivityPub.GenericCollectionStore.html"><code class="inline">ActivityPub.GenericCollectionStore</code></a> fallback (eg. used by keyPackages). So an adapter implementing this never has to reimplement the store path.</p><p>TODO: FEP-6606 — pass query-param filters (type=, maxItems=, after/before) through <code class="inline">opts</code>.</p>
+  </section>
+</section>
+<section class="detail" id="c:collection_total/2">
+
+  <div class="detail-header">
+    <a href="#c:collection_total/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">collection_total(t, keyword)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L413" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> collection_total(<a href="ActivityPub.Object.html#t:t/0">ActivityPub.Object.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">non_neg_integer</a>() | nil</pre>
+
+      </div>
+
+<p><code class="inline">totalItems</code> companion to <a href="#collection_items/2"><code class="inline">collection_items/2</code></a>: the host adapter returns an integer for a
+collection it owns, or <code class="inline">nil</code> to defer to the lib's <code class="inline">GenericCollectionStore.member_count/1</code>.</p>
+  </section>
+</section>
+<section class="detail" id="c:count_followers/2">
+
+  <div class="detail-header">
+    <a href="#c:count_followers/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count_followers(t, any)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L290" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> count_followers(<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">non_neg_integer</a>()</pre>
+
+      </div>
+
+<p>Follower count (for collection <code class="inline">totalItems</code>). Optional callback — polyfilled as
+<code class="inline">length(get_follower_local_ids/2)</code> (adapters SHOULD <code class="inline">COUNT</code> in SQL).</p>
+  </section>
+</section>
+<section class="detail" id="c:count_following/2">
+
+  <div class="detail-header">
+    <a href="#c:count_following/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count_following(t, any)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L329" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> count_following(<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">non_neg_integer</a>()</pre>
+
+      </div>
+
+<p>Number of actors the given <code class="inline">Actor</code> follows — see <a href="#count_followers/2"><code class="inline">count_followers/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="c:external_followers_for_activity/2">
+
+  <div class="detail-header">
+    <a href="#c:external_followers_for_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">external_followers_for_activity(t, t)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L509" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> external_followers_for_activity(List.t(), Map.t()) :: List.t()</pre>
+
+      </div>
+
+<p>Compute and return a subset of followers that should receive a specific activity (optional).
+Accepts an optional <code class="inline">addressed_pointer_ids</code> list to exclude already-addressed recipients from lookups.</p>
+  </section>
+</section>
+<section class="detail" id="c:external_followers_for_activity/3">
+
+  <div class="detail-header">
+    <a href="#c:external_followers_for_activity/3" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">external_followers_for_activity(t, t, list)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L510" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> external_followers_for_activity(List.t(), Map.t(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">list</a>()) :: List.t()</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="c:federation_allowed?/2">
+
+  <div class="detail-header">
+    <a href="#c:federation_allowed?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">federation_allowed?(arg1, opts)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L607" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> federation_allowed?(<a href="https://elixir.hexdocs.pm/URI.html#t:t/0">URI.t</a>() | <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>(), opts :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>()</pre>
+
+      </div>
+
+<p>Checks whether federation with a given URI is allowed.
+Called before fetching remote objects/actors to prevent HTTP requests to disallowed hosts.
+Subsumes the config-based <code class="inline">SimplePolicy.check_reject/1</code> check.
+Return <code class="inline">true</code> to allow, <code class="inline">false</code> to deny.</p>
+  </section>
+</section>
+<section class="detail" id="c:filter_federation_allowed/2">
+
+  <div class="detail-header">
+    <a href="#c:filter_federation_allowed/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">filter_federation_allowed(list, opts)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L628" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> filter_federation_allowed([<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()], opts :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: [<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()]</pre>
+
+      </div>
+
+<p>Keeps those of <code class="inline">subjects</code> that <a href="#federation_allowed?/2"><code class="inline">federation_allowed?/2</code></a> allows with the same <code class="inline">opts</code>, eg. the followers a post fans out to.</p><p>An adapter can answer for the whole list at once (with one block lookup for all of them rather than one per subject), which matters when a post fans out to hundreds of followers. Without one, each subject is checked with <a href="#federation_allowed?/2"><code class="inline">federation_allowed?/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="c:forward_to_followers_of_actors/2">
+
+  <div class="detail-header">
+    <a href="#c:forward_to_followers_of_actors/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">forward_to_followers_of_actors(t, map)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L140" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> forward_to_followers_of_actors(<a href="ActivityPub.Object.html#t:t/0">ActivityPub.Object.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()) ::
+  [<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>()] | :relayed_by_group</pre>
+
+      </div>
+
+<p>Whose followers get <code class="inline">received</code>, a reply to <code class="inline">post</code> (or an edit or deletion of one), forwarded to them (ActivityPub 7.1.2, see <a href="ActivityPub.Federator.Forwarder.html"><code class="inline">ActivityPub.Federator.Forwarder</code></a>): the local actors (the forward is signed as the first of them, any of whom will do, since a receiver trusts the author's own signature on it), or <code class="inline">:relayed_by_group</code> when a group of ours relays it already, or <code class="inline">[]</code> for nothing to forward. Optional: without it, the lib walks <code class="inline">inReplyTo</code> as far as it holds the posts, and takes their local authors.</p>
+  </section>
+</section>
+<section class="detail" id="c:get_actor_ap_ids_by_ids/1">
+
+  <div class="detail-header">
+    <a href="#c:get_actor_ap_ids_by_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actor_ap_ids_by_ids(list)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L363" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_actor_ap_ids_by_ids([<a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()]) :: [<a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()]</pre>
+
+      </div>
+
+<p>Resolve host-app ids to bare actor ap_ids (URIs), in input order (unknown dropped). Collection
+pages need only URIs, so adapters SHOULD implement this without building full actors or warming
+the actor cache. Optional — polyfilled via <code class="inline">Actor.list_cached/1</code>, which does both.</p>
+  </section>
+</section>
+<section class="detail" id="c:get_actor_by_ap_id/1">
+
+  <div class="detail-header">
+    <a href="#c:get_actor_by_ap_id/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actor_by_ap_id(ap_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L60" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_actor_by_ap_id(<a href="ActivityPub.Actor.html#t:ap_id/0">ActivityPub.Actor.ap_id</a>()) ::
+  {:ok, <a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+<p>Fetch an <code class="inline">Actor</code> by its full ActivityPub ID.</p>
+  </section>
+</section>
+<section class="detail" id="c:get_actor_by_id/1">
+
+  <div class="detail-header">
+    <a href="#c:get_actor_by_id/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actor_by_id(t)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L68" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_actor_by_id(<a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()) :: {:ok, <a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+<p>Fetch an <code class="inline">Actor</code> by its ID in the host application database.</p>
+  </section>
+</section>
+<section class="detail" id="c:get_actor_by_username/1">
+
+  <div class="detail-header">
+    <a href="#c:get_actor_by_username/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actor_by_username(username)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L50" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_actor_by_username(<a href="ActivityPub.Actor.html#t:username/0">ActivityPub.Actor.username</a>()) ::
+  {:ok, <a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+<p>Fetch an <code class="inline">Actor</code> given its preferred username</p>
+  </section>
+</section>
+<section class="detail" id="c:get_actors_by_ids/1">
+
+  <div class="detail-header">
+    <a href="#c:get_actors_by_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actors_by_ids(list)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L79" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_actors_by_ids([<a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()]) :: [<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>()]</pre>
+
+      </div>
+
+<p>Batch-fetch <code class="inline">Actor</code>s by their host-app ids (for <code class="inline">Actor.list_cached/2</code>, avoiding n+1). Optional
+adapter callback — <strong>polyfilled</strong> here to per-id <a href="#get_actor_by_id/1"><code class="inline">get_actor_by_id/1</code></a> when the host adapter doesn't
+implement a batch version (so it always works; adapters override for a true single-query batch).
+Returns a list of <code class="inline">%Actor{}</code> (order/coverage not guaranteed — callers map back by id).</p>
+  </section>
+</section>
+<section class="detail" id="c:get_follower_local_ids/2">
+
+  <div class="detail-header">
+    <a href="#c:get_follower_local_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_follower_local_ids(t, boolean)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L237" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_follower_local_ids(<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>()) :: [
+  <a href="ActivityPub.Actor.html#t:id/0">ActivityPub.Actor.id</a>()
+]</pre>
+
+      </div>
+
+<p>Get the host application IDs for all <code class="inline">Actor</code>s following the given <code class="inline">Actor</code>.</p>
+  </section>
+</section>
+<section class="detail" id="c:get_follower_local_ids/3">
+
+  <div class="detail-header">
+    <a href="#c:get_follower_local_ids/3" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_follower_local_ids(t, any, t)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L247" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_follower_local_ids(<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>(), <a href="https://elixir.hexdocs.pm/Keyword.html#t:t/0">Keyword.t</a>()) :: [
+  <a href="ActivityPub.Actor.html#t:id/0">ActivityPub.Actor.id</a>()
+]</pre>
+
+      </div>
+
+<p>Paged variant of <a href="#get_follower_local_ids/2"><code class="inline">get_follower_local_ids/2</code></a> (<code class="inline">opts</code>: <code class="inline">page:</code>, <code class="inline">page_size:</code>), so serving one page
+never materialises the whole list. Optional callback — polyfilled by slicing (adapters SHOULD
+page in SQL).</p>
+  </section>
+</section>
+<section class="detail" id="c:get_following_local_ids/2">
+
+  <div class="detail-header">
+    <a href="#c:get_following_local_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_following_local_ids(t, boolean)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L259" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_following_local_ids(<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>()) :: [
+  <a href="ActivityPub.Actor.html#t:id/0">ActivityPub.Actor.id</a>()
+]</pre>
+
+      </div>
+
+<p>Get the host application IDs for all <code class="inline">Actor</code>s that the given <code class="inline">Actor</code> is following.</p>
+  </section>
+</section>
+<section class="detail" id="c:get_following_local_ids/3">
+
+  <div class="detail-header">
+    <a href="#c:get_following_local_ids/3" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_following_local_ids(t, any, t)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L265" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_following_local_ids(<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>(), <a href="https://elixir.hexdocs.pm/Keyword.html#t:t/0">Keyword.t</a>()) :: [
+  <a href="ActivityPub.Actor.html#t:id/0">ActivityPub.Actor.id</a>()
+]</pre>
+
+      </div>
+
+<p>Paged variant of <a href="#get_following_local_ids/2"><code class="inline">get_following_local_ids/2</code></a> — see <a href="#get_follower_local_ids/3"><code class="inline">get_follower_local_ids/3</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="c:get_locale/0">
+
+  <div class="detail-header">
+    <a href="#c:get_locale/0" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_locale()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L529" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_locale() :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()</pre>
+
+      </div>
+
+<p>Get the default locale of the host application.</p>
+  </section>
+</section>
+<section class="detail" id="c:get_multi_tenant_context/0">
+
+  <div class="detail-header">
+    <a href="#c:get_multi_tenant_context/0" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_multi_tenant_context()</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L576" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_multi_tenant_context() :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()</pre>
+
+      </div>
+
+<p>Captures multi-tenancy context from the current process for propagation into other processes (e.g. Cachex workers, Oban jobs).
+Returns an opaque map that can be passed to <a href="#set_multi_tenant_context/1"><code class="inline">set_multi_tenant_context/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="c:get_or_create_service_actor/0">
+
+  <div class="detail-header">
+    <a href="#c:get_or_create_service_actor/0" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_or_create_service_actor()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L500" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_or_create_service_actor() :: <a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>() | nil</pre>
+
+      </div>
+
+<p>Creates an internal service actor by username, if missing.</p><p>Done, was: TODO: make the application actor discoverable with <a rel="nofollow" href="https://codeberg.org/fediverse/fep/src/branch/main/fep/d556/fep-d556.md">https://codeberg.org/fediverse/fep/src/branch/main/fep/d556/fep-d556.md</a> and <a rel="nofollow" href="https://codeberg.org/fediverse/fep/src/branch/main/fep/2677/fep-2677.md">https://codeberg.org/fediverse/fep/src/branch/main/fep/2677/fep-2677.md</a></p><p>Discovery is now through FEP-d556 WebFinger (<a href="ActivityPub.Federator.WebFinger.html"><code class="inline">ActivityPub.Federator.WebFinger</code></a>, <code class="inline">webfinger.ex:81</code> and <code class="inline">:176</code>) and the FEP-2677 application actor link in nodeinfo (<a href="ActivityPub.Instances.html"><code class="inline">ActivityPub.Instances</code></a>, <code class="inline">instances.ex:265</code>).</p>
+  </section>
+</section>
+<section class="detail" id="c:get_redirect_url/1">
+
+  <div class="detail-header">
+    <a href="#c:get_redirect_url/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_redirect_url(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L488" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> get_redirect_url(<a href="ActivityPub.Actor.html#t:username/0">ActivityPub.Actor.username</a>() | Map.t()) :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()</pre>
+
+      </div>
+
+<p>Gets local url of an AP object to redirect in browser. Can take pointer id or an actor username.</p>
+  </section>
+</section>
+<section class="detail" id="c:handle_activity/1">
+
+  <div class="detail-header">
+    <a href="#c:handle_activity/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">handle_activity(t)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L123" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> handle_activity(<a href="ActivityPub.Object.html#t:t/0">ActivityPub.Object.t</a>()) :: :ok | {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+<p>Passes data to be handled by the host application</p>
+  </section>
+</section>
+<section class="detail" id="c:handle_activity/2">
+
+  <div class="detail-header">
+    <a href="#c:handle_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">handle_activity(t, keyword)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L126" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> handle_activity(<a href="ActivityPub.Object.html#t:t/0">ActivityPub.Object.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) ::
+  :ok | {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+<p>As <a href="#handle_activity/1"><code class="inline">handle_activity/1</code></a>, with the options of the delivery (eg. <code class="inline">data_received:</code>, the activity as it reached our inbox). Optional: an adapter without it gets <a href="#handle_activity/1"><code class="inline">handle_activity/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="c:handle_remote_collection/2">
+
+  <div class="detail-header">
+    <a href="#c:handle_remote_collection/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">handle_remote_collection(map, list)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L430" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> handle_remote_collection(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">list</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()</pre>
+
+      </div>
+
+<p>A collection of another instance that we fetched for the host to apply, eg. a group's members (see <a href="ActivityPub.Federator.Workers.RemoteFetcherWorker.html"><code class="inline">ActivityPub.Federator.Workers.RemoteFetcherWorker</code></a>, op <code class="inline">fetch_collection</code>). <code class="inline">collection</code> is a map of its <code class="inline">:id</code>, <code class="inline">:type</code> (as the caller named it), <code class="inline">:owner</code> (the AP id of whoever the collection belongs to) and <code class="inline">:user_id</code> (the local user it was read as), and <code class="inline">items</code> is what it lists, as it lists it. The host routes it by type to whoever claims that type. Optional callback, polyfilled as <code class="inline">{:ok, :ignored}</code>.</p>
+  </section>
+</section>
+<section class="detail" id="c:items_listed?/3">
+
+  <div class="detail-header">
+    <a href="#c:items_listed?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">items_listed?(arg1, binary, arg3)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L442" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> items_listed?(
+  <a href="ActivityPub.Object.html#t:t/0">ActivityPub.Object.t</a>() | <a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>(),
+  <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>(),
+  <a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>() | nil
+) :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>()</pre>
+
+      </div>
+
+<p>Whether to serve the items of a collection, or only how many there are (<code class="inline">totalItems</code>).</p><p><code class="inline">subject</code> is a Collection <code class="inline">%Object{}</code>, or the <code class="inline">%Actor{}</code> whose <code class="inline">followers</code> are asked for, <code class="inline">kind</code> is the collection type (<code class="inline">&quot;members&quot;</code>, <code class="inline">&quot;followers&quot;</code>, ...), and <code class="inline">requester</code> is the <code class="inline">%Actor{}</code> that signed the request, or <code class="inline">nil</code> for an unsigned one: a host may list to some requesters only (a group's members to its members). Optional callback, polyfilled as <code class="inline">true</code>: a host answers <code class="inline">false</code> for a collection whose list it does not want to publish to that requester, such as the roster of a group. See <a href="ActivityPub.Web.Collections.html#collection/2"><code class="inline">ActivityPub.Web.Collections.collection/2</code></a> (<code class="inline">:listed?</code>).</p>
+  </section>
+</section>
+<section class="detail" id="c:maybe_create_remote_actor/1">
+
+  <div class="detail-header">
+    <a href="#c:maybe_create_remote_actor/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_create_remote_actor(t)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> maybe_create_remote_actor(<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>()) :: :ok</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="c:maybe_publish_object/2">
+
+  <div class="detail-header">
+    <a href="#c:maybe_publish_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_publish_object(t, t)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L480" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> maybe_publish_object(<a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), <a href="https://elixir.hexdocs.pm/Keyword.html#t:t/0">Keyword.t</a>()) :: {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="c:require_signed_fetch?/0">
+
+  <div class="detail-header">
+    <a href="#c:require_signed_fetch?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">require_signed_fetch?()</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L469" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> require_signed_fetch?() :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>()</pre>
+
+      </div>
+
+<p>Whether the host requires every fetch of our objects to be signed, whatever <code class="inline">:reject_unsigned</code> says. Optional callback, polyfilled as <code class="inline">false</code>: Bonfire answers <code class="inline">true</code> in archipelago (allowlist-only) mode, where the signature is the only way to tell whether the asker is on the allowlist. See <a href="ActivityPub.Config.html#reject_unsigned?/0"><code class="inline">ActivityPub.Config.reject_unsigned?/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="c:set_multi_tenant_context/1">
+
+  <div class="detail-header">
+    <a href="#c:set_multi_tenant_context/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set_multi_tenant_context(term)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L590" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> set_multi_tenant_context(<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()</pre>
+
+      </div>
+
+<p>Restores multi-tenancy context (captured by <a href="#get_multi_tenant_context/0"><code class="inline">get_multi_tenant_context/0</code></a>) into the current process.</p>
+  </section>
+</section>
+<section class="detail" id="c:update_local_actor/2">
+
+  <div class="detail-header">
+    <a href="#c:update_local_actor/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">update_local_actor(t, t)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L105" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> update_local_actor(<a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>(), Map.t()) ::
+  {:ok, <a href="ActivityPub.Actor.html#t:t/0">ActivityPub.Actor.t</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+<p>Commit new fields to the host application database for the given <code class="inline">Actor</code>.</p><p><code class="inline">%{keys: pem, keep_stored_keys: true}</code> is a new key for an actor that had none: save it only if the actor still has no key, in one statement, and return the actor with the key then stored, so that requests making a key at once all keep the first one saved. An adapter that doesn't do so saves it as any other update.</p><p><code class="inline">%{keys: pem, expect_stored_keys: old_pem}</code> is more keys for an actor that has some (an ML-DSA key added after its RSA key): save it only if the keys stored are still <code class="inline">old_pem</code>, in one statement, and return the actor with the keys then stored, so that requests adding a key at once don't replace each other's. An adapter that doesn't do so saves it as any other update.</p>
+  </section>
+</section>
+<section class="detail" id="c:update_remote_actor/1">
+
+  <div class="detail-header">
+    <a href="#c:update_remote_actor/1" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">update_remote_actor(t)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L111" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> update_remote_actor(<a href="ActivityPub.Object.html#t:t/0">ActivityPub.Object.t</a>()) :: :ok | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="activity_exists?/3">
+
+  <div class="detail-header">
+    <a href="#activity_exists?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">activity_exists?(type, actor_ap_id, object_ap_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L313" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="adapter/0">
+
+  <div class="detail-header">
+    <a href="#adapter/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">adapter()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L18" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="adapter_handles?/1">
+
+  <div class="detail-header">
+    <a href="#adapter_handles?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">adapter_handles?(query)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L464" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="base_url/0">
+
+  <div class="detail-header">
+    <a href="#base_url/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">base_url()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L476" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="call_or/3">
+
+    <span id="call_or/1"></span>
+
+    <span id="call_or/2"></span>
+
+  <div class="detail-header">
+    <a href="#call_or/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">call_or(fun, args \\ [], fallback \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Run function from adapter if defined, otherwise return fallback value</p>
+  </section>
+</section>
+<section class="detail" id="collection_items/2">
+
+    <span id="collection_items/1"></span>
+
+  <div class="detail-header">
+    <a href="#collection_items/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">collection_items(collection, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L389" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="collection_total/2">
+
+    <span id="collection_total/1"></span>
+
+  <div class="detail-header">
+    <a href="#collection_total/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">collection_total(collection, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L414" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="count_followers/2">
+
+    <span id="count_followers/1"></span>
+
+  <div class="detail-header">
+    <a href="#count_followers/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count_followers(actor, purpose_or_current_actor \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L291" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="count_following/2">
+
+    <span id="count_following/1"></span>
+
+  <div class="detail-header">
+    <a href="#count_following/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count_following(actor, purpose_or_current_actor \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L330" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="external_followers_for_activity/3">
+
+  <div class="detail-header">
+    <a href="#external_followers_for_activity/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">external_followers_for_activity(actor, activity, addressed_pointer_ids \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L511" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="federate_actor?/3">
+
+    <span id="federate_actor?/1"></span>
+
+    <span id="federate_actor?/2"></span>
+
+  <div class="detail-header">
+    <a href="#federate_actor?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">federate_actor?(actor, direction \\ nil, by_actor \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L543" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether this (local or remote) actor has federation enabled and/or is blocked on this instance</p><p>actor: the actor to check (eg. Alice)
+direction: :in or :out - whether we're dealing with incoming federation or outgoing (optional)
+by_actor: optionally another actor (eg. if Alice is sending something to Bob, this would be Bob) </p>
+  </section>
+</section>
+<section class="detail" id="federation_allowed?/2">
+
+    <span id="federation_allowed?/1"></span>
+
+  <div class="detail-header">
+    <a href="#federation_allowed?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">federation_allowed?(uri, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L608" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="filter_federation_allowed/2">
+
+    <span id="filter_federation_allowed/1"></span>
+
+  <div class="detail-header">
+    <a href="#filter_federation_allowed/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">filter_federation_allowed(subjects, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L629" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="forward_to_followers_of_actors/2">
+
+  <div class="detail-header">
+    <a href="#forward_to_followers_of_actors/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">forward_to_followers_of_actors(post, received)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L143" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_actor_ap_ids_by_ids/1">
+
+  <div class="detail-header">
+    <a href="#get_actor_ap_ids_by_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actor_ap_ids_by_ids(ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L364" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_actor_by_ap_id/1">
+
+  <div class="detail-header">
+    <a href="#get_actor_by_ap_id/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actor_by_ap_id(id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L61" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_actor_by_id/1">
+
+  <div class="detail-header">
+    <a href="#get_actor_by_id/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actor_by_id(id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L69" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_actor_by_username/1">
+
+  <div class="detail-header">
+    <a href="#get_actor_by_username/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actor_by_username(username)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L52" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_actors_by_ids/1">
+
+  <div class="detail-header">
+    <a href="#get_actors_by_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_actors_by_ids(ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L80" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_follower_local_ids/2">
+
+    <span id="get_follower_local_ids/1"></span>
+
+  <div class="detail-header">
+    <a href="#get_follower_local_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_follower_local_ids(actor, purpose_or_current_actor \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L238" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_follower_local_ids/3">
+
+  <div class="detail-header">
+    <a href="#get_follower_local_ids/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_follower_local_ids(actor, purpose_or_current_actor, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L248" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_following_local_ids/2">
+
+    <span id="get_following_local_ids/1"></span>
+
+  <div class="detail-header">
+    <a href="#get_following_local_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_following_local_ids(actor, purpose_or_current_actor \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L260" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_following_local_ids/3">
+
+  <div class="detail-header">
+    <a href="#get_following_local_ids/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_following_local_ids(actor, purpose_or_current_actor, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L266" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_locale/0">
+
+  <div class="detail-header">
+    <a href="#get_locale/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_locale()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L530" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_multi_tenant_context/0">
+
+  <div class="detail-header">
+    <a href="#get_multi_tenant_context/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_multi_tenant_context()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L577" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_or_create_service_actor/0">
+
+  <div class="detail-header">
+    <a href="#get_or_create_service_actor/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_or_create_service_actor()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L501" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_redirect_url/1">
+
+  <div class="detail-header">
+    <a href="#get_redirect_url/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_redirect_url(id_or_username_or_object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L489" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="handle_activity/2">
+
+  <div class="detail-header">
+    <a href="#handle_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">handle_activity(activity, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L129" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="handle_remote_collection/2">
+
+  <div class="detail-header">
+    <a href="#handle_remote_collection/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">handle_remote_collection(collection, items)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L431" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="items_listed?/3">
+
+    <span id="items_listed?/2"></span>
+
+  <div class="detail-header">
+    <a href="#items_listed?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">items_listed?(subject, kind, requester \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L443" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_create_remote_actor/1">
+
+  <div class="detail-header">
+    <a href="#maybe_create_remote_actor/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_create_remote_actor(actor)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L94" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_handle_activity/2">
+
+    <span id="maybe_handle_activity/1"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_handle_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_handle_activity(activity, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L162" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_publish_object/2">
+
+    <span id="maybe_publish_object/1"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_publish_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_publish_object(object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L481" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="require_signed_fetch?/0">
+
+  <div class="detail-header">
+    <a href="#require_signed_fetch?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">require_signed_fetch?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L470" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="set_multi_tenant_context/1">
+
+  <div class="detail-header">
+    <a href="#set_multi_tenant_context/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set_multi_tenant_context(context)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L591" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="transform_outgoing/3">
+
+    <span id="transform_outgoing/1"></span>
+
+    <span id="transform_outgoing/2"></span>
+
+  <div class="detail-header">
+    <a href="#transform_outgoing/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">transform_outgoing(data, target_host \\ nil, target_actor_ids \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L564" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="update_local_actor/2">
+
+  <div class="detail-header">
+    <a href="#update_local_actor/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">update_local_actor(actor, params)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L107" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="update_remote_actor/1">
+
+  <div class="detail-header">
+    <a href="#update_remote_actor/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">update_remote_actor(actor)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L112" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="update_remote_actor/2">
+
+  <div class="detail-header">
+    <a href="#update_remote_actor/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">update_remote_actor(actor, data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/adapter.ex#L116" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

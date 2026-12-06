@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.Settings.Calm.InstanceTuning — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />Settings.<wbr />Calm.<wbr />InstanceTuning</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.Settings.Calm.InstanceTuning.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Admin-tunable instance performance settings, as a <a href="Bonfire.Common.Settings.Calm.html"><code class="inline">Bonfire.Common.Settings.Calm</code></a> consumer (plan: postgres-ops-tuning.md › C2) — currently the <strong>Postgres layer</strong>: reload-safe server settings applied live via a whitelisted <code class="inline">ALTER SYSTEM SET</code> + <code class="inline">pg_reload_conf()</code> applier.</p><p>The tunables live in a config <strong>knob registry</strong> (<code class="inline">:knob_registry</code>) with per-knob metadata: <code class="inline">layer:</code>, <code class="inline">context:</code> (<code class="inline">:user</code>/<code class="inline">:sighup</code> apply on reload; <code class="inline">:postmaster</code> persists but needs a DB restart — surfaced, never auto-restarted), <code class="inline">type:</code> (<code class="inline">:int</code> | <code class="inline">:bool</code> | <code class="inline">:real</code>), <code class="inline">bounds:</code> (ints clamp into them), <code class="inline">tiers:</code> (an ordered ladder powering the <code class="inline">{:step, n}</code> transform — how &quot;work_mem one tier up&quot; works). Presets and Level-2 override toggles are transforms over the BOOT BASELINE (a <code class="inline">pg_settings</code> snapshot taken on first use, after each applier has cleared its own previous writes via <code class="inline">reset_managed/1</code> so what's read is the deploy's config and not the last run's output, so boot config stays the single source of truth; presets only express intent on top, and re-applying the same preset on every boot lands on the same value).</p><p><a href="#apply_current/0"><code class="inline">apply_current/0</code></a> computes the effective values and hands the applier only the DIFF vs what was last applied (initially the baseline), so unchanged knobs are never re-set. The applier is swappable via config <code class="inline">:applier</code> (tests use a mock; the default is <a href="Bonfire.Common.Settings.Calm.InstanceTuning.PostgresApplier.html"><code class="inline">Bonfire.Common.Settings.Calm.InstanceTuning.PostgresApplier</code></a>).</p><p>Values are typed, clamped and whitelisted — raw admin input is NEVER interpolated into SQL.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#appliers/0" data-no-tooltip="" translate="no">appliers()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The live applier module per layer (config <code class="inline">:appliers</code>; swappable for tests/managed DBs).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_current/0" data-no-tooltip="" translate="no">apply_current()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Apply the current effective values: compute the diff vs what was last applied (initially the
+baseline) and hand ONLY the changed knobs to each LAYER's applier. Returns <code class="inline">{:ok, changes}</code>.
+Called from the <a href="Bonfire.Common.Settings.html"><code class="inline">Bonfire.Common.Settings</code></a> save hook after any preset/override/knob change.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cards/0" data-no-tooltip="" translate="no">cards()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Per-preset UI metadata.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_knobs/0" data-no-tooltip="" translate="no">current_knobs()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sparse Level-3 knob values.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_overrides/0" data-no-tooltip="" translate="no">current_overrides()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Which Level-2 toggles are on.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_preset/0" data-no-tooltip="" translate="no">current_preset()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The currently-selected preset.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#effective/0" data-no-tooltip="" translate="no">effective()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Effective knob values: preset transforms over the baseline → toggled override bundles → sparse
+knob values (most specific wins).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#effective_for_preset/1" data-no-tooltip="" translate="no">effective_for_preset(preset)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A preset's values over the current baseline (preview / delta display).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#knob_spec/1" data-no-tooltip="" translate="no">knob_spec(knob)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A single knob's registry entry.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#pending_restart/0" data-no-tooltip="" translate="no">pending_restart()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Knobs persisted but awaiting a DB restart (surfaced as a badge in the UI, never auto-restarted).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#postgres_layer_supported?/0" data-no-tooltip="" translate="no">postgres_layer_supported?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the Postgres layer can be tuned: YugabyteDB doesn't support the <code class="inline">ALTER SYSTEM</code> it relies on.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_names/0" data-no-tooltip="" translate="no">preset_names()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The available preset names, in UI order.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_baseline/1" data-no-tooltip="" translate="no">put_baseline(baseline)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Set the boot baseline (called at boot with the pg_settings snapshot; also the test seam).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#registry/0" data-no-tooltip="" translate="no">registry()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The knob registry: <code class="inline">knob =&gt; [layer:, context:, type:, bounds:, tiers:, ...]</code> (config <code class="inline">:knob_registry</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reset_baseline/0" data-no-tooltip="" translate="no">reset_baseline()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Forget the baseline and last-applied snapshots (tests).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reset_to_defaults/1" data-no-tooltip="" translate="no">reset_to_defaults(opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Drop the admin's saved intent and put every managed knob back to what the deploy configures.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#resolve_value/2" data-no-tooltip="" translate="no">resolve_value(knob, stored)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resolve a stored Level-3 value into the applied value: relative knobs store a percent of the
+CURRENT baseline (recomputable after resizes); everything else is stored absolute.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#toggle_groups/0" data-no-tooltip="" translate="no">toggle_groups()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Level-2 override toggle definitions.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="appliers/0">
+
+  <div class="detail-header">
+    <a href="#appliers/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">appliers()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L219" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The live applier module per layer (config <code class="inline">:appliers</code>; swappable for tests/managed DBs).</p>
+  </section>
+</section>
+<section class="detail" id="apply_current/0">
+
+  <div class="detail-header">
+    <a href="#apply_current/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_current()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L235" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Apply the current effective values: compute the diff vs what was last applied (initially the
+baseline) and hand ONLY the changed knobs to each LAYER's applier. Returns <code class="inline">{:ok, changes}</code>.
+Called from the <a href="Bonfire.Common.Settings.html"><code class="inline">Bonfire.Common.Settings</code></a> save hook after any preset/override/knob change.</p>
+  </section>
+</section>
+<section class="detail" id="cards/0">
+
+  <div class="detail-header">
+    <a href="#cards/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cards()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L186" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Per-preset UI metadata.</p>
+  </section>
+</section>
+<section class="detail" id="current_knobs/0">
+
+  <div class="detail-header">
+    <a href="#current_knobs/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_knobs()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L198" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sparse Level-3 knob values.</p>
+  </section>
+</section>
+<section class="detail" id="current_overrides/0">
+
+  <div class="detail-header">
+    <a href="#current_overrides/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_overrides()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L195" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Which Level-2 toggles are on.</p>
+  </section>
+</section>
+<section class="detail" id="current_preset/0">
+
+  <div class="detail-header">
+    <a href="#current_preset/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_preset()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L189" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The currently-selected preset.</p>
+  </section>
+</section>
+<section class="detail" id="effective/0">
+
+  <div class="detail-header">
+    <a href="#effective/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">effective()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L204" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Effective knob values: preset transforms over the baseline → toggled override bundles → sparse
+knob values (most specific wins).</p>
+  </section>
+</section>
+<section class="detail" id="effective_for_preset/1">
+
+  <div class="detail-header">
+    <a href="#effective_for_preset/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">effective_for_preset(preset)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L211" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A preset's values over the current baseline (preview / delta display).</p>
+  </section>
+</section>
+<section class="detail" id="knob_spec/1">
+
+  <div class="detail-header">
+    <a href="#knob_spec/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">knob_spec(knob)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L28" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A single knob's registry entry.</p>
+  </section>
+</section>
+<section class="detail" id="pending_restart/0">
+
+  <div class="detail-header">
+    <a href="#pending_restart/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">pending_restart()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L288" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Knobs persisted but awaiting a DB restart (surfaced as a badge in the UI, never auto-restarted).</p>
+  </section>
+</section>
+<section class="detail" id="postgres_layer_supported?/0">
+
+  <div class="detail-header">
+    <a href="#postgres_layer_supported?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">postgres_layer_supported?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L216" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the Postgres layer can be tuned: YugabyteDB doesn't support the <code class="inline">ALTER SYSTEM</code> it relies on.</p>
+  </section>
+</section>
+<section class="detail" id="preset_names/0">
+
+  <div class="detail-header">
+    <a href="#preset_names/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_names()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L183" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The available preset names, in UI order.</p>
+  </section>
+</section>
+<section class="detail" id="put_baseline/1">
+
+  <div class="detail-header">
+    <a href="#put_baseline/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_baseline(baseline)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L72" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Set the boot baseline (called at boot with the pg_settings snapshot; also the test seam).</p>
+  </section>
+</section>
+<section class="detail" id="registry/0">
+
+  <div class="detail-header">
+    <a href="#registry/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">registry()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L25" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The knob registry: <code class="inline">knob =&gt; [layer:, context:, type:, bounds:, tiers:, ...]</code> (config <code class="inline">:knob_registry</code>).</p>
+  </section>
+</section>
+<section class="detail" id="reset_baseline/0">
+
+  <div class="detail-header">
+    <a href="#reset_baseline/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reset_baseline()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L78" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Forget the baseline and last-applied snapshots (tests).</p>
+  </section>
+</section>
+<section class="detail" id="reset_to_defaults/1">
+
+    <span id="reset_to_defaults/0"></span>
+
+  <div class="detail-header">
+    <a href="#reset_to_defaults/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reset_to_defaults(opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L255" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Drop the admin's saved intent and put every managed knob back to what the deploy configures.</p><p>Deleting the settings is not enough on its own: <code class="inline">ALTER SYSTEM</code> writes outlive the app, so the knobs would keep their last applied values. Re-deriving the baseline is what clears them, since <code class="inline">PostgresApplier.reset_managed/1</code> runs on the way (see <code class="inline">baseline/0</code>).</p>
+  </section>
+</section>
+<section class="detail" id="resolve_value/2">
+
+  <div class="detail-header">
+    <a href="#resolve_value/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">resolve_value(knob, stored)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L103" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resolve a stored Level-3 value into the applied value: relative knobs store a percent of the
+CURRENT baseline (recomputable after resizes); everything else is stored absolute.</p>
+  </section>
+</section>
+<section class="detail" id="toggle_groups/0">
+
+  <div class="detail-header">
+    <a href="#toggle_groups/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">toggle_groups()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/instance_tuning.ex#L192" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Level-2 override toggle definitions.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

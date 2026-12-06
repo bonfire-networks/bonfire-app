@@ -1,4 +1,5 @@
-# Bonfire.Files
+# `Bonfire.Files`
+[🔗](https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2)
 
 File management extension for Bonfire.  
 
@@ -8,7 +9,6 @@ along a [pointable][2] schema for storage of file data.
 
 [1]: https://github.com/bonfire-networks/entrepot
 [2]: https://github.com/bonfire-networks/needle
-
 
 ## S3 Object Storage Setup in Bonfire
 
@@ -93,12 +93,10 @@ AWS_WEB_IDENTITY_TOKEN_FILE=/var/run/secrets/eks.amazonaws.com/serviceaccount/to
 - If you do not set the S3 variables, Bonfire will default to local storage.
 - You can use any S3-compatible service by adjusting the `UPLOADS_S3_HOST` and `UPLOADS_S3_REGION`.
 
-
 ### Troubleshooting
 
 - **Uploads not working?** Double-check your credentials and bucket permissions.
 - **Wrong URLs?** Set `UPLOADS_S3_URL` to your CDN or bucket domain.
-
 
 ## Copyright and License
 
@@ -116,3 +114,220 @@ Affero General Public License for more details.
 
 You should have received a copy of the GNU Affero General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+This module contains general functions for handling files, and also an Ecto schema which is a multimixin for storing one or more media attached to a Pointable object.
+
+An uploader definition must be provided for each upload, or will be automatically chosen based on the file type.
+
+A few definitions exist as defaults inside of this namespace, but you can also define
+your own - a `Bonfire.Files.Definition` defines its versions, `transform/2`, `async/0` and `filename/2`,
+and the `allowed_media_types/0` and `max_file_size/0` callbacks,
+with which you need to define what media types are accepted for these types of uploads.
+(You can also return `:all` to accept all media types).
+
+To use the uploader:
+
+    iex> {:ok, media} = Bonfire.Files.upload(MyUploader, creator_or_context, %{path: "./150.png"})
+    iex> media.media_type
+  "image/png"
+    iex> Bonfire.Files.remote_url(MyUploader, media)
+  "/uploads/my/01F3AY6JV30G06BY4DR9BTW5EH"
+
+# `t`
+
+```elixir
+@type t() :: %Bonfire.Files{
+  __meta__: Ecto.Schema.Metadata.t(),
+  id: Needle.UID.t() | nil,
+  media: Ecto.Schema.belongs_to(Bonfire.Files.Media.t()) | nil,
+  media_id: Needle.UID.t() | nil,
+  pointer: Ecto.Schema.belongs_to(Needle.Pointer.t()) | nil
+}
+```
+
+## Fields
+
+- `pointer` (`Ecto.Schema.belongs_to(Needle.Pointer.t()) | nil`)
+- `id` (`Needle.UID.t() | nil`)
+- `media` (`Ecto.Schema.belongs_to(Media.t()) | nil`)
+- `media_id` (`Needle.UID.t() | nil`)
+
+# `ap_image_object`
+
+Wrap a cover image URL as an AS2 `Image`, so a receiver has something to render without fetching the origin.
+
+# `ap_merge_media`
+
+Add an object's media to the AS2 object being prepared for it: the primary image as `image`, and the rest as `attachment` (the media we host first, then the link previews we resolved).
+
+Appends to `attachment` rather than replacing it, so an object type that puts its own attachments there keeps them.
+
+Given the `:audience` the object is addressed to (the group's id, from `AdapterUtils.determine_recipients/4`), it also makes a titled thread starter in that group a `Page`, since the types `Page`, `Article` and `Video` are what Mbin files as a thread, where a `Note` becomes a microblog post whatever its `name`. That is the outgoing side of how `Bonfire.Files.Media` takes an incoming `Page` in. Replies, untitled objects and objects with no `:audience` keep their type.
+
+# `ap_publish_activity`
+
+# `ap_publish_link`
+
+Prepare a link-preview `Media` (one that points at a remote URL rather than an uploaded file) as an AS2 `Link` attachment, as FEP-8967 has it: the `Link` carries its `href` and its title as `name` (as AS2's own `Link` does), and what we resolved for the link (title, description, cover image, author, and `type`, which says whether the page plays: `Video`, `Audio` or `Page`) goes in its `preview`.
+
+These are skipped by `ap_publish_activity/1`, which only handles media we host.
+
+# `ap_receive_attachments`
+
+# `ap_receive_local_attachment`
+
+Media for an AS2 attachment whose file we already hold, such as a picture inside an account archive: `path` is stored on our server, and the attachment gives what a remote one would (alt text, media type).
+
+The path must come from the importer's own staged dir, never from remote data: `upload/5` reads whatever path it's given from our disk, which is why `ap_receive_attachments/3` refuses anything but an `http(s)` URL.
+
+# `ap_receive_media`
+
+The Media for an incoming AS2 object: its `attachment`s, with its `image`/`icon` as the primary image.
+
+A `Video` also gets its own id unfurled. Peertube may carry nothing playable or embeddable in its AS2 (it depends on the encoding status), so the player details have to be discovered from the page rather than trusted from the attachments, which is what `Media.maybe_fetch_and_save/3` does and `ap_receive_attachments/3` deliberately does not.
+
+# `ap_transform_url`
+
+# `attach_media`
+
+Attach a Media to an object.
+
+# `attachments_count`
+
+How many objects `media` is attached to (one indexed count), eg. to say how many posts an alt text change also affects.
+
+# `cached_entrepot_storage_url`
+
+# `cached_entrepot_url`
+
+# `data_url`
+
+# `default_storage_name`
+
+The name of this instance's own storage, `"local"` or `"s3"`, as uploads use it (see `Bonfire.Files.CapsuleIntegration.Attacher.storages/2`). A storage name we don't know (eg. in an older URL) is this one.
+
+# `definition_module`
+
+# `delete`
+
+# `delete_files`
+
+Deletes the files of a media (or media id). Only the media's creator or an instance admin (as `current_user` in opts) can, unless `skip_boundary_check: true`; anything that isn't a media or its id needs `skip_boundary_check: true`.
+
+# `extract_metadata`
+
+# `file_extension`
+
+# `file_extension_only`
+
+# `full_url`
+
+# `get`
+
+# `has_extension?`
+
+# `inline_url`
+
+The URL that places `media` in a body (see `Bonfire.Files.InlineMedia`): for an upload, its `permanent_url/4`, the same URL its `attachment` federates with; for remote media or a link, its own URL.
+
+# `is_research?`
+
+# `link_attachment?`
+
+Whether an AS2 attachment is a link, which FEP-8967 says to show as an attached link card rather than a file.
+
+# `link_preview_type?`
+
+Whether a `media_type` is one a link preview is stored with (`link_preview_types/0`).
+
+# `link_preview_types`
+
+Every `media_type` a link preview can be stored with: the kinds `link_type/2` gives a page, and the Open Graph types previews were stored with before it, for rows not yet typed again. A link preview is shown as a card, never as an attachment.
+
+# `link_text?`
+
+Whether a link attachment came with text of its own: a `name`, or a FEP-8967 `preview` with a `name` or `summary`. A link that has text is shown with it rather than unfurled. A `name` that is only a URL is not text of its own (Gancio names an online event's link with the link itself).
+
+# `link_type`
+
+The `media_type` of a link preview, from the metadata fetched for its `url`, in this order:
+- `"audio/embed"` or `"video/embed"` for a page with a player we can embed (`Media.player_type/1`; audio when its host is in the `audio_embed_hosts` config);
+- `"research"` for a paper;
+- `"document/embed"` for a page on one of the `document_embed_hosts`;
+- a file's own type, for a link to a file;
+- `"link"` for an article, whatever else it mentions;
+- the kind of thing the page is about, from its JSON-LD type (the `link_kinds` config: `book`, `profile`, `event`, `recipe`, `place`, `product`) or else its Open Graph type (`link_kinds_open_graph`);
+- else `"link"`.
+
+The page's own Open Graph or oEmbed type stays in the metadata.
+
+# `local_path`
+
+# `maybe_apply_or_redirect_entrepot`
+
+# `maybe_cached_entrepot_url`
+
+# `maybe_update_media_assoc`
+
+# `normalise_size`
+
+# `permanent_url`
+
+# `put`
+
+# `put_storage_locator`
+
+Records that `media`'s file is in `storage` (a configured `/files/redir` storage, see `redir_url/2`) at the path an upload of its type gets (`data/uploads/<creator>/<dir>/<media id>.<ext>`), so its URL is that storage's, while its `path` stays where the file is now. Returns the updated `Media`, or it as it is when it already has a file, or an error when this instance doesn't take uploads of its type (so it can never be stored here).
+
+# `redir_storages`
+
+The configured `/files/redir` storage keys (see `redir_url/2`), as a map of each key (a string) to what it stands for. Put as a map, they come back from the database after a restart as a keyword list with atom keys, so they're always read through this.
+
+# `redir_url`
+
+The URL a `/files/redir/<storage>/<path>` request redirects to, or nil. Besides `local` and `s3`, `storage` can be a key in `config :bonfire_files, redir_storages: %{"key" => kind}`, where `kind` is:
+
+- `:lookup`: `path` is the usual upload path (`[data/uploads/]<creator>/<dir>/<media id>.<ext>`), and the `Media` with that id is found and redirected to wherever its file is (eg. still on a site it was imported from). Cached like the other URLs.
+- `{:alias, "local"}` (or `"s3"`): the same as that storage, no lookup (eg. once those files are stored here, at those paths).
+
+A path with a `..` segment gives nil.
+
+# `redirect_entrepot_url`
+
+# `remote_url`
+
+# `remote_url_fallback`
+
+# `save_url_as_media`
+
+Create or retrieve a Media record for a remote URL without downloading the file. Anything but an `http(s)` URL is refused, since `upload/5` would read it as a path on this server, and this is what remote data (an incoming object's attachments, a remote actor's icon) goes through.
+
+# `split_cover_image`
+
+Like `split_primary_image/1`, but when none is flagged as the primary image (as the banner of a remote event, sent as an attachment), the first image is the one.
+
+# `split_media_by_type`
+
+# `split_primary_image`
+
+# `store_at`
+
+Stores the file at `source_path` (a local file) for `media`, whose locator names where its file goes (see `put_storage_locator/2`) while its `path` is still elsewhere (eg. on a site it was imported from): transformed as an upload of its type is (eg. an image resized within `Bonfire.Files.ImageUploader`'s bounds), and put in this instance's storage (disk or S3) at that locator's path. Its id and locator stay, so its attachments, the bodies that place it and what was federated with it keep working; its `path` becomes the locator's path, as a stored file's is, and its metadata gets the stored file's (eg. dimensions and blurhash). The other site's URLs stay in its metadata `urls`, so `Bonfire.Files.Media.many_by_urls/1` still finds it.
+
+A `Media` already stored is returned as it is, so this can run again over the same ones.
+
+# `update_object_media`
+
+Makes `object`'s media the ones at `urls`, eg. when the site a post was imported from changed its featured image: when the URLs differ from those of its media now, `make_media` (a function with no arguments) is called for the new media, which replace all of its files. Media are compared by URL, so the same ones are kept rather than made again, and nothing is called or written when they match. Returns `{:ok, object}`.
+
+# `upload`
+
+Attempt to store a file, returning an upload, for any parent item that
+participates in the meta abstraction, providing the user/context of
+the upload.
+
+# `validate`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Files.LocationMetadata — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Files.<wbr />LocationMetadata</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Files.LocationMetadata.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/location_metadata.ex#L2" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Finds out whether a file still carries the location of where it was made: GPS in EXIF, XMP, QuickTime/MP4 atoms and the like.</p><p><a href="#find/1"><code class="inline">find/1</code></a> prefers real tools, and runs a chain per format: <code class="inline">exiftool</code> (when present), then the tools of that format that are installed, then the byte scan as a last extra check. A positive from any step counts, as each step sees different structures (eg. <code class="inline">ffprobe</code> misses an MP4 <code class="inline">loci</code> box, which the scan finds). Each tool can be forced on or off with <a href="Bonfire.Files.MediaEdit.html#choose_executable/2"><code class="inline">Bonfire.Files.MediaEdit.choose_executable/2</code></a>. All steps look for the same things: coordinates (<code class="inline">GPSLatitude</code>, <code class="inline">GPSLongitude</code>, ISO 6709), not the word &quot;location&quot; or a place name.</p><p>The tools per format (the format is the one found in the file's bytes, not its name):</p><ul><li>JPEG, PNG, TIFF: <code class="inline">vipsheader -a</code> (EXIF GPS tags) and <code class="inline">vipsheader -f xmp-data</code> (XMP, also the compressed XMP of a PNG), ImageMagick <code class="inline">identify</code> (EXIF GPS tags) and <code class="inline">magick</code> (XMP, but not a compressed PNG one)</li><li>WebP: <code class="inline">vipsheader</code> and <code class="inline">webpmux -get xmp</code> (ImageMagick reads no WebP metadata when only pinging, and decoding the pixels costs too much)</li><li>HEIC: <code class="inline">vipsheader -a</code>, <code class="inline">identify</code></li><li>GIF: <code class="inline">gifsicle --extension-info</code> (the XMP extension)</li><li>PDF: <code class="inline">pdfinfo -meta</code> (the XMP of the catalog, also when compressed)</li><li>MP4, MOV, WebM: <code class="inline">ffprobe</code> (ISO 6709 tags such as <code class="inline">location</code>)</li><li>SVG and anything else: the scan only</li></ul><p>The scan looks for:</p><ul><li>an EXIF GPS block: a TIFF header (in a JPEG, PNG <code class="inline">eXIf</code>, WebP <code class="inline">EXIF</code> chunk, HEIC or a TIFF file) whose first directory points to a GPS directory (tag <code class="inline">0x8825</code>) that holds a latitude or longitude. Offsets and tag order are checked, so bytes that only look like a header are not taken for one;</li><li>the XMP/attribute keys <code class="inline">GPSLatitude</code> and <code class="inline">GPSLongitude</code> (<code class="inline">exif:</code>, <code class="inline">drone-dji:</code> and such), in any text: an XMP packet in an image, a PDF or an SVG;</li><li>in an MP4/QuickTime file, only the metadata boxes (<code class="inline">moov</code>, <code class="inline">meta</code>, <code class="inline">udta</code>, XMP <code class="inline">uuid</code>) are read, not the media data: the <code class="inline">©xyz</code> and <code class="inline">loci</code> location boxes, the <code class="inline">com.apple.quicktime.location.ISO6709</code> key, an ISO 6709 string (<code class="inline">+48.8584+002.2945</code>), and a GoPro <code class="inline">gpmd</code> or Google <code class="inline">camm</code> data track. In a WebM, the whole file is searched for the keys and an ISO 6709 string.</li></ul><p>Not covered by the scan: metadata inside a compressed stream (eg. a compressed XMP packet in a PDF or PNG), which only <code class="inline">exiftool</code>, <code class="inline">vipsheader</code> (PNG) and <code class="inline">pdfinfo</code> (PDF) read.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find/1" data-no-tooltip="" translate="no">find(path)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What location the file at <code class="inline">path</code> still carries (a short description), or <code class="inline">nil</code> if none was found. Runs <code class="inline">exiftool</code>, the tools of the file's format and the byte scan, in that order, and stops at the first that finds a location.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="find/1">
+
+  <div class="detail-header">
+    <a href="#find/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find(path)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/location_metadata.ex#L71" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What location the file at <code class="inline">path</code> still carries (a short description), or <code class="inline">nil</code> if none was found. Runs <code class="inline">exiftool</code>, the tools of the file's format and the byte scan, in that order, and stops at the first that finds a location.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

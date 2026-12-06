@@ -1,0 +1,12 @@
+# `Bonfire.UI.Console.RuntimeConfig`
+[🔗](https://github.com/bonfire-networks/bonfire_ui_console/blob/main/lib/runtime_config.ex#L1)
+
+# `config`
+
+Sets runtime configuration for the extension (typically by reading ENV variables).
+
+# `config_module`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

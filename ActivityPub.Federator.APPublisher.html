@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>ActivityPub.Federator.APPublisher — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">ActivityPub.<wbr />Federator.<wbr />APPublisher</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="ActivityPub.Federator.APPublisher.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L3" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#gather_webfinger_links/1" data-no-tooltip="" translate="no">gather_webfinger_links(id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="ActivityPub.Federator.Publisher.html#c:gather_webfinger_links/1"><code class="inline">ActivityPub.Federator.Publisher.gather_webfinger_links/1</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_external_followers_except/3" data-no-tooltip="" translate="no">get_external_followers_except(actor, purpose, addressed_pointer_ids)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The remote followers of a local <code class="inline">actor</code> we may federate to, leaving out those whose pointer id is in <code class="inline">addressed_pointer_ids</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#is_representable?/1" data-no-tooltip="" translate="no">is_representable?(activity)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="ActivityPub.Federator.Publisher.html#c:is_representable?/1"><code class="inline">ActivityPub.Federator.Publisher.is_representable?/1</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_federate_to_search_index/2" data-no-tooltip="" translate="no">maybe_federate_to_search_index(recipients, activity)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>If you put the URL of the shared inbox of an ActivityPub instance in the following env variable, all public content will be pushed there via AP federation for search indexing purposes: PUSH_ALL_PUBLIC_CONTENT_TO_INSTANCE
+#TODO: move to adapter</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_use_sharedinbox/1" data-no-tooltip="" translate="no">maybe_use_sharedinbox(actor_data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>An actor's shared inbox when it has one, else its own.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare_publish_params/3" data-no-tooltip="" translate="no">prepare_publish_params(actor, activity, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Builds the list of per-inbox params (including the JSON payload) that would be passed to <a href="#publish_one/1"><code class="inline">publish_one/1</code></a> or enqueued for async delivery.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#publish/3" data-no-tooltip="" translate="no">publish(actor, activity, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Publish/federate activity (or usually enqueue for publication) to all desired actors/instances.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#publish_one/1" data-no-tooltip="" translate="no">publish_one(params)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Publish a single message to a peer.  Takes a struct with the following parameters set</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#publish_one_unsigned/1" data-no-tooltip="" translate="no">publish_one_unsigned(params)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#retryable_status?/1" data-no-tooltip="" translate="no">retryable_status?(status)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a delivery that got this status is worth attempting again.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#too_stale?/1" data-no-tooltip="" translate="no">too_stale?(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a delivery has been waiting long enough that making it would be worse than dropping it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unreachable_status?/1" data-no-tooltip="" translate="no">unreachable_status?(status)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether this status counts towards giving up on the host.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="gather_webfinger_links/1">
+
+  <div class="detail-header">
+    <a href="#gather_webfinger_links/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">gather_webfinger_links(id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L695" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="ActivityPub.Federator.Publisher.html#c:gather_webfinger_links/1"><code class="inline">ActivityPub.Federator.Publisher.gather_webfinger_links/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="get_external_followers_except/3">
+
+  <div class="detail-header">
+    <a href="#get_external_followers_except/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_external_followers_except(actor, purpose, addressed_pointer_ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L570" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The remote followers of a local <code class="inline">actor</code> we may federate to, leaving out those whose pointer id is in <code class="inline">addressed_pointer_ids</code>.</p>
+  </section>
+</section>
+<section class="detail" id="is_representable?/1">
+
+  <div class="detail-header">
+    <a href="#is_representable?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">is_representable?(activity)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L21" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="ActivityPub.Federator.Publisher.html#c:is_representable?/1"><code class="inline">ActivityPub.Federator.Publisher.is_representable?/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_federate_to_search_index/2">
+
+  <div class="detail-header">
+    <a href="#maybe_federate_to_search_index/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_federate_to_search_index(recipients, activity)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L674" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>If you put the URL of the shared inbox of an ActivityPub instance in the following env variable, all public content will be pushed there via AP federation for search indexing purposes: PUSH_ALL_PUBLIC_CONTENT_TO_INSTANCE
+#TODO: move to adapter</p>
+  </section>
+</section>
+<section class="detail" id="maybe_use_sharedinbox/1">
+
+  <div class="detail-header">
+    <a href="#maybe_use_sharedinbox/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_use_sharedinbox(actor_data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L690" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>An actor's shared inbox when it has one, else its own.</p>
+  </section>
+</section>
+<section class="detail" id="prepare_publish_params/3">
+
+    <span id="prepare_publish_params/2"></span>
+
+  <div class="detail-header">
+    <a href="#prepare_publish_params/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare_publish_params(actor, activity, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L45" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Builds the list of per-inbox params (including the JSON payload) that would be passed to <a href="#publish_one/1"><code class="inline">publish_one/1</code></a> or enqueued for async delivery.</p><p>An <code class="inline">Announce</code> of somebody else's activity (a group relaying it) carries that activity as it reached us, when it is stored with its original (<code class="inline">data_received</code>, kept when its proof or LD signature held), in place of the copy we normalised, so the author's proof or signature still verifies for whoever receives it.</p>
+  </section>
+</section>
+<section class="detail" id="publish/3">
+
+    <span id="publish/2"></span>
+
+  <div class="detail-header">
+    <a href="#publish/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">publish(actor, activity, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L24" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Publish/federate activity (or usually enqueue for publication) to all desired actors/instances.</p>
+  </section>
+</section>
+<section class="detail" id="publish_one/1">
+
+  <div class="detail-header">
+    <a href="#publish_one/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">publish_one(params)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L163" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Publish a single message to a peer.  Takes a struct with the following parameters set:</p><ul><li><code class="inline">inbox</code>: the inbox to publish to</li><li><code class="inline">json</code>: the JSON message body representing the ActivityPub message</li><li><code class="inline">actor</code>: the actor which is signing the message</li><li><code class="inline">id</code>: the ActivityStreams URI of the message</li></ul>
+  </section>
+</section>
+<section class="detail" id="publish_one_unsigned/1">
+
+  <div class="detail-header">
+    <a href="#publish_one_unsigned/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">publish_one_unsigned(params)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L286" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="retryable_status?/1">
+
+  <div class="detail-header">
+    <a href="#retryable_status?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">retryable_status?(status)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L424" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a delivery that got this status is worth attempting again.</p><p>A 4xx is the receiver saying THIS PAYLOAD is wrong, and identical bytes get refused identically, so it is discarded rather than retried. The exceptions describe the moment rather than the document: 408, where the server could not take the request in time, and 429, where it is shedding load.</p><p>This is not academic since the group relay, which sends both announce shapes so that receivers understanding either can file it: Lemmy answers the shape it cannot parse with a 400 every single time.</p>
+  </section>
+</section>
+<section class="detail" id="too_stale?/1">
+
+  <div class="detail-header">
+    <a href="#too_stale?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">too_stale?(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L258" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a delivery has been waiting long enough that making it would be worse than dropping it.</p><p>Riding the backoff curve costs a job nothing, since each snooze raises <code class="inline">max_attempts</code>, so nothing else ever stops a delivery to a host that stays down. Staleness is what should: by the time an activity is days late the post may have been edited or deleted and the <code class="inline">Follow</code> revoked, and nothing guarantees the <code class="inline">Delete</code> queued behind it arrives afterwards.</p><p>⚠️ Reaching this must CANCEL rather than error. A delivery that has been snoozing for days has as many attempts banked as it has snoozes, so an error here would retry it that many times against a host we have just decided is not worth delivering to.</p><p><code class="inline">queued_at</code> comes from the Oban job's <code class="inline">inserted_at</code>, which <code class="inline">PublisherWorker</code> passes down: the publisher cannot see the job. A delivery made outside a job carries none, and is never too old.</p>
+  </section>
+</section>
+<section class="detail" id="unreachable_status?/1">
+
+  <div class="detail-header">
+    <a href="#unreachable_status?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unreachable_status?(status)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/ap_publisher.ex#L437" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether this status counts towards giving up on the host.</p><p><code class="inline">Instances</code> treats the flag as a clock rather than a block: it changes nothing until the host has failed continuously past <code class="inline">federation_reachability_timeout_days</code>, and any success in either direction clears it. So the question each status answers is &quot;if this were all we ever got for that long, should we stop trying?&quot;</p><p>A host that answers is reachable, whatever it answered, which leaves three cases that count. 408, where the server says it could not take the request in time, is a timeout it happened to report. 502, 503 and 504 come from the gateway in front of an application that is not answering, which is the same condition as no answer at all.</p><p><strong>A plain 500 does NOT count</strong>, and the distinction is worth keeping: that is their application erroring on our document, which says nothing about the host being there, and a genuinely dead instance answers with a refused connection rather than a 500.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

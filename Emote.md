@@ -1,4 +1,5 @@
-# Emote
+# `Emote`
+[🔗](https://github.com/bonfire-networks/emote/blob/main/lib/emote.ex#L1)
 
 Small lib for converting emoticons and emoji names to emoji characters:
 
@@ -35,11 +36,38 @@ Or your own function to handle custom emoji:
   )
 ```
 
-
 Known limitation:
 - Emojis combined together don't work, ex.: ":woo:pile_of_poo:hoo:" would not convert.
-
 
 ## License
 
 WTFPL, as originally forked from https://github.com/danigulyas/smile
+
+# `convert_text`
+
+Converts text in a way that it replaces any mapped emojis or emoticons with the equivalent emojis characters or images, including custom emoji
+
+# `convert_word`
+
+Converts an emoticon or emoji name to emoji, including custom emoji. Simply returns the input when an emoji is not found.
+
+# `lookup`
+
+Converts an emoticon or emoji name to emoji.
+
+Returns nil if no matching emoji is found. 
+
+If you need support for custom emoji, use `convert_word/2` instead.
+
+    iex> lookup(":face_with_ok_gesture:")
+    "🙆"
+
+    iex> lookup("face_with_ok_gesture")
+    "🙆"
+
+    iex> lookup("unknown_emoji")
+    nil
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

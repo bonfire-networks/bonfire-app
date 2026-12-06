@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Social.Activities — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Social.<wbr />Activities</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Social.Activities.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Helpers to create or query (though that's usually done through <a href="Bonfire.Social.FeedActivities.html"><code class="inline">Bonfire.Social.FeedActivities</code></a>) activities, preload relevant associations, and otherwise massage activity-related data.</p><p>This is the <a href="https://hexdocs.pm/phoenix/contexts.html">context</a> for <a href="Bonfire.Data.Social.Activity.html"><code class="inline">Bonfire.Data.Social.Activity</code></a>, which has these fields:</p><ul><li>id: primary key (which when the verb is Create usually matches the related Object)</li><li>subject: references the who (eg. a user)</li><li>verb: what kind of action (eg. references Like or Follow in <a href="Bonfire.Data.AccessControl.Verb.html"><code class="inline">Bonfire.Data.AccessControl.Verb</code></a>)</li><li>object: references the what (eg. a specific post)</li></ul>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#activity_preloads/2" data-no-tooltip="" translate="no">activity_preloads(query_or_object_or_objects, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Applies preloads to a query or or post-loads to object(s) with the specified options. See <a href="#activity_preloads/3"><code class="inline">activity_preloads/3</code></a> for what preload options you can specify.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#activity_preloads/3" data-no-tooltip="" translate="no">activity_preloads(query_or_object_or_objects, preloads, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Applies preloads to a query or or post-loads to object(s) with the specified preloads and options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#activity_under_media/1" data-no-tooltip="" translate="no">activity_under_media(activity)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Processes and structures activity data within a media.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#activity_under_media/2" data-no-tooltip="" translate="no">activity_under_media(activity, media)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#activity_under_object/1" data-no-tooltip="" translate="no">activity_under_object(top_object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Processes and structures activity data within an object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#activity_under_object/2" data-no-tooltip="" translate="no">activity_under_object(activity, object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#all_verb_names/0" data-no-tooltip="" translate="no">all_verb_names()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Outputs the names of all object verbs for localization, for the purpose of adding to the localisation strings, as long as the output is piped through to localise_strings/1 at compile time.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#all_verb_names_conjugated/0" data-no-tooltip="" translate="no">all_verb_names_conjugated()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns every past-tense string <a href="#verb_display/1"><code class="inline">verb_display/1</code></a> can render: the conjugated verb on its own (&quot;Boosted&quot;), and the &quot;requested to …&quot; phrase built when a verb governs another (&quot;Requested to follow&quot;).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#all_verb_names_request_phrases/0" data-no-tooltip="" translate="no">all_verb_names_request_phrases()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the un-conjugated &quot;request to …&quot; phrases — &quot;Request to follow&quot;, &quot;Request to create&quot;.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#as_permitted_for/3" data-no-tooltip="" translate="no">as_permitted_for(q, opts \\ [], verbs \\ [:see])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Filters a query to include only permitted objects.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#build_assoc/3" data-no-tooltip="" translate="no">build_assoc(thing, verb, subject)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#build_assoc/4" data-no-tooltip="" translate="no">build_assoc(thing, verb, subject, object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#by_subject_verb_object_q/3" data-no-tooltip="" translate="no">by_subject_verb_object_q(subject, verb, object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cast/4" data-no-tooltip="" translate="no">cast(changeset, verb, creator, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Casts a changeset with the provided verb, creator and options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#count_total/0" data-no-tooltip="" translate="no">count_total()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Counts the total number of activities.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#create/4" data-no-tooltip="" translate="no">create(subject, verb, object, activity_id \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Create an Activity.
+NOTE: you will usually want to use <a href="#cast/3"><code class="inline">cast/3</code></a> instead or maybe <code class="inline">Objects.publish/5</code></p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#creator/2" data-no-tooltip="" translate="no">creator(activity, object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#creator_id/2" data-no-tooltip="" translate="no">creator_id(activity, object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete/2" data-no-tooltip="" translate="no">delete(id_or_filters, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Deletes activities by ID or struct, or using specific filters, if the current user (provided in opts) may delete them: they are the activity's subject, or may delete its object, or may delete anything on the instance. Pass <code class="inline">skip_boundary_check: true</code> for system paths that have checked already.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete_by_object/2" data-no-tooltip="" translate="no">delete_by_object(id, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Deletes an activity by object ID.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete_by_subject_verb_object/3" data-no-tooltip="" translate="no">delete_by_subject_verb_object(subject, verb, object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Deletes an activity by subject, verb, and object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#describe/1" data-no-tooltip="" translate="no">describe(activity)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Describes an activity for somewhere it appears out of context, away from the feed row that would otherwise explain it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#describe_parts/1" data-no-tooltip="" translate="no">describe_parts(activity)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The same description before any of it is put into words: <code class="inline">%{subject_name:, verb:, body:, url:, icon:}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#experience_display/2" data-no-tooltip="" translate="no">experience_display(experience, activity \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The word a row prints for what an activity was: &quot;wrote&quot;, &quot;boosted&quot;, &quot;requested to follow&quot;.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#experience_display_name/2" data-no-tooltip="" translate="no">experience_display_name(experience, activity \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The name to display for what <a href="#experienced_as/2"><code class="inline">experienced_as/2</code></a> decided this is, before it is conjugated by <a href="#verb_display/1"><code class="inline">verb_display/1</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#experience_display_names/0" data-no-tooltip="" translate="no">experience_display_names()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What to call each kind <a href="#experienced_as/2"><code class="inline">experienced_as/2</code></a> can return, where the name the verb registry declares is not what a reader should see.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#experienced_as/3" data-no-tooltip="" translate="no">experienced_as(activity, recipient \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What kind of thing an activity was for the person being told about it: <code class="inline">:reply</code>, <code class="inline">:respond</code>, <code class="inline">:write</code>, <code class="inline">:mention</code>, <code class="inline">:message</code>, <code class="inline">:follow_request</code>, <code class="inline">:join_request</code>, <code class="inline">:quote_request</code>, or whatever verb it was stored as.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#families_verb_ids/1" data-no-tooltip="" translate="no">families_verb_ids(families)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The ids of the verbs in these families of <code class="inline">config :bonfire, :verb_families</code>, the same families <code class="inline">Bonfire.UI.Social.ActivityLive</code> renders by. For example <code class="inline">[:create, :reply]</code> is the verbs whose subject wrote the object. A name in a family that isn't a stored verb (an experience such as <code class="inline">:write</code>) is skipped.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fetch_cursor_value_fun/2" data-no-tooltip="" translate="no">fetch_cursor_value_fun(replied, list)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the cursor value for pagination based on field or data structure.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_creator/1" data-no-tooltip="" translate="no">find_creator(opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_creator/2" data-no-tooltip="" translate="no">find_creator(activity, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_creator/3" data-no-tooltip="" translate="no">find_creator(activity, object, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_creator/4" data-no-tooltip="" translate="no">find_creator(activity, object, creator_id, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_subject/1" data-no-tooltip="" translate="no">find_subject(opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_subject/2" data-no-tooltip="" translate="no">find_subject(activity, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_subject/3" data-no-tooltip="" translate="no">find_subject(activity, subject_id, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get/2" data-no-tooltip="" translate="no">get(id, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets an activity by its ID.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#join_per_ap_activity/2" data-no-tooltip="" translate="no">join_per_ap_activity(query, inner)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#load_object/2" data-no-tooltip="" translate="no">load_object(id_or_pointer, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Loads an object based on its ID or pointer.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#localise_describe/1" data-no-tooltip="" translate="no">localise_describe(parts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Puts <a href="#describe_parts/1"><code class="inline">describe_parts/1</code></a> into words, in the language of whoever is running this.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_filter/3" data-no-tooltip="" translate="no">maybe_filter(query, filters, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_join_creator/3" data-no-tooltip="" translate="no">maybe_join_creator(query, skip_loading_user_ids, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_join_filter_activity/2" data-no-tooltip="" translate="no">maybe_join_filter_activity(query, exclude_table_ids)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_preload_creator/3" data-no-tooltip="" translate="no">maybe_preload_creator(query, skip_loading_user_ids, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Optionally joins the creator.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_preload_subject/3" data-no-tooltip="" translate="no">maybe_preload_subject(query, skip_loading_user_ids, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Optimizes the query to optionally include the subject data.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_remove_for_deleters_feeds/1" data-no-tooltip="" translate="no">maybe_remove_for_deleters_feeds(id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_with_labelled/0" data-no-tooltip="" translate="no">maybe_with_labelled()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#object_from_activity/1" data-no-tooltip="" translate="no">object_from_activity(activity)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves or constructs the object from an activity.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#object_preload_activity/2" data-no-tooltip="" translate="no">object_preload_activity(object, verb \\ :create)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Preloads the activity for an object and verb.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#object_preload_create_activity/1" data-no-tooltip="" translate="no">object_preload_create_activity(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Preloads the creation activity for an object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#object_under_activity/2" data-no-tooltip="" translate="no">object_under_activity(activity, object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#order_cursor_fields/2" data-no-tooltip="" translate="no">order_cursor_fields(sort_field, sort_order)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Provides cursor fields for ordering based on sort criteria.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#order_pagination_opts/2" data-no-tooltip="" translate="no">order_pagination_opts(sort_by, sort_order)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Provides pagination options for ordering.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#popularity_weights/0" data-no-tooltip="" translate="no">popularity_weights()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare_subject_and_creator/2" data-no-tooltip="" translate="no">prepare_subject_and_creator(edges, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_assoc/4" data-no-tooltip="" translate="no">put_assoc(changeset, verb, subject, object_id \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query/2" data-no-tooltip="" translate="no">query(filters \\ [], opts_or_current_user \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Constructs a query based on filters and optional user context.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query_module/0" data-no-tooltip="" translate="no">query_module()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.ContextModule.html#c:query_module/0"><code class="inline">Bonfire.Common.ContextModule.query_module/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query_object_preload_activity/4" data-no-tooltip="" translate="no">query_object_preload_activity(q, verb \\ :create, object_id_field \\ :id, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Preloads activity for objects in a query using the specified verb and object ID field.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query_object_preload_create_activity/2" data-no-tooltip="" translate="no">query_object_preload_create_activity(q, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Preloads creation activity for objects in a query.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query_only_counted/2" data-no-tooltip="" translate="no">query_only_counted(query, arg2)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Keeps only rows with a count above 0 for a like, boost or reply count sort, to call after <a href="#query_order/5"><code class="inline">query_order/5</code></a> (which joins the count). A feed lists only posts with a count, since one nobody reacted to isn't trending; this also turns the count's left join into an inner one, so the count-sort index can give the order and Postgres stops at the page limit instead of sorting every post in the time window. Thread replies don't call it: a reply nobody reacted to still belongs in its thread.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query_order/5" data-no-tooltip="" translate="no">query_order(query, sort_by, sort_order, fallback_sort_field \\ :id, with_pins? \\ false)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Orders query results based on a specified field and sort order.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#read/2" data-no-tooltip="" translate="no">read(query, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves an activity based on a query and options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#read_query/2" data-no-tooltip="" translate="no">read_query(query, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Constructs a query for reading activities based on input.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reply_to_as_permitted_for/3" data-no-tooltip="" translate="no">reply_to_as_permitted_for(q, opts \\ [], verbs \\ [:see])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#schema_module/0" data-no-tooltip="" translate="no">schema_module()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.ContextModule.html#c:schema_module/0"><code class="inline">Bonfire.Common.ContextModule.schema_module/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#show_subject_instead_of_object?/1" data-no-tooltip="" translate="no">show_subject_instead_of_object?(experience)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether an activity of this kind, shown to the person it is about, shows whoever acted rather than its object: being followed, or asked to be followed, the object is the reader themselves, so what tells them something is who did it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#tags_preload/0" data-no-tooltip="" translate="no">tags_preload()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>An activity's tags as the <code class="inline">:tags</code> postload loads them: mentioned characters with their profile, and a hashtag's name in <code class="inline">:named</code> (the API's <code class="inline">mentions</code>/<code class="inline">hashtags</code>, the web's chips).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verb_congugate/1" data-no-tooltip="" translate="no">verb_congugate(verb)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verb_display/1" data-no-tooltip="" translate="no">verb_display(verb)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a localized and formatted display name for a verb.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verb_id/1" data-no-tooltip="" translate="no">verb_id(verb)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves or constructs an ID for a verb based on its name or identifier.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verb_maybe_modify/2" data-no-tooltip="" translate="no">verb_maybe_modify(verb, activity \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Optionally modifies the verb based on activity context.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verb_name/1" data-no-tooltip="" translate="no">verb_name(slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the name of a verb based on its slug or identifier.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verb_past_tense/1" data-no-tooltip="" translate="no">verb_past_tense(verb)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The English past-tense form of a verb or phrase, which is the msgid <a href="#verb_display/1"><code class="inline">verb_display/1</code></a> looks up.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verb_slug/1" data-no-tooltip="" translate="no">verb_slug(slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The verb of an activity as its slug, whether or not the verb is preloaded.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="activity_preloads/2">
+
+  <div class="detail-header">
+    <a href="#activity_preloads/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">activity_preloads(query_or_object_or_objects, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L421" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Applies preloads to a query or or post-loads to object(s) with the specified options. See <a href="#activity_preloads/3"><code class="inline">activity_preloads/3</code></a> for what preload options you can specify.</p><h2 id="activity_preloads/2-examples" class="section-heading"><a href="#activity_preloads/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">activity_preloads</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="ss">preload</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Query with applied activity preloads</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="activity_preloads/3">
+
+  <div class="detail-header">
+    <a href="#activity_preloads/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">activity_preloads(query_or_object_or_objects, preloads, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L444" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Applies preloads to a query or or post-loads to object(s) with the specified preloads and options.</p><h2 id="activity_preloads/3-examples" class="section-heading"><a href="#activity_preloads/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">activity_preloads</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Original query, with no extra joins/preloads</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">activity_preloads</span><span class="p" data-group-id="group-4">(</span><span class="n">object</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">[</span><span class="p" data-group-id="group-5">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="c1"># Original object, with no extra assocs preloads</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">activity_preloads</span><span class="p" data-group-id="group-7">(</span><span class="n">object_or_query</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">[</span><span class="ss">:with_creator</span><span class="p" data-group-id="group-8">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-9">[</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="c1"># Object or query with extra assocs preloads</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">activity_preloads</span><span class="p" data-group-id="group-10">(</span><span class="n">object_or_query</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-11">[</span><span class="ss">:feed</span><span class="p">,</span><span class="w"> </span><span class="ss">:with_reply_to</span><span class="p">,</span><span class="w"> </span><span class="ss">:with_media</span><span class="p">,</span><span class="w"> </span><span class="ss">:with_object_more</span><span class="p">,</span><span class="w"> </span><span class="ss">:maybe_with_labelled</span><span class="p" data-group-id="group-11">]</span><span class="p" data-group-id="group-10">)</span><span class="w">
+</span><span class="c1"># Object or query several extra assoc preloads</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="activity_under_media/1">
+
+  <div class="detail-header">
+    <a href="#activity_under_media/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">activity_under_media(activity)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2430" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Processes and structures activity data within a media.</p><h2 id="activity_under_media/1-examples" class="section-heading"><a href="#activity_under_media/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">activity</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">activity_under_media</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="ss">activity</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-5">%</span><span class="nc" data-group-id="group-5">Bonfire.Data.Social.Activity</span><span class="p" data-group-id="group-5">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="ss">media</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-6">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="activity_under_media/2">
+
+  <div class="detail-header">
+    <a href="#activity_under_media/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">activity_under_media(activity, media)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2462" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="activity_under_object/1">
+
+  <div class="detail-header">
+    <a href="#activity_under_object/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">activity_under_object(top_object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2386" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Processes and structures activity data within an object.</p><h2 id="activity_under_object/1-examples" class="section-heading"><a href="#activity_under_object/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">activity</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">activity_under_object</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">activity</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-5">%</span><span class="nc" data-group-id="group-5">Bonfire.Data.Social.Activity</span><span class="p" data-group-id="group-5">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="activity_under_object/2">
+
+  <div class="detail-header">
+    <a href="#activity_under_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">activity_under_object(activity, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2416" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="all_verb_names/0">
+
+  <div class="detail-header">
+    <a href="#all_verb_names/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">all_verb_names()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3487" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Outputs the names of all object verbs for localization, for the purpose of adding to the localisation strings, as long as the output is piped through to localise_strings/1 at compile time.</p>
+  </section>
+</section>
+<section class="detail" id="all_verb_names_conjugated/0">
+
+  <div class="detail-header">
+    <a href="#all_verb_names_conjugated/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">all_verb_names_conjugated()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3512" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns every past-tense string <a href="#verb_display/1"><code class="inline">verb_display/1</code></a> can render: the conjugated verb on its own (&quot;Boosted&quot;), and the &quot;requested to …&quot; phrase built when a verb governs another (&quot;Requested to follow&quot;).</p><p><a href="Bonfire.Social.Localise.html"><code class="inline">Bonfire.Social.Localise</code></a> hands these to gettext extraction under the <code class="inline">&quot;verb: past tense&quot;</code> context. They have to be enumerated because there is no literal <code class="inline">l(&quot;Boosted&quot;)</code> call anywhere for <a href="https://gettext.hexdocs.pm/1.0.2/Mix.Tasks.Gettext.Extract.html"><code class="inline">mix gettext.extract</code></a> to walk, the strings are assembled at runtime.</p><p>The phrases are listed whole rather than interpolated (<code class="inline">&quot;%{verb} to %{other}&quot;</code>) on purpose: the second verb's required form is governed by the first, so a placeholder would give the translator something they cannot inflect. French wants &quot;a demandé à suivre&quot; — <code class="inline">à</code> plus a lowercase infinitive — and case-marking languages need more still. Interpolate data; enumerate phrases.</p><p>Base forms (&quot;Boost&quot;) are not included: <code class="inline">bonfire_boundaries</code> declares those, and emitting them here would duplicate them into a second gettext domain. Nor are the &quot;Boosted by&quot; forms, which are literal <code class="inline">l/4</code> calls in the UI components that render them.</p><p>The names <a href="#experience_display_names/0"><code class="inline">experience_display_names/0</code></a> gives the kinds no verb declares are included too, or &quot;wrote&quot; and &quot;sent&quot; would read as English in every locale, in exactly the silent way this module's docs warn about. Built with <a href="#verb_past_tense/1"><code class="inline">verb_past_tense/1</code></a>, the same function a render goes through, so what is extracted is what will be asked for.</p>
+  </section>
+</section>
+<section class="detail" id="all_verb_names_request_phrases/0">
+
+  <div class="detail-header">
+    <a href="#all_verb_names_request_phrases/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">all_verb_names_request_phrases()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3531" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the un-conjugated &quot;request to …&quot; phrases — &quot;Request to follow&quot;, &quot;Request to create&quot;.</p><p>Kept separate from <a href="#all_verb_names_conjugated/0"><code class="inline">all_verb_names_conjugated/0</code></a> because these are the base form, not past tense, so they take no context (like the capability names <code class="inline">bonfire_boundaries</code> declares) rather than <code class="inline">&quot;verb: past tense&quot;</code>. Emitting both lists under one context would mislabel half of them, and <code class="inline">localise_strings/3</code> applies a single context per list.</p><p>Listed whole rather than interpolated for the same reason as the past-tense phrases: the governed verb's form depends on the verb governing it, so a placeholder gives the translator nothing they can inflect.</p>
+  </section>
+</section>
+<section class="detail" id="as_permitted_for/3">
+
+    <span id="as_permitted_for/1"></span>
+
+    <span id="as_permitted_for/2"></span>
+
+  <div class="detail-header">
+    <a href="#as_permitted_for/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">as_permitted_for(q, opts \\ [], verbs \\ [:see])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L119" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Filters a query to include only permitted objects.</p><h2 id="as_permitted_for/3-examples" class="section-heading"><a href="#as_permitted_for/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">as_permitted_for</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Filtered query</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="build_assoc/3">
+
+  <div class="detail-header">
+    <a href="#build_assoc/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">build_assoc(thing, verb, subject)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L90" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="build_assoc/4">
+
+  <div class="detail-header">
+    <a href="#build_assoc/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">build_assoc(thing, verb, subject, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="by_subject_verb_object_q/3">
+
+  <div class="detail-header">
+    <a href="#by_subject_verb_object_q/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">by_subject_verb_object_q(subject, verb, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L310" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="cast/4">
+
+    <span id="cast/3"></span>
+
+  <div class="detail-header">
+    <a href="#cast/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cast(changeset, verb, creator, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L57" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Casts a changeset with the provided verb, creator and options.</p><h2 id="cast/4-examples" class="section-heading"><a href="#cast/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">cast</span><span class="p" data-group-id="group-1">(</span><span class="n">changeset</span><span class="p">,</span><span class="w"> </span><span class="ss">:like</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">User</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">feed_ids</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Changeset with associations set</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="count_total/0">
+
+  <div class="detail-header">
+    <a href="#count_total/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count_total()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3552" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Counts the total number of activities.</p>
+  </section>
+</section>
+<section class="detail" id="create/4">
+
+    <span id="create/3"></span>
+
+  <div class="detail-header">
+    <a href="#create/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">create(subject, verb, object, activity_id \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L140" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Create an Activity.
+NOTE: you will usually want to use <a href="#cast/3"><code class="inline">cast/3</code></a> instead or maybe <code class="inline">Objects.publish/5</code></p><h2 id="create/4-examples" class="section-heading"><a href="#create/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">create</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">User</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:like</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">Post</span><span class="p" data-group-id="group-3">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">%</span><span class="nc" data-group-id="group-5">Activity</span><span class="p" data-group-id="group-5">{</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="creator/2">
+
+  <div class="detail-header">
+    <a href="#creator/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">creator(activity, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2763" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="creator_id/2">
+
+  <div class="detail-header">
+    <a href="#creator_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">creator_id(activity, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2769" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="delete/2">
+
+  <div class="detail-header">
+    <a href="#delete/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete(id_or_filters, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L234" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Deletes activities by ID or struct, or using specific filters, if the current user (provided in opts) may delete them: they are the activity's subject, or may delete its object, or may delete anything on the instance. Pass <code class="inline">skip_boundary_check: true</code> for system paths that have checked already.</p><h2 id="delete/2-examples" class="section-heading"><a href="#delete/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">delete</span><span class="p" data-group-id="group-1">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Number of deleted activities</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">delete</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;1&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="c1"># Number of deleted activities</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">delete</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">[</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="ss">skip_boundary_check</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="c1"># Number of deleted activities</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="delete_by_object/2">
+
+  <div class="detail-header">
+    <a href="#delete_by_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete_by_object(id, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L299" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Deletes an activity by object ID.</p><h2 id="delete_by_object/2-examples" class="section-heading"><a href="#delete_by_object/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">delete_by_object</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;1&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Number of deleted objects</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="delete_by_subject_verb_object/3">
+
+  <div class="detail-header">
+    <a href="#delete_by_subject_verb_object/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete_by_subject_verb_object(subject, verb, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L205" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Deletes an activity by subject, verb, and object.</p><p>Answers <code class="inline">{:ok, count}</code> so its callers can pass that on rather than each wrapping it themselves.</p><h2 id="delete_by_subject_verb_object/3-examples" class="section-heading"><a href="#delete_by_subject_verb_object/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">delete_by_subject_verb_object</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">User</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:like</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">Post</span><span class="p" data-group-id="group-3">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-4">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="describe/1">
+
+  <div class="detail-header">
+    <a href="#describe/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">describe(activity)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3313" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Describes an activity for somewhere it appears out of context, away from the feed row that would otherwise explain it.</p><p>Used by both things that tell someone about an activity when they are not looking at it: the in-app flash (<a href="Bonfire.Social.LivePush.html"><code class="inline">Bonfire.Social.LivePush</code></a>) and a notification's content (<a href="Bonfire.Notify.Content.html"><code class="inline">Bonfire.Notify.Content</code></a>). It lives here because every choice in it is about this data model, which is also why both of those asking for it beats each keeping its own copy to drift.</p><p>Returns <code class="inline">%{title:, body:, url:, icon:}</code>: who did what, what it said, where tapping it lands, and a picture of whoever did it (their avatar, or the instance's icon when they have none).</p><p>Two things it deliberately leaves to the caller. It does not shorten the body, since how much room there is differs (a push payload has a size limit, a flash does not). And it does not decide whether the body may be shown at all: a direct message says who wrote rather than what they wrote, which belongs with the per-verb delivery data.</p>
+  </section>
+</section>
+<section class="detail" id="describe_parts/1">
+
+  <div class="detail-header">
+    <a href="#describe_parts/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">describe_parts(activity)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3324" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The same description before any of it is put into words: <code class="inline">%{subject_name:, verb:, body:, url:, icon:}</code>.</p><p>Everything here comes from the data and none of it from a language, so it can be sent somewhere else to be worded there. Which is what the live path does: it holds the activity, so it resolves the verb (<a href="#verb_maybe_modify/2"><code class="inline">verb_maybe_modify/2</code></a> needs the activity to know that a &quot;Create&quot; is really a reply), and broadcasts these fields, while each person's own process turns the verb into words in their own language. Rendering it once in the publisher's language would tell everybody what the publisher reads.</p>
+  </section>
+</section>
+<section class="detail" id="experience_display/2">
+
+    <span id="experience_display/1"></span>
+
+  <div class="detail-header">
+    <a href="#experience_display/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">experience_display(experience, activity \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3199" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The word a row prints for what an activity was: &quot;wrote&quot;, &quot;boosted&quot;, &quot;requested to follow&quot;.</p><p>Names the experience and conjugates the name into the reader's language, which is two steps a template should not have to know about. Call it where the word is printed rather than passing a word down the tree: a component that knows more can then say something else entirely, as a notification row does when it replaces the word with &quot;mentioned you&quot;, and a locale cannot leave half the tree in English.</p><h2 id="experience_display/2-examples" class="section-heading"><a href="#experience_display/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experience_display</span><span class="p" data-group-id="group-1">(</span><span class="ss">:boost</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;boosted&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">experience_display</span><span class="p" data-group-id="group-2">(</span><span class="ss">:write</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;wrote&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="experience_display_name/2">
+
+    <span id="experience_display_name/1"></span>
+
+  <div class="detail-header">
+    <a href="#experience_display_name/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">experience_display_name(experience, activity \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3154" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The name to display for what <a href="#experienced_as/2"><code class="inline">experienced_as/2</code></a> decided this is, before it is conjugated by <a href="#verb_display/1"><code class="inline">verb_display/1</code></a>.</p><p>Keyed on the atom rather than on a display string, so the wording is looked up from what the activity <em>is</em> instead of being pattern-matched back out of what some other locale already called it. Most kinds take the name the verb registry declares; the rest are named by <a href="#experience_display_names/0"><code class="inline">experience_display_names/0</code></a>.</p><p>Two refinements stay in code, because they turn on the shape of the object rather than on wording: a <code class="inline">:reply</code> to something that is not a post reads as answering rather than replying, and a create that carries an economic action takes that action's own label.</p><h2 id="experience_display_name/2-examples" class="section-heading"><a href="#experience_display_name/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>A registry verb carries its own name:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experience_display_name</span><span class="p" data-group-id="group-1">(</span><span class="ss">:like</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Like&quot;</span></code></pre><p>Kinds no verb declares are named in config, which is also where a translator sees them:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experience_display_name</span><span class="p" data-group-id="group-1">(</span><span class="ss">:respond</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Respond&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">experience_display_name</span><span class="p" data-group-id="group-2">(</span><span class="ss">:write</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Write&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">experience_display_name</span><span class="p" data-group-id="group-3">(</span><span class="ss">:quote_request</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;Request to quote&quot;</span></code></pre><p>An ask of a kind nothing names is named after what was asked for:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experience_display_name</span><span class="p" data-group-id="group-1">(</span><span class="ss">:request</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">edge</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">table_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Bonfire.Common.Types</span><span class="o">.</span><span class="n">table_id</span><span class="p" data-group-id="group-4">(</span><span class="nc">Bonfire.Data.Social.Boost</span><span class="p" data-group-id="group-4">)</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Request to boost&quot;</span></code></pre><p>An economic event is named by the action it records:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experience_display_name</span><span class="p" data-group-id="group-1">(</span><span class="ss">:create</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">object</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">action</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">label</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;consume&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;consume&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="experience_display_names/0">
+
+  <div class="detail-header">
+    <a href="#experience_display_names/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">experience_display_names()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3217" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What to call each kind <a href="#experienced_as/2"><code class="inline">experienced_as/2</code></a> can return, where the name the verb registry declares is not what a reader should see.</p><p>Declared in <a href="Bonfire.Social.RuntimeConfig.html"><code class="inline">Bonfire.Social.RuntimeConfig</code></a>, which is also where the reason for it being config rather than a map here is written. Holds only the differences: kinds no verb covers, and kinds whose verb names the mechanism rather than the experience. Everything absent falls through to the verb's own declared name, so this never becomes a second copy of the registry.</p>
+  </section>
+</section>
+<section class="detail" id="experienced_as/3">
+
+    <span id="experienced_as/1"></span>
+
+    <span id="experienced_as/2"></span>
+
+  <div class="detail-header">
+    <a href="#experienced_as/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">experienced_as(activity, recipient \\ nil, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2929" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What kind of thing an activity was for the person being told about it: <code class="inline">:reply</code>, <code class="inline">:respond</code>, <code class="inline">:write</code>, <code class="inline">:mention</code>, <code class="inline">:message</code>, <code class="inline">:follow_request</code>, <code class="inline">:join_request</code>, <code class="inline">:quote_request</code>, or whatever verb it was stored as.</p><p>Not called a verb, because half of these are not one: no verb is declared for writing a post, for answering something that is not a post, or for asking to quote, since those are shapes an activity takes rather than permissions anyone grants. <a href="#experience_display_names/0"><code class="inline">experience_display_names/0</code></a> is what names the ones the verb registry cannot.</p><p>Two things the stored verb cannot say on its own, which is why this takes a recipient. A <code class="inline">:create</code> is the same row whether it reached somebody because they wrote what it replies to, because it names them, or because it went to a circle they are in, and those are three different notifications. And a <code class="inline">:request</code> is stored once for asking anything, with what was asked for on the edge.</p><p>One place answers it, because everything downstream has to agree: the notifications feed, what a push says, which preference decides whether to send it, and which Mastodon type a client is given. Callers that only have the activity (a feed row rendering for whoever is reading) pass that reader as the recipient.</p><p>This is the in-memory half of what a notification category is. The query half is <a href="Bonfire.Social.Notifications.html#query_filters_for/2"><code class="inline">Bonfire.Social.Notifications.query_filters_for/2</code></a>, which chips, the centre's switches and both APIs select by. The two cannot share code, since one judges a loaded activity and the other writes SQL, so <code class="inline">Bonfire.Social.NotificationCategoriesEquivalenceTest</code> holds them together: a change here that moves a kind of activity from one category to another needs the matching change to that category's <code class="inline">filters:</code> in config, and that test says so.</p><p>A quote somebody made of your post is not here yet: an accepted quote is a <code class="inline">:request</code> edge with an <code class="inline">accepted_at</code>, not an activity of its own, so it arrives as <code class="inline">:quote_request</code> until that gets a row to point at.</p><h2 id="experienced_as/3-examples" class="section-heading"><a href="#experienced_as/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>A verb that says what it is needs no recipient:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experienced_as</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Like&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:like</span></code></pre><p>Asking is one verb for every kind of ask, and a quote ask is the one whose edge a feed loads:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experienced_as</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Request&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="ss">edge</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">table_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Bonfire.Social.Quotes</span><span class="o">.</span><span class="n">quote_verb_id</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-5">)</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:quote_request</span></code></pre><p>An ask to join a group is the one whose edge carries the join verb:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experienced_as</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Request&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="ss">edge</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">table_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Bonfire.Boundaries.Verbs</span><span class="o">.</span><span class="n">get_id!</span><span class="p" data-group-id="group-5">(</span><span class="ss">:join</span><span class="p" data-group-id="group-5">)</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:join_request</span></code></pre><p>Anything else asked for is taken to be an ask to follow, which is the only other kind there is:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experienced_as</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Request&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:follow_request</span></code></pre><p>A create that names the reader is a mention of them, and the same row is nothing in particular to anybody else:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experienced_as</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Create&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="ss">tags</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-5">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;01ARZ3NDEKTSV4RRFFQ69G5FAV&quot;</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;01ARZ3NDEKTSV4RRFFQ69G5FAV&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:mention</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">experienced_as</span><span class="p" data-group-id="group-6">(</span><span class="p" data-group-id="group-7">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Create&quot;</span><span class="p" data-group-id="group-8">}</span><span class="p">,</span><span class="w"> </span><span class="ss">tags</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-9">[</span><span class="p" data-group-id="group-10">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;01ARZ3NDEKTSV4RRFFQ69G5FAV&quot;</span><span class="p" data-group-id="group-10">}</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;01BX5ZZKBKACTAV9WEVGEMMVRZ&quot;</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="ss">:create</span></code></pre><p>A follow or a join is the same kind to everyone, including the one who made it (their request, granted); the wording tells them apart (<a href="Bonfire.Social.Notifications.html#phrase_for/4"><code class="inline">Bonfire.Social.Notifications.phrase_for/4</code></a>):</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experienced_as</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Follow&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="ss">subject_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;01ARZ3NDEKTSV4RRFFQ69G5FAV&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;01ARZ3NDEKTSV4RRFFQ69G5FAV&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:follow</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">experienced_as</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-6">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Join&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="ss">subject_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;01ARZ3NDEKTSV4RRFFQ69G5FAV&quot;</span><span class="p" data-group-id="group-5">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;01BX5ZZKBKACTAV9WEVGEMMVRZ&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="ss">:join</span></code></pre><p>An emoji on something is a reaction, whatever verb carried it:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">experienced_as</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Like&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="ss">emoji</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">media_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;emoji&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:react</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="families_verb_ids/1">
+
+  <div class="detail-header">
+    <a href="#families_verb_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">families_verb_ids(families)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2848" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The ids of the verbs in these families of <code class="inline">config :bonfire, :verb_families</code>, the same families <code class="inline">Bonfire.UI.Social.ActivityLive</code> renders by. For example <code class="inline">[:create, :reply]</code> is the verbs whose subject wrote the object. A name in a family that isn't a stored verb (an experience such as <code class="inline">:write</code>) is skipped.</p>
+  </section>
+</section>
+<section class="detail" id="fetch_cursor_value_fun/2">
+
+  <div class="detail-header">
+    <a href="#fetch_cursor_value_fun/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch_cursor_value_fun(replied, list)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3938" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the cursor value for pagination based on field or data structure.</p><h2 id="fetch_cursor_value_fun/2-examples" class="section-heading"><a href="#fetch_cursor_value_fun/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">fetch_cursor_value_fun</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">nested_replies_count</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:reply_count</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># returns the cursor value based on the number of replies</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="find_creator/1">
+
+  <div class="detail-header">
+    <a href="#find_creator/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_creator(opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2740" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="find_creator/2">
+
+  <div class="detail-header">
+    <a href="#find_creator/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_creator(activity, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2744" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="find_creator/3">
+
+  <div class="detail-header">
+    <a href="#find_creator/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_creator(activity, object, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2748" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="find_creator/4">
+
+  <div class="detail-header">
+    <a href="#find_creator/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_creator(activity, object, creator_id, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2752" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="find_subject/1">
+
+  <div class="detail-header">
+    <a href="#find_subject/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_subject(opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2717" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="find_subject/2">
+
+  <div class="detail-header">
+    <a href="#find_subject/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_subject(activity, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2721" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="find_subject/3">
+
+  <div class="detail-header">
+    <a href="#find_subject/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_subject(activity, subject_id, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2725" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get/2">
+
+  <div class="detail-header">
+    <a href="#get/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get(id, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1646" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets an activity by its ID.</p><h2 id="get/2-examples" class="section-heading"><a href="#get/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">get</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;activity_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="join_per_ap_activity/2">
+
+  <div class="detail-header">
+    <a href="#join_per_ap_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">join_per_ap_activity(query, inner)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L932" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="load_object/2">
+
+    <span id="load_object/1"></span>
+
+  <div class="detail-header">
+    <a href="#load_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">load_object(id_or_pointer, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2539" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Loads an object based on its ID or pointer.</p><h2 id="load_object/2-examples" class="section-heading"><a href="#load_object/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">load_object</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;object_id&quot;</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="localise_describe/1">
+
+  <div class="detail-header">
+    <a href="#localise_describe/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">localise_describe(parts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3356" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Puts <a href="#describe_parts/1"><code class="inline">describe_parts/1</code></a> into words, in the language of whoever is running this.</p><p>Only the verb needs a language, so only it is replaced: everything else the parts carry passes through, which is also what keeps a new field from having to be listed here as well.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_filter/3">
+
+    <span id="maybe_filter/2"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_filter/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_filter(query, filters, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1709" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_join_creator/3">
+
+  <div class="detail-header">
+    <a href="#maybe_join_creator/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_join_creator(query, skip_loading_user_ids, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1242" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_join_filter_activity/2">
+
+  <div class="detail-header">
+    <a href="#maybe_join_filter_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_join_filter_activity(query, exclude_table_ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2334" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_preload_creator/3">
+
+  <div class="detail-header">
+    <a href="#maybe_preload_creator/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_preload_creator(query, skip_loading_user_ids, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1214" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Optionally joins the creator.</p><p>Performs a query optimization: only includes the creator if different from the subject or current user.</p><p>If <code class="inline">skip_loading_user_ids</code> is empty, the creator is always included. Otherwise, it is included only if it is different from the users in <code class="inline">skip_loading_user_ids</code>.</p><h2 id="maybe_preload_creator/3-examples" class="section-heading"><a href="#maybe_preload_creator/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">maybe_preload_creator</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># returns query with creator preloaded if different from the subject</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">maybe_preload_creator</span><span class="p" data-group-id="group-4">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-5">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="c1"># returns query with creator included only if creator.id not in [1, 2, 3]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_preload_subject/3">
+
+  <div class="detail-header">
+    <a href="#maybe_preload_subject/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_preload_subject(query, skip_loading_user_ids, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1137" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Optimizes the query to optionally include the subject data.</p><p>If <code class="inline">skip_loading_user_ids</code> is empty, the subject is always included. Otherwise, it is included only if it is different from the users in <code class="inline">skip_loading_user_ids</code>.</p><h2 id="maybe_preload_subject/3-examples" class="section-heading"><a href="#maybe_preload_subject/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">maybe_preload_subject</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># returns query with subject preloaded</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">maybe_preload_subject</span><span class="p" data-group-id="group-4">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-5">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="c1"># returns query with subject included only if subject.id not in [1, 2, 3]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_remove_for_deleters_feeds/1">
+
+  <div class="detail-header">
+    <a href="#maybe_remove_for_deleters_feeds/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_remove_for_deleters_feeds(id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L304" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_with_labelled/0">
+
+  <div class="detail-header">
+    <a href="#maybe_with_labelled/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_with_labelled()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L974" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="object_from_activity/1">
+
+  <div class="detail-header">
+    <a href="#object_from_activity/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">object_from_activity(activity)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves or constructs the object from an activity.</p><h2 id="object_from_activity/1-examples" class="section-heading"><a href="#object_from_activity/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">object_from_activity</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">object</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-4">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="object_preload_activity/2">
+
+    <span id="object_preload_activity/1"></span>
+
+  <div class="detail-header">
+    <a href="#object_preload_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">object_preload_activity(object, verb \\ :create)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L341" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Preloads the activity for an object and verb.</p><h2 id="object_preload_activity/2-examples" class="section-heading"><a href="#object_preload_activity/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">object_preload_activity</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Post</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:like</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Object with preloaded activity</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="object_preload_create_activity/1">
+
+  <div class="detail-header">
+    <a href="#object_preload_create_activity/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">object_preload_create_activity(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L329" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Preloads the creation activity for an object.</p><h2 id="object_preload_create_activity/1-examples" class="section-heading"><a href="#object_preload_create_activity/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">object_preload_create_activity</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Post</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Object with preloaded creation activity</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="object_under_activity/2">
+
+  <div class="detail-header">
+    <a href="#object_under_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">object_under_activity(activity, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2470" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="order_cursor_fields/2">
+
+  <div class="detail-header">
+    <a href="#order_cursor_fields/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">order_cursor_fields(sort_field, sort_order)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3988" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Provides cursor fields for ordering based on sort criteria.</p><h2 id="order_cursor_fields/2-examples" class="section-heading"><a href="#order_cursor_fields/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">order_cursor_fields</span><span class="p" data-group-id="group-1">(</span><span class="ss">:like_count</span><span class="p">,</span><span class="w"> </span><span class="ss">:asc</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># returns cursor fields for ordering by number of likes in ascending order</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="order_pagination_opts/2">
+
+  <div class="detail-header">
+    <a href="#order_pagination_opts/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">order_pagination_opts(sort_by, sort_order)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3921" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Provides pagination options for ordering.</p><h2 id="order_pagination_opts/2-examples" class="section-heading"><a href="#order_pagination_opts/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">order_pagination_opts</span><span class="p" data-group-id="group-1">(</span><span class="ss">:like_count</span><span class="p">,</span><span class="w"> </span><span class="ss">:desc</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># returns pagination options for ordering by number of likes in descending order</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="popularity_weights/0">
+
+  <div class="detail-header">
+    <a href="#popularity_weights/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">popularity_weights()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3540" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="prepare_subject_and_creator/2">
+
+  <div class="detail-header">
+    <a href="#prepare_subject_and_creator/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare_subject_and_creator(edges, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2554" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="put_assoc/4">
+
+    <span id="put_assoc/3"></span>
+
+  <div class="detail-header">
+    <a href="#put_assoc/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_assoc(changeset, verb, subject, object_id \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L69" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="query/2">
+
+    <span id="query/0"></span>
+
+    <span id="query/1"></span>
+
+  <div class="detail-header">
+    <a href="#query/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query(filters \\ [], opts_or_current_user \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2359" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Constructs a query based on filters and optional user context.</p><h2 id="query/2-examples" class="section-heading"><a href="#query/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">query</span><span class="p" data-group-id="group-1">(</span><span class="n">filters</span><span class="p" data-group-id="group-1">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">query</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-3">[</span><span class="ss">my</span><span class="p">:</span><span class="w"> </span><span class="ss">:feed</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="gt">** (Bonfire.Fail.Auth) You need to log in first.</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="query_module/0">
+
+  <div class="detail-header">
+    <a href="#query_module/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query_module()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L46" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.ContextModule.html#c:query_module/0"><code class="inline">Bonfire.Common.ContextModule.query_module/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="query_object_preload_activity/4">
+
+    <span id="query_object_preload_activity/1"></span>
+
+    <span id="query_object_preload_activity/2"></span>
+
+    <span id="query_object_preload_activity/3"></span>
+
+  <div class="detail-header">
+    <a href="#query_object_preload_activity/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query_object_preload_activity(q, verb \\ :create, object_id_field \\ :id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L374" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Preloads activity for objects in a query using the specified verb and object ID field.</p><h2 id="query_object_preload_activity/4-examples" class="section-heading"><a href="#query_object_preload_activity/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">query_object_preload_activity</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="ss">:like</span><span class="p">,</span><span class="w"> </span><span class="ss">:post_id</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Query with preloaded activities</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="query_object_preload_create_activity/2">
+
+    <span id="query_object_preload_create_activity/1"></span>
+
+  <div class="detail-header">
+    <a href="#query_object_preload_create_activity/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query_object_preload_create_activity(q, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L361" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Preloads creation activity for objects in a query.</p><h2 id="query_object_preload_create_activity/2-examples" class="section-heading"><a href="#query_object_preload_create_activity/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">query_object_preload_create_activity</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># Query with preloaded creation activities</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="query_only_counted/2">
+
+  <div class="detail-header">
+    <a href="#query_only_counted/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query_only_counted(query, arg2)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3893" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Keeps only rows with a count above 0 for a like, boost or reply count sort, to call after <a href="#query_order/5"><code class="inline">query_order/5</code></a> (which joins the count). A feed lists only posts with a count, since one nobody reacted to isn't trending; this also turns the count's left join into an inner one, so the count-sort index can give the order and Postgres stops at the page limit instead of sorting every post in the time window. Thread replies don't call it: a reply nobody reacted to still belongs in its thread.</p>
+  </section>
+</section>
+<section class="detail" id="query_order/5">
+
+    <span id="query_order/3"></span>
+
+    <span id="query_order/4"></span>
+
+  <div class="detail-header">
+    <a href="#query_order/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query_order(query, sort_by, sort_order, fallback_sort_field \\ :id, with_pins? \\ false)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3562" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Orders query results based on a specified field and sort order.</p><h2 id="query_order/5-examples" class="section-heading"><a href="#query_order/5-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">query_order</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="ss">:reply_count</span><span class="p">,</span><span class="w"> </span><span class="ss">:asc</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># returns the query ordered by number of replies in ascending order</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="read/2">
+
+    <span id="read/1"></span>
+
+  <div class="detail-header">
+    <a href="#read/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">read(query, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1662" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves an activity based on a query and options.</p><h2 id="read/2-examples" class="section-heading"><a href="#read/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">read</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1"># returns an activity based on the provided query</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">read</span><span class="p" data-group-id="group-2">(</span><span class="n">object_id</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="c1"># returns an activity for the provided object ID (usually a create activity)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="read_query/2">
+
+    <span id="read_query/1"></span>
+
+  <div class="detail-header">
+    <a href="#read_query/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">read_query(query, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1678" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Constructs a query for reading activities based on input.</p><h2 id="read_query/2-examples" class="section-heading"><a href="#read_query/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">read_query</span><span class="p" data-group-id="group-1">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-1">)</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">read_query</span><span class="p" data-group-id="group-2">(</span><span class="n">object_id</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-2">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="reply_to_as_permitted_for/3">
+
+    <span id="reply_to_as_permitted_for/1"></span>
+
+    <span id="reply_to_as_permitted_for/2"></span>
+
+  <div class="detail-header">
+    <a href="#reply_to_as_permitted_for/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reply_to_as_permitted_for(q, opts \\ [], verbs \\ [:see])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L125" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="schema_module/0">
+
+  <div class="detail-header">
+    <a href="#schema_module/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">schema_module()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L45" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.ContextModule.html#c:schema_module/0"><code class="inline">Bonfire.Common.ContextModule.schema_module/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="show_subject_instead_of_object?/1">
+
+  <div class="detail-header">
+    <a href="#show_subject_instead_of_object?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">show_subject_instead_of_object?(experience)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3393" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether an activity of this kind, shown to the person it is about, shows whoever acted rather than its object: being followed, or asked to be followed, the object is the reader themselves, so what tells them something is who did it.</p><p>The one place this is decided, for the feed's card of a character (<code class="inline">Bonfire.UI.Me.Preview.CharacterLive</code>) and for how a notification of it is described out of context (<a href="#describe_parts/1"><code class="inline">describe_parts/1</code></a>).</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">show_subject_instead_of_object?</span><span class="p" data-group-id="group-1">(</span><span class="ss">:follow</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">show_subject_instead_of_object?</span><span class="p" data-group-id="group-2">(</span><span class="ss">:like</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="tags_preload/0">
+
+  <div class="detail-header">
+    <a href="#tags_preload/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">tags_preload()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L1649" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>An activity's tags as the <code class="inline">:tags</code> postload loads them: mentioned characters with their profile, and a hashtag's name in <code class="inline">:named</code> (the API's <code class="inline">mentions</code>/<code class="inline">hashtags</code>, the web's chips).</p>
+  </section>
+</section>
+<section class="detail" id="verb_congugate/1">
+
+  <div class="detail-header">
+    <a href="#verb_congugate/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verb_congugate(verb)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3463" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="verb_display/1">
+
+  <div class="detail-header">
+    <a href="#verb_display/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verb_display(verb)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3432" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a localized and formatted display name for a verb.</p><h2 id="verb_display/1-examples" class="section-heading"><a href="#verb_display/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">verb_display</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;create&quot;</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="verb_id/1">
+
+  <div class="detail-header">
+    <a href="#verb_id/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verb_id(verb)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3478" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves or constructs an ID for a verb based on its name or identifier.</p><h2 id="verb_id/1-examples" class="section-heading"><a href="#verb_id/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">verb_id</span><span class="p" data-group-id="group-1">(</span><span class="ss">:create</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="verb_maybe_modify/2">
+
+    <span id="verb_maybe_modify/1"></span>
+
+  <div class="detail-header">
+    <a href="#verb_maybe_modify/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verb_maybe_modify(verb, activity \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3228" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Optionally modifies the verb based on activity context.</p><h2 id="verb_maybe_modify/2-examples" class="section-heading"><a href="#verb_maybe_modify/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">verb_maybe_modify</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Create&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">object</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">post_content</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Write&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="verb_name/1">
+
+  <div class="detail-header">
+    <a href="#verb_name/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verb_name(slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2838" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the name of a verb based on its slug or identifier.</p><h2 id="verb_name/1-examples" class="section-heading"><a href="#verb_name/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">verb_name</span><span class="p" data-group-id="group-1">(</span><span class="ss">:create</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Create&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="verb_past_tense/1">
+
+  <div class="detail-header">
+    <a href="#verb_past_tense/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verb_past_tense(verb)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L3446" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The English past-tense form of a verb or phrase, which is the msgid <a href="#verb_display/1"><code class="inline">verb_display/1</code></a> looks up.</p><p><a href="Bonfire.Social.Localise.html"><code class="inline">Bonfire.Social.Localise</code></a> builds what it hands to gettext extraction with this same function, so extraction and lookup cannot drift: conjugation, the <a href="https://verbs.hexdocs.pm/0.6.1/Verbs.html"><code class="inline">Verbs</code></a> workaround and the downcasing all happen in one place rather than being restated on each side and matching by luck.</p><p>Downcased because these read mid-sentence (&quot;alice boosted this&quot;) and the names they come from are capitalised. Downcasing the <em>translation</em> instead would flatten locales that capitalise.</p>
+  </section>
+</section>
+<section class="detail" id="verb_slug/1">
+
+  <div class="detail-header">
+    <a href="#verb_slug/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verb_slug(slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/activities.ex#L2865" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The verb of an activity as its slug, whether or not the verb is preloaded.</p><p>The slug is what the verb registry and every per-verb setting are keyed by, while a preloaded verb carries its display name (&quot;Create&quot;) and an unloaded one only an id, so reading either directly gives two different answers for the same activity.</p><h2 id="verb_slug/1-examples" class="section-heading"><a href="#verb_slug/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">verb_slug</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">verb</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Create&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:create</span></code></pre>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

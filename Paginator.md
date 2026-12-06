@@ -1,166 +1,206 @@
-# Paginator
+# `Paginator`
+[🔗](https://github.com/bonfire-networks/paginator/blob/main/lib/paginator.ex#L1)
 
-[![Build status](https://github.com/duffelhq/paginator/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/duffelhq/paginator/actions?query=branch%3Amain)
-[![Inline docs](http://inch-ci.org/github/duffelhq/paginator.svg)](http://inch-ci.org/github/duffelhq/paginator)
+Defines a paginator.
 
-`Paginator` implements [cursor-based pagination](http://use-the-index-luke.com/no-offset) for Elixir [Ecto](https://github.com/elixir-ecto/ecto).
-
-[Documentation](https://hexdocs.pm/paginator)
-
-## Why?
-
-There are several ways to implement pagination in a project and they all have pros and cons depending on your situation.
-
-### Limit-offset
-
-This is the easiest method to use and implement: you just have to set `LIMIT` and `OFFSET` on your queries and the
-database will return records based on this two parameters. Unfortunately, it has two major drawbacks:
-
-* Inconsistent results: if the dataset changes while you are querying, the results in the page will shift and your user
-might end seeing records they have already seen and missing new ones.
-
-* Inefficiency: `OFFSET N` instructs the database to skip the first N results of a query. However, the database must still
-fetch these rows from disk and order them before it can returns the ones requested. If the dataset you are querying is
-large this will result in significant slowdowns.
-
-### Cursor-based (a.k.a keyset pagination)
-
-This method relies on opaque cursor to figure out where to start selecting records. It is more performant than
-`LIMIT-OFFSET` because it can filter records without traversing all of them.
-
-It's also consistent, any insertions/deletions before the current page will leave results unaffected.
-
-It has some limitations though: for instance you can't jump directly to a specific page. This may
-not be an issue for an API or if you use infinite scrolling on your website.
-
-### Learn more
-
-* http://use-the-index-luke.com/no-offset
-* http://use-the-index-luke.com/sql/partial-results/fetch-next-page
-* https://www.citusdata.com/blog/2016/03/30/five-ways-to-paginate/
-* https://developer.twitter.com/en/docs/tweets/timelines/guides/working-with-timelines
-
-## Getting started
-
-```elixir
-defmodule MyApp.Repo do
-  use Ecto.Repo,
-    otp_app: :my_app,
-    adapter: Ecto.Adapters.Postgres
-
-  use Paginator
-end
-
-query = from(p in Post, order_by: [asc: p.inserted_at, asc: p.id])
-
-page = MyApp.Repo.paginate(query, cursor_fields: [inserted_at: :asc, id: :asc], limit: 50)
-
-# `page.edges` contains all the entries for this page.
-# `page.page_info` contains the meta-data associated with this page (cursors, limit, total count)
-```
-
-## Install
-
-Add `paginator` to your list of dependencies in `mix.exs`:
-
-```elixir
-def deps do
-  [{:paginator, "~> 1.0.4"}]
-end
-```
+This module adds a `paginate/3` function to your `Ecto.Repo` so that you can
+paginate through results using opaque cursors.
 
 ## Usage
 
-1. Add `Paginator` to your repo.
-
-    ```elixir
     defmodule MyApp.Repo do
-      use Ecto.Repo,
-        otp_app: :my_app,
-        adapter: Ecto.Adapters.Postgres
-
+      use Ecto.Repo, otp_app: :my_app
       use Paginator
     end
-    ```
 
-2. Use the `paginate` function to paginate your queries.
+## Options
 
-    ```elixir
-    query = from(p in Post, order_by: [asc: p.inserted_at, asc: p.id])
-
-    # return the first 50 posts
-    %{edges: edges, page_info: page_info} = Repo.paginate(query, cursor_fields: [inserted_at: :asc, id: :asc], limit: 50)
-
-    # assign the `after` cursor to a variable
-    cursor_after = page_info.end_cursor
-
-    # return the next 50 posts
-    %{edges: edges, page_info: page_info} = Repo.paginate(query, after: cursor_after, cursor_fields: [{:inserted_at, :asc}, {:id, :asc}], limit: 50)
-
-    # assign the `before` cursor to a variable
-    cursor_before = page_info.start_cursor
-
-    # return the previous 50 posts (if no post was created in between it should be the same list as in our first call to `paginate`)
-    %{edges: edges, page_info: page_info} = Repo.paginate(query, before: cursor_before, cursor_fields: [inserted_at: :asc, id: :asc], limit: 50)
-
-    # return total count
-    # NOTE: this will issue a separate `SELECT COUNT(*) FROM table` query to the database.
-    %{edges: edges, page_info: page_info} = Repo.paginate(query, include_total_count: true, cursor_fields: [inserted_at: :asc, id: :asc], limit: 50)
-
-    IO.puts "total count: #{page_info.total_count}"
-    ```
-## Security Considerations
-
-`Repo.paginate/4` will throw an ArgumentError should it detect an executable term in the cursor parameters passed to it (`before`, `after`).
-This is done to protect you from potential side-effects of malicious user input, see [paginator_test.exs](https://github.com/duffelhq/paginator/blob/master/test/paginator_test.exs#L820).
-
-## Indexes
-
-If you want to reap all the benefits of this method it is better that you create indexes on the columns you are using as
-cursor fields.
+`Paginator` can take any options accepted by `paginate/3`. This is useful when
+you want to enforce some options globally across your project.
 
 ### Example
 
+    defmodule MyApp.Repo do
+      use Ecto.Repo, otp_app: :my_app
+      use Paginator,
+        limit: 10,                           # sets the default limit to 10
+        maximum_limit: 100,                  # sets the maximum limit to 100
+        include_total_count: true,           # include total count by default
+        total_count_primary_key_field: :uuid # sets the total_count_primary_key_field to uuid for calculate total_count
+    end
+
+Note that these values can be still be overriden when `paginate/3` is called.
+
+### Use without macros
+
+If you wish to avoid use of macros or you wish to use a different name for
+the pagination function you can define your own function like so:
+
+    defmodule MyApp.Repo do
+      use Ecto.Repo, otp_app: :my_app
+
+      def my_paginate_function(queryable, opts \ [], repo_opts \ []) do
+        defaults = [limit: 10] # Default options of your choice here
+        opts = Keyword.merge(defaults, opts)
+        Paginator.paginate(queryable, opts, __MODULE__, repo_opts)
+      end
+    end
+
+# `paginate`
+
 ```elixir
-# If your cursor fields are: [:inserted_at, :id]
-# Add the following in a migration
-
-create index("posts", [:inserted_at, :id])
+@callback paginate(
+  queryable :: Ecto.Query.t(),
+  opts :: Keyword.t(),
+  repo_opts :: Keyword.t()
+) ::
+  Paginator.Page.t()
 ```
 
-## Caveats
+Fetches all the results matching the query within the cursors.
 
-* This method requires a deterministic sort order. If the columns you are currently using for sorting don't match that
-definition, just add any unique column and extend your index accordingly.
-* You need to add order_by clauses yourself before passing your query to `paginate/2`. In the future we might do that
-for you automatically based on the fields specified in `:cursor_fields`.
-* There is an outstanding issue where Postgrex fails to properly builds the query if it includes custom PostgreSQL types.
-* This library has only be tested with PostgreSQL.
+## Options
 
-## Documentation
+  * `:after` - Fetch the records after this cursor.
+  * `:before` - Fetch the records before this cursor.
+  * `:cursor_fields` - The fields with sorting direction used to determine the
+  cursor. In most cases, this should be the same fields as the ones used for sorting in the query.
+  When you use named bindings in your query they can also be provided.
+  * `:cursor_fields_nullable` - The cursor fields (as written in `:cursor_fields`, without the
+  direction) whose column can be null. Only these get an `OR field IS NULL` in the cursor bound, which keeps
+  their null rows in later pages. Other fields use a plain comparison, which Postgres can use as an
+  index condition, but it never matches a null: a cursor with a nil value for such a field logs a warning.
+  Defaults to `[]`.
+  * `:fetch_cursor_value_fun` function of arity 2 to lookup cursor values on returned records.
+  Defaults to `Paginator.default_fetch_cursor_value/2`
+  * `:include_total_count` - Set this to true to return the total number of
+  records matching the query. Note that this number will be capped by
+  `:total_count_limit`. Defaults to `false`.
+  * `:total_count_primary_key_field` - Running count queries on specified column of the table
+  * `:limit` - Limits the number of records returned per page. Note that this
+  number will be capped by `:maximum_limit`. Defaults to `50`.
+  * `:maximum_limit` - Sets a maximum cap for `:limit`. This option can be useful when `:limit`
+  is set dynamically (e.g from a URL param set by a user) but you still want to
+  enforce a maximum. Defaults to `500`.
+  * `:total_count_limit` - Running count queries on tables with a large number
+  of records is expensive so it is capped by default. Can be set to `:infinity`
+  in order to count all the records. Defaults to `10,000`.
 
-Documentation is written into the library, you will find it in the source code, accessible from `iex` and of course, it
-all gets published to [hexdocs](http://hexdocs.pm/paginator).
+## Repo options
 
-## Contributing
+This will be passed directly to `Ecto.Repo.all/2`, as such any option supported
+by this function can be used here.
 
-### Running tests
+## Simple example
 
-Clone the repo and fetch its dependencies:
+Each cursor field needs the direction it is sorted in, matching the query's `order_by`.
 
+    query = from(p in Post, order_by: [asc: p.inserted_at, asc: p.id], select: p)
+
+    Repo.paginate(query, cursor_fields: [inserted_at: :asc, id: :asc], limit: 50)
+
+## Example with using custom sort directions per field
+
+    query = from(p in Post, order_by: [asc: p.inserted_at, desc: p.id], select: p)
+
+    Repo.paginate(query, cursor_fields: [inserted_at: :asc, id: :desc], limit: 50)
+
+## Example with sorting on columns in joined tables
+
+    from(
+      p in Post,
+      as: :posts,
+      join: a in assoc(p, :author),
+      as: :author,
+      preload: [author: a],
+      select: p,
+      order_by: [
+        {:asc, a.name},
+        {:asc, p.id}
+      ]
+    )
+
+    Repo.paginate(query, cursor_fields: [{{:author, :name}, :asc}, id: :asc], limit: 50)
+
+When sorting on columns in joined tables it is necessary to use named bindings. In
+this case we name it `author`. In the `cursor_fields` we refer to this named binding
+and its column name.
+
+To build the cursor Paginator uses the returned Ecto.Schema. When using a joined
+column the returned Ecto.Schema won't have the value of the joined column
+unless we preload it. E.g. in this case the cursor will be build up from
+`post.id` and `post.author.name`. This presupposes that the named of the
+binding is the same as the name of the relationship on the original struct.
+
+One level deep joins are supported out of the box but if we join on a second
+level, e.g. `post.author.company.name` a custom function can be supplied to
+handle the cursor value retrieval. This also applies when the named binding
+does not map to the name of the relationship.
+
+## Example
+    from(
+      p in Post,
+      as: :posts,
+      join: a in assoc(p, :author),
+      as: :author,
+      join: c in assoc(a, :company),
+      as: :company,
+      preload: [author: a],
+      select: p,
+      order_by: [
+        {:asc, a.name},
+        {:asc, p.id}
+      ]
+    )
+
+    Repo.paginate(query,
+      cursor_fields: [{{:company, :name}, :asc}, id: :asc],
+      fetch_cursor_value_fun: fn
+        post, {{:company, name}, _} ->
+          post.author.company.name
+
+        post, field ->
+          Paginator.default_fetch_cursor_value(post, field)
+      end,
+      limit: 50
+    )
+
+# `cursor_for_record`
+
+Generate a cursor for the supplied record, in the same manner as the
+`before` and `after` cursors generated by `paginate/3`.
+
+For the cursor to be compatible with `paginate/3`, `cursor_fields`
+must have the same value as the `cursor_fields` option passed to it.
+
+### Example
+
+    iex> Paginator.cursor_for_record(%Paginator.Customer{id: 1}, id: :asc) |> Paginator.Cursor.maybe_decode()
+    %{id: 1}
+
+    iex> Paginator.cursor_for_record(%Paginator.Customer{id: 1, name: "Alice"}, id: :asc, name: :desc) |> Paginator.Cursor.maybe_decode()
+    %{id: 1, name: "Alice"}
+
+# `default_fetch_cursor_value`
+
+```elixir
+@spec default_fetch_cursor_value(map(), atom() | {atom(), atom()}) :: any()
 ```
-$ git clone https://github.com/duffelhq/paginator.git
-$ cd paginator
-$ mix deps.get
-$ mix test
-```
 
-### Building docs
+Default function used to get the value of a cursor field from the supplied map. This function can be overriden in the `Paginator.Config` using the `fetch_cursor_value_fun` key.
 
-```
-$ mix docs
-```
+When using named bindings to sort on joined columns it will attempt to get the value of joined column by using the named binding as the name of the relationship on the original Ecto.Schema.
 
-## LICENSE
+### Example
 
-See [LICENSE](https://github.com/duffelhq/paginator/blob/master/LICENSE.txt)
+    iex> Paginator.default_fetch_cursor_value(%Paginator.Customer{id: 1}, :id)
+    1
+
+    iex> Paginator.default_fetch_cursor_value(%Paginator.Customer{id: 1, address: %Paginator.Address{city: "London"}}, {:address, :city})
+    "London"
+
+# `paginated_query`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

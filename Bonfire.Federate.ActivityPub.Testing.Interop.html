@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Federate.ActivityPub.Testing.Interop — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Federate.<wbr />ActivityPub.<wbr />Testing.<wbr />Interop</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Federate.ActivityPub.Testing.Interop.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L3" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Dev/test toolkit for probing federation interop against REAL remote instances, and recording what happens as fixtures.</p><p>Built for the group-federation interop passes (see the public group federation plan), but nothing here is group-specific, it can work for any remote actor.</p><p>Anything that can assert on its own belongs in a <code class="inline">live_federation</code> test calling these helpers (see <code class="inline">group_interop_live_test.exs</code>), use IEx for the steps that need a human on the remote side, or for exploration.</p><h2 id="module-usage" class="section-heading"><a href="#module-usage" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Usage</span></h2><p>Run a tunnelled dev instance so remotes can fetch back and verify our signatures:</p><pre><code class="makeup elixir" translate="no"><span class="n">just</span><span class="w"> </span><span class="n">dev</span><span class="o">-</span><span class="n">federate</span><span class="o">-</span><span class="n">tunnel</span><span class="w">
+</span><span class="c1"># then in the IEx session:</span><span class="w">
+
+</span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Federate.ActivityPub.Testing.Interop</span><span class="p">,</span><span class="w"> </span><span class="ss">as</span><span class="p">:</span><span class="w"> </span><span class="nc">I</span><span class="w">
+
+</span><span class="n">me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">I</span><span class="o">.</span><span class="n">local_user</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;myusername&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">community</span><span class="p" data-group-id="group-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">I</span><span class="o">.</span><span class="n">fetch</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;!technology@lemmy.world&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="nc">I</span><span class="o">.</span><span class="n">follow</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;!technology@lemmy.world&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">as</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="c1"># ... wait for their fan-out to arrive ...</span><span class="w">
+</span><span class="nc">I</span><span class="o">.</span><span class="n">incoming</span><span class="p" data-group-id="group-5">(</span><span class="ss">from</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;lemmy.world&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="nc">I</span><span class="o">.</span><span class="n">promote</span><span class="p" data-group-id="group-6">(</span><span class="s">&quot;captured/lemmy.world/Group-1.json&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;lemmy/group_actor.json&quot;</span><span class="p" data-group-id="group-6">)</span></code></pre><p>Or run a whole scripted flow and get a report:</p><pre><code class="makeup elixir" translate="no"><span class="nc">I.Groups</span><span class="o">.</span><span class="n">group_flow</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;!lemmyworldtest@lemmy.world&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">as</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="ss">wait</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p" data-group-id="group-1">)</span></code></pre><h2 id="module-what-is-real-vs-what-needs-the-capture-hooks" class="section-heading"><a href="#module-what-is-real-vs-what-needs-the-capture-hooks" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">What is real vs what needs the capture hooks</span></h2><p><a href="#incoming/1"><code class="inline">incoming/1</code></a> reads the <code class="inline">ap_object</code> table, so it sees activities we successfully INGESTED, as it cannot show payloads we rejected or failed to parse, and stored data is post-normalisation. For verbatim wire capture (including rejects, and including documents we FETCHED rather than received), run with <code class="inline">AP_CAPTURE_JSON=your/directory</code> which registers <a href="#capture/2"><code class="inline">capture/2</code></a> as the activity_pub lib's <code class="inline">:document_observer</code>.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#addressed_to?/2" data-no-tooltip="" translate="no">addressed_to?(data, ap_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether an activity (or its embedded object) is ADDRESSED to <code class="inline">ap_id</code>, in <code class="inline">audience</code>, <code class="inline">to</code> or <code class="inline">cc</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#as_user!/1" data-no-tooltip="" translate="no">as_user!(opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#await/2" data-no-tooltip="" translate="no">await(fun, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Calls <code class="inline">fun</code> until it gives something other than <code class="inline">nil</code>, <code class="inline">false</code> or <code class="inline">[]</code>, and gives that; or <code class="inline">nil</code> once <code class="inline">seconds:</code> (default 60) have passed. <code class="inline">every:</code> is the ms between calls (default 5000).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#await_incoming/2" data-no-tooltip="" translate="no">await_incoming(filters, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Polls until an INGESTED incoming activity matches, or the timeout passes. Returns the <a href="ActivityPub.Object.html"><code class="inline">ActivityPub.Object</code></a> or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#await_pointer/2" data-no-tooltip="" translate="no">await_pointer(ap_id, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Polls until an ingested object has a LOCAL pointer, or the timeout passes. Returns the pointer id or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#capture/2" data-no-tooltip="" translate="no">capture(document, context)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A <code class="inline">:document_observer</code> for the activity_pub lib: writes every document a remote sends us to disk EXACTLY as it arrived, one file per document, under <code class="inline">fixtures_path()/captured/&lt;host&gt;/&lt;Type&gt;-&lt;n&gt;.json</code>. Captures land beside the curated fixtures, so promoting one with <a href="#save_fixture/2"><code class="inline">save_fixture/2</code></a> is a copy.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#deliveries/1" data-no-tooltip="" translate="no">deliveries(opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What remotes made of what we SENT: every captured delivery, with the receiver's status and body.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fetch/2" data-no-tooltip="" translate="no">fetch(handle_or_uri, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resolves and fetches a remote actor, accepting any of the group-reference syntaxes in the wild: <code class="inline">!group@host</code> (threadiverse), <code class="inline">@group@host</code> / <code class="inline">group@host</code> (microblog), <code class="inline">&amp;group@host</code> (Bonfire), or a plain URI.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fixtures_path/0" data-no-tooltip="" translate="no">fixtures_path()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Where captures and fixtures are written: <code class="inline">AP_CAPTURE_JSON</code> if set, else this extension's fixture tree.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#follow/2" data-no-tooltip="" translate="no">follow(handle_or_uri, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Follows a remote actor as a local user: <code class="inline">follow(&quot;!technology@lemmy.world&quot;, as: me)</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#incoming/1" data-no-tooltip="" translate="no">incoming(opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists recently INGESTED remote activities, newest first — <code class="inline">incoming(from: &quot;lemmy.world&quot;, limit: 20)</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#local_user/1" data-no-tooltip="" translate="no">local_user(username)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Looks up a local user to act as (by username), so probes can be run as a real actor.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#log_requests/0" data-no-tooltip="" translate="no">log_requests()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Prints one line for every HTTP request our instance answers (<code class="inline">&lt;- IN</code>) and every request it sends (<code class="inline">-&gt; OUT</code>): method, URL, status, time, and the ActivityPub <code class="inline">type</code> and <code class="inline">actor</code> of a POSTed body. A refused inbox delivery shows as its status (eg. 401, 403), since the line is printed when the response is sent.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#normalise_handle/1" data-no-tooltip="" translate="no">normalise_handle(other)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Strips any of the <code class="inline">!</code>/<code class="inline">@</code>/<code class="inline">&amp;</code>/<code class="inline">+</code> group-reference prefixes, leaving a URI or <code class="inline">name@host</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#outgoing/2" data-no-tooltip="" translate="no">outgoing(filters, since)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The newest activity WE made since <code class="inline">since</code> that matches the filters (the same ones as <a href="#await_incoming/2"><code class="inline">await_incoming/2</code></a>), or nil: what our instance sends, as it was made, eg. to check a <code class="inline">Follow</code> references its object by id.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#outgoing_json/1" data-no-tooltip="" translate="no">outgoing_json(thing)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the AP JSON we prepared for a local object or activity (nil until federation has prepared it).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#post_to/3" data-no-tooltip="" translate="no">post_to(handle_or_uri, html_body, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Publishes a post from a local user addressed to a remote actor (eg. a group), so we can observe what the remote does with it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#promote/2" data-no-tooltip="" translate="no">promote(captured_relative_path, to)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Promotes a capture into the curated (committed) fixture tree: <code class="inline">promote(&quot;captured/lemmy.world/Announce-3.json&quot;, &quot;lemmy/announce_create_page.json&quot;)</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#references?/2" data-no-tooltip="" translate="no">references?(object, ap_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether an activity object references <code class="inline">ap_id</code> — as a bare id, an embedded object, or a wrapped activity (1b12 <code class="inline">Announce{Create{…}}</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#save_fixture/2" data-no-tooltip="" translate="no">save_fixture(data, relative_path)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Writes a map as a pretty-printed fixture under <code class="inline">fixtures_path()</code>.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="addressed_to?/2">
+
+  <div class="detail-header">
+    <a href="#addressed_to?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">addressed_to?(data, ap_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L380" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether an activity (or its embedded object) is ADDRESSED to <code class="inline">ap_id</code>, in <code class="inline">audience</code>, <code class="inline">to</code> or <code class="inline">cc</code>.</p><p>How a post reaches a group: nothing in <code class="inline">object</code> names the group, so <a href="#references?/2"><code class="inline">references?/2</code></a> cannot see it. Implementations disagree about which of the three fields carries it and whether it sits on the activity or the object, so all six places count.</p>
+  </section>
+</section>
+<section class="detail" id="as_user!/1">
+
+  <div class="detail-header">
+    <a href="#as_user!/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">as_user!(opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L573" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="await/2">
+
+    <span id="await/1"></span>
+
+  <div class="detail-header">
+    <a href="#await/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">await(fun, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L311" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Calls <code class="inline">fun</code> until it gives something other than <code class="inline">nil</code>, <code class="inline">false</code> or <code class="inline">[]</code>, and gives that; or <code class="inline">nil</code> once <code class="inline">seconds:</code> (default 60) have passed. <code class="inline">every:</code> is the ms between calls (default 5000).</p><pre><code class="makeup elixir" translate="no"><span class="nc">Interop</span><span class="o">.</span><span class="n">await</span><span class="p" data-group-id="group-1">(</span><span class="k" data-group-id="group-2">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">reply_in_context?</span><span class="p" data-group-id="group-3">(</span><span class="n">api</span><span class="p">,</span><span class="w"> </span><span class="n">status_id</span><span class="p">,</span><span class="w"> </span><span class="n">reply_ap_id</span><span class="p" data-group-id="group-3">)</span><span class="w"> </span><span class="k" data-group-id="group-2">end</span><span class="p">,</span><span class="w"> </span><span class="ss">seconds</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="await_incoming/2">
+
+    <span id="await_incoming/1"></span>
+
+  <div class="detail-header">
+    <a href="#await_incoming/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">await_incoming(filters, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L274" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Polls until an INGESTED incoming activity matches, or the timeout passes. Returns the <a href="ActivityPub.Object.html"><code class="inline">ActivityPub.Object</code></a> or nil.</p><p>Filters: <code class="inline">type:</code> (eg. &quot;Accept&quot;), <code class="inline">from:</code> (actor ap_id), <code class="inline">about:</code> (an ap_id the activity's object references, at any nesting, or a list of ap_ids, any of which counts, eg. a Follow and its re-sends), <code class="inline">audience:</code> (an ap_id it is addressed to, in <code class="inline">audience</code>/<code class="inline">to</code>/<code class="inline">cc</code>). Opts: <code class="inline">seconds:</code> (default 90), <code class="inline">every:</code> ms between polls.</p><pre><code class="makeup elixir" translate="no"><span class="nc">Interop</span><span class="o">.</span><span class="n">await_incoming</span><span class="p" data-group-id="group-1">(</span><span class="ss">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Accept&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">from</span><span class="p">:</span><span class="w"> </span><span class="n">group</span><span class="o">.</span><span class="n">ap_id</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="nc">Interop</span><span class="o">.</span><span class="n">await_incoming</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-3">[</span><span class="ss">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Announce&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">from</span><span class="p">:</span><span class="w"> </span><span class="n">group</span><span class="o">.</span><span class="n">ap_id</span><span class="p">,</span><span class="w"> </span><span class="ss">about</span><span class="p">:</span><span class="w"> </span><span class="n">post_ap_id</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="ss">seconds</span><span class="p">:</span><span class="w"> </span><span class="mi">180</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="nc">Interop</span><span class="o">.</span><span class="n">await_incoming</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">[</span><span class="ss">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Create&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">audience</span><span class="p">:</span><span class="w"> </span><span class="n">group</span><span class="o">.</span><span class="n">ap_id</span><span class="p" data-group-id="group-5">]</span><span class="p">,</span><span class="w"> </span><span class="ss">seconds</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p" data-group-id="group-4">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="await_pointer/2">
+
+    <span id="await_pointer/1"></span>
+
+  <div class="detail-header">
+    <a href="#await_pointer/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">await_pointer(ap_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L293" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Polls until an ingested object has a LOCAL pointer, or the timeout passes. Returns the pointer id or nil.</p><p>Storing the AP object and creating the Bonfire object are not the same step: the inbox stores and queues, and the local object appears when that job runs. So a live test that checks for a pointer the moment the activity lands is asking a question the server has not been given time to answer, and will report a bug that is not there.</p>
+  </section>
+</section>
+<section class="detail" id="capture/2">
+
+  <div class="detail-header">
+    <a href="#capture/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">capture(document, context)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L516" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A <code class="inline">:document_observer</code> for the activity_pub lib: writes every document a remote sends us to disk EXACTLY as it arrived, one file per document, under <code class="inline">fixtures_path()/captured/&lt;host&gt;/&lt;Type&gt;-&lt;n&gt;.json</code>. Captures land beside the curated fixtures, so promoting one with <a href="#save_fixture/2"><code class="inline">save_fixture/2</code></a> is a copy.</p><p>Covers BOTH ways a document arrives, activities pushed to our inbox and actors/objects/collections we fetched, since both are wire-format JSON and both get normalised away downstream. The <code class="inline">context</code> records which, along with the signature and user-agent (inbox) or the URL and status (fetch), since which implementation sent it, and how it signed, is usually the thing being investigated.</p><p>Wired up in <a href="Bonfire.Federate.ActivityPub.RuntimeConfig.html"><code class="inline">Bonfire.Federate.ActivityPub.RuntimeConfig</code></a> whenever <code class="inline">AP_CAPTURE_JSON</code> is set.</p><p>This is the only way to obtain honest interop fixtures. <a href="#incoming/1"><code class="inline">incoming/1</code></a>, <code class="inline">ap_object.data</code> and <code class="inline">actor.data</code> are all post-transformer, so a test built from them asserts that we produce what we produced, and they hold nothing at all for the documents we rejected, which are exactly the interesting ones. Fixtures have to be the wire bytes, including the fields we don't understand yet.</p>
+  </section>
+</section>
+<section class="detail" id="deliveries/1">
+
+    <span id="deliveries/0"></span>
+
+  <div class="detail-header">
+    <a href="#deliveries/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">deliveries(opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L466" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What remotes made of what we SENT: every captured delivery, with the receiver's status and body.</p><p>The outgoing counterpart to <a href="#incoming/1"><code class="inline">incoming/1</code></a>, and the only way to answer &quot;does that implementation accept this shape&quot;. A delivery leaves NO trace in <code class="inline">ap_object</code>, so a 202 and a 400 are equally invisible there; only the <code class="inline">:delivery</code> observer sees the answer. Needs <code class="inline">AP_CAPTURE_JSON</code> set, like every other capture.</p><pre><code class="makeup elixir" translate="no"><span class="nc">I</span><span class="o">.</span><span class="n">deliveries</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="nc">I</span><span class="o">.</span><span class="n">deliveries</span><span class="p" data-group-id="group-2">(</span><span class="ss">to</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;lemmy.world&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="nc">I</span><span class="o">.</span><span class="n">deliveries</span><span class="p" data-group-id="group-3">(</span><span class="ss">rejected</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-3">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="fetch/2">
+
+    <span id="fetch/1"></span>
+
+  <div class="detail-header">
+    <a href="#fetch/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch(handle_or_uri, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L148" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resolves and fetches a remote actor, accepting any of the group-reference syntaxes in the wild: <code class="inline">!group@host</code> (threadiverse), <code class="inline">@group@host</code> / <code class="inline">group@host</code> (microblog), <code class="inline">&amp;group@host</code> (Bonfire), or a plain URI.</p><p>Returns the <a href="ActivityPub.Actor.html"><code class="inline">ActivityPub.Actor</code></a>. Its <code class="inline">.data</code> is NORMALISED, not what the remote sent, so don't fixture it, run with <code class="inline">AP_CAPTURE_JSON</code> and <a href="#promote/2"><code class="inline">promote/2</code></a> the captured document instead.</p>
+  </section>
+</section>
+<section class="detail" id="fixtures_path/0">
+
+  <div class="detail-header">
+    <a href="#fixtures_path/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fixtures_path()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L120" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Where captures and fixtures are written: <code class="inline">AP_CAPTURE_JSON</code> if set, else this extension's fixture tree.</p>
+  </section>
+</section>
+<section class="detail" id="follow/2">
+
+  <div class="detail-header">
+    <a href="#follow/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">follow(handle_or_uri, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L200" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Follows a remote actor as a local user: <code class="inline">follow(&quot;!technology@lemmy.world&quot;, as: me)</code>.</p><p>For group actors this is also the join flow — watch for their <code class="inline">Accept</code> (and any subsequent fan-out) with <a href="#await_incoming/2"><code class="inline">await_incoming/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="incoming/1">
+
+    <span id="incoming/0"></span>
+
+  <div class="detail-header">
+    <a href="#incoming/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">incoming(opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L256" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists recently INGESTED remote activities, newest first — <code class="inline">incoming(from: &quot;lemmy.world&quot;, limit: 20)</code>.</p><p>Only shows what we successfully stored; use the <code class="inline">AP_CAPTURE_JSON</code> hook to also see payloads we rejected.</p>
+  </section>
+</section>
+<section class="detail" id="local_user/1">
+
+  <div class="detail-header">
+    <a href="#local_user/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">local_user(username)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L132" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Looks up a local user to act as (by username), so probes can be run as a real actor.</p>
+  </section>
+</section>
+<section class="detail" id="log_requests/0">
+
+  <div class="detail-header">
+    <a href="#log_requests/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">log_requests()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Prints one line for every HTTP request our instance answers (<code class="inline">&lt;- IN</code>) and every request it sends (<code class="inline">-&gt; OUT</code>): method, URL, status, time, and the ActivityPub <code class="inline">type</code> and <code class="inline">actor</code> of a POSTed body. A refused inbox delivery shows as its status (eg. 401, 403), since the line is printed when the response is sent.</p><p>For live runs: test config switches the logger backends off, and the tunnelled server's request processes are not test processes, so nothing they log is shown. This prints with <code class="inline">IO.puts</code>, as the live tests do. It listens to the telemetry events Phoenix (<code class="inline">[:phoenix, :endpoint, :stop]</code>) and the activity_pub HTTP client (<code class="inline">[:tesla, :request, :stop]</code>) already emit. Attaching again is a no-op.</p>
+  </section>
+</section>
+<section class="detail" id="normalise_handle/1">
+
+  <div class="detail-header">
+    <a href="#normalise_handle/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">normalise_handle(other)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L166" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Strips any of the <code class="inline">!</code>/<code class="inline">@</code>/<code class="inline">&amp;</code>/<code class="inline">+</code> group-reference prefixes, leaving a URI or <code class="inline">name@host</code>.</p>
+  </section>
+</section>
+<section class="detail" id="outgoing/2">
+
+  <div class="detail-header">
+    <a href="#outgoing/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">outgoing(filters, since)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L336" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The newest activity WE made since <code class="inline">since</code> that matches the filters (the same ones as <a href="#await_incoming/2"><code class="inline">await_incoming/2</code></a>), or nil: what our instance sends, as it was made, eg. to check a <code class="inline">Follow</code> references its object by id.</p><pre><code class="makeup elixir" translate="no"><span class="nc">Interop</span><span class="o">.</span><span class="n">outgoing</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="ss">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Follow&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">about</span><span class="p">:</span><span class="w"> </span><span class="n">actor</span><span class="o">.</span><span class="n">ap_id</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="n">since</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="outgoing_json/1">
+
+  <div class="detail-header">
+    <a href="#outgoing_json/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">outgoing_json(thing)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L240" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the AP JSON we prepared for a local object or activity (nil until federation has prepared it).</p>
+  </section>
+</section>
+<section class="detail" id="post_to/3">
+
+    <span id="post_to/2"></span>
+
+  <div class="detail-header">
+    <a href="#post_to/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">post_to(handle_or_uri, html_body, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L215" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Publishes a post from a local user addressed to a remote actor (eg. a group), so we can observe what the remote does with it.</p><p>Delivers for real — point it at a remote you control (or a second dev instance) unless you mean to post publicly. Prints the prepared outgoing JSON.</p>
+  </section>
+</section>
+<section class="detail" id="promote/2">
+
+  <div class="detail-header">
+    <a href="#promote/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">promote(captured_relative_path, to)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L485" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Promotes a capture into the curated (committed) fixture tree: <code class="inline">promote(&quot;captured/lemmy.world/Announce-3.json&quot;, &quot;lemmy/announce_create_page.json&quot;)</code>.</p><p>Captures are keyed by host and arrival order, which is right for a research dump and wrong for a fixture a test names. Promoting unwraps the <code class="inline">document</code> from its capture envelope, so the fixture is exactly the bytes the remote sent.</p>
+  </section>
+</section>
+<section class="detail" id="references?/2">
+
+  <div class="detail-header">
+    <a href="#references?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">references?(object, ap_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L389" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether an activity object references <code class="inline">ap_id</code> — as a bare id, an embedded object, or a wrapped activity (1b12 <code class="inline">Announce{Create{…}}</code>).</p>
+  </section>
+</section>
+<section class="detail" id="save_fixture/2">
+
+  <div class="detail-header">
+    <a href="#save_fixture/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">save_fixture(data, relative_path)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L498" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Writes a map as a pretty-printed fixture under <code class="inline">fixtures_path()</code>.</p><p>Prefer <a href="#promote/2"><code class="inline">promote/2</code></a>: passing <code class="inline">actor.data</code> or <code class="inline">object.data</code> here records the POST-transformer form, which makes any test built on it assert that we produce what we produced.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>ActivityPub.Safety.IntegrityProofs.Outgoing — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">ActivityPub.<wbr />Safety.<wbr />IntegrityProofs.<wbr />Outgoing</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="ActivityPub.Safety.IntegrityProofs.Outgoing.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/outgoing.ex#L2" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Signs what we send (FEP-8b32), as the publisher hands it over, once each inbox's document is final: nothing may touch the body after this.</p><ul><li>a <code class="inline">Create</code> or <code class="inline">Update</code>: the object first, then the activity around it. The object's proof is the durable one (it is fetched by id, embedded in boosts and relays); the activity's is the one Mastodon reads, on a top-level activity from someone other than the HTTP signer</li><li>any other activity: the activity</li></ul><p>A document we did not author is returned exactly as it came: a remote author's <code class="inline">Create</code> that our group relays carries its author's proof, if any, and is not ours to sign (<code class="inline">IntegrityProofs.sign/3</code> says <code class="inline">:not_the_owner</code>). A signing that fails sends the document unsigned, with a warning: a federation that works without proofs is better than one that stops.</p><p>Documents that come out the same for several inboxes are signed once: the publisher passes <code class="inline">cache</code> from one inbox to the next, and one publish has one <code class="inline">created</code>.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#enabled?/0" data-no-tooltip="" translate="no">enabled?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether we sign what we send: the <code class="inline">sign_object_integrity_proofs</code> setting, on by default.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sign/4" data-no-tooltip="" translate="no">sign(document, actor, created, cache \\ %{})</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Signs <code class="inline">document</code> for <code class="inline">actor</code>, returning it with the <code class="inline">cache</code> to pass to the next call.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sign_stored/1" data-no-tooltip="" translate="no">sign_stored(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The signed public form of a local object, to be kept with it (<code class="inline">data_received</code>) when it is stored: the document as <a href="ActivityPub.Web.ObjectView.html"><code class="inline">ActivityPub.Web.ObjectView</code></a> serves it (<code class="inline">Transformer.prepare_outgoing/2</code>, then without <code class="inline">bto</code> and <code class="inline">bcc</code>), signed by its owner. <code class="inline">{:ok, signed}</code>, or <code class="inline">:error</code> when signing is off, the owner is not a local actor, or it has no key yet.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#signer/1" data-no-tooltip="" translate="no">signer(actor)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The actor to sign a publish as, with its RSA key in place (made first when it has none yet), or <code class="inline">nil</code> when that cannot be had.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="enabled?/0">
+
+  <div class="detail-header">
+    <a href="#enabled?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">enabled?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/outgoing.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether we sign what we send: the <code class="inline">sign_object_integrity_proofs</code> setting, on by default.</p>
+  </section>
+</section>
+<section class="detail" id="sign/4">
+
+    <span id="sign/3"></span>
+
+  <div class="detail-header">
+    <a href="#sign/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sign(document, actor, created, cache \\ %{})</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/outgoing.ex#L85" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> sign(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(), <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()) :: {<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()}</pre>
+
+      </div>
+
+<p>Signs <code class="inline">document</code> for <code class="inline">actor</code>, returning it with the <code class="inline">cache</code> to pass to the next call.</p><p><code class="inline">created</code> is the time of the proofs, the same for all the documents of one publish.</p>
+  </section>
+</section>
+<section class="detail" id="sign_stored/1">
+
+  <div class="detail-header">
+    <a href="#sign_stored/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sign_stored(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/outgoing.ex#L49" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The signed public form of a local object, to be kept with it (<code class="inline">data_received</code>) when it is stored: the document as <a href="ActivityPub.Web.ObjectView.html"><code class="inline">ActivityPub.Web.ObjectView</code></a> serves it (<code class="inline">Transformer.prepare_outgoing/2</code>, then without <code class="inline">bto</code> and <code class="inline">bcc</code>), signed by its owner. <code class="inline">{:ok, signed}</code>, or <code class="inline">:error</code> when signing is off, the owner is not a local actor, or it has no key yet.</p><p>Signed once here, and not on each fetch, so what is served is the one document that verifies. Never makes the actor's keys: that saves the actor (and generates an RSA key), which is not for storing an object to do, and which published an <code class="inline">Update</code> of the actor into its outbox. An actor with no key yet has its objects signed when they are delivered, as before.</p>
+  </section>
+</section>
+<section class="detail" id="signer/1">
+
+  <div class="detail-header">
+    <a href="#signer/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">signer(actor)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/integrity_proofs/outgoing.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The actor to sign a publish as, with its RSA key in place (made first when it has none yet), or <code class="inline">nil</code> when that cannot be had.</p><p>The Ed25519 key is derived from the RSA key, so the keys are made (or read, <code class="inline">Keys.ensure_keys_present/1</code> takes what is stored if there is a key already) once per publish, and everything of that publish is signed with the actor this returns, rather than looking them up again for each document.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

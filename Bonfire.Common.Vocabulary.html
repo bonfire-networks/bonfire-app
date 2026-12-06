@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.Vocabulary — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />Vocabulary</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.Vocabulary.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>The words the UI uses for a kind of thing, as presets an instance picks from, a user overrides, and an instance extends with its own.</p><p>A <em>kind</em> is a block or concept that can be worded differently (&quot;Top discussions&quot;, &quot;Trending&quot;). A <em>preset</em> is one wording of it: a map of phrases (<code class="inline">%{title: ..., empty: ...}</code>). Every kind has a default preset named like itself, which reproduces the strings the UI had before the kind became configurable.</p><p>The extension that owns a kind declares it from its <a href="Bonfire.Common.ConfigModule.html"><code class="inline">Bonfire.Common.ConfigModule</code></a>, with the msgids written as <code class="inline">l/1</code> so extraction finds them. Declaring <code class="inline">module: __MODULE__</code> makes that extension's gettext domain the one the phrases are looked up in, which is the domain <code class="inline">l/1</code> extracted them to (and where any existing translation of the same string already is):</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:bonfire_common</span><span class="p">,</span><span class="w"> </span><span class="nc">Bonfire.Common.Vocabulary</span><span class="p">,</span><span class="w">
+  </span><span class="ss">kinds</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="w">
+    </span><span class="ss">top_discussions</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="w">
+      </span><span class="ss">module</span><span class="p">:</span><span class="w"> </span><span class="bp">__MODULE__</span><span class="p">,</span><span class="w">
+      </span><span class="ss">presets</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="w">
+        </span><span class="ss">top_discussions</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">title</span><span class="p">:</span><span class="w"> </span><span class="n">l</span><span class="p" data-group-id="group-5">(</span><span class="s">&quot;Top discussions&quot;</span><span class="p" data-group-id="group-5">)</span><span class="p">,</span><span class="w"> </span><span class="ss">empty</span><span class="p">:</span><span class="w"> </span><span class="n">l</span><span class="p" data-group-id="group-6">(</span><span class="s">&quot;No popular discussions yet.&quot;</span><span class="p" data-group-id="group-6">)</span><span class="p" data-group-id="group-4">}</span><span class="p">,</span><span class="w">
+        </span><span class="ss">buzzing</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="ss">title</span><span class="p">:</span><span class="w"> </span><span class="n">l</span><span class="p" data-group-id="group-8">(</span><span class="s">&quot;What is buzzing&quot;</span><span class="p" data-group-id="group-8">)</span><span class="p">,</span><span class="w"> </span><span class="ss">empty</span><span class="p">:</span><span class="w"> </span><span class="n">l</span><span class="p" data-group-id="group-9">(</span><span class="s">&quot;Nothing is buzzing yet.&quot;</span><span class="p" data-group-id="group-9">)</span><span class="p" data-group-id="group-7">}</span><span class="w">
+      </span><span class="p" data-group-id="group-3">}</span><span class="w">
+    </span><span class="p" data-group-id="group-2">]</span><span class="w">
+  </span><span class="p" data-group-id="group-1">]</span></code></pre><p><code class="inline">kinds</code> is a keyword list so that several extensions can each declare their own without replacing the others (config deep-merges keyword lists, not maps).</p><p>An instance adds wordings of its own in its config. Their text is free text, so it is never translated. A key a custom preset leaves out comes from its <code class="inline">base</code>, a built-in preset of the same kind:</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:bonfire_common</span><span class="p">,</span><span class="w"> </span><span class="nc">Bonfire.Common.Vocabulary</span><span class="p">,</span><span class="w">
+  </span><span class="ss">custom_presets</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="w">
+    </span><span class="ss">top_discussions</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="w">
+      </span><span class="ss">school_yard</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">base</span><span class="p">:</span><span class="w"> </span><span class="ss">:top_discussions</span><span class="p">,</span><span class="w"> </span><span class="ss">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;What do you hear in the school yard?&quot;</span><span class="p" data-group-id="group-3">}</span><span class="w">
+    </span><span class="p" data-group-id="group-2">}</span><span class="w">
+  </span><span class="p" data-group-id="group-1">]</span></code></pre><p>Which preset is in use is a setting, <code class="inline">[Bonfire.Common.Vocabulary, kind]</code>, so the usual cascade applies: the user, then their account, then the instance, then the default.</p><p>The choice <code class="inline">&quot;custom&quot;</code> is words typed in on the settings page, stored at <code class="inline">[Bonfire.Common.Vocabulary, :custom, kind]</code> as a map of phrase to text. A phrase left blank is the default's. Like a custom preset, the text is never translated. (<code class="inline">kinds</code>, <code class="inline">custom_presets</code> and <code class="inline">custom</code> are keys of this config, so they can't be the id of a kind.)</p><h2 id="module-translation" class="section-heading"><a href="#module-translation" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Translation</span></h2><p>A phrase falls back one phrase at a time. The chosen preset's text is used if it has a translation in the current locale. If not, the next built-in preset in the chain is tried: the base of a custom preset, then the kind's default preset. If nothing in the chain has a translation (which is always so in the source language), the chosen preset's text is used as written. So a preset that is only partly translated shows the default's translation for the phrases it lacks, instead of English, and terms can mix until the preset is fully translated.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#built_in/1" data-no-tooltip="" translate="no">built_in(kind)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The presets the extension that owns a kind declared for it, as a map of id to phrases. Custom presets are not in it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#default_preset/1" data-no-tooltip="" translate="no">default_preset(kind)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The preset used until a choice is made: the one named like the kind, else the first.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#kind_name/1" data-no-tooltip="" translate="no">kind_name(kind)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The name of a kind for the settings page: the title of its default preset, which is what the block is usually called. For a kind with no default preset (one that only has custom presets), its id made readable.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#kinds/0" data-no-tooltip="" translate="no">kinds()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Every kind that has presets, built in or custom.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#options/1" data-no-tooltip="" translate="no">options(kind)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The presets of a kind as <code class="inline">{id, title}</code> pairs, in the order of <a href="#preset_ids/1"><code class="inline">preset_ids/1</code></a>, then &quot;Custom…&quot; for words of one's own, for a select. The id is a string, as a form sends it back.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#phrase/3" data-no-tooltip="" translate="no">phrase(preset, key, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The text of one phrase of a preset, translated into the current locale where there is a translation, or <code class="inline">nil</code> if no preset has the phrase.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#phrase_keys/1" data-no-tooltip="" translate="no">phrase_keys(kind)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The phrases a kind has, which are those of its default preset, the title first. A kind with no default preset (one that only has custom presets) has the title.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset/2" data-no-tooltip="" translate="no">preset(kind, context \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The preset in use for a kind, ready for <a href="#phrase/2"><code class="inline">phrase/2</code></a>. See <a href="#preset_id/2"><code class="inline">preset_id/2</code></a> for <code class="inline">context</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_for/2" data-no-tooltip="" translate="no">preset_for(kind, id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The preset of a kind with that id, ready for <a href="#phrase/2"><code class="inline">phrase/2</code></a>, whether or not it is the one in use.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_id/2" data-no-tooltip="" translate="no">preset_id(kind, context \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The id of the preset in use for a kind.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_ids/1" data-no-tooltip="" translate="no">preset_ids(kind)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The ids of the presets of a kind that can be chosen: the kind's default first, then the other built-in ones, then the custom ones.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="built_in/1">
+
+  <div class="detail-header">
+    <a href="#built_in/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">built_in(kind)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L239" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The presets the extension that owns a kind declared for it, as a map of id to phrases. Custom presets are not in it.</p>
+  </section>
+</section>
+<section class="detail" id="default_preset/1">
+
+  <div class="detail-header">
+    <a href="#default_preset/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">default_preset(kind)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L89" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The preset used until a choice is made: the one named like the kind, else the first.</p>
+  </section>
+</section>
+<section class="detail" id="kind_name/1">
+
+  <div class="detail-header">
+    <a href="#kind_name/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">kind_name(kind)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L188" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The name of a kind for the settings page: the title of its default preset, which is what the block is usually called. For a kind with no default preset (one that only has custom presets), its id made readable.</p>
+  </section>
+</section>
+<section class="detail" id="kinds/0">
+
+  <div class="detail-header">
+    <a href="#kinds/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">kinds()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Every kind that has presets, built in or custom.</p>
+  </section>
+</section>
+<section class="detail" id="options/1">
+
+  <div class="detail-header">
+    <a href="#options/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">options(kind)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L175" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The presets of a kind as <code class="inline">{id, title}</code> pairs, in the order of <a href="#preset_ids/1"><code class="inline">preset_ids/1</code></a>, then &quot;Custom…&quot; for words of one's own, for a select. The id is a string, as a form sends it back.</p><p>A title with no translation in the current locale reads in English here rather than as the default's translation (see &quot;Translation&quot; above), or two options would read the same.</p>
+  </section>
+</section>
+<section class="detail" id="phrase/3">
+
+    <span id="phrase/2"></span>
+
+  <div class="detail-header">
+    <a href="#phrase/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">phrase(preset, key, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L196" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The text of one phrase of a preset, translated into the current locale where there is a translation, or <code class="inline">nil</code> if no preset has the phrase.</p>
+  </section>
+</section>
+<section class="detail" id="phrase_keys/1">
+
+  <div class="detail-header">
+    <a href="#phrase_keys/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">phrase_keys(kind)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L137" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The phrases a kind has, which are those of its default preset, the title first. A kind with no default preset (one that only has custom presets) has the title.</p>
+  </section>
+</section>
+<section class="detail" id="preset/2">
+
+    <span id="preset/1"></span>
+
+  <div class="detail-header">
+    <a href="#preset/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset(kind, context \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L96" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The preset in use for a kind, ready for <a href="#phrase/2"><code class="inline">phrase/2</code></a>. See <a href="#preset_id/2"><code class="inline">preset_id/2</code></a> for <code class="inline">context</code>.</p><p>When the choice is <code class="inline">:custom</code> (the user's or the instance's own words), the phrases typed in are the preset and the rest are the kind's default. With none typed in, it is the default.</p>
+  </section>
+</section>
+<section class="detail" id="preset_for/2">
+
+  <div class="detail-header">
+    <a href="#preset_for/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_for(kind, id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L149" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The preset of a kind with that id, ready for <a href="#phrase/2"><code class="inline">phrase/2</code></a>, whether or not it is the one in use.</p>
+  </section>
+</section>
+<section class="detail" id="preset_id/2">
+
+    <span id="preset_id/1"></span>
+
+  <div class="detail-header">
+    <a href="#preset_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_id(kind, context \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L79" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The id of the preset in use for a kind.</p><p><code class="inline">context</code> is whatever carries the viewer (a <code class="inline">@__context__</code>, or options like <code class="inline">[current_user: user]</code>), or <code class="inline">nil</code> for the instance's choice. A stored id that matches no preset (it was removed from config, say) gives the default. The match is on the string, so an id that arrives from a form never makes an atom.</p>
+  </section>
+</section>
+<section class="detail" id="preset_ids/1">
+
+  <div class="detail-header">
+    <a href="#preset_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_ids(kind)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/vocabulary.ex#L61" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The ids of the presets of a kind that can be chosen: the kind's default first, then the other built-in ones, then the custom ones.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

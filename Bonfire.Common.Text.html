@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.Text — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />Text</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.Text.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Helpers for handling plain or rich text (markdown, HTML, etc)</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#as_html/1" data-no-tooltip="" translate="no">as_html(input)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Normalizes HTML content and returns a string.
+Accepts string, LazyHTML struct, or HTML syntax tree as input.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#as_html_tree/1" data-no-tooltip="" translate="no">as_html_tree(tree)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts input to a LazyHTML tree.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#as_lazy_html/1" data-no-tooltip="" translate="no">as_lazy_html(html)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts input to a LazyHTML struct.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#blank?/1" data-no-tooltip="" translate="no">blank?(str_or_nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a string is blank.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#camelise/1" data-no-tooltip="" translate="no">camelise(str)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts a string to CamelCase.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#code_syntax/3" data-no-tooltip="" translate="no">code_syntax(text, filename, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Highlights a source file with Lumis (language detected from the filename), using the same classes as markdown code blocks so it's coloured per theme by <a href="Bonfire.UI.Common.CodeTheme.html"><code class="inline">Bonfire.UI.Common.CodeTheme</code></a>. Falls back to Phoenix.HTML if Lumis isn't available.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#contains?/2" data-no-tooltip="" translate="no">contains?(string, substring)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a string contains a substring.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#contains_html?/1" data-no-tooltip="" translate="no">contains_html?(string)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a string contains HTML tags.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#diff_size/2" data-no-tooltip="" translate="no">diff_size(previous, current)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the number of characters changed (insertions plus deletions) between two strings, based on the Myers difference algorithm. Nils are treated as empty strings.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#email_domain/1" data-no-tooltip="" translate="no">email_domain(email)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the lowercased domain part of an email address, or nil when there isn't one.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#escape_html/1" data-no-tooltip="" translate="no">escape_html(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Escapes text for putting into HTML, so it shows as written: unlike <a href="#text_only/1"><code class="inline">text_only/1</code></a>, which takes HTML out, this keeps the text and makes it safe to show.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#extract_urls_from_html/2" data-no-tooltip="" translate="no">extract_urls_from_html(html_content, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Extracts URLs from HTML content using LazyHTML.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#hash/2" data-no-tooltip="" translate="no">hash(seed, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Hashes the input using a specified algorithm (md5 by default, which is fast but not secure).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#html_parts/3" data-no-tooltip="" translate="no">html_parts(html, urls, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The HTML twin of <a href="#markdown_parts/3"><code class="inline">markdown_parts/3</code></a>, for a body that isn't markdown (a remote post, an import), with the same return: cut at each link or image to a URL in <code class="inline">urls</code> that is alone in a top-level paragraph (<code class="inline">&lt;p&gt;&lt;a href=&quot;url&quot;&gt;…&lt;/a&gt;&lt;/p&gt;</code>, whatever the link holds, eg. Mastodon's <code class="inline">&lt;span&gt;</code>s, or <code class="inline">&lt;p&gt;&lt;img src=&quot;url&quot;&gt;&lt;/p&gt;</code>), or is a bare top-level <code class="inline">&lt;a&gt;</code> or <code class="inline">&lt;img&gt;</code> (as an imported embed can leave it). One in a sentence, ending a paragraph, or in a quote or list isn't cut.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#image_urls/1" data-no-tooltip="" translate="no">image_urls(html)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The source URL of every image in <code class="inline">body</code>, in order: <code class="inline">![](url)</code> anywhere in markdown (not in code), or <code class="inline">&lt;img src&gt;</code> in HTML (a body that starts with <code class="inline">&lt;</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_checkboxes/1" data-no-tooltip="" translate="no">list_checkboxes(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists all checkboxes from the text.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_checked_boxes/1" data-no-tooltip="" translate="no">list_checked_boxes(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists checked boxes from the text.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_unchecked_boxes/1" data-no-tooltip="" translate="no">list_unchecked_boxes(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists unchecked boxes from the text.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#make_links_absolute/3" data-no-tooltip="" translate="no">make_links_absolute(content, format, base_url \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#make_local_links_live/1" data-no-tooltip="" translate="no">make_local_links_live(content)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mark_mention_links/2" data-no-tooltip="" translate="no">mark_mention_links(html, mentions)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Marks the links to mentioned actors in <code class="inline">html</code> the way Mastodon and other microformats readers recognise a mention: <code class="inline">&lt;span class=&quot;h-card&quot;&gt;&lt;a class=&quot;u-url mention&quot; href=&quot;URL&quot;&gt;</code>, with <code class="inline">URL</code> being the actor's <code class="inline">url</code> (its profile page). Mastodon builds a link preview from the first link it can't tell is a mention, and its web UI shows a link as a mention only when the <code class="inline">href</code> is that <code class="inline">url</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mark_trailing_element/4" data-no-tooltip="" translate="no">mark_trailing_element(tree, tag, class, match_fn)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Adds <code class="inline">class</code> to the last element matching <code class="inline">tag</code> in an HTML tree if all its
+non-whitespace children satisfy <code class="inline">match_fn</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mark_trailing_hashtags/2" data-no-tooltip="" translate="no">mark_trailing_hashtags(html, base_url \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Marks the last paragraph of an HTML body <code class="inline">invisible</code> when it holds only links to hashtags on this instance (relative <code class="inline">/hashtag/…</code> or absolute under <code class="inline">base_url</code>), as Mastodon hides a trailing line of hashtags: the post stays tagged, but the line isn't shown under its text.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#markdown_checkboxes/1" data-no-tooltip="" translate="no">markdown_checkboxes(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts markdown checkboxes to HTML checkboxes.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#markdown_library/1" data-no-tooltip="" translate="no">markdown_library(opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#markdown_parts/3" data-no-tooltip="" translate="no">markdown_parts(markdown, urls, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Renders <code class="inline">markdown</code> as <a href="#maybe_markdown_to_html/2"><code class="inline">maybe_markdown_to_html/2</code></a> does, but cut at each standalone URL (see <a href="#standalone_urls/1"><code class="inline">standalone_urls/1</code></a>) that is in <code class="inline">urls</code>: <code class="inline">{:html, html}</code> for each part between, and <code class="inline">{:url, url}</code> for each cut, in order, so a caller can render a component where each URL sits. The body is parsed once, so a reference link defined in another part still resolves.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#markdown_to_text/1" data-no-tooltip="" translate="no">markdown_to_text(content)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Renders markdown (HTML stays as it is) and then takes the markup out, for a text shown clamped to a line or two, so <code class="inline">**bold**</code> reads &quot;bold&quot; and a link reads as its text. The text comes back unescaped, as a template escapes it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mask_markdown_code/1" data-no-tooltip="" translate="no">mask_markdown_code(markdown)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Replaces each code span and code block in Markdown with an opaque token, so that processing meant for prose (sanitizing, mentions and hashtags, emoji, link rewriting...) can't alter code. Returns the masked text and a function that puts the original code back.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mask_markdown_images/1" data-no-tooltip="" translate="no">mask_markdown_images(markdown)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <a href="#mask_markdown_code/1"><code class="inline">mask_markdown_code/1</code></a>, for images (<code class="inline">![alt](url)</code>): their URL must reach the stored body as written, so it can still be matched to its media, rather than be turned into a link or a local path by processing meant for prose.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_emote/3" data-no-tooltip="" translate="no">maybe_emote(content, user \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts text to emotes if the Emote module is enabled.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_markdown_to_html/2" data-no-tooltip="" translate="no">maybe_markdown_to_html(content, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts the input content from markdown to HTML if the markdown library is enabled.
+If the content starts with an HTML tag or if the markdown library is not enabled, it skips conversion.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_render_templated/2" data-no-tooltip="" translate="no">maybe_render_templated(templated_content, data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Renders templated content if the <a href="https://solid.hexdocs.pm/1.3.4/Solid.html"><code class="inline">Solid</code></a> library is enabled.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_replace/3" data-no-tooltip="" translate="no">maybe_replace(text, needle, fun)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs <code class="inline">fun</code> on the text only if <code class="inline">needle</code> occurs in it, otherwise returns it untouched.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_sane_html/1" data-no-tooltip="" translate="no">maybe_sane_html(content)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sanitizes HTML content to ensure it is safe.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_sane_html/2" data-no-tooltip="" translate="no">maybe_sane_html(content, arg2)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>As <a href="#maybe_sane_html/1"><code class="inline">maybe_sane_html/1</code></a>, with the sanitising an import source's admin chose for its articles' bodies</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_to_snake/1" data-no-tooltip="" translate="no">maybe_to_snake(string)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts input to snake_case.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#normalise_markdown_hard_breaks/1" data-no-tooltip="" translate="no">normalise_markdown_hard_breaks(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Collapses the backslash-only lines that a WYSIWYG editor's CommonMark serializer emits for visually-blank lines back into real blank lines.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#normalise_markdown_urls/1" data-no-tooltip="" translate="no">normalise_markdown_urls(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Removes editor-added escapes for ampersands and underscores inside Markdown URLs so link detection can recognise them. Leaves ordinary text and code untouched.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#normalize_domain/1" data-no-tooltip="" translate="no">normalize_domain(domain)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Normalizes a raw domain entry so it matches <a href="#email_domain/1"><code class="inline">email_domain/1</code></a> output: trims, drops a leading <code class="inline">@</code>, downcases.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#normalize_whitespace/1" data-no-tooltip="" translate="no">normalize_whitespace(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Collapses any run of whitespace (incl. newlines/tabs) into a single space and trims.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#own_paragraph_urls/1" data-no-tooltip="" translate="no">own_paragraph_urls(markdown)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p><code class="inline">markdown</code> with each URL that ends a line of a top-level paragraph (see <a href="#standalone_urls/1"><code class="inline">standalone_urls/1</code></a>: alone on its line, after a label, or ending the paragraph) moved to a paragraph of its own, and any lines after it to another, so it's alone in its paragraph once rendered to HTML, eg. for another instance to place its media (see <a href="#html_parts/3"><code class="inline">html_parts/3</code></a>). Only blank lines are inserted, where the URL starts and where its line ends, in place of the spaces before the URL (which would otherwise trail the line before it): nothing else the author typed is rewritten. One parse.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare_links_for_local_render/1" data-no-tooltip="" translate="no">prepare_links_for_local_render(content)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Prepares links in HTML content for local (browser) rendering: makes local links use
+LiveView navigation and adds <code class="inline">rel=&quot;nofollow noopener&quot;</code> to external links that don't
+already carry a <code class="inline">rel</code> attribute.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare_links_for_remote_render/4" data-no-tooltip="" translate="no">prepare_links_for_remote_render(content, format, base_url \\ nil, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#random_string/1" data-no-tooltip="" translate="no">random_string(str_length \\ 10)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates a <em>random</em> string of a given length. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#regex_list/2" data-no-tooltip="" translate="no">regex_list(regex, text)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#replace_links/4" data-no-tooltip="" translate="no">replace_links(input, replacements_map, fallback_match_fn \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Replaces the href attribute of &lt;a&gt; tags in HTML input using a replacements map.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sanitizer_classes/0" data-no-tooltip="" translate="no">sanitizer_classes()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The CSS classes the HTML sanitiser keeps, per tag (ammonia's <code class="inline">allowed_classes</code> takes exact names, no wildcards): the classes our own markup uses (mentions, hashtags, emoji), and the ones the code highlighter emits.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sentence_truncate/3" data-no-tooltip="" translate="no">sentence_truncate(input, length \\ 250, add_to_end \\ &quot;&quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Truncates a string to a maximum length, ensuring it ends on a sentence boundary.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#slug/2" data-no-tooltip="" translate="no">slug(text, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates a URL-friendly slug from the given text.
+The text is downcased, trimmed, spaces are replaced with dashes, and it is URI-encoded.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#split_lines/1" data-no-tooltip="" translate="no">split_lines(string)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Splits a string into lines.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#standalone_urls/1" data-no-tooltip="" translate="no">standalone_urls(markdown)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The URLs that stand alone in a top-level paragraph of <code class="inline">markdown</code>, in order: an image (<code class="inline">![](url)</code>), a link (<code class="inline">[text](url)</code>, which is how Linkify stores a bare URL), or a bare URL. This is where media placed in a body sits. A URL in a sentence, a list, a quote or code isn't one.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#strip_trailing_element/3" data-no-tooltip="" translate="no">strip_trailing_element(tree, tag, match_fn)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Strips the last element matching <code class="inline">tag</code> from an HTML tree if all its non-whitespace
+children satisfy <code class="inline">match_fn</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#strlen/1" data-no-tooltip="" translate="no">strlen(x)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the length of the input based on its type.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#text_only/1" data-no-tooltip="" translate="no">text_only(content)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Extracts plain text from HTML content.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#truncate/3" data-no-tooltip="" translate="no">truncate(text, max_length \\ 250, add_to_end \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Truncates a string to a maximum length, optionally adding a suffix.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#underscore_truncate/2" data-no-tooltip="" translate="no">underscore_truncate(input, length \\ 250)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Truncates the input string at the last underscore (<code class="inline">_</code>) if its length exceeds the given length.
+If the input string is shorter than or equal to the given length, it returns the string as is.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unique_integer/0" data-no-tooltip="" translate="no">unique_integer()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates a <em>unique</em> random integer.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unique_string/0" data-no-tooltip="" translate="no">unique_string()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Generates a <em>unique</em> random string.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unwrap_markdown_autolinks/1" data-no-tooltip="" translate="no">unwrap_markdown_autolinks(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Undoes the markdown escaping that a WYSIWYG editor's CommonMark serializer applies to bare URLs and <code class="inline">@mentions</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#upcase_first/1" data-no-tooltip="" translate="no">upcase_first(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts the first character of a binary to uppercase.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verb_infinitive/1" data-no-tooltip="" translate="no">verb_infinitive(verb_conjugated)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts an English conjugated verb to its infinitive form using the <a href="https://verbs.hexdocs.pm/0.6.1/Verbs.html"><code class="inline">Verbs</code></a> library. Currently only supports irregular verbs.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="as_html/1">
+
+  <div class="detail-header">
+    <a href="#as_html/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">as_html(input)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2555" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Normalizes HTML content and returns a string.
+Accepts string, LazyHTML struct, or HTML syntax tree as input.</p><p>Trims all leading and trailing <code class="inline">&lt;p&gt;&lt;br/&gt;&lt;/p&gt;</code>, <code class="inline">&lt;br/&gt;</code>, and empty <code class="inline">&lt;p&gt;&lt;/p&gt;</code> tags.</p><h2 id="as_html/1-examples" class="section-heading"><a href="#as_html/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="s">&quot;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-5">(</span><span class="s">&quot;&lt;p&gt;&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">&quot;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-6">(</span><span class="s">&quot;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="s">&quot;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-7">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;Hello&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="s">&quot;Hello&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-8">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Test&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-8">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-9">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-9">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-10">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-10">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-11">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-11">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-12">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-12">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-13">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-13">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-14">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-14">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-15">(</span><span class="s">&quot;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-15">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-16">(</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-16">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-17">(</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-17">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-18">(</span><span class="s">&quot;Test&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-18">)</span><span class="w">
+</span><span class="s">&quot;Test&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-19">(</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;More&lt;br/&gt;&quot;</span><span class="p" data-group-id="group-19">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;More&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-20">(</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-20">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-21">(</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-21">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-22">(</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-22">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-23">(</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-23">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Test&lt;/p&gt;&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-24">(</span><span class="s">&quot;Test&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-24">)</span><span class="w">
+</span><span class="s">&quot;Test&lt;p&gt;More&lt;/p&gt;&lt;p&gt;Even&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html</span><span class="p" data-group-id="group-25">(</span><span class="s">&quot;&quot;</span><span class="p" data-group-id="group-25">)</span><span class="w">
+</span><span class="s">&quot;&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="as_html_tree/1">
+
+  <div class="detail-header">
+    <a href="#as_html_tree/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">as_html_tree(tree)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2468" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts input to a LazyHTML tree.</p><p>Accepts string, LazyHTML struct, or tree.</p><h2 id="as_html_tree/1-examples" class="section-heading"><a href="#as_html_tree/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">as_html_tree</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;&lt;b&gt;hi&lt;/b&gt;&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">{</span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">[</span><span class="s">&quot;hi&quot;</span><span class="p" data-group-id="group-5">]</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html_tree</span><span class="p" data-group-id="group-6">(</span><span class="p" data-group-id="group-7">[</span><span class="p" data-group-id="group-8">{</span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-9">[</span><span class="p" data-group-id="group-9">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-10">[</span><span class="s">&quot;hi&quot;</span><span class="p" data-group-id="group-10">]</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">]</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="p" data-group-id="group-11">[</span><span class="p" data-group-id="group-12">{</span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-13">[</span><span class="p" data-group-id="group-13">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-14">[</span><span class="s">&quot;hi&quot;</span><span class="p" data-group-id="group-14">]</span><span class="p" data-group-id="group-12">}</span><span class="p" data-group-id="group-11">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">as_html_tree</span><span class="p" data-group-id="group-15">(</span><span class="nc">LazyHTML</span><span class="o">.</span><span class="n">from_fragment</span><span class="p" data-group-id="group-16">(</span><span class="s">&quot;&lt;b&gt;hi&lt;/b&gt;&quot;</span><span class="p" data-group-id="group-16">)</span><span class="p" data-group-id="group-15">)</span><span class="w">
+</span><span class="p" data-group-id="group-17">[</span><span class="p" data-group-id="group-18">{</span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-19">[</span><span class="p" data-group-id="group-19">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-20">[</span><span class="s">&quot;hi&quot;</span><span class="p" data-group-id="group-20">]</span><span class="p" data-group-id="group-18">}</span><span class="p" data-group-id="group-17">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="as_lazy_html/1">
+
+  <div class="detail-header">
+    <a href="#as_lazy_html/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">as_lazy_html(html)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2232" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts input to a LazyHTML struct.</p><p>Accepts string, tree, or LazyHTML struct.</p><h2 id="as_lazy_html/1-examples" class="section-heading"><a href="#as_lazy_html/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">%</span><span class="nc" data-group-id="group-1">LazyHTML</span><span class="p" data-group-id="group-1">{</span><span class="ss">resource</span><span class="p">:</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">as_lazy_html</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;&lt;b&gt;hi&lt;/b&gt;&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">LazyHTML</span><span class="p" data-group-id="group-3">{</span><span class="ss">resource</span><span class="p">:</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-3">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">as_lazy_html</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">[</span><span class="p" data-group-id="group-6">{</span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-7">[</span><span class="p" data-group-id="group-7">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">[</span><span class="s">&quot;hi&quot;</span><span class="p" data-group-id="group-8">]</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">]</span><span class="p" data-group-id="group-4">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-9">%</span><span class="nc" data-group-id="group-9">LazyHTML</span><span class="p" data-group-id="group-9">{</span><span class="ss">resource</span><span class="p">:</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-9">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">as_lazy_html</span><span class="p" data-group-id="group-10">(</span><span class="p" data-group-id="group-11">%</span><span class="nc" data-group-id="group-11">LazyHTML</span><span class="p" data-group-id="group-11">{</span><span class="ss">resource</span><span class="p">:</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-11">}</span><span class="p" data-group-id="group-10">)</span><span class="w"> </span></code></pre>
+  </section>
+</section>
+<section class="detail" id="blank?/1">
+
+  <div class="detail-header">
+    <a href="#blank?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">blank?(str_or_nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L39" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a string is blank.</p><h2 id="blank?/1-examples" class="section-heading"><a href="#blank?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">blank?</span><span class="p" data-group-id="group-1">(</span><span class="no">nil</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">blank?</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;   &quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">blank?</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;not blank&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="camelise/1">
+
+  <div class="detail-header">
+    <a href="#camelise/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">camelise(str)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2145" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts a string to CamelCase.</p><h2 id="camelise/1-examples" class="section-heading"><a href="#camelise/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">camelise</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;hello world&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;HelloWorld&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="code_syntax/3">
+
+    <span id="code_syntax/2"></span>
+
+  <div class="detail-header">
+    <a href="#code_syntax/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">code_syntax(text, filename, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1543" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Highlights a source file with Lumis (language detected from the filename), using the same classes as markdown code blocks so it's coloured per theme by <a href="Bonfire.UI.Common.CodeTheme.html"><code class="inline">Bonfire.UI.Common.CodeTheme</code></a>. Falls back to Phoenix.HTML if Lumis isn't available.</p><p><code class="inline">opts</code> are extra options for the Lumis <code class="inline">:html_linked</code> formatter, e.g. <code class="inline">line_numbers: true</code> or <code class="inline">structure: :inline</code>. With <code class="inline">line_numbers: true</code> each line also gets an <code class="inline">id=&quot;L&lt;n&gt;&quot;</code> and its number becomes a <code class="inline">#L&lt;n&gt;</code> link, so lines can be linked to and styled with <code class="inline">:target</code> without JS.</p><h2 id="code_syntax/3-examples" class="section-heading"><a href="#code_syntax/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">code_syntax</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;defmodule Test do end&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;test.ex&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1">#=&gt; &quot;&lt;pre class=&quot;lumis highlight&quot;&gt;&lt;code class=&quot;language-elixir&quot; ...&gt;&lt;span class=&quot;l-keyword-function&quot;&gt;defmodule&lt;/span&gt; ...&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="contains?/2">
+
+  <div class="detail-header">
+    <a href="#contains?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">contains?(string, substring)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L84" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a string contains a substring.</p><h2 id="contains?/2-examples" class="section-heading"><a href="#contains?/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">contains?</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;hello world&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;world&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">contains?</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;hello world&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;foo&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="contains_html?/1">
+
+  <div class="detail-header">
+    <a href="#contains_html?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">contains_html?(string)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L212" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a string contains HTML tags.</p><h2 id="contains_html?/1-examples" class="section-heading"><a href="#contains_html?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">contains_html?</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;&lt;div&gt;Test&lt;/div&gt;&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">contains_html?</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Just text&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">contains_html?</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;2 &lt; 3 and 4 &gt; 3&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="diff_size/2">
+
+  <div class="detail-header">
+    <a href="#diff_size/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">diff_size(previous, current)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L239" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the number of characters changed (insertions plus deletions) between two strings, based on the Myers difference algorithm. Nils are treated as empty strings.</p><p>Note that this measures the magnitude of the change, unlike a signed net length difference (where a same-length replacement would misleadingly count as zero).</p><h2 id="diff_size/2-examples" class="section-heading"><a href="#diff_size/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">diff_size</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;abc&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="mi">0</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">diff_size</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;abc&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;abcde&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="mi">2</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">diff_size</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;abcde&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="mi">2</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">diff_size</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;abc&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;xyz&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="mi">6</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">diff_size</span><span class="p" data-group-id="group-5">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="mi">3</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="email_domain/1">
+
+  <div class="detail-header">
+    <a href="#email_domain/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">email_domain(email)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L131" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the lowercased domain part of an email address, or nil when there isn't one.</p><h2 id="email_domain/1-examples" class="section-heading"><a href="#email_domain/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">email_domain</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Alice@Example.COM&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;example.com&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">email_domain</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;not-an-email&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="escape_html/1">
+
+  <div class="detail-header">
+    <a href="#escape_html/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">escape_html(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1696" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Escapes text for putting into HTML, so it shows as written: unlike <a href="#text_only/1"><code class="inline">text_only/1</code></a>, which takes HTML out, this keeps the text and makes it safe to show.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">escape_html</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Only &lt;b&gt;members&lt;/b&gt; &amp; friends&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Only &amp;lt;b&amp;gt;members&amp;lt;/b&amp;gt; &amp;amp; friends&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">escape_html</span><span class="p" data-group-id="group-2">(</span><span class="ss">:ok</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;ok&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="extract_urls_from_html/2">
+
+    <span id="extract_urls_from_html/1"></span>
+
+  <div class="detail-header">
+    <a href="#extract_urls_from_html/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">extract_urls_from_html(html_content, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2017" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Extracts URLs from HTML content using LazyHTML.</p><p>Accepts string, LazyHTML struct, or tree as input.
+Returns {:ok, %{html: LazyHTML struct, urls: [url, ...]}} or nil for blank input.</p><p>Filters out mention and hashtag anchors, so their URLs aren't unfurled as link previews: skips any anchor whose <code class="inline">class</code> includes <code class="inline">mention</code>, <code class="inline">hashtag</code>, <code class="inline">u-url</code> or <code class="inline">h-card</code>, or whose <code class="inline">rel</code> includes <code class="inline">tag</code>. 
+<code class="inline">u-url</code>/<code class="inline">h-card</code> are microformats2 and <code class="inline">rel=&quot;tag&quot;</code> is a standard rel; this is a heuristic net, the authoritative exclusion is the AP <code class="inline">tag</code> array handled upstream. 
+Pass <code class="inline">include_mentions: true</code> to keep them.</p><h2 id="extract_urls_from_html/2-examples" class="section-heading"><a href="#extract_urls_from_html/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">html</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">LazyHTML</span><span class="p" data-group-id="group-3">{</span><span class="ss">resource</span><span class="p">:</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="ss">urls</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="s">&quot;http://foo.com&quot;</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-5">(</span><span class="s">&quot;&lt;a href=&#39;http://foo.com&#39;&gt;foo&lt;/a&gt;&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-6">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="ss">html</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-8">%</span><span class="nc" data-group-id="group-8">LazyHTML</span><span class="p" data-group-id="group-8">{</span><span class="ss">resource</span><span class="p">:</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-8">}</span><span class="p">,</span><span class="w"> </span><span class="ss">urls</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-9">[</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-10">(</span><span class="s">&quot;&lt;div&gt;no valid links&lt;/div&gt;&lt;a href=&#39;/&#39;&gt;test&lt;/a&gt;&lt;a href=&#39;mailto:test@example.com&#39;&gt;test&lt;/a&gt;&quot;</span><span class="p" data-group-id="group-10">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-11">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-12">%{</span><span class="ss">html</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-13">%</span><span class="nc" data-group-id="group-13">LazyHTML</span><span class="p" data-group-id="group-13">{</span><span class="ss">resource</span><span class="p">:</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-13">}</span><span class="p">,</span><span class="w"> </span><span class="ss">urls</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-14">[</span><span class="s">&quot;/&quot;</span><span class="p" data-group-id="group-14">]</span><span class="p" data-group-id="group-12">}</span><span class="p" data-group-id="group-11">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-15">(</span><span class="s">&quot;&lt;div&gt;including relative links&lt;/div&gt;&lt;a href=&#39;/&#39;&gt;test&lt;/a&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">allow_relative</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-15">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-16">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-17">%{</span><span class="ss">html</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-18">%</span><span class="nc" data-group-id="group-18">LazyHTML</span><span class="p" data-group-id="group-18">{</span><span class="ss">resource</span><span class="p">:</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-18">}</span><span class="p">,</span><span class="w"> </span><span class="ss">urls</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-19">[</span><span class="s">&quot;mailto:test@example.com&quot;</span><span class="p" data-group-id="group-19">]</span><span class="p" data-group-id="group-17">}</span><span class="p" data-group-id="group-16">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-20">(</span><span class="s">&quot;&lt;div&gt;no non-HTTP links&lt;/div&gt;&lt;a href=&#39;/&#39;&gt;test&lt;/a&gt;&lt;a href=&#39;mailto:test@example.com&#39;&gt;test&lt;/a&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">allow_non_http</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-20">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-21">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-22">%{</span><span class="ss">html</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-23">%</span><span class="nc" data-group-id="group-23">LazyHTML</span><span class="p" data-group-id="group-23">{</span><span class="ss">resource</span><span class="p">:</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-23">}</span><span class="p">,</span><span class="w"> </span><span class="ss">urls</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-24">[</span><span class="s">&quot;ftp://test@example.com&quot;</span><span class="p" data-group-id="group-24">]</span><span class="p" data-group-id="group-22">}</span><span class="p" data-group-id="group-21">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-25">(</span><span class="s">&quot;&lt;div&gt;no non-HTTP links&lt;/div&gt;&lt;a href=&#39;/&#39;&gt;test&lt;/a&gt;&lt;a href=&#39;ftp://test@example.com&#39;&gt;test&lt;/a&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">allow_non_http</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-25">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-26">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-27">%{</span><span class="ss">urls</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-28">[</span><span class="p" data-group-id="group-28">]</span><span class="p" data-group-id="group-27">}</span><span class="p" data-group-id="group-26">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-29">(</span><span class="s">~s(&lt;a href=&quot;https://mastodon.social/@bob&quot; class=&quot;u-url mention&quot;&gt;@bob&lt;/a&gt;)</span><span class="p" data-group-id="group-29">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-30">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-31">%{</span><span class="ss">urls</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-32">[</span><span class="p" data-group-id="group-32">]</span><span class="p" data-group-id="group-31">}</span><span class="p" data-group-id="group-30">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-33">(</span><span class="s">~s(&lt;a href=&quot;https://mastodon.social/tags/x&quot; class=&quot;mention hashtag&quot; rel=&quot;tag&quot;&gt;#x&lt;/a&gt;)</span><span class="p" data-group-id="group-33">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-34">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-35">%{</span><span class="ss">urls</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-36">[</span><span class="s">&quot;https://mastodon.social/@bob&quot;</span><span class="p" data-group-id="group-36">]</span><span class="p" data-group-id="group-35">}</span><span class="p" data-group-id="group-34">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-37">(</span><span class="s">~s(&lt;a href=&quot;https://mastodon.social/@bob&quot; class=&quot;u-url mention&quot;&gt;@bob&lt;/a&gt;)</span><span class="p">,</span><span class="w"> </span><span class="ss">include_mentions</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-37">)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-38">(</span><span class="no">nil</span><span class="p" data-group-id="group-38">)</span><span class="w">
+</span><span class="no">nil</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">extract_urls_from_html</span><span class="p" data-group-id="group-39">(</span><span class="s">&quot;&quot;</span><span class="p" data-group-id="group-39">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="hash/2">
+
+    <span id="hash/1"></span>
+
+  <div class="detail-header">
+    <a href="#hash/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">hash(seed, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L192" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Hashes the input using a specified algorithm (md5 by default, which is fast but not secure).</p><h2 id="hash/2-examples" class="section-heading"><a href="#hash/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">hash</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;data&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">algorithm</span><span class="p">:</span><span class="w"> </span><span class="ss">:sha256</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Om6weQ85rIfJTzhWst0sXREOaBFgImGpqSPTuyOtyLc&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">hash</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;data&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;jXd_OF09_siBXSD3SWAm3A&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="html_parts/3">
+
+    <span id="html_parts/2"></span>
+
+  <div class="detail-header">
+    <a href="#html_parts/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">html_parts(html, urls, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L742" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The HTML twin of <a href="#markdown_parts/3"><code class="inline">markdown_parts/3</code></a>, for a body that isn't markdown (a remote post, an import), with the same return: cut at each link or image to a URL in <code class="inline">urls</code> that is alone in a top-level paragraph (<code class="inline">&lt;p&gt;&lt;a href=&quot;url&quot;&gt;…&lt;/a&gt;&lt;/p&gt;</code>, whatever the link holds, eg. Mastodon's <code class="inline">&lt;span&gt;</code>s, or <code class="inline">&lt;p&gt;&lt;img src=&quot;url&quot;&gt;&lt;/p&gt;</code>), or is a bare top-level <code class="inline">&lt;a&gt;</code> or <code class="inline">&lt;img&gt;</code> (as an imported embed can leave it). One in a sentence, ending a paragraph, or in a quote or list isn't cut.</p><p>Each part is the body's own HTML, whole elements, as stored; only the last gets <a href="#maybe_markdown_to_html/2"><code class="inline">maybe_markdown_to_html/2</code></a>'s treatment of an HTML body (hiding trailing hashtags when asked). Without a cut it's one part, as <a href="#maybe_markdown_to_html/2"><code class="inline">maybe_markdown_to_html/2</code></a> gives. A regex pass, no parse.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">html_parts</span><span class="p" data-group-id="group-1">(</span><span class="s">~s(&lt;p&gt;a&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://example.com/v&quot;&gt;v&lt;/a&gt;&lt;/p&gt;&lt;p&gt;b&lt;/p&gt;)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;https://example.com/v&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-4">{</span><span class="ss">:html</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&lt;p&gt;a&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">{</span><span class="ss">:url</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;https://example.com/v&quot;</span><span class="p" data-group-id="group-5">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">{</span><span class="ss">:html</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&lt;p&gt;b&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-3">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="image_urls/1">
+
+  <div class="detail-header">
+    <a href="#image_urls/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">image_urls(html)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L658" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The source URL of every image in <code class="inline">body</code>, in order: <code class="inline">![](url)</code> anywhere in markdown (not in code), or <code class="inline">&lt;img src&gt;</code> in HTML (a body that starts with <code class="inline">&lt;</code>).</p>
+  </section>
+</section>
+<section class="detail" id="list_checkboxes/1">
+
+  <div class="detail-header">
+    <a href="#list_checkboxes/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_checkboxes(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2114" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists all checkboxes from the text.</p><h2 id="list_checkboxes/1-examples" class="section-heading"><a href="#list_checkboxes/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">list_checkboxes</span><span class="p" data-group-id="group-1">(</span><span class="err">&quot;</span><span class="o">*</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="w"> </span><span class="p" data-group-id="group-2">]</span><span class="w"> </span><span class="n">task</span></code></pre><ul><li>[x] done&quot;)
+  [[&quot; &quot;, &quot;task&quot;], [&quot; &quot;, &quot;done&quot;]]</li></ul>
+  </section>
+</section>
+<section class="detail" id="list_checked_boxes/1">
+
+  <div class="detail-header">
+    <a href="#list_checked_boxes/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_checked_boxes(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2090" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists checked boxes from the text.</p><h2 id="list_checked_boxes/1-examples" class="section-heading"><a href="#list_checked_boxes/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">list_checked_boxes</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;* [x] done&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;done&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_unchecked_boxes/1">
+
+  <div class="detail-header">
+    <a href="#list_unchecked_boxes/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_unchecked_boxes(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2102" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists unchecked boxes from the text.</p><h2 id="list_unchecked_boxes/1-examples" class="section-heading"><a href="#list_unchecked_boxes/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">list_unchecked_boxes</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;* [ ] task&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;task&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="make_links_absolute/3">
+
+    <span id="make_links_absolute/2"></span>
+
+  <div class="detail-header">
+    <a href="#make_links_absolute/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">make_links_absolute(content, format, base_url \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1980" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="make_local_links_live/1">
+
+  <div class="detail-header">
+    <a href="#make_local_links_live/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">make_local_links_live(content)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1893" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="mark_mention_links/2">
+
+  <div class="detail-header">
+    <a href="#mark_mention_links/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_mention_links(html, mentions)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2381" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Marks the links to mentioned actors in <code class="inline">html</code> the way Mastodon and other microformats readers recognise a mention: <code class="inline">&lt;span class=&quot;h-card&quot;&gt;&lt;a class=&quot;u-url mention&quot; href=&quot;URL&quot;&gt;</code>, with <code class="inline">URL</code> being the actor's <code class="inline">url</code> (its profile page). Mastodon builds a link preview from the first link it can't tell is a mention, and its web UI shows a link as a mention only when the <code class="inline">href</code> is that <code class="inline">url</code>.</p><p><code class="inline">mentions</code> is a list of <code class="inline">%{hrefs: [...], url: url}</code>: a link whose <code class="inline">href</code> is any of <code class="inline">hrefs</code> (eg. the actor's id) is pointed at <code class="inline">url</code>. Other links are left alone.</p><p>Takes and returns an HTML string, or an HTML tree for callers already working on one. A body with nothing to mark is returned as it came, not re-serialised.</p><h2 id="mark_mention_links/2-examples" class="section-heading"><a href="#mark_mention_links/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">mark_mention_links</span><span class="p" data-group-id="group-1">(</span><span class="s">~s(&lt;p&gt;&lt;a href=&quot;https://example.com/users/a&quot;&gt;@a&lt;/a&gt; hi&lt;/p&gt;)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%{</span><span class="ss">hrefs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="s">&quot;https://example.com/users/a&quot;</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="ss">url</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://example.com/@a&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">~s(&lt;p&gt;&lt;span class=&quot;h-card&quot;&gt;&lt;a href=&quot;https://example.com/@a&quot; class=&quot;u-url mention&quot;&gt;@a&lt;/a&gt;&lt;/span&gt; hi&lt;/p&gt;)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">mark_mention_links</span><span class="p" data-group-id="group-5">(</span><span class="s">~s(&lt;p&gt;&lt;span class=&quot;h-card&quot;&gt;&lt;a class=&quot;u-url mention&quot; href=&quot;https://example.com/users/a&quot;&gt;@a&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-7">%{</span><span class="ss">hrefs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-8">[</span><span class="s">&quot;https://example.com/users/a&quot;</span><span class="p" data-group-id="group-8">]</span><span class="p">,</span><span class="w"> </span><span class="ss">url</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://example.com/@a&quot;</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">~s(&lt;p&gt;&lt;span class=&quot;h-card&quot;&gt;&lt;a class=&quot;u-url mention&quot; href=&quot;https://example.com/@a&quot;&gt;@a&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">mark_mention_links</span><span class="p" data-group-id="group-9">(</span><span class="s">~s(&lt;p&gt;&lt;a href=&quot;https://example.com/other&quot;&gt;x&lt;/a&gt;&lt;/p&gt;)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-10">[</span><span class="p" data-group-id="group-11">%{</span><span class="ss">hrefs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-12">[</span><span class="s">&quot;https://example.com/users/a&quot;</span><span class="p" data-group-id="group-12">]</span><span class="p">,</span><span class="w"> </span><span class="ss">url</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://example.com/@a&quot;</span><span class="p" data-group-id="group-11">}</span><span class="p" data-group-id="group-10">]</span><span class="p" data-group-id="group-9">)</span><span class="w">
+</span><span class="s">~s(&lt;p&gt;&lt;a href=&quot;https://example.com/other&quot;&gt;x&lt;/a&gt;&lt;/p&gt;)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="mark_trailing_element/4">
+
+  <div class="detail-header">
+    <a href="#mark_trailing_element/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_trailing_element(tree, tag, class, match_fn)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2294" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Adds <code class="inline">class</code> to the last element matching <code class="inline">tag</code> in an HTML tree if all its
+non-whitespace children satisfy <code class="inline">match_fn</code>.</p><p>Operates on a LazyHTML tree (list of tuples) to avoid extra string/tree conversions.
+Returns the tree unchanged if the last element doesn't match.</p><h2 id="mark_trailing_element/4-examples" class="section-heading"><a href="#mark_trailing_element/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">match_fn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k" data-group-id="group-1">fn</span><span class="w"> </span><span class="p" data-group-id="group-2">{</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-4">{</span><span class="s">&quot;href&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/hashtag/&quot;</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-2">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="no">true</span><span class="p">;</span><span class="w"> </span><span class="bp">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="no">false</span><span class="w"> </span><span class="k" data-group-id="group-1">end</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">mark_trailing_element</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-7">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">[</span><span class="p" data-group-id="group-8">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-9">[</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-10">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-11">[</span><span class="p" data-group-id="group-11">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-12">[</span><span class="p" data-group-id="group-13">{</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-14">[</span><span class="p" data-group-id="group-15">{</span><span class="s">&quot;href&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/hashtag/ABC&quot;</span><span class="p" data-group-id="group-15">}</span><span class="p" data-group-id="group-14">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-16">[</span><span class="s">&quot;#test&quot;</span><span class="p" data-group-id="group-16">]</span><span class="p" data-group-id="group-13">}</span><span class="p" data-group-id="group-12">]</span><span class="p" data-group-id="group-10">}</span><span class="p" data-group-id="group-6">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;invisible&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">match_fn</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="p" data-group-id="group-17">[</span><span class="p" data-group-id="group-18">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-19">[</span><span class="p" data-group-id="group-19">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-20">[</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-20">]</span><span class="p" data-group-id="group-18">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-21">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-22">[</span><span class="p" data-group-id="group-23">{</span><span class="s">&quot;class&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;invisible&quot;</span><span class="p" data-group-id="group-23">}</span><span class="p" data-group-id="group-22">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-24">[</span><span class="p" data-group-id="group-25">{</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-26">[</span><span class="p" data-group-id="group-27">{</span><span class="s">&quot;href&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/hashtag/ABC&quot;</span><span class="p" data-group-id="group-27">}</span><span class="p" data-group-id="group-26">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-28">[</span><span class="s">&quot;#test&quot;</span><span class="p" data-group-id="group-28">]</span><span class="p" data-group-id="group-25">}</span><span class="p" data-group-id="group-24">]</span><span class="p" data-group-id="group-21">}</span><span class="p" data-group-id="group-17">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">match_fn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k" data-group-id="group-29">fn</span><span class="w"> </span><span class="p" data-group-id="group-30">{</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-31">[</span><span class="p" data-group-id="group-32">{</span><span class="s">&quot;href&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/hashtag/&quot;</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-32">}</span><span class="p" data-group-id="group-31">]</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-30">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="no">true</span><span class="p">;</span><span class="w"> </span><span class="bp">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="no">false</span><span class="w"> </span><span class="k" data-group-id="group-29">end</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">mark_trailing_element</span><span class="p" data-group-id="group-33">(</span><span class="p" data-group-id="group-34">[</span><span class="p" data-group-id="group-35">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-36">[</span><span class="p" data-group-id="group-36">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-37">[</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-37">]</span><span class="p" data-group-id="group-35">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-38">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-39">[</span><span class="p" data-group-id="group-39">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-40">[</span><span class="s">&quot;not a hashtag&quot;</span><span class="p" data-group-id="group-40">]</span><span class="p" data-group-id="group-38">}</span><span class="p" data-group-id="group-34">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;invisible&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">match_fn</span><span class="p" data-group-id="group-33">)</span><span class="w">
+</span><span class="p" data-group-id="group-41">[</span><span class="p" data-group-id="group-42">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-43">[</span><span class="p" data-group-id="group-43">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-44">[</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-44">]</span><span class="p" data-group-id="group-42">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-45">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-46">[</span><span class="p" data-group-id="group-46">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-47">[</span><span class="s">&quot;not a hashtag&quot;</span><span class="p" data-group-id="group-47">]</span><span class="p" data-group-id="group-45">}</span><span class="p" data-group-id="group-41">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="mark_trailing_hashtags/2">
+
+    <span id="mark_trailing_hashtags/1"></span>
+
+  <div class="detail-header">
+    <a href="#mark_trailing_hashtags/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_trailing_hashtags(html, base_url \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2331" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Marks the last paragraph of an HTML body <code class="inline">invisible</code> when it holds only links to hashtags on this instance (relative <code class="inline">/hashtag/…</code> or absolute under <code class="inline">base_url</code>), as Mastodon hides a trailing line of hashtags: the post stays tagged, but the line isn't shown under its text.</p><p>Takes and returns an HTML string, or an HTML tree for callers already working on one. A body with nothing to mark is returned as it came, not re-serialised.</p><h2 id="mark_trailing_hashtags/2-examples" class="section-heading"><a href="#mark_trailing_hashtags/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">mark_trailing_hashtags</span><span class="p" data-group-id="group-1">(</span><span class="s">~s(&lt;p&gt;Hello&lt;/p&gt;</span><span class="se">\n</span><span class="s">&lt;p&gt;&lt;a href=&quot;/hashtag/test&quot;&gt;#test&lt;/a&gt;&lt;/p&gt;</span><span class="se">\n</span><span class="s">)</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">~s(&lt;p&gt;Hello&lt;/p&gt;</span><span class="se">\n</span><span class="s">&lt;p class=&quot;invisible&quot;&gt;&lt;a href=&quot;/hashtag/test&quot;&gt;#test&lt;/a&gt;&lt;/p&gt;)</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">mark_trailing_hashtags</span><span class="p" data-group-id="group-2">(</span><span class="s">~s(&lt;p&gt;Hello &lt;a href=&quot;/hashtag/test&quot;&gt;#test&lt;/a&gt;&lt;/p&gt;)</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">~s(&lt;p&gt;Hello &lt;a href=&quot;/hashtag/test&quot;&gt;#test&lt;/a&gt;&lt;/p&gt;)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="markdown_checkboxes/1">
+
+  <div class="detail-header">
+    <a href="#markdown_checkboxes/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">markdown_checkboxes(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2060" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts markdown checkboxes to HTML checkboxes.</p><h2 id="markdown_checkboxes/1-examples" class="section-heading"><a href="#markdown_checkboxes/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">markdown_checkboxes</span><span class="p" data-group-id="group-1">(</span><span class="err">&quot;</span><span class="o">*</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="w"> </span><span class="p" data-group-id="group-2">]</span><span class="w"> </span><span class="n">task</span></code></pre><ul><li>[x] done&quot;)
+  &quot;&lt;ul&gt;&lt;li&gt;&lt;input type='checkbox'&gt; task&lt;/li&gt;&lt;li&gt;&lt;input type='checkbox' checked='checked'&gt; done&lt;/li&gt;&lt;/ul&gt;&quot;</li></ul>
+  </section>
+</section>
+<section class="detail" id="markdown_library/1">
+
+  <div class="detail-header">
+    <a href="#markdown_library/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">markdown_library(opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L617" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="markdown_parts/3">
+
+    <span id="markdown_parts/2"></span>
+
+  <div class="detail-header">
+    <a href="#markdown_parts/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">markdown_parts(markdown, urls, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L683" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Renders <code class="inline">markdown</code> as <a href="#maybe_markdown_to_html/2"><code class="inline">maybe_markdown_to_html/2</code></a> does, but cut at each standalone URL (see <a href="#standalone_urls/1"><code class="inline">standalone_urls/1</code></a>) that is in <code class="inline">urls</code>: <code class="inline">{:html, html}</code> for each part between, and <code class="inline">{:url, url}</code> for each cut, in order, so a caller can render a component where each URL sits. The body is parsed once, so a reference link defined in another part still resolves.</p><p>Without such a URL (or for HTML, or with another markdown library) it's one <code class="inline">{:html, html}</code> part, the same as <a href="#maybe_markdown_to_html/2"><code class="inline">maybe_markdown_to_html/2</code></a> gives.</p>
+  </section>
+</section>
+<section class="detail" id="markdown_to_text/1">
+
+  <div class="detail-header">
+    <a href="#markdown_to_text/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">markdown_to_text(content)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1679" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Renders markdown (HTML stays as it is) and then takes the markup out, for a text shown clamped to a line or two, so <code class="inline">**bold**</code> reads &quot;bold&quot; and a link reads as its text. The text comes back unescaped, as a template escapes it.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">markdown_to_text</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;We read **slowly**, see [our list](https://example.local/list)&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;We read slowly, see our list&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">markdown_to_text</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;&lt;p&gt;Fish &amp;amp; chips&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Fish &amp; chips&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">markdown_to_text</span><span class="p" data-group-id="group-3">(</span><span class="no">nil</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="mask_markdown_code/1">
+
+  <div class="detail-header">
+    <a href="#mask_markdown_code/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mask_markdown_code(markdown)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1277" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Replaces each code span and code block in Markdown with an opaque token, so that processing meant for prose (sanitizing, mentions and hashtags, emoji, link rewriting...) can't alter code. Returns the masked text and a function that puts the original code back.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="n">masked</span><span class="p">,</span><span class="w"> </span><span class="n">unmask</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mask_markdown_code</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;say `a &lt; </span><span class="se">\&quot;</span><span class="s">b</span><span class="se">\&quot;</span><span class="s">` @you&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">masked</span><span class="w"> </span><span class="o">=~</span><span class="w"> </span><span class="s">&quot;`&quot;</span><span class="w">
+</span><span class="no">false</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">unmask</span><span class="o">.</span><span class="p" data-group-id="group-3">(</span><span class="n">masked</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;say `a &lt; </span><span class="se">\&quot;</span><span class="s">b</span><span class="se">\&quot;</span><span class="s">` @you&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="mask_markdown_images/1">
+
+  <div class="detail-header">
+    <a href="#mask_markdown_images/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mask_markdown_images(markdown)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1295" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <a href="#mask_markdown_code/1"><code class="inline">mask_markdown_code/1</code></a>, for images (<code class="inline">![alt](url)</code>): their URL must reach the stored body as written, so it can still be matched to its media, rather than be turned into a link or a local path by processing meant for prose.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="n">masked</span><span class="p">,</span><span class="w"> </span><span class="n">unmask</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mask_markdown_images</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;see ![](https://example.com/a.png) here&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">masked</span><span class="w"> </span><span class="o">=~</span><span class="w"> </span><span class="s">&quot;example.com&quot;</span><span class="w">
+</span><span class="no">false</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">unmask</span><span class="o">.</span><span class="p" data-group-id="group-3">(</span><span class="n">masked</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;see ![](https://example.com/a.png) here&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_emote/3">
+
+    <span id="maybe_emote/1"></span>
+
+    <span id="maybe_emote/2"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_emote/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_emote(content, user \\ nil, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1730" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts text to emotes if the Emote module is enabled.</p><h2 id="maybe_emote/3-examples" class="section-heading"><a href="#maybe_emote/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_emote</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;:smile:&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;😄&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_markdown_to_html/2">
+
+    <span id="maybe_markdown_to_html/1"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_markdown_to_html/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_markdown_to_html(content, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L555" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts the input content from markdown to HTML if the markdown library is enabled.
+If the content starts with an HTML tag or if the markdown library is not enabled, it skips conversion.</p><p>Pass <code class="inline">hide_trailing_hashtags: true</code> to mark a last paragraph of only hashtag links <code class="inline">invisible</code> in the HTML (see <a href="#mark_trailing_hashtags/2"><code class="inline">mark_trailing_hashtags/2</code></a>), as for a post's body.</p><p>Content that starts with an HTML tag is taken to be HTML already and left as it is, unless <code class="inline">content_format: :markdown</code> says it is markdown.</p><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">maybe_markdown_to_html</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;*Hello World*&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;&lt;em&gt;Hello World&lt;/em&gt;&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">maybe_markdown_to_html</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;&lt;p&gt;Hello&lt;/p&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Hello&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">maybe_markdown_to_html</span><span class="p" data-group-id="group-5">(</span><span class="s">&quot;Not markdown&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Not markdown&lt;/p&gt;&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_render_templated/2">
+
+  <div class="detail-header">
+    <a href="#maybe_render_templated/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_render_templated(templated_content, data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2162" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Renders templated content if the <a href="https://solid.hexdocs.pm/1.3.4/Solid.html"><code class="inline">Solid</code></a> library is enabled.</p><h2 id="maybe_render_templated/2-examples" class="section-heading"><a href="#maybe_render_templated/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">maybe_render_templated</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Hello {{name}}&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;World&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Hello World&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_replace/3">
+
+  <div class="detail-header">
+    <a href="#maybe_replace/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_replace(text, needle, fun)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L394" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs <code class="inline">fun</code> on the text only if <code class="inline">needle</code> occurs in it, otherwise returns it untouched.</p><p>Lets a caller keep an expensive rewrite (typically a regex) off the hot path, since <a href="https://www.erlang.org/doc/apps/stdlib/binary.html#match/2"><code class="inline">:binary.match/2</code></a> is far cheaper than starting the regex engine and most text contains no candidate at all.</p><h2 id="maybe_replace/3-examples" class="section-heading"><a href="#maybe_replace/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_replace</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;hello world&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;z&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="nc">String</span><span class="o">.</span><span class="n">upcase</span><span class="o">/</span><span class="mi">1</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;hello world&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_replace</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;hello world&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;w&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="nc">String</span><span class="o">.</span><span class="n">upcase</span><span class="o">/</span><span class="mi">1</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;HELLO WORLD&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_sane_html/1">
+
+  <div class="detail-header">
+    <a href="#maybe_sane_html/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_sane_html(content)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1606" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sanitizes HTML content to ensure it is safe.</p><p>It is recommended to call this before storing any that data is coming in from the user or from a remote instance</p><p>Uses HtmlSanitizeEx if enabled, otherwise returns input.</p><h2 id="maybe_sane_html/1-examples" class="section-heading"><a href="#maybe_sane_html/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">maybe_sane_html</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;&lt;script&gt;alert(&#39;XSS&#39;)&lt;/script&gt;&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;alert(&#39;XSS&#39;)&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">maybe_sane_html</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;&lt;p&gt;Safe&lt;/p&gt;&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;&lt;p&gt;Safe&lt;/p&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">maybe_sane_html</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;&lt;div class=&#39;test&#39;&gt;Safe&lt;/div&gt;&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;Safe&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">maybe_sane_html</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;&lt;div class=&#39;invisible&#39;&gt;Safe&lt;/div&gt;&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="s">&quot;&lt;div class=</span><span class="se">\&quot;</span><span class="s">invisible</span><span class="se">\&quot;</span><span class="s">&gt;Safe&lt;/div&gt;&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">maybe_sane_html</span><span class="p" data-group-id="group-5">(</span><span class="s">&quot;&lt;span class=&#39;invisible&#39;&gt;Safe&lt;/span&gt;&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">&quot;&lt;span class=</span><span class="se">\&quot;</span><span class="s">invisible</span><span class="se">\&quot;</span><span class="s">&gt;Safe&lt;/span&gt;&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_sane_html/2">
+
+  <div class="detail-header">
+    <a href="#maybe_sane_html/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_sane_html(content, arg2)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1628" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>As <a href="#maybe_sane_html/1"><code class="inline">maybe_sane_html/1</code></a>, with the sanitising an import source's admin chose for its articles' bodies:</p><ul><li><code class="inline">:imported</code>: keeps more of an imported article's structure (see <a href="Bonfire.Common.Text.SanitizeImportedHTML.html"><code class="inline">Bonfire.Common.Text.SanitizeImportedHTML</code></a>), still without anything that could run;</li><li><code class="inline">:unsafe</code>: the HTML as it came, for a source whose authors are trusted (whoever can write raw HTML there could then run script here);</li><li>anything else (<code class="inline">:strict</code>, nil): <a href="#maybe_sane_html/1"><code class="inline">maybe_sane_html/1</code></a>.</li></ul>
+  </section>
+</section>
+<section class="detail" id="maybe_to_snake/1">
+
+  <div class="detail-header">
+    <a href="#maybe_to_snake/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_to_snake(string)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1463" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts input to snake_case.</p><h2 id="maybe_to_snake/1-examples" class="section-heading"><a href="#maybe_to_snake/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_to_snake</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;CamelCase&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;camel_case&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="normalise_markdown_hard_breaks/1">
+
+  <div class="detail-header">
+    <a href="#normalise_markdown_hard_breaks/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">normalise_markdown_hard_breaks(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L494" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Collapses the backslash-only lines that a WYSIWYG editor's CommonMark serializer emits for visually-blank lines back into real blank lines.</p><p>Milkdown serializes a <code class="inline">hardBreak</code> node as <code class="inline">\</code> + newline, so a blank line entered with Shift+Enter arrives as a backslash-only line. CommonMark reads those as line breaks rather than paragraph breaks, collapsing the whole post into a single paragraph of <code class="inline">&lt;br&gt;</code>s (bonfire-app#2216, #2218).</p><p>A hard break sitting directly before a blank line is dropped too, since it would otherwise render as a literal <code class="inline">\</code> at the end of the paragraph. A hard break between two lines of text is left alone, because there it means what the author intended.</p><h2 id="normalise_markdown_hard_breaks/1-examples" class="section-heading"><a href="#normalise_markdown_hard_breaks/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">normalise_markdown_hard_breaks</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;first</span><span class="se">\n</span><span class="se">\\</span><span class="se">\n</span><span class="s">second&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;first</span><span class="se">\n</span><span class="se">\n</span><span class="s">second&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">normalise_markdown_hard_breaks</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;one</span><span class="se">\\</span><span class="se">\n</span><span class="se">\\</span><span class="se">\n</span><span class="s">two&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;one</span><span class="se">\n</span><span class="se">\n</span><span class="s">two&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">normalise_markdown_hard_breaks</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;roses</span><span class="se">\\</span><span class="se">\n</span><span class="s">violets&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;roses</span><span class="se">\\</span><span class="se">\n</span><span class="s">violets&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">normalise_markdown_hard_breaks</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;trailing</span><span class="se">\\</span><span class="s">&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="s">&quot;trailing&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">normalise_markdown_hard_breaks</span><span class="p" data-group-id="group-5">(</span><span class="s">&quot;no backslashes here&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">&quot;no backslashes here&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="normalise_markdown_urls/1">
+
+  <div class="detail-header">
+    <a href="#normalise_markdown_urls/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">normalise_markdown_urls(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L442" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Removes editor-added escapes for ampersands and underscores inside Markdown URLs so link detection can recognise them. Leaves ordinary text and code untouched.</p><h2 id="normalise_markdown_urls/1-examples" class="section-heading"><a href="#normalise_markdown_urls/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">normalise_markdown_urls</span><span class="p" data-group-id="group-1">(</span><span class="s">~S(https://www.youtube.com/watch?v=17MBllYf6OY\&amp;start\_radio=1)</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;https://www.youtube.com/watch?v=17MBllYf6OY&amp;start_radio=1&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">normalise_markdown_urls</span><span class="p" data-group-id="group-2">(</span><span class="s">~S(keep \_literal\_ and `https://example.com/a\_b`)</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">~S(keep \_literal\_ and `https://example.com/a\_b`)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="normalize_domain/1">
+
+  <div class="detail-header">
+    <a href="#normalize_domain/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">normalize_domain(domain)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L148" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Normalizes a raw domain entry so it matches <a href="#email_domain/1"><code class="inline">email_domain/1</code></a> output: trims, drops a leading <code class="inline">@</code>, downcases.</p><h2 id="normalize_domain/1-examples" class="section-heading"><a href="#normalize_domain/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">normalize_domain</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;  @Example.COM &quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;example.com&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="normalize_whitespace/1">
+
+  <div class="detail-header">
+    <a href="#normalize_whitespace/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">normalize_whitespace(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1714" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Collapses any run of whitespace (incl. newlines/tabs) into a single space and trims.</p><h2 id="normalize_whitespace/1-examples" class="section-heading"><a href="#normalize_whitespace/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">normalize_whitespace</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;  hello</span><span class="se">\n</span><span class="s">  world</span><span class="se">\t</span><span class="s">! &quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;hello world !&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="own_paragraph_urls/1">
+
+  <div class="detail-header">
+    <a href="#own_paragraph_urls/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">own_paragraph_urls(markdown)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L820" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p><code class="inline">markdown</code> with each URL that ends a line of a top-level paragraph (see <a href="#standalone_urls/1"><code class="inline">standalone_urls/1</code></a>: alone on its line, after a label, or ending the paragraph) moved to a paragraph of its own, and any lines after it to another, so it's alone in its paragraph once rendered to HTML, eg. for another instance to place its media (see <a href="#html_parts/3"><code class="inline">html_parts/3</code></a>). Only blank lines are inserted, where the URL starts and where its line ends, in place of the spaces before the URL (which would otherwise trail the line before it): nothing else the author typed is rewritten. One parse.</p>
+  </section>
+</section>
+<section class="detail" id="prepare_links_for_local_render/1">
+
+  <div class="detail-header">
+    <a href="#prepare_links_for_local_render/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare_links_for_local_render(content)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1878" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Prepares links in HTML content for local (browser) rendering: makes local links use
+LiveView navigation and adds <code class="inline">rel=&quot;nofollow noopener&quot;</code> to external links that don't
+already carry a <code class="inline">rel</code> attribute.</p><h2 id="prepare_links_for_local_render/1-examples" class="section-heading"><a href="#prepare_links_for_local_render/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">prepare_links_for_local_render</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;&lt;a href=&quot;</span><span class="o">/</span><span class="n">path</span><span class="s">&quot;&gt;Link&lt;/a&gt;&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;&lt;a href=&quot;</span><span class="o">/</span><span class="n">path</span><span class="s">&quot; data-phx-link=&quot;</span><span class="n">redirect</span><span class="s">&quot; data-phx-link-state=&quot;</span><span class="n">push</span><span class="s">&quot;&gt;Link&lt;/a&gt;&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="prepare_links_for_remote_render/4">
+
+    <span id="prepare_links_for_remote_render/2"></span>
+
+    <span id="prepare_links_for_remote_render/3"></span>
+
+  <div class="detail-header">
+    <a href="#prepare_links_for_remote_render/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare_links_for_remote_render(content, format, base_url \\ nil, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1914" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="random_string/1">
+
+    <span id="random_string/0"></span>
+
+  <div class="detail-header">
+    <a href="#random_string/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">random_string(str_length \\ 10)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L114" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates a <em>random</em> string of a given length. </p><p>See also <code class="inline">unique_string/1</code> and <code class="inline">unique_integer/1</code></p><h2 id="random_string/1-examples" class="section-heading"><a href="#random_string/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">random_string</span><span class="p" data-group-id="group-1">(</span><span class="mi">5</span><span class="p" data-group-id="group-1">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nc">String</span><span class="o">.</span><span class="n">length</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="mi">5</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">random_string</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="c1">#=&gt; a string of length 10</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="regex_list/2">
+
+  <div class="detail-header">
+    <a href="#regex_list/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">regex_list(regex, text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2118" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="replace_links/4">
+
+    <span id="replace_links/2"></span>
+
+    <span id="replace_links/3"></span>
+
+  <div class="detail-header">
+    <a href="#replace_links/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">replace_links(input, replacements_map, fallback_match_fn \\ nil, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1823" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Replaces the href attribute of &lt;a&gt; tags in HTML input using a replacements map.</p><p>Accepts a string, tree, or LazyHTML struct as input.
+Returns the updated tree.</p><h2 id="replace_links/4-examples" class="section-heading"><a href="#replace_links/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>  iex&gt; Bonfire.Common.Text.replace_links(&quot;&lt;a href='/foo'&gt;test&lt;/a&gt;&quot;, %{&quot;/foo&quot; =&gt; &quot;/bar&quot;})
+  [{&quot;a&quot;, [{&quot;href&quot;, &quot;/bar&quot;}], [&quot;test&quot;]}]</p><p>  iex&gt; Bonfire.Common.Text.replace_links([{&quot;a&quot;, [{&quot;href&quot;, &quot;/foo&quot;}], [&quot;test&quot;]}], %{&quot;/foo&quot; =&gt; &quot;/bar&quot;})
+  [{&quot;a&quot;, [{&quot;href&quot;, &quot;/bar&quot;}], [&quot;test&quot;]}]</p><p>  iex&gt; Bonfire.Common.Text.replace_links(&quot;&lt;a href='/foo'&gt;test&lt;/a&gt;&quot;, %{&quot;/baz&quot; =&gt; &quot;/qux&quot;})
+  [{&quot;a&quot;, [{&quot;href&quot;, &quot;/foo&quot;}], [&quot;test&quot;]}]</p>
+  </section>
+</section>
+<section class="detail" id="sanitizer_classes/0">
+
+  <div class="detail-header">
+    <a href="#sanitizer_classes/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sanitizer_classes()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1478" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The CSS classes the HTML sanitiser keeps, per tag (ammonia's <code class="inline">allowed_classes</code> takes exact names, no wildcards): the classes our own markup uses (mentions, hashtags, emoji), and the ones the code highlighter emits.</p><p>The highlighter's lists are generated from Lumis rather than kept by hand: <code class="inline">language-*</code> from every language id and alias Lumis knows, and <code class="inline">l-*</code> from the highlight scopes of the code themes in use (scope <code class="inline">keyword.function</code> becomes class <code class="inline">l-keyword-function</code>), plus <code class="inline">l-line</code> and <code class="inline">l-line-number</code>. Built on first use and cached in <code class="inline">:persistent_term</code>, so a sanitise call only reads it.</p>
+  </section>
+</section>
+<section class="detail" id="sentence_truncate/3">
+
+    <span id="sentence_truncate/1"></span>
+
+    <span id="sentence_truncate/2"></span>
+
+  <div class="detail-header">
+    <a href="#sentence_truncate/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sentence_truncate(input, length \\ 250, add_to_end \\ &quot;&quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L292" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Truncates a string to a maximum length, ensuring it ends on a sentence boundary.</p><h2 id="sentence_truncate/3-examples" class="section-heading"><a href="#sentence_truncate/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">sentence_truncate</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Hello world. This is a test.&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Hello world.&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">sentence_truncate</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Hello world. This is a test.&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;...&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Hello world....&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="slug/2">
+
+    <span id="slug/1"></span>
+
+  <div class="detail-header">
+    <a href="#slug/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">slug(text, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1419" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates a URL-friendly slug from the given text.
+The text is downcased, trimmed, spaces are replaced with dashes, and it is URI-encoded.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">slug</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Hello World!&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;hello-world&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">slug</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Elixir Programming&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;elixir-programming&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">slug</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;Special &amp; Characters&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;special-characters&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">slug</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">[</span><span class="s">&quot;Many&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="s">&quot;Words&quot;</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-5">]</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="s">&quot;many-words&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="split_lines/1">
+
+  <div class="detail-header">
+    <a href="#split_lines/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">split_lines(string)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L98" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Splits a string into lines.</p><h2 id="split_lines/1-examples" class="section-heading"><a href="#split_lines/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">split_lines</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;line1</span><span class="se">\n</span><span class="s">line2</span><span class="se">\r</span><span class="se">\n</span><span class="s">line3</span><span class="se">\r</span><span class="s">line4&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;line1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;line2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;line3&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;line4&quot;</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="standalone_urls/1">
+
+  <div class="detail-header">
+    <a href="#standalone_urls/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">standalone_urls(markdown)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L643" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The URLs that stand alone in a top-level paragraph of <code class="inline">markdown</code>, in order: an image (<code class="inline">![](url)</code>), a link (<code class="inline">[text](url)</code>, which is how Linkify stores a bare URL), or a bare URL. This is where media placed in a body sits. A URL in a sentence, a list, a quote or code isn't one.</p><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">standalone_urls</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Intro</span><span class="se">\n</span><span class="se">\n</span><span class="s">![](https://example.com/a.png)</span><span class="se">\n</span><span class="se">\n</span><span class="s">see https://example.com/b here&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;https://example.com/a.png&quot;</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="strip_trailing_element/3">
+
+  <div class="detail-header">
+    <a href="#strip_trailing_element/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">strip_trailing_element(tree, tag, match_fn)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2254" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Strips the last element matching <code class="inline">tag</code> from an HTML tree if all its non-whitespace
+children satisfy <code class="inline">match_fn</code>.</p><p>Operates on a LazyHTML tree (list of tuples) to avoid extra string/tree conversions.
+Returns the tree unchanged if the last element doesn't match.</p><h2 id="strip_trailing_element/3-examples" class="section-heading"><a href="#strip_trailing_element/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">match_fn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k" data-group-id="group-1">fn</span><span class="w"> </span><span class="p" data-group-id="group-2">{</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-4">{</span><span class="s">&quot;href&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/hashtag/&quot;</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-2">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="no">true</span><span class="p">;</span><span class="w"> </span><span class="bp">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="no">false</span><span class="w"> </span><span class="k" data-group-id="group-1">end</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">strip_trailing_element</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-7">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">[</span><span class="p" data-group-id="group-8">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-9">[</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-10">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-11">[</span><span class="p" data-group-id="group-11">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-12">[</span><span class="p" data-group-id="group-13">{</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-14">[</span><span class="p" data-group-id="group-15">{</span><span class="s">&quot;href&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/hashtag/ABC&quot;</span><span class="p" data-group-id="group-15">}</span><span class="p" data-group-id="group-14">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-16">[</span><span class="s">&quot;#test&quot;</span><span class="p" data-group-id="group-16">]</span><span class="p" data-group-id="group-13">}</span><span class="p" data-group-id="group-12">]</span><span class="p" data-group-id="group-10">}</span><span class="p" data-group-id="group-6">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">match_fn</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="p" data-group-id="group-17">[</span><span class="p" data-group-id="group-18">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-19">[</span><span class="p" data-group-id="group-19">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-20">[</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-20">]</span><span class="p" data-group-id="group-18">}</span><span class="p" data-group-id="group-17">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">match_fn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k" data-group-id="group-21">fn</span><span class="w"> </span><span class="p" data-group-id="group-22">{</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-23">[</span><span class="p" data-group-id="group-24">{</span><span class="s">&quot;href&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/hashtag/&quot;</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-24">}</span><span class="p" data-group-id="group-23">]</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-22">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="no">true</span><span class="p">;</span><span class="w"> </span><span class="bp">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="no">false</span><span class="w"> </span><span class="k" data-group-id="group-21">end</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">strip_trailing_element</span><span class="p" data-group-id="group-25">(</span><span class="p" data-group-id="group-26">[</span><span class="p" data-group-id="group-27">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-28">[</span><span class="p" data-group-id="group-28">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-29">[</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-29">]</span><span class="p" data-group-id="group-27">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-30">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-31">[</span><span class="p" data-group-id="group-31">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-32">[</span><span class="s">&quot;not a hashtag&quot;</span><span class="p" data-group-id="group-32">]</span><span class="p" data-group-id="group-30">}</span><span class="p" data-group-id="group-26">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">match_fn</span><span class="p" data-group-id="group-25">)</span><span class="w">
+</span><span class="p" data-group-id="group-33">[</span><span class="p" data-group-id="group-34">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-35">[</span><span class="p" data-group-id="group-35">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-36">[</span><span class="s">&quot;Hello&quot;</span><span class="p" data-group-id="group-36">]</span><span class="p" data-group-id="group-34">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-37">{</span><span class="s">&quot;p&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-38">[</span><span class="p" data-group-id="group-38">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-39">[</span><span class="s">&quot;not a hashtag&quot;</span><span class="p" data-group-id="group-39">]</span><span class="p" data-group-id="group-37">}</span><span class="p" data-group-id="group-33">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="strlen/1">
+
+  <div class="detail-header">
+    <a href="#strlen/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">strlen(x)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L64" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the length of the input based on its type.</p><h2 id="strlen/1-examples" class="section-heading"><a href="#strlen/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">strlen</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;hello&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="mi">5</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">strlen</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-3">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="mi">3</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">strlen</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">%{</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="mi">0</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">strlen</span><span class="p" data-group-id="group-6">(</span><span class="no">nil</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="mi">0</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">strlen</span><span class="p" data-group-id="group-7">(</span><span class="mi">0</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="mi">0</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">strlen</span><span class="p" data-group-id="group-8">(</span><span class="mi">123</span><span class="p" data-group-id="group-8">)</span><span class="w">
+</span><span class="mi">1</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="text_only/1">
+
+  <div class="detail-header">
+    <a href="#text_only/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">text_only(content)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1650" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Extracts plain text from HTML content.</p><h2 id="text_only/1-examples" class="section-heading"><a href="#text_only/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">text_only</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;&lt;div&gt;Text&lt;/div&gt;&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Text&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">text_only</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-3">{</span><span class="ss">:safe</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&lt;div&gt;Safe Text&lt;/div&gt;&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Safe Text&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="truncate/3">
+
+    <span id="truncate/1"></span>
+
+    <span id="truncate/2"></span>
+
+  <div class="detail-header">
+    <a href="#truncate/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">truncate(text, max_length \\ 250, add_to_end \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L262" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Truncates a string to a maximum length, optionally adding a suffix.</p><h2 id="truncate/3-examples" class="section-heading"><a href="#truncate/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">truncate</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Hello world&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Hello&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">truncate</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Hello world&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;...&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;He...&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">truncate</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;Hello world&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;...&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;Hell...&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="underscore_truncate/2">
+
+    <span id="underscore_truncate/1"></span>
+
+  <div class="detail-header">
+    <a href="#underscore_truncate/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">underscore_truncate(input, length \\ 250)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L344" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Truncates the input string at the last underscore (<code class="inline">_</code>) if its length exceeds the given length.
+If the input string is shorter than or equal to the given length, it returns the string as is.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">underscore_truncate</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;abc_def_ghi&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;abc&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">underscore_truncate</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;abc_def_ghi&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;abc_def&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">underscore_truncate</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;abc_def_ghi&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;abc&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Text</span><span class="o">.</span><span class="n">underscore_truncate</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;abc_def_ghi&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="group-4">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="unique_integer/0">
+
+  <div class="detail-header">
+    <a href="#unique_integer/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unique_integer()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L177" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates a <em>unique</em> random integer.</p><p>&quot;Unique&quot; means that this function will not return the same integer more than once on the current BEAM runtime, meaning until the application is next restarted.</p><h2 id="unique_integer/0-examples" class="section-heading"><a href="#unique_integer/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">unique_integer</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="unique_string/0">
+
+  <div class="detail-header">
+    <a href="#unique_string/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unique_string()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L163" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Generates a <em>unique</em> random string.</p><p>&quot;Unique&quot; means that this function will not return the same string more than once on the current BEAM runtime, meaning until the application is next restarted.</p><h2 id="unique_string/0-examples" class="section-heading"><a href="#unique_string/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">unique_string</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="unwrap_markdown_autolinks/1">
+
+  <div class="detail-header">
+    <a href="#unwrap_markdown_autolinks/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unwrap_markdown_autolinks(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L422" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Undoes the markdown escaping that a WYSIWYG editor's CommonMark serializer applies to bare URLs and <code class="inline">@mentions</code>.</p><p>Milkdown wraps bare URLs in <code class="inline">&lt;...&gt;</code> autolinks and escapes a leading <code class="inline">@</code>, neither of which we want in the stored body.</p><h2 id="unwrap_markdown_autolinks/1-examples" class="section-heading"><a href="#unwrap_markdown_autolinks/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">unwrap_markdown_autolinks</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;see &lt;https://example.com/a&gt; ok&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;see  https://example.com/a  ok&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">unwrap_markdown_autolinks</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;hi @&lt;bob@example.com&gt; there&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;hi  @bob@example.com  there&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">unwrap_markdown_autolinks</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;escaped </span><span class="se">\\</span><span class="s">@bob&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;escaped @bob&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">unwrap_markdown_autolinks</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;nothing to unwrap here&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="s">&quot;nothing to unwrap here&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="upcase_first/1">
+
+  <div class="detail-header">
+    <a href="#upcase_first/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">upcase_first(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2132" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts the first character of a binary to uppercase.</p><h2 id="upcase_first/1-examples" class="section-heading"><a href="#upcase_first/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">upcase_first</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;hello&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Hello&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="verb_infinitive/1">
+
+  <div class="detail-header">
+    <a href="#verb_infinitive/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verb_infinitive(verb_conjugated)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2206" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts an English conjugated verb to its infinitive form using the <a href="https://verbs.hexdocs.pm/0.6.1/Verbs.html"><code class="inline">Verbs</code></a> library. Currently only supports irregular verbs.</p><h2 id="verb_infinitive/1-examples" class="section-heading"><a href="#verb_infinitive/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">verb_infinitive</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;running&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;run&quot;</span></code></pre>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

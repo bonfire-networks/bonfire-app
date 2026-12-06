@@ -1,4 +1,5 @@
-# Needles and Pointers: Universal foreign keys, virtual schemas, and shared data fields for Ecto
+# `Needle`
+[🔗](https://github.com/bonfire-networks/needle/blob/main/lib/needle.ex#L1)
 
 > One foreign key to rule them all and in the darkness, bind them. - Gandalf, paraphrased.
 
@@ -32,13 +33,11 @@ This guide is a brief introduction to Needle. It assumes some foundational knowl
 * Basic understanding of Elixir (enough to follow the examples).
 * Basic working knowledge of the [Ecto](https://hexdocs.pm/ecto/Ecto.html) database library (schema and migration definitions)
 
-
 ## What is Needle?
 
 A means of foreign keying many tables in one field. Designed for highly interlinked data in highly dynamic schemata where tracking all the foreign keys is neither desired nor practical.
 
 > A universal foreign key is actually a hard problem. Many approaches are on offer with a variety of tradeoffs. If plugging into Bonfire's Needle-based core extensions isn't a requirement for you (i.e. you don't need to put things into feeds or use boundaries for access-control) should carefully consider a variety of approaches rather than just blindly adopting the one that fitted our project's needs the best!
-
 
 ## Identifying objects - the UID type
 
@@ -56,7 +55,6 @@ In PostgreSQL, we actually store `UUIDv7` and `ULID`s as `UUID` columns, thanks 
 * Ecto debug and error output may show either binary values or UUID-formatted values.
 * Hand-written SQL may need to convert table IDs to the `UUID` format before use.
 
-
 ## It's just a table
 
 The `Needle` system is mostly based around a single table represented by the `Needle.Pointer` schema with the following fields:
@@ -71,7 +69,6 @@ A `Table` is a record of a table that may be linked to by a pointer. A `Pointer`
 With these two ingredients, we can construct a means of pointing to any table that has a `Table` entry.
 
 But don't worry about `Needle.Table` for now, just know that every object type will have a record there so `Needle.Pointer.table_id` can reference it.
-
 
 ## Installation
 
@@ -94,7 +91,6 @@ end
 ```
 
 > Note: Pointers is already a default dependency of most Bonfire extensions, so you shouldn't need to add the migration if building a new extension.
-
 
 ## Declaring Object Types
 
@@ -161,7 +157,6 @@ In all other respects, they behave like Pointables. You can have changesets over
 
 > Before introducing Virtuals, we noticed it was very common to create Pointables with no extra fields just so we could use the Needle system. Virtuals are alternative for this case that requires less typing and provides a reduced overhead vs pointable (as they save the cost of maintaining a primary key in that table and the associated disk space).
 
-
 ### Pointables
 
 The other, lesser used, type of object is called the `Needle.Pointable`. The major difference is that unlike the simple case of virtuals, pointables are not backed by views, but by tables.
@@ -195,13 +190,11 @@ defmodule Bonfire.Data.Social.APActivity do
 end
 ```
 
-
 > As you can see, to declare a pointable schema, we start by using `Needle.Pointable`, providing the name of our otp application, the source table's name in the database and our chosen sentinel UID.
 
 > We then call `pointable_schema` and define any fields we wish to put directly in the table. For the most part, `pointable_schema` is like Ecto's `schema` macro, except you do not provide the table name and let it handle the primary key.
 
 > If for some reason you wished to turn ID autogeneration off, you could pass `autogenerate: false` to the options provided when using `Needle.Pointable`.
-
 
 ## Adding re-usable fields
 
@@ -273,9 +266,6 @@ end
 
 Notice that this looks very similar to defining a mixin. Indeed, the only difference is the `primary_key: true` in this line, which adds a second field to the compound primary key.
 This results in ecto recording a compound primary key of `(id, feed_id)` for the schema (the id is added for you as with regular mixins).
-
-
-
 
 ## Writing Migrations
 
@@ -524,7 +514,6 @@ scenarios by now:
 If you want to know exactly what's happening, you may want to read the code for
 [Needle.Migration](https://github.com/bonfire-networks/needle/blob/main/lib/migration.ex).
 
-
 ## Configuration and overrides
 
 Every pointable or mixin schema is overrideable with configuration
@@ -539,7 +528,6 @@ config :needle, Needle.Table, source: "my_pointers_table"
 The `table_id` is also configurable, but we don't recommend you change it.
 
 In addition, all pointable and mixin schemas permit extension with [Exto](https://github.com/bonfire-networks/exto). See the `Exto`'s docs for more information about how to extend schemas via configuration. You will probably at the very least want to insert some `has_one` for mixins off your pointables.
-
 
 ## Referencing Pointables
 
@@ -613,7 +601,6 @@ into a map of ids keyed by schema module. It is handy to define some
 functions in your (non-library) application that can load any type of
 pointer in given contexts.
 
-
 ## Inserting data
 
 ### Elixir-based logic
@@ -634,7 +621,6 @@ mixin. You quite possibly wanted to left join.
 Since `Pointer` has a table, you can use its `table_id` field to
 filter by pointed type. `Needle.Tables.id!/1` (or `ids!/1` for a
 list) can be used to obtain the IDs for a table or tables.
-
 
 ## Tradeoffs
 
@@ -671,8 +657,6 @@ While we have our gripes with this approach, once you've gotten the
 hang of using it, it works out pretty well for most purposes and it's
 one of the simpler options to work with.
 
-
-
 ## Copyright and License
 
 Copyright (c) 2020 needle Contributors
@@ -688,3 +672,9 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
+
+# `is_needle?`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

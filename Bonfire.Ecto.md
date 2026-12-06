@@ -1,4 +1,5 @@
-# Bonfire.Ecto
+# `Bonfire.Ecto`
+[🔗](https://github.com/bonfire-networks/bonfire_ecto/blob/main/lib/bonfire_ecto.ex#L1)
 
 `Bonfire.Ecto` contains `Ecto` transactional support as acts for `Bonfire.Epics`
 
@@ -16,7 +17,6 @@
 
 3. `Bonfire.Ecto.Acts.Commit`
     - A placeholder marker used by `Bonfire.Ecto.Acts.Begin` to identify when to commit the transaction.
-
 
 ### Usage 
 
@@ -49,3 +49,7 @@ epic = Bonfire.Ecto.Acts.Work.add(epic, :some_changeset)
 
     # Then can come some Acts that process the result of the transaction 
 ```
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

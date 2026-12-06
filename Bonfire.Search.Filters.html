@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Search.Filters — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Search.<wbr />Filters</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Search.Filters.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Search tab rules and <code class="inline">/search</code> URL building. Filters apply to posts only, so only the Posts tab offers (and keeps) them.</p><p>URL params are cast by the feeds' own <a href="Bonfire.Social.FeedFilters.html#changeset/2"><code class="inline">Bonfire.Social.FeedFilters.changeset/2</code></a>, keeping only the keys search offers.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cast_filters/1" data-no-tooltip="" translate="no">cast_filters(params)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Casts untrusted URL params with <code class="inline">FeedFilters.changeset/2</code> (its <code class="inline">changes</code>, so no struct defaults), keeping only the search filter keys.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#filtered_tab?/1" data-no-tooltip="" translate="no">filtered_tab?(tab)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>True for the one tab that has filters (Posts).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#groups_tab/0" data-no-tooltip="" translate="no">groups_tab()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#hashtag_tab/0" data-no-tooltip="" translate="no">hashtag_tab()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#hashtag_url/1" data-no-tooltip="" translate="no">hashtag_url(tag)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Builds a <code class="inline">/search/tag/</code> URL (the hashtag tab has no filters of its own).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#media_types/0" data-no-tooltip="" translate="no">media_types()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#object_types/0" data-no-tooltip="" translate="no">object_types()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#people_tab/0" data-no-tooltip="" translate="no">people_tab()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#posts_tab/0" data-no-tooltip="" translate="no">posts_tab()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sections/0" data-no-tooltip="" translate="no">sections()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#tab_url/4" data-no-tooltip="" translate="no">tab_url(term, index, filters, facet \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Builds a <code class="inline">/search</code> URL preserving the query, index, optional type facet, and the filters (on the Posts tab).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#type_facet/1" data-no-tooltip="" translate="no">type_facet(tab)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The selected tab when it is a result-type facet (People / Groups / Posts), else nil (All).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#typed_tab?/1" data-no-tooltip="" translate="no">typed_tab?(tab)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>True for tabs that list one result type in full (and paginate), as opposed to the All overview.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="cast_filters/1">
+
+  <div class="detail-header">
+    <a href="#cast_filters/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cast_filters(params)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L72" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Casts untrusted URL params with <code class="inline">FeedFilters.changeset/2</code> (its <code class="inline">changes</code>, so no struct defaults), keeping only the search filter keys.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Search.Filters</span><span class="o">.</span><span class="n">cast_filters</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="s">&quot;object_types&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;article&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sort_by&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;like_count&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">%{</span><span class="ss">object_types</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">:article</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-3">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="filtered_tab?/1">
+
+  <div class="detail-header">
+    <a href="#filtered_tab?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">filtered_tab?(tab)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L64" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>True for the one tab that has filters (Posts).</p>
+  </section>
+</section>
+<section class="detail" id="groups_tab/0">
+
+  <div class="detail-header">
+    <a href="#groups_tab/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">groups_tab()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L34" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="hashtag_tab/0">
+
+  <div class="detail-header">
+    <a href="#hashtag_tab/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">hashtag_tab()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L35" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="hashtag_url/1">
+
+  <div class="detail-header">
+    <a href="#hashtag_url/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">hashtag_url(tag)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L108" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Builds a <code class="inline">/search/tag/</code> URL (the hashtag tab has no filters of its own).</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Search.Filters</span><span class="o">.</span><span class="n">hashtag_url</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;#cats&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;/search/tag/cats&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="media_types/0">
+
+  <div class="detail-header">
+    <a href="#media_types/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">media_types()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="object_types/0">
+
+  <div class="detail-header">
+    <a href="#object_types/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">object_types()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L36" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="people_tab/0">
+
+  <div class="detail-header">
+    <a href="#people_tab/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">people_tab()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L32" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="posts_tab/0">
+
+  <div class="detail-header">
+    <a href="#posts_tab/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">posts_tab()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="sections/0">
+
+  <div class="detail-header">
+    <a href="#sections/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sections()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L38" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="tab_url/4">
+
+    <span id="tab_url/3"></span>
+
+  <div class="detail-header">
+    <a href="#tab_url/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">tab_url(term, index, filters, facet \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Builds a <code class="inline">/search</code> URL preserving the query, index, optional type facet, and the filters (on the Posts tab).</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Search.Filters</span><span class="o">.</span><span class="n">tab_url</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;cats&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">origin</span><span class="p">:</span><span class="w"> </span><span class="ss">:local</span><span class="p">,</span><span class="w"> </span><span class="ss">sort_by</span><span class="p">:</span><span class="w"> </span><span class="no">false</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Bonfire.Data.Social.Post&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;/search?facet[index_type]=Bonfire.Data.Social.Post&amp;filters[origin]=local&amp;index=public&amp;s=cats&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Search.Filters</span><span class="o">.</span><span class="n">tab_url</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;cats&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">origin</span><span class="p">:</span><span class="w"> </span><span class="ss">:local</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;/search?index=public&amp;s=cats&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="type_facet/1">
+
+  <div class="detail-header">
+    <a href="#type_facet/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">type_facet(tab)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L50" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The selected tab when it is a result-type facet (People / Groups / Posts), else nil (All).</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Search.Filters</span><span class="o">.</span><span class="n">type_facet</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Bonfire.Data.Social.Post&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Bonfire.Data.Social.Post&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Search.Filters</span><span class="o">.</span><span class="n">type_facet</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Bonfire.Classify.Category&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Bonfire.Classify.Category&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Search.Filters</span><span class="o">.</span><span class="n">type_facet</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;hashtag&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="typed_tab?/1">
+
+  <div class="detail-header">
+    <a href="#typed_tab?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">typed_tab?(tab)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_search/blob/main/lib/filters.ex#L61" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>True for tabs that list one result type in full (and paginate), as opposed to the All overview.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Search.Filters</span><span class="o">.</span><span class="n">typed_tab?</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Bonfire.Classify.Category&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Search.Filters</span><span class="o">.</span><span class="n">typed_tab?</span><span class="p" data-group-id="group-2">(</span><span class="no">nil</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -1,106 +1,52 @@
-# Forecastr ![Build Status](https://secure.travis-ci.org/kpanic/forecastr.png?branch=master "Build Status") ![Package Version](https://img.shields.io/hexpm/v/forecastr.svg "Package Version") ![License](https://img.shields.io/hexpm/l/forecastr.svg "License")
+# `Forecastr`
+[🔗](https://github.com/bonfire-networks/forecastr/blob/main/lib/forecastr.ex#L1)
 
+Forecastr is an application that queries the Open Weather Map API
 
-Forecastr is an open source Weather API wrapper for OpenWeatherMap and PirateWeather API.
+The Forecastr user API is exposed in this way:
 
-Forecastr is an Elixir flavour of http://wttr.in that talks directly to one of
-the aforementioned weather services.
+# Query the backend weather API for today's weather
+Forecastr.forecast(:today, query, renderer: Forecastr.Renderer.ASCII )
 
-Aim of the project is to provide a website similar to wttr.in written entirely in elixir
+# Query the backend weather API for the forecast in the next days
+Forecastr.forecast(:next_days, query, renderer: Forecastr.Renderer.ASCII )
 
-**Project status: beta**
+For example:
 
-## Installation
+Forecastr.forecast(:today, "Berlin")
 
-The package can be installed by adding `forecastr` to your list of dependencies
-in `mix.exs`:
+Forecastr.forecast(:next_days, "Berlin", units: :imperial)
 
-```elixir
-def deps do
-  [
-    {:forecastr, "~> 0.3"}
-  ]
-end
-```
+Forecastr.forecast(:today, "Lima", units: :imperial, renderer: Forecastr.Renderer.PNG)
 
-The documentation can be found at
-[https://hexdocs.pm/forecastr](https://hexdocs.pm/forecastr).
-
-
-**NOTE**
-If you want to play with this project you have to obtain an api key from
-http://openweathermap.org/ or https://darksky.net/ and:
-
-```bash
-export FORECASTR_API_KEY=YOUR_API_KEY
-```
-
-Also put in your `config/config.exs`
+# `renderer`
 
 ```elixir
-config :forecastr,
-  appid: System.get_env("FORECASTR_API_KEY"),
-  backend: Forecastr.OWM,
-  # 10 minutes by default
-  ttl: 10 * 60_000
+@type renderer() ::
+  Forecastr.Renderer.ASCII
+  | Forecastr.Renderer.ANSI
+  | Forecastr.Renderer.HTML
+  | Forecastr.Renderer.JSON
+  | Forecastr.Renderer.PNG
 ```
 
-If you want to use the DarkSky API put `backend: Forecastr.Darksky`
-
-Samples of output for today's forecast:
+# `when_to_forecast`
 
 ```elixir
-Forecastr.forecast(:today, "lima")
+@type when_to_forecast() :: :today | :next_days
 ```
 
-![today](today.png)
-![berlin](berlin.png)
-
-Sample output with the OWM backend (the number of days is different depending on the backend used):
+# `forecast`
 
 ```elixir
-Forecastr.forecast(:next_days, "lima")
+@spec forecast(when_to_forecast(), query :: String.t(), params :: Keyword.t()) ::
+  {:ok, binary()} | {:ok, [binary()]} | {:error, atom()}
 ```
 
-![in 5 days](in_five_days.png)
+Forecastr.forecast(:today, "Berlin")
 
-> "*All the ducks are swimming in the water
-> Fal de ral de ral do*" (Lemon Jelly cit.)
+Forecastr.forecast(:today, "Mexico city", renderer: Forecastr.Renderer.ANSI)
 
-![duck with sunglasses](duck_with_sunglasses.jpg)
+---
 
-If you want *gifs* back with your weather forecast from **Giphy** call the giphy
-renderer:
-
-```elixir
-iex> Forecastr.forecast(:today, "berlin", units: :metric, renderer: Forecastr.Renderer.Giphy)
-{:ok,
- %{
-   "coordinates" => %{"lat" => 52.5170365, "lon" => 13.3888599},
-   "country" => "Deutschland",
-   "description" => "Mostly Cloudy",
-   "giphy_pic" => "https://i.giphy.com/media/XqL0uC2RUx9Hq/200.gif",
-   "id" => "partly-cloudy-day",
-   "name" => "Berlin",
-   "temp" => 9.77,
-   "temp_max" => 9.77,
-   "temp_min" => 9.77
- }}
-```
-
-This works also by calling `Forecastr.forecast` with the `:next_days` atom to
-get the weather forecast for the next days.
-
-# TODO
-- [X] Travis
-- [X] JSON renderer
-- [X] PNG Renderer with transparency (it's there but needs some love)
-- [X] Integrate https://forecast.io (now DarkSky) as a backend.
-- [X] Giphy renderer
-- [ ] Tests! (some coverage, good enough for now ™, however if someone feels like to add more.. ;))
-- [ ] Correct ASCII Art for the renderers that supports that (In progress)
-
-# Thank yous
-
-* The https://wttr.in project for inspiration
-* ![wego](https://github.com/schachmat/wego) for the amazing ASCII art
+*Consult [api-reference.md](api-reference.md) for complete listing*

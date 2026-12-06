@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Boundaries.Presets — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Boundaries.<wbr />Presets</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Boundaries.Presets.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Helpers for looking up boundary preset metadata (label, icon, description) from config.</p><p>Merges general content boundary presets (<code class="inline">config :bonfire_boundaries, :presets</code>) with
+dimensional group boundary options (<code class="inline">config :bonfire_boundaries, :preset_dimensions</code>),
+producing a flat slug → metadata map usable by display components.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#acls_from_preset_boundary_names/1" data-no-tooltip="" translate="no">acls_from_preset_boundary_names(presets)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns ACLs for a set of preset boundary names.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#all/0" data-no-tooltip="" translate="no">all()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a flat map of all known slug → metadata, merging general presets and all
+dimension options. General presets take priority on slug conflicts.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundaries_normalise/1" data-no-tooltip="" translate="no">boundaries_normalise(text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Normalizes boundaries represented as text or list.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundaries_normalise_direct/1" data-no-tooltip="" translate="no">boundaries_normalise_direct(list)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <a href="#boundaries_normalise/1"><code class="inline">boundaries_normalise/1</code></a> but filters out recognized preset slug strings so only
+direct ACL references (ULIDs / <code class="inline">%Acl{}</code> structs) remain. Preset slugs are handled
+separately via <a href="#acls_from_preset_boundary_names/1"><code class="inline">acls_from_preset_boundary_names/1</code></a> and should not be passed to
+<code class="inline">maybe_add_direct_acl_ids</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundaries_or_default/2" data-no-tooltip="" translate="no">boundaries_or_default(to_boundaries, context \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns custom boundaries or a default set of boundaries to use</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundaries_to_preset_tuple/1" data-no-tooltip="" translate="no">boundaries_to_preset_tuple(to_boundaries)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Normalises <code class="inline">to_boundaries</code> input and splits it into <code class="inline">{direct_acl_ids, preset}</code> where</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundary_preset/3" data-no-tooltip="" translate="no">boundary_preset(object_boundary, object_type \\ nil, default \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Derives the boundary preset tuple from an object's ACL, using the given object type for
+context-specific matching. Falls back to <code class="inline">default</code> (or <code class="inline">nil</code>) when undetected.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#default_boundaries/1" data-no-tooltip="" translate="no">default_boundaries(context \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns default boundaries to use based on the provided context.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dim_acls/0" data-no-tooltip="" translate="no">dim_acls()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Per-dim ACL signatures for back-translating a group's stored boundaries into its (membership, visibility, participation) slugs. Derived from <code class="inline">:preset_acls</code> and the per-dim <code class="inline">:slug_order</code> list in <code class="inline">:preset_dimensions</code>, there's no separate <code class="inline">:group_dim_acls</code> config to keep in sync.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dimension_meta/2" data-no-tooltip="" translate="no">dimension_meta(dim, slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Dimension option metadata (label + icon + description) for a given dimension and slug, from
+<code class="inline">:bonfire_boundaries, :preset_dimensions</code> config.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dimension_options/1" data-no-tooltip="" translate="no">dimension_options(dim)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Options map (slug → metadata) for a single dimension, with <code class="inline">l/1</code> display strings re-localised.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dimension_slug_meta/2" data-no-tooltip="" translate="no">dimension_slug_meta(dim, slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Raw metadata for ONE dimension slug, unlocalised.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dimension_slug_order/1" data-no-tooltip="" translate="no">dimension_slug_order(dim)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Ordered slug list for a single dimension (identifiers only — no display strings to localise).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#for_preset/1" data-no-tooltip="" translate="no">for_preset(slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Looks up metadata for a preset value.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#group_dimension_slugs/1" data-no-tooltip="" translate="no">group_dimension_slugs(group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Walks a group's ACLs once and derives its membership / visibility / participation slugs
+by matching each ACL id against the slug orderings in <code class="inline">preset_dimensions</code> config.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#group_icon/2" data-no-tooltip="" translate="no">group_icon(group, default \\ &quot;ph:users-three-duotone&quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Iconify name for a group's preset, falling back to <code class="inline">default</code> for custom groups whose dimensions match no preset.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#group_icons/2" data-no-tooltip="" translate="no">group_icons(groups, default \\ &quot;ph:users-three-duotone&quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Same as <a href="#group_icon/2"><code class="inline">group_icon/2</code></a> for several groups at once, returning a map of group id to icon.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#group_listing_dimension_slugs/1" data-no-tooltip="" translate="no">group_listing_dimension_slugs(groups)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Derives the list-facing membership and visibility dimensions for several groups in one query.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#group_preset_meta/1" data-no-tooltip="" translate="no">group_preset_meta(slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Audience-preset metadata (label + icon + description) for a group preset slug, from
+<code class="inline">:bonfire_classify, :group_presets</code> config. Returns <code class="inline">nil</code> when slug is <code class="inline">nil</code> or has no entry.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#group_row_chip/1" data-no-tooltip="" translate="no">group_row_chip(group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resolves a single glanceable chip for a group in list contexts (directory rows, feed cards).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#icon_from_dims/2" data-no-tooltip="" translate="no">icon_from_dims(dims, default \\ &quot;ph:users-three-duotone&quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The preset icon for dimensions already fetched with <a href="#group_listing_dimension_slugs/1"><code class="inline">group_listing_dimension_slugs/1</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#membership_slug/1" data-no-tooltip="" translate="no">membership_slug(group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Detects the membership dimension slug for a group by scanning all its ACLs.
+Uses <code class="inline">Controlleds.list_acls_on_object/1</code> so it finds global preset ACLs
+(not just per-object stereotype ACLs). Falls back to the most restrictive slug.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_boundary_from_acl/2" data-no-tooltip="" translate="no">preset_boundary_from_acl(acl, object_type \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts an ACL to a preset boundary name based on the object type.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_boundary_tuple_from_acl/3" data-no-tooltip="" translate="no">preset_boundary_tuple_from_acl(acl, object_type \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts an ACL to a preset boundary tuple based on the object type.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_dimensions/0" data-no-tooltip="" translate="no">preset_dimensions()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Full <code class="inline">:bonfire_boundaries, :preset_dimensions</code> config (dimension → options/slug_order), with
+the <code class="inline">l/1</code> display strings re-localised per-request for the current locale.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_name/2" data-no-tooltip="" translate="no">preset_name(boundaries, include_remote? \\ false)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the name of a preset boundary given a list of boundaries or other boundary representation.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_order/0" data-no-tooltip="" translate="no">preset_order()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The general preset slugs offered when choosing who can see a post, in display order.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preset_slug_from_dims/1" data-no-tooltip="" translate="no">preset_slug_from_dims(dims)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Infers the group preset slug (e.g. <code class="inline">&quot;private_club&quot;</code>) from a dimension-slug map by matching
+against <code class="inline">:bonfire_classify, :group_presets</code> config. Returns <code class="inline">nil</code> when no preset matches, so
+callers can distinguish &quot;known preset&quot; from &quot;custom / unresolvable&quot;.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#role_verbs/0" data-no-tooltip="" translate="no">role_verbs()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p><code class="inline">:bonfire, :role_verbs</code> config, with <code class="inline">l/1</code> display strings re-localised per-request.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#scopes/0" data-no-tooltip="" translate="no">scopes()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p><code class="inline">:bonfire_boundaries, :scopes</code> config, with <code class="inline">l/1</code> display strings re-localised per-request.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#slug_scope/1" data-no-tooltip="" translate="no">slug_scope(slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the scope portion of a dimension slug (the part before the first <code class="inline">:</code>).
+E.g. <code class="inline">&quot;local:preview&quot;</code> → <code class="inline">&quot;local&quot;</code>, <code class="inline">&quot;nonfederated&quot;</code> → <code class="inline">&quot;nonfederated&quot;</code>.
+Falls back to <code class="inline">&quot;global&quot;</code> when the prefix is not a known scope.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="acls_from_preset_boundary_names/1">
+
+  <div class="detail-header">
+    <a href="#acls_from_preset_boundary_names/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">acls_from_preset_boundary_names(presets)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L260" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns ACLs for a set of preset boundary names.</p><h2 id="acls_from_preset_boundary_names/1-examples" class="section-heading"><a href="#acls_from_preset_boundary_names/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">acls_from_preset_boundary_names</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;public&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="all/0">
+
+  <div class="detail-header">
+    <a href="#all/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">all()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L35" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a flat map of all known slug → metadata, merging general presets and all
+dimension options. General presets take priority on slug conflicts.</p>
+  </section>
+</section>
+<section class="detail" id="boundaries_normalise/1">
+
+  <div class="detail-header">
+    <a href="#boundaries_normalise/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundaries_normalise(text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L198" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Normalizes boundaries represented as text or list.</p><h2 id="boundaries_normalise/1-examples" class="section-heading"><a href="#boundaries_normalise/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">boundaries_normalise</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;local,public&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p" data-group-id="group-2">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">boundaries_normalise</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">[</span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">[</span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p" data-group-id="group-5">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="boundaries_normalise_direct/1">
+
+  <div class="detail-header">
+    <a href="#boundaries_normalise_direct/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundaries_normalise_direct(list)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L223" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <a href="#boundaries_normalise/1"><code class="inline">boundaries_normalise/1</code></a> but filters out recognized preset slug strings so only
+direct ACL references (ULIDs / <code class="inline">%Acl{}</code> structs) remain. Preset slugs are handled
+separately via <a href="#acls_from_preset_boundary_names/1"><code class="inline">acls_from_preset_boundary_names/1</code></a> and should not be passed to
+<code class="inline">maybe_add_direct_acl_ids</code>.</p>
+  </section>
+</section>
+<section class="detail" id="boundaries_or_default/2">
+
+    <span id="boundaries_or_default/1"></span>
+
+  <div class="detail-header">
+    <a href="#boundaries_or_default/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundaries_or_default(to_boundaries, context \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L127" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns custom boundaries or a default set of boundaries to use</p><h2 id="boundaries_or_default/2-examples" class="section-heading"><a href="#boundaries_or_default/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">boundaries_or_default</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;local&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;local&quot;</span><span class="p" data-group-id="group-3">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">boundaries_or_default</span><span class="p" data-group-id="group-4">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">[</span><span class="p" data-group-id="group-6">{</span><span class="s">&quot;public&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Public&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="boundaries_to_preset_tuple/1">
+
+  <div class="detail-header">
+    <a href="#boundaries_to_preset_tuple/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundaries_to_preset_tuple(to_boundaries)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L243" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Normalises <code class="inline">to_boundaries</code> input and splits it into <code class="inline">{direct_acl_ids, preset}</code> where:</p><ul><li><code class="inline">direct_acl_ids</code> — real ACL references (ULIDs / <code class="inline">%Acl{}</code> structs) that should be
+added directly to the controlled object</li><li><code class="inline">preset</code> — the resolved preset name (or list of preset slugs) for <code class="inline">base_acls</code> lookup</li></ul><p>Used by <code class="inline">Acls.preset_stereotypes_and_acls/3</code>.</p>
+  </section>
+</section>
+<section class="detail" id="boundary_preset/3">
+
+    <span id="boundary_preset/1"></span>
+
+    <span id="boundary_preset/2"></span>
+
+  <div class="detail-header">
+    <a href="#boundary_preset/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundary_preset(object_boundary, object_type \\ nil, default \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L422" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Derives the boundary preset tuple from an object's ACL, using the given object type for
+context-specific matching. Falls back to <code class="inline">default</code> (or <code class="inline">nil</code>) when undetected.</p>
+  </section>
+</section>
+<section class="detail" id="default_boundaries/1">
+
+    <span id="default_boundaries/0"></span>
+
+  <div class="detail-header">
+    <a href="#default_boundaries/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">default_boundaries(context \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L154" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns default boundaries to use based on the provided context.</p><h2 id="default_boundaries/1-examples" class="section-heading"><a href="#default_boundaries/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">default_boundaries</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">{</span><span class="s">&quot;public&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Public&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">default_boundaries</span><span class="p" data-group-id="group-4">(</span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">[</span><span class="p" data-group-id="group-6">{</span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Local&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="dim_acls/0">
+
+  <div class="detail-header">
+    <a href="#dim_acls/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dim_acls()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L475" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Per-dim ACL signatures for back-translating a group's stored boundaries into its (membership, visibility, participation) slugs. Derived from <code class="inline">:preset_acls</code> and the per-dim <code class="inline">:slug_order</code> list in <code class="inline">:preset_dimensions</code>, there's no separate <code class="inline">:group_dim_acls</code> config to keep in sync.</p><p>Slugs with empty ACL signatures (e.g. <code class="inline">archipelago</code>, <code class="inline">archipelago:contributors</code>) are filtered out, they're forward-declared but federation-gated, and including them would make every dim ambiguous (an empty subset matches anything). Slugs whose ACL signatures are circle-controlled (e.g. <code class="inline">members:private</code>,
+<code class="inline">group_members</code>, <code class="inline">moderators</code>, <code class="inline">invite_only</code>) are also absent from <code class="inline">:preset_acls</code> and so naturally don't appear here; they're detected by absence/fallback in the caller.</p>
+  </section>
+</section>
+<section class="detail" id="dimension_meta/2">
+
+  <div class="detail-header">
+    <a href="#dimension_meta/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dimension_meta(dim, slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L696" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Dimension option metadata (label + icon + description) for a given dimension and slug, from
+<code class="inline">:bonfire_boundaries, :preset_dimensions</code> config.</p>
+  </section>
+</section>
+<section class="detail" id="dimension_options/1">
+
+  <div class="detail-header">
+    <a href="#dimension_options/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dimension_options(dim)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L718" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Options map (slug → metadata) for a single dimension, with <code class="inline">l/1</code> display strings re-localised.</p>
+  </section>
+</section>
+<section class="detail" id="dimension_slug_meta/2">
+
+  <div class="detail-header">
+    <a href="#dimension_slug_meta/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dimension_slug_meta(dim, slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L732" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Raw metadata for ONE dimension slug, unlocalised.</p><p>For reading the non-display keys (<code class="inline">role:</code>, <code class="inline">join_mode:</code>) without paying to re-localise every label and description in the dimension, which <a href="#dimension_options/1"><code class="inline">dimension_options/1</code></a> does on each call. Use that one when rendering.</p>
+  </section>
+</section>
+<section class="detail" id="dimension_slug_order/1">
+
+  <div class="detail-header">
+    <a href="#dimension_slug_order/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dimension_slug_order(dim)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L724" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Ordered slug list for a single dimension (identifiers only — no display strings to localise).</p>
+  </section>
+</section>
+<section class="detail" id="for_preset/1">
+
+  <div class="detail-header">
+    <a href="#for_preset/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">for_preset(slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L503" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Looks up metadata for a preset value.</p><p>Handles the shapes <code class="inline">{slug, _}</code>, <code class="inline">slug</code> (binary), <code class="inline">%{slug: slug}</code>, and
+circle/ACL tuples that already carry their own icon data (returns <code class="inline">nil</code> for
+those so the caller falls through to its own rendering logic).</p><p>Returns <code class="inline">nil</code> when no config entry is found.</p>
+  </section>
+</section>
+<section class="detail" id="group_dimension_slugs/1">
+
+  <div class="detail-header">
+    <a href="#group_dimension_slugs/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">group_dimension_slugs(group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L517" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Walks a group's ACLs once and derives its membership / visibility / participation slugs
+by matching each ACL id against the slug orderings in <code class="inline">preset_dimensions</code> config.</p><p>Returns <code class="inline">%{membership: slug | nil, visibility: slug | nil, participation: slug | nil}</code>.
+Membership falls back to the most-restrictive slug (<code class="inline">invite_only</code> by default) when no ACL matches, mirroring <a href="#membership_slug/1"><code class="inline">membership_slug/1</code></a>; visibility and participation return <code class="inline">nil</code> so callers
+can hide the row.</p>
+  </section>
+</section>
+<section class="detail" id="group_icon/2">
+
+    <span id="group_icon/1"></span>
+
+  <div class="detail-header">
+    <a href="#group_icon/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">group_icon(group, default \\ &quot;ph:users-three-duotone&quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L665" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Iconify name for a group's preset, falling back to <code class="inline">default</code> for custom groups whose dimensions match no preset.</p><p>Derived from the group's current dimensions rather than read from a stored slug, so it follows a boundary edit. For a LIST of groups use <a href="#group_icons/2"><code class="inline">group_icons/2</code></a>, which resolves them all in one query.</p>
+  </section>
+</section>
+<section class="detail" id="group_icons/2">
+
+    <span id="group_icons/1"></span>
+
+  <div class="detail-header">
+    <a href="#group_icons/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">group_icons(groups, default \\ &quot;ph:users-three-duotone&quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L676" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Same as <a href="#group_icon/2"><code class="inline">group_icon/2</code></a> for several groups at once, returning a map of group id to icon.</p><p><a href="#group_listing_dimension_slugs/1"><code class="inline">group_listing_dimension_slugs/1</code></a> resolves the whole list in one query, and leaves circle-dependent participation as <code class="inline">nil</code> — which <a href="#preset_slug_from_dims/1"><code class="inline">preset_slug_from_dims/1</code></a> accepts as a wildcard, since the configured presets are unique on (membership, visibility).</p>
+  </section>
+</section>
+<section class="detail" id="group_listing_dimension_slugs/1">
+
+  <div class="detail-header">
+    <a href="#group_listing_dimension_slugs/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">group_listing_dimension_slugs(groups)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L535" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Derives the list-facing membership and visibility dimensions for several groups in one query.</p><p>Participation that depends on a group-owned circle is intentionally left as <code class="inline">nil</code>; list cards
+only need membership and visibility, and resolving those circles would reintroduce per-group queries.</p>
+  </section>
+</section>
+<section class="detail" id="group_preset_meta/1">
+
+  <div class="detail-header">
+    <a href="#group_preset_meta/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">group_preset_meta(slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L645" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Audience-preset metadata (label + icon + description) for a group preset slug, from
+<code class="inline">:bonfire_classify, :group_presets</code> config. Returns <code class="inline">nil</code> when slug is <code class="inline">nil</code> or has no entry.</p>
+  </section>
+</section>
+<section class="detail" id="group_row_chip/1">
+
+  <div class="detail-header">
+    <a href="#group_row_chip/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">group_row_chip(group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L753" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resolves a single glanceable chip for a group in list contexts (directory rows, feed cards).</p><p>Prefers the matching audience preset (e.g. <code class="inline">&quot;Private club&quot;</code>); falls back to the membership
+dimension label (e.g. <code class="inline">&quot;On request&quot;</code>, <code class="inline">&quot;Invite only&quot;</code>) for custom combinations.</p>
+  </section>
+</section>
+<section class="detail" id="icon_from_dims/2">
+
+    <span id="icon_from_dims/1"></span>
+
+  <div class="detail-header">
+    <a href="#icon_from_dims/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">icon_from_dims(dims, default \\ &quot;ph:users-three-duotone&quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L683" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The preset icon for dimensions already fetched with <a href="#group_listing_dimension_slugs/1"><code class="inline">group_listing_dimension_slugs/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="membership_slug/1">
+
+  <div class="detail-header">
+    <a href="#membership_slug/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">membership_slug(group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L436" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Detects the membership dimension slug for a group by scanning all its ACLs.
+Uses <code class="inline">Controlleds.list_acls_on_object/1</code> so it finds global preset ACLs
+(not just per-object stereotype ACLs). Falls back to the most restrictive slug.</p>
+  </section>
+</section>
+<section class="detail" id="preset_boundary_from_acl/2">
+
+    <span id="preset_boundary_from_acl/1"></span>
+
+  <div class="detail-header">
+    <a href="#preset_boundary_from_acl/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_boundary_from_acl(acl, object_type \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L288" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts an ACL to a preset boundary name based on the object type.</p><h2 id="preset_boundary_from_acl/2-examples" class="section-heading"><a href="#preset_boundary_from_acl/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">preset_boundary_from_acl</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Bonfire.Data.AccessControl.Acl</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">{</span><span class="s">&quot;public&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Public&quot;</span><span class="p" data-group-id="group-3">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="preset_boundary_tuple_from_acl/3">
+
+    <span id="preset_boundary_tuple_from_acl/1"></span>
+
+    <span id="preset_boundary_tuple_from_acl/2"></span>
+
+  <div class="detail-header">
+    <a href="#preset_boundary_tuple_from_acl/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_boundary_tuple_from_acl(acl, object_type \\ nil, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L329" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts an ACL to a preset boundary tuple based on the object type.</p><h2 id="preset_boundary_tuple_from_acl/3-examples" class="section-heading"><a href="#preset_boundary_tuple_from_acl/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">preset_boundary_tuple_from_acl</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Bonfire.Data.AccessControl.Acl</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">{</span><span class="s">&quot;public&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Public&quot;</span><span class="p" data-group-id="group-3">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">preset_boundary_tuple_from_acl</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">%</span><span class="nc" data-group-id="group-5">Bonfire.Data.AccessControl.Acl</span><span class="p" data-group-id="group-5">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-5">}</span><span class="p">,</span><span class="w"> </span><span class="ss">:group</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="p" data-group-id="group-6">{</span><span class="s">&quot;open&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Open&quot;</span><span class="p" data-group-id="group-6">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="preset_dimensions/0">
+
+  <div class="detail-header">
+    <a href="#preset_dimensions/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_dimensions()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L709" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Full <code class="inline">:bonfire_boundaries, :preset_dimensions</code> config (dimension → options/slug_order), with
+the <code class="inline">l/1</code> display strings re-localised per-request for the current locale.</p>
+  </section>
+</section>
+<section class="detail" id="preset_name/2">
+
+    <span id="preset_name/1"></span>
+
+  <div class="detail-header">
+    <a href="#preset_name/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_name(boundaries, include_remote? \\ false)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L63" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the name of a preset boundary given a list of boundaries or other boundary representation.</p><h2 id="preset_name/2-examples" class="section-heading"><a href="#preset_name/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">preset_name</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;admins&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;mentions&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;admins&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">preset_name</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;public_remote&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;public_remote&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="preset_order/0">
+
+  <div class="detail-header">
+    <a href="#preset_order/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_order()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L23" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The general preset slugs offered when choosing who can see a post, in display order.</p>
+  </section>
+</section>
+<section class="detail" id="preset_slug_from_dims/1">
+
+  <div class="detail-header">
+    <a href="#preset_slug_from_dims/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preset_slug_from_dims(dims)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L619" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Infers the group preset slug (e.g. <code class="inline">&quot;private_club&quot;</code>) from a dimension-slug map by matching
+against <code class="inline">:bonfire_classify, :group_presets</code> config. Returns <code class="inline">nil</code> when no preset matches, so
+callers can distinguish &quot;known preset&quot; from &quot;custom / unresolvable&quot;.</p>
+  </section>
+</section>
+<section class="detail" id="role_verbs/0">
+
+  <div class="detail-header">
+    <a href="#role_verbs/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">role_verbs()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L742" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p><code class="inline">:bonfire, :role_verbs</code> config, with <code class="inline">l/1</code> display strings re-localised per-request.</p>
+  </section>
+</section>
+<section class="detail" id="scopes/0">
+
+  <div class="detail-header">
+    <a href="#scopes/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">scopes()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L736" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p><code class="inline">:bonfire_boundaries, :scopes</code> config, with <code class="inline">l/1</code> display strings re-localised per-request.</p>
+  </section>
+</section>
+<section class="detail" id="slug_scope/1">
+
+  <div class="detail-header">
+    <a href="#slug_scope/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">slug_scope(slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/presets.ex#L765" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the scope portion of a dimension slug (the part before the first <code class="inline">:</code>).
+E.g. <code class="inline">&quot;local:preview&quot;</code> → <code class="inline">&quot;local&quot;</code>, <code class="inline">&quot;nonfederated&quot;</code> → <code class="inline">&quot;nonfederated&quot;</code>.
+Falls back to <code class="inline">&quot;global&quot;</code> when the prefix is not a known scope.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

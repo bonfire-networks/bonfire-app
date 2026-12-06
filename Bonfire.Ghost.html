@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.2-community">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
 
 
-    <title>Bonfire.Ghost — Bonfire v1.1.2-community</title>
+    <title>Bonfire.Ghost — Bonfire v1.1.3-community-alpha.1</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-D9272156.js"></script>
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.2-community
+          v1.1.3-community-alpha.1
         </div>
       </div>
     </div>
@@ -51,7 +51,7 @@ Bonfire
 
 <output role="status" id="toast"></output>
 
-<main class="content page-extra" id="main" data-type="extras">
+<main class="content page-module" id="main" data-type="modules">
   <div id="content" class="content-inner">
     <div class="top-search">
       <div class="search-settings">
@@ -96,7 +96,11 @@ Bonfire
 
 <div id="top-content">
   <div class="heading-with-actions top-heading">
-    <h1>Bonfire.Ghost</h1>
+    <h1>
+      <span translate="no">Bonfire.<wbr />Ghost</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
 
 <a href="Bonfire.Ghost.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
   <i class="ri-markdown-line" aria-hidden="true"></i>
@@ -104,7 +108,8 @@ Bonfire
 </a>
 
 
-      <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/README.md#L1" title="View Source" class="icon-action" rel="help nofollow">
+
+      <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -112,114 +117,540 @@ Bonfire
   </div>
 
 
-<p>Ghost blog integration for Bonfire. This extension connects your Bonfire instance to a Ghost CMS blog via both the Content API (public posts) and Admin API (members, drafts, etc.).</p><h2 id="features" class="section-heading"><a href="#features" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Features</span></h2><ul><li>Display Ghost blog posts in your Bonfire instance.</li><li>Backfill existing articles and automatically mirror publish, edit, unpublish, delete, and republish events.</li><li>Filter article imports by Ghost tags and route them into a Bonfire group or topic.</li><li>Embed a federated Bonfire discussion on Ghost articles (<code class="inline">data-canonical-slug</code> / <code class="inline">data-canonical-id</code>).</li><li>Provision passwordless Bonfire accounts for eligible Ghost members and staff.</li><li>Link Ghost authors to stable Bonfire profiles for article attribution.</li><li>Sync Ghost membership tiers to Bonfire circles and use them to protect paid articles.</li><li>Gate new account creation by selected Ghost membership tiers.</li><li>Configure and monitor the integration from an administrator-only settings screen.</li><li>Configure credentials through environment variables and feature behavior through instance settings.</li></ul><h2 id="setup" class="section-heading"><a href="#setup" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Setup</span></h2><h3 id="get-your-ghost-api-keys" class="section-heading"><a href="#get-your-ghost-api-keys" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Get your Ghost API keys</span></h3><ol><li>Go to your Ghost Admin panel</li><li>Navigate to <strong>Settings -&gt; Integrations</strong></li><li>Click <strong>Add custom integration</strong></li><li>Give it a name (e.g., &quot;Bonfire&quot;)</li><li>Copy the <strong>Content API Key</strong> for reading public posts</li><li>Copy the <strong>Admin API Key</strong> for accessing members (format: <code class="inline">id:secret</code>)</li></ol><h2 id="configure-your-instance" class="section-heading"><a href="#configure-your-instance" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Configure your instance</span></h2><p>Set these environment variables:</p><pre><code class="makeup bash" translate="no"><span class=""># Required for reading public posts
-</span><span class="">GHOST_URL=https://your-blog.ghost.io
-</span><span class="">GHOST_CONTENT_API_KEY=your_content_api_key_here
-</span><span class="">
-</span><span class=""># Member access (tiers, memberships, provisioning)
-</span><span class="">GHOST_ADMIN_API_KEY=id:secret_hex
-</span><span class="">
-</span><span class=""># Verify Ghost-signed webhooks (member sync + article auto-import). Without it, webhooks are rejected.
-</span><span class="">GHOST_WEBHOOK_SECRET=your_webhook_secret
-</span></code></pre><p>Feature behaviour is set per-instance in <strong>Admin settings → Ghost</strong> (settings override the env defaults):</p><ul><li><strong>Default author</strong>: fallback identity used when a Ghost article's author can't be resolved.</li><li><strong>Post into group or topic</strong>: where imported articles are posted.</li><li><strong>Only auto-import these Ghost tags</strong>: restrict auto-import to articles carrying the listed Ghost tag(s).</li><li><strong>Only import articles matching a topic</strong>: import only when the article's primary tag matches a Bonfire topic.</li><li><strong>Auto-import on publish</strong>: import and mirror articles as Ghost publishes/edits/deletes them (via webhook).</li><li><strong>Membership tiers</strong>: which Ghost tiers may have a login-capable account (the tier gate; leave all off to allow any member).</li><li><strong>Gated login (Ghost members only)</strong> + a login message: hides password login so eligible Ghost members/staff use passwordless login.</li><li><strong>External signup URL</strong>: optional; adds a Sign up button next to login that redirects here (e.g. your Ghost subscribe page).</li></ul><h3 id="embed-comments-on-ghost-articles" class="section-heading"><a href="#embed-comments-on-ghost-articles" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Embed comments on Ghost articles</span></h3><p>Add this env var to your Bonfire instance, it is required for the iframe to render at all (CSP <code class="inline">frame-ancestors</code>):</p><pre><code class="makeup elixir" translate="no"><span class="nc">IFRAME_ALLOWED_ORIGINS</span><span class="o">=</span><span class="s">&quot;your-ghost-blog.com&quot;</span></code></pre><p>Add this script tag to your Ghost theme's <code class="inline">post.hbs</code>:</p><pre><code class="html">&lt;script
-  src=&quot;https://your-bonfire.example/js/comments_embed.js?v1.0&quot;
-  data-canonical-slug=&quot;{{slug}}&quot;
-&gt;&lt;/script&gt;</code></pre><p>(the <code class="inline">?v1.0</code> is just a cache-bust query, bump it after updating Bonfire.)</p><p>Loading the embed is read-only. It shows the thread of an article already imported by the webhook or the backfill, and never imports the article itself.</p><p>All attributes below are optional <code class="inline">data-*</code> on the script tag.</p><p>Which thread it shows:</p><ul><li><code class="inline">data-canonical-slug</code> / <code class="inline">data-canonical-id</code>: find the already-imported thread by the article's slug or ID on the original site (e.g. a Ghost slug/ID).</li><li><code class="inline">data-media-uri</code>: find or create a thread for a URL (defaults to the current page). For a guest, a missing thread is only created when the URL's origin is in <code class="inline">IFRAME_ALLOWED_ORIGINS</code>; a signed-in viewer can anchor any URL.</li><li><code class="inline">data-post-id</code>: point at a Bonfire thread by its ID directly.</li></ul><p>Display:</p><ul><li><code class="inline">data-theme</code>: a DaisyUI theme name, e.g. &quot;dark&quot; or &quot;light&quot;.</li><li><code class="inline">data-mode</code>: &quot;flat&quot; or &quot;nested&quot; (default: the instance/user setting).</li><li><code class="inline">data-sort-by</code> / <code class="inline">data-sort-order</code>: initial sort (&quot;latest_reply&quot;, &quot;reply_count&quot;, &quot;boost_count&quot;, &quot;like_count&quot;, &quot;popularity_score&quot;, &quot;newest&quot;) and direction (&quot;asc&quot;/&quot;desc&quot;).</li><li><code class="inline">data-token-max-age</code>: hours before a stored sign-in token is treated as stale (default 720, i.e. 30 days; the server clamps to a hard maximum).</li></ul><p>The author, destination group/topic and topic filter come from the settings above, and a members-only or paid article's audience comes from its Ghost visibility (paid articles stay gated to the <code class="inline">ghost_tier:*</code> circles).</p><h2 id="how-members-and-staff-map-to-accounts" class="section-heading"><a href="#how-members-and-staff-map-to-accounts" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">How members and staff map to accounts</span></h2><p>Ghost keeps <strong>staff</strong> (authors/editors/admins) and <strong>members</strong> (subscribers) as separate entities with separate ID spaces; the same person can be both. Bonfire links each person to one local account by Ghost ID (email is only a fallback), so:</p><ul><li><strong>Email changes follow the person.</strong> Changing an email in Ghost updates the linked Bonfire account instead of forking a duplicate; changing it in Bonfire is respected and never clobbered back. Lookups are case-insensitive.</li><li><strong>Attribution is stable.</strong> An author's imported articles stay attributed to the same linked profile across email changes.</li><li><strong>The tier gate</strong> (Admin settings → Ghost → Membership tiers) decides which member tiers may have a login-capable account. No tier toggled on means the gate is off. Staff bypass it; only staff <em>suspended</em> in Ghost (<code class="inline">inactive</code>) are refused, a <code class="inline">locked</code> status is not offboarding (it just means an imported user with no Ghost password).</li><li><strong>Revocation removes access, not accounts.</strong> A cancelled/deleted membership only drops the <code class="inline">ghost_tier:*</code> circles; the person's account, profile, posts and follows remain.</li></ul><p>The mechanics live in the module docs: <a href="./Bonfire.Ghost.Identities.html"><code class="inline">Bonfire.Ghost.Identities</code></a>, <a href="./Bonfire.Ghost.TierGate.html"><code class="inline">Bonfire.Ghost.TierGate</code></a>, <a href="./Bonfire.Ghost.Sync.Members.html"><code class="inline">Bonfire.Ghost.Sync.Members</code></a>, <a href="./Bonfire.Ghost.LoginEmailProvider.html"><code class="inline">Bonfire.Ghost.LoginEmailProvider</code></a>.</p><h2 id="advanced-operations" class="section-heading"><a href="#advanced-operations" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Advanced operations</span></h2><h3 id="first-activation-on-an-already-active-instance" class="section-heading"><a href="#first-activation-on-an-already-active-instance" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">First activation on an already active instance</span></h3><p>Run once, in order:</p><ol><li>Add env vars &amp; deploy the extension (the <code class="inline">bonfire_ghost_identity</code> migration runs).</li><li>Admin settings → Ghost → <strong>Sync members</strong> (backfill: walks tiers → active staff → members, writing identity rows keyed on everyone's current emails).</li></ol><blockquote><p>Note: Only after step 2 should you change any emails in Ghost (e.g. giving bulk-imported contributors their real addresses), as the links recorded by the backfill make each change follow the existing account instead of forking a duplicate. If you're not changing emails, there's nothing more to do.</p></blockquote><p>New authors need no manual step: their identity row is written at first article import or first sign-in.</p><h3 id="programmatic-access" class="section-heading"><a href="#programmatic-access" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Programmatic access</span></h3><p>Use <a href="./Bonfire.Ghost.html#client/0"><code class="inline">Bonfire.Ghost.client/0</code></a> or <a href="./Bonfire.Ghost.html#admin_client/0"><code class="inline">Bonfire.Ghost.admin_client/0</code></a> to get a client, then call the underlying API modules directly:</p><pre><code class="makeup elixir" translate="no"><span class="c1"># Check if configured</span><span class="w">
-</span><span class="nc">Bonfire.Ghost</span><span class="o">.</span><span class="n">configured?</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">       </span><span class="c1"># Content API</span><span class="w">
-</span><span class="nc">Bonfire.Ghost</span><span class="o">.</span><span class="n">admin_configured?</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-2">)</span><span class="w"> </span><span class="c1"># Admin API</span><span class="w">
+    <section id="moduledoc">
+<p>Ghost blog integration for Bonfire.</p><p>Provides configuration helpers and API clients for Ghost CMS via both the
+Content API (for public posts) and Admin API (for members, drafts, etc.).</p><p>For API calls use the underlying modules directly:</p><pre><code class="makeup elixir" translate="no"><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Ghost</span><span class="o">.</span><span class="n">client</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="nc">Bonfire.Ghost.API</span><span class="o">.</span><span class="n">list_posts</span><span class="p" data-group-id="group-3">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="group-3">)</span><span class="w">
 
-</span><span class="c1"># --- Content API (public posts) ---</span><span class="w">
-</span><span class="p" data-group-id="group-3">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p" data-group-id="group-3">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Ghost</span><span class="o">.</span><span class="n">client</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-4">)</span><span class="w">
-
-</span><span class="nc">Bonfire.Ghost.API</span><span class="o">.</span><span class="n">list_posts</span><span class="p" data-group-id="group-5">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="group-5">)</span><span class="w">
-</span><span class="nc">Bonfire.Ghost.API</span><span class="o">.</span><span class="n">get_post_by_slug</span><span class="p" data-group-id="group-6">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my-post-slug&quot;</span><span class="p" data-group-id="group-6">)</span><span class="w">
-</span><span class="nc">Bonfire.Ghost.API</span><span class="o">.</span><span class="n">get_settings</span><span class="p" data-group-id="group-7">(</span><span class="n">c</span><span class="p" data-group-id="group-7">)</span><span class="w">
-
-</span><span class="c1"># --- Admin API (members, requires admin_api_key) ---</span><span class="w">
-</span><span class="p" data-group-id="group-8">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p" data-group-id="group-8">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Ghost</span><span class="o">.</span><span class="n">admin_client</span><span class="p" data-group-id="group-9">(</span><span class="p" data-group-id="group-9">)</span><span class="w">
-
-</span><span class="nc">Bonfire.Ghost.AdminAPI</span><span class="o">.</span><span class="n">list_members</span><span class="p" data-group-id="group-10">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="ss">include</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;labels,newsletters,subscriptions&quot;</span><span class="p" data-group-id="group-10">)</span><span class="w">
-</span><span class="nc">Bonfire.Ghost.AdminAPI</span><span class="o">.</span><span class="n">list_members</span><span class="p" data-group-id="group-11">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="ss">filter</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;status:paid&quot;</span><span class="p" data-group-id="group-11">)</span><span class="w">
-</span><span class="nc">Bonfire.Ghost.AdminAPI</span><span class="o">.</span><span class="n">get_member</span><span class="p" data-group-id="group-12">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;member-id-here&quot;</span><span class="p" data-group-id="group-12">)</span><span class="w">
-</span><span class="nc">Bonfire.Ghost.AdminAPI</span><span class="o">.</span><span class="n">get_member_by_email</span><span class="p" data-group-id="group-13">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;user@example.com&quot;</span><span class="p" data-group-id="group-13">)</span><span class="w">
-</span><span class="nc">Bonfire.Ghost.AdminAPI</span><span class="o">.</span><span class="n">list_tiers</span><span class="p" data-group-id="group-14">(</span><span class="n">c</span><span class="p" data-group-id="group-14">)</span><span class="w">
-</span><span class="nc">Bonfire.Ghost.AdminAPI</span><span class="o">.</span><span class="n">list_newsletters</span><span class="p" data-group-id="group-15">(</span><span class="n">c</span><span class="p" data-group-id="group-15">)</span></code></pre><h3 id="audit-accounts-created-before-the-tier-gate" class="section-heading"><a href="#audit-accounts-created-before-the-tier-gate" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Audit accounts created before the tier gate</span></h3><p>Existing accounts are never gated at sign-in (the local lookup wins), so closing the gate doesn't remove ungated accounts made earlier. To list local accounts whose Ghost member record fails the current gate (in <code class="inline">bin/bonfire remote</code>):</p><pre><code class="makeup elixir" translate="no"><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Ghost</span><span class="o">.</span><span class="p" data-group-id="group-1">{</span><span class="nc">AdminAPI</span><span class="p">,</span><span class="w"> </span><span class="nc">TierGate</span><span class="p" data-group-id="group-1">}</span><span class="w">
-</span><span class="n">repo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Repo</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nc">Ecto.Query</span><span class="w">
-
-</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p" data-group-id="group-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Ghost</span><span class="o">.</span><span class="n">admin_client</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-3">)</span><span class="w">
-
-</span><span class="n">repo</span><span class="o">.</span><span class="n">all</span><span class="p" data-group-id="group-4">(</span><span class="n">from</span><span class="p" data-group-id="group-5">(</span><span class="n">e</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nc">Bonfire.Data.Identity.Email</span><span class="p">,</span><span class="w"> </span><span class="ss">select</span><span class="p">:</span><span class="w"> </span><span class="n">e</span><span class="o">.</span><span class="n">email_address</span><span class="p" data-group-id="group-5">)</span><span class="p" data-group-id="group-4">)</span><span class="w">
-</span><span class="o">|&gt;</span><span class="w"> </span><span class="nc">Enum</span><span class="o">.</span><span class="n">filter</span><span class="p" data-group-id="group-6">(</span><span class="k" data-group-id="group-7">fn</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="o">-&gt;</span><span class="w">
-  </span><span class="k">case</span><span class="w"> </span><span class="nc">AdminAPI</span><span class="o">.</span><span class="n">get_member_by_email</span><span class="p" data-group-id="group-8">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">,</span><span class="w"> </span><span class="ss">include</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tiers&quot;</span><span class="p" data-group-id="group-8">)</span><span class="w"> </span><span class="k" data-group-id="group-9">do</span><span class="w">
-    </span><span class="p" data-group-id="group-10">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-11">%{</span><span class="s">&quot;members&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-12">[</span><span class="n">m</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-12">]</span><span class="p" data-group-id="group-11">}</span><span class="p" data-group-id="group-10">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="nc">TierGate</span><span class="o">.</span><span class="n">allowed?</span><span class="p" data-group-id="group-13">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="ss">client</span><span class="p">:</span><span class="w"> </span><span class="n">c</span><span class="p" data-group-id="group-13">)</span><span class="w">
-    </span><span class="bp">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="no">false</span><span class="w">   </span><span class="c1"># not a member (staff / local-only), leave alone</span><span class="w">
-  </span><span class="k" data-group-id="group-9">end</span><span class="w">
-</span><span class="k" data-group-id="group-7">end</span><span class="p" data-group-id="group-6">)</span></code></pre><p>Deleting an account is a real deletion (posts, follows, federated identity), so only remove ones clearly created in error and unused.</p><h3 id="repair-a-split-identity-duplicated-author-profiles" class="section-heading"><a href="#repair-a-split-identity-duplicated-author-profiles" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Repair a split identity (duplicated author profiles)</span></h3><p>Symptoms: two profiles for one person, the original stranded on an unreachable email, new articles attributed to the takeover profile. In <code class="inline">bin/bonfire remote</code>:</p><pre><code class="makeup elixir" translate="no"><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Me.Users</span><span class="w">
-</span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Ghost.Identities</span><span class="w">
-</span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Data.Identity.Email</span><span class="w">
-</span><span class="n">repo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Common.Repo</span><span class="w">
-
-</span><span class="c1"># 1. DIAGNOSE: accounts/emails behind the two profiles</span><span class="w">
-</span><span class="k">for</span><span class="w"> </span><span class="n">username</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="s">&quot;OriginalAuthor&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;TakeoverProfile&quot;</span><span class="p" data-group-id="group-1">]</span><span class="w"> </span><span class="k" data-group-id="group-2">do</span><span class="w">
-  </span><span class="p" data-group-id="group-3">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p" data-group-id="group-3">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Users</span><span class="o">.</span><span class="n">by_username</span><span class="p" data-group-id="group-4">(</span><span class="n">username</span><span class="p" data-group-id="group-4">)</span><span class="w">
-  </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="o">.</span><span class="n">maybe_preload</span><span class="p" data-group-id="group-5">(</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="ss">accounted</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="ss">account</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">[</span><span class="ss">:email</span><span class="p" data-group-id="group-7">]</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-5">)</span><span class="w">
-  </span><span class="p" data-group-id="group-8">%{</span><span class="ss">username</span><span class="p">:</span><span class="w"> </span><span class="n">username</span><span class="p">,</span><span class="w"> </span><span class="ss">account</span><span class="p">:</span><span class="w"> </span><span class="n">u</span><span class="o">.</span><span class="n">accounted</span><span class="o">.</span><span class="n">account_id</span><span class="p">,</span><span class="w"> </span><span class="ss">email</span><span class="p">:</span><span class="w"> </span><span class="n">u</span><span class="o">.</span><span class="n">accounted</span><span class="o">.</span><span class="n">account</span><span class="o">.</span><span class="n">email</span><span class="o">.</span><span class="n">email_address</span><span class="p" data-group-id="group-8">}</span><span class="w">
-</span><span class="k" data-group-id="group-2">end</span><span class="w">
-
-</span><span class="c1"># 2. RE-KEY the ORIGINAL account to the person&#39;s real email</span><span class="w">
-</span><span class="c1">#    (if that email is on the takeover account, move that one to a throwaway first, the same way)</span><span class="w">
-</span><span class="p" data-group-id="group-9">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">original</span><span class="p" data-group-id="group-9">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Users</span><span class="o">.</span><span class="n">by_username</span><span class="p" data-group-id="group-10">(</span><span class="s">&quot;OriginalAuthor&quot;</span><span class="p" data-group-id="group-10">)</span><span class="w">
-</span><span class="n">account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="o">.</span><span class="n">maybe_preload</span><span class="p" data-group-id="group-11">(</span><span class="n">original</span><span class="p">,</span><span class="w"> </span><span class="ss">accounted</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-12">[</span><span class="ss">account</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-13">[</span><span class="ss">:email</span><span class="p" data-group-id="group-13">]</span><span class="p" data-group-id="group-12">]</span><span class="p" data-group-id="group-11">)</span><span class="o">.</span><span class="n">accounted</span><span class="o">.</span><span class="n">account</span><span class="w">
-
-</span><span class="p" data-group-id="group-14">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="bp">_</span><span class="p" data-group-id="group-14">}</span><span class="w"> </span><span class="o">=</span><span class="w">
-  </span><span class="n">account</span><span class="o">.</span><span class="n">email</span><span class="w">
-  </span><span class="o">|&gt;</span><span class="w"> </span><span class="nc">Email</span><span class="o">.</span><span class="n">changeset</span><span class="p" data-group-id="group-15">(</span><span class="p" data-group-id="group-16">%{</span><span class="ss">email_address</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;person@example.com&quot;</span><span class="p" data-group-id="group-16">}</span><span class="p">,</span><span class="w"> </span><span class="ss">must_confirm?</span><span class="p">:</span><span class="w"> </span><span class="no">false</span><span class="p" data-group-id="group-15">)</span><span class="w">
-  </span><span class="o">|&gt;</span><span class="w"> </span><span class="n">repo</span><span class="o">.</span><span class="n">update</span><span class="p" data-group-id="group-17">(</span><span class="p" data-group-id="group-17">)</span><span class="w">
-
-</span><span class="c1"># 3. LINK the Ghost IDs to the original account + author profile</span><span class="w">
-</span><span class="nc">Identities</span><span class="o">.</span><span class="n">link</span><span class="p" data-group-id="group-18">(</span><span class="n">account</span><span class="p">,</span><span class="w">
-  </span><span class="ss">staff_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;ghost staff id&gt;&quot;</span><span class="p">,</span><span class="w">
-  </span><span class="ss">member_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;ghost member id, if also a member&gt;&quot;</span><span class="p">,</span><span class="w">
-  </span><span class="ss">user</span><span class="p">:</span><span class="w"> </span><span class="n">original</span><span class="p">,</span><span class="w">
-  </span><span class="ss">ghost_email</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;the email currently in Ghost&gt;&quot;</span><span class="w">
-</span><span class="p" data-group-id="group-18">)</span></code></pre><p>Articles already attributed to the takeover profile: attribution is fixed at creation, so delete the wrong post and re-import the article (webhook re-send or backfill) so it re-creates under the right author. That drops comments on the wrong post's thread, so decide per article.</p><h2 id="copyright-and-license" class="section-heading"><a href="#copyright-and-license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Copyright and license</span></h2><p>Copyright (c) 2025 Bonfire Contributors</p><p>This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as
-published by the Free Software Foundation, either version 3 of the
-License, or (at your option) any later version.</p><p>This program is distributed in the hope that it will be useful, but
-WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-Affero General Public License for more details.</p><p>You should have received a copy of the GNU Affero General Public
-License along with this program.  If not, see <a rel="nofollow" href="https://www.gnu.org/licenses/">https://www.gnu.org/licenses/</a>.</p>
+</span><span class="p" data-group-id="group-4">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p" data-group-id="group-4">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Bonfire.Ghost</span><span class="o">.</span><span class="n">admin_client</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="nc">Bonfire.Ghost.AdminAPI</span><span class="o">.</span><span class="n">list_members</span><span class="p" data-group-id="group-6">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p" data-group-id="group-6">)</span></code></pre><h2 id="module-configuration" class="section-heading"><a href="#module-configuration" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Configuration</span></h2><p>Add to your config:</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:bonfire_ghost</span><span class="p">,</span><span class="w">
+  </span><span class="ss">ghost_url</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://your-blog.ghost.io&quot;</span><span class="p">,</span><span class="w">
+  </span><span class="ss">content_api_key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;your_content_api_key_here&quot;</span><span class="p">,</span><span class="w">
+  </span><span class="ss">admin_api_key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;id:secret_hex&quot;</span><span class="w">  </span><span class="c1"># Optional, for member access</span></code></pre>
+    </section>
 
 </div>
 
-<div class="bottom-actions" id="bottom-actions">
-  <div class="bottom-actions-item">
-
-      <a href="Bonfire.Translation.html" class="bottom-actions-button" rel="prev">
-        <span class="subheader">
-          ← Previous Page
-        </span>
-        <span class="title">
-Bonfire.Translation
-        </span>
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
       </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
 
-  </div>
-  <div class="bottom-actions-item">
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#admin_api_key/0" data-no-tooltip="" translate="no">admin_api_key()</a>
 
-      <a href="Bonfire.Wordpress.html" class="bottom-actions-button" rel="next">
-        <span class="subheader">
-          Next Page →
-        </span>
-        <span class="title">
-Bonfire.WordPress
-        </span>
-      </a>
+      </div>
 
-  </div>
+        <div class="summary-synopsis"><p>Returns the configured Ghost Admin API key, or nil if not configured.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#admin_client/0" data-no-tooltip="" translate="no">admin_client()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates an Admin API client with the configured credentials.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#admin_configured?/0" data-no-tooltip="" translate="no">admin_configured?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns true if Admin API is configured (ghost_url and admin_api_key).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#api_key/0" data-no-tooltip="" translate="no">api_key()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the configured Ghost Content API key, or nil if not configured.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#auto_import_as/0" data-no-tooltip="" translate="no">auto_import_as()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The user id that imported articles (and guest-created generic embed thread anchors)
+are attributed to, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#client/0" data-no-tooltip="" translate="no">client()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates a Content API client with the configured credentials.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#configured?/0" data-no-tooltip="" translate="no">configured?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns true if both ghost_url and api_key are configured.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#declared_extension/0" data-no-tooltip="" translate="no">declared_extension()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.ExtensionModule.html#c:declared_extension/0"><code class="inline">Bonfire.Common.ExtensionModule.declared_extension/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ghost_url/0" data-no-tooltip="" translate="no">ghost_url()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the configured Ghost blog URL, or nil if not configured.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#imported_articles_count/1" data-no-tooltip="" translate="no">imported_articles_count(blog_url \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Counts articles imported from the Ghost blog at <code class="inline">blog_url</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#post_into_group/0" data-no-tooltip="" translate="no">post_into_group()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The group/topic id (or @username) that imported articles are posted into, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#public_url/0" data-no-tooltip="" translate="no">public_url()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The blog's PUBLIC site URL (which imported articles' <code class="inline">canonical_uri</code> actually uses) for matching imported content.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#repo/0" data-no-tooltip="" translate="no">repo()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#request_timeout/0" data-no-tooltip="" translate="no">request_timeout()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How long (ms) to wait on a Ghost API response before giving up. Default 8s.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sanitise/0" data-no-tooltip="" translate="no">sanitise()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How the body of an article imported from the blog is sanitised (see <a href="Bonfire.Common.Text.html#maybe_sane_html/2"><code class="inline">Bonfire.Common.Text.maybe_sane_html/2</code></a>): <code class="inline">:imported</code> keeps its figures, captions and card classes, <code class="inline">:strict</code> keeps only basic formatting, <code class="inline">:unsafe</code> keeps the HTML as it came. Unset is <code class="inline">:imported</code>. Same <code class="inline">Config.get</code> caveat as <a href="#post_into_group/0"><code class="inline">post_into_group/0</code></a>.</p></div>
+
+    </div>
+
 </div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="admin_api_key/0">
+
+  <div class="detail-header">
+    <a href="#admin_api_key/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">admin_api_key()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L187" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the configured Ghost Admin API key, or nil if not configured.</p>
+  </section>
+</section>
+<section class="detail" id="admin_client/0">
+
+  <div class="detail-header">
+    <a href="#admin_client/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">admin_client()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L203" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates an Admin API client with the configured credentials.</p><p>Returns <code class="inline">{:ok, client}</code> if configured, <code class="inline">{:error, :not_configured}</code> otherwise.</p>
+  </section>
+</section>
+<section class="detail" id="admin_configured?/0">
+
+  <div class="detail-header">
+    <a href="#admin_configured?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">admin_configured?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L192" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns true if Admin API is configured (ghost_url and admin_api_key).</p>
+  </section>
+</section>
+<section class="detail" id="api_key/0">
+
+  <div class="detail-header">
+    <a href="#api_key/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">api_key()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L148" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the configured Ghost Content API key, or nil if not configured.</p>
+  </section>
+</section>
+<section class="detail" id="auto_import_as/0">
+
+  <div class="detail-header">
+    <a href="#auto_import_as/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">auto_import_as()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L99" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The user id that imported articles (and guest-created generic embed thread anchors)
+are attributed to, or nil.</p><p>This is the instance's &quot;post on our behalf&quot; identity. It is the <em>only</em> trusted source
+for an import's author — an embedding page may not supply one (the comments embed
+ignores author/audience params, and never creates Ghost articles at all — see
+<a href="Bonfire.Ghost.EmbedHelper.html#get_post_for_article/2"><code class="inline">Bonfire.Ghost.EmbedHelper.get_post_for_article/2</code></a>). Same <code class="inline">Config.get</code> caveat as
+<a href="#post_into_group/0"><code class="inline">post_into_group/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="client/0">
+
+  <div class="detail-header">
+    <a href="#client/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">client()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L178" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates a Content API client with the configured credentials.</p><p>Returns <code class="inline">{:ok, client}</code> if configured, <code class="inline">{:error, :not_configured}</code> otherwise.</p>
+  </section>
+</section>
+<section class="detail" id="configured?/0">
+
+  <div class="detail-header">
+    <a href="#configured?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">configured?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L167" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns true if both ghost_url and api_key are configured.</p>
+  </section>
+</section>
+<section class="detail" id="declared_extension/0">
+
+  <div class="detail-header">
+    <a href="#declared_extension/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">declared_extension()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L34" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.ExtensionModule.html#c:declared_extension/0"><code class="inline">Bonfire.Common.ExtensionModule.declared_extension/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="ghost_url/0">
+
+  <div class="detail-header">
+    <a href="#ghost_url/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ghost_url()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the configured Ghost blog URL, or nil if not configured.</p>
+  </section>
+</section>
+<section class="detail" id="imported_articles_count/1">
+
+    <span id="imported_articles_count/0"></span>
+
+  <div class="detail-header">
+    <a href="#imported_articles_count/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">imported_articles_count(blog_url \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L124" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Counts articles imported from the Ghost blog at <code class="inline">blog_url</code>.</p><p>Imported articles store their Ghost page URL as the <code class="inline">canonical_uri</code> on a <code class="inline">Peered</code> row, so we count the rows whose <code class="inline">canonical_uri</code> starts with the blog URL. Pass the blog's public site URL (the Ghost Content API <code class="inline">settings.url</code>, which is what article URLs actually use) — falling back to the configured <code class="inline">GHOST_URL</code> when unknown. Returns an integer, or <code class="inline">nil</code> when no usable URL is available.</p><p>Note: <code class="inline">canonical_uri</code> is unindexed, so this is a table scan; fine for this admin-only settings page, but add an index (or revive a peer-based count) if it ever runs hot.</p>
+  </section>
+</section>
+<section class="detail" id="post_into_group/0">
+
+  <div class="detail-header">
+    <a href="#post_into_group/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">post_into_group()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L82" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The group/topic id (or @username) that imported articles are posted into, or nil.</p><p>Read via <code class="inline">Config.get</code> (the app-env), not <code class="inline">Settings.get(:instance)</code>: the <code class="inline">:bonfire_ghost</code>
+instance branch can contain non-atom keys, which breaks <code class="inline">Settings.get</code>'s keyword-path
+lookup — see <a href="Bonfire.Ghost.Workers.ArticleWebhookWorker.html#auto_import_enabled?/0"><code class="inline">Bonfire.Ghost.Workers.ArticleWebhookWorker.auto_import_enabled?/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="public_url/0">
+
+  <div class="detail-header">
+    <a href="#public_url/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">public_url()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The blog's PUBLIC site URL (which imported articles' <code class="inline">canonical_uri</code> actually uses) for matching imported content.</p><p>Distinct from <a href="#ghost_url/0"><code class="inline">ghost_url/0</code></a>, which is the API/admin base: a Ghost-hosted site's API host (e.g. <code class="inline">https://foo.ghost.io</code>) differs from its public domain (e.g. <code class="inline">https://foo.de</code>, which the ghost.io host merely redirects to), and article URLs are stamped with the public domain, so matching <code class="inline">canonical_uri</code> against the API base finds nothing.</p><p>Resolved from the Ghost Content API <code class="inline">settings.url</code> (the same value the settings page shows), cached because callers like <code class="inline">imported_ghost_author?/1</code> run in the login-critical path. Falls back to <a href="#ghost_url/0"><code class="inline">ghost_url/0</code></a> when Ghost is unconfigured or unreachable.</p>
+  </section>
+</section>
+<section class="detail" id="repo/0">
+
+  <div class="detail-header">
+    <a href="#repo/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">repo()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="request_timeout/0">
+
+  <div class="detail-header">
+    <a href="#request_timeout/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">request_timeout()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L159" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How long (ms) to wait on a Ghost API response before giving up. Default 8s.</p><p>Kept short on purpose: Ghost is called synchronously from request-critical paths (the gated-login
+provider, inside the login request; the comments embed, during LiveView mount), so a hung Ghost
+must fail fast rather than pin those processes.</p>
+  </section>
+</section>
+<section class="detail" id="sanitise/0">
+
+  <div class="detail-header">
+    <a href="#sanitise/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sanitise()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ghost/blob/main/lib/integration.ex#L109" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How the body of an article imported from the blog is sanitised (see <a href="Bonfire.Common.Text.html#maybe_sane_html/2"><code class="inline">Bonfire.Common.Text.maybe_sane_html/2</code></a>): <code class="inline">:imported</code> keeps its figures, captions and card classes, <code class="inline">:strict</code> keeps only basic formatting, <code class="inline">:unsafe</code> keeps the HTML as it came. Unset is <code class="inline">:imported</code>. Same <code class="inline">Config.get</code> caveat as <a href="#post_into_group/0"><code class="inline">post_into_group/0</code></a>.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
     <footer class="footer">
 
         <p>

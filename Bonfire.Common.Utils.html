@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.Utils — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />Utils</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.Utils.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Various very commonly used utility functions for the Bonfire application.</p><p>This module should contain only a few generic and/or heavily-used functions, and any other functions should be in more specific modules (or in other extensions altogether) for e.g.: </p><ul><li><a href="Bonfire.Common.Enums.html"><code class="inline">Bonfire.Common.Enums</code></a> for functions around maps, structs, keyword lists, and the like</li><li><a href="Bonfire.Common.Types.html"><code class="inline">Bonfire.Common.Types</code></a> for object types</li><li><a href="Bonfire.Common.URIs.html"><code class="inline">Bonfire.Common.URIs</code></a> and <a href="https://linkify.hexdocs.pm/0.5.3/Linkify.html"><code class="inline">Linkify</code></a> for URI handling</li><li><a href="Bonfire.Common.DatesTimes.html"><code class="inline">Bonfire.Common.DatesTimes</code></a> for date/time helpers</li><li><a href="Bonfire.Common.E.html"><code class="inline">Bonfire.Common.E</code></a> to extract nested data from an object</li><li><a href="Bonfire.Common.Errors.html"><code class="inline">Bonfire.Common.Errors</code></a> and <a href="Bonfire.Fail.html"><code class="inline">Bonfire.Fail</code></a> for error handling</li><li><a href="Bonfire.Common.Extend.html"><code class="inline">Bonfire.Common.Extend</code></a> for functions around modularity</li><li><a href="Bonfire.Common.Opts.html"><code class="inline">Bonfire.Common.Opts</code></a> for handling function options</li><li><a href="Bonfire.Common.Config.html"><code class="inline">Bonfire.Common.Config</code></a> for handling app-wide config</li><li><a href="Bonfire.Common.Settings.html"><code class="inline">Bonfire.Common.Settings</code></a> for handling account/user/instance level settings</li><li><a href="Bonfire.Common.HTTP.html"><code class="inline">Bonfire.Common.HTTP</code></a> for HTTP requests</li><li><a href="Bonfire.Common.Cache.html"><code class="inline">Bonfire.Common.Cache</code></a> for caching</li><li><a href="Bonfire.Common.Text.html"><code class="inline">Bonfire.Common.Text</code></a> for plain or rich text</li><li><a href="Bonfire.Common.Localise.html"><code class="inline">Bonfire.Common.Localise</code></a> for app localisation</li><li><a href="Bonfire.Common.Media.html"><code class="inline">Bonfire.Common.Media</code></a> and <a href="Bonfire.Files.html"><code class="inline">Bonfire.Files</code></a> for avatars/images/videos/etc</li><li><a href="Bonfire.Common.Repo.html"><code class="inline">Bonfire.Common.Repo</code></a> and <a href="Needle.html"><code class="inline">Needle</code></a> for database access</li><li><a href="Bonfire.Common.PubSub.html"><code class="inline">Bonfire.Common.PubSub</code></a> for pub/sub</li></ul><p>We may also want to consider reusing functions from existing utils libraries when possible and contributing missing ones there, for example:</p><ul><li><a href="https://hexdocs.pm/moar/readme.html">https://hexdocs.pm/moar/readme.html</a></li><li><a href="https://hexdocs.pm/bunch/api-reference.html">https://hexdocs.pm/bunch/api-reference.html</a></li><li><a href="https://hexdocs.pm/swiss/api-reference.html">https://hexdocs.pm/swiss/api-reference.html</a></li><li><a href="https://hexdocs.pm/wuunder_utils/api-reference.html">https://hexdocs.pm/wuunder_utils/api-reference.html</a></li><li><a rel="nofollow" href="https://github.com/cozy-elixir">https://github.com/cozy-elixir</a></li></ul>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_async_first_ok/2" data-no-tooltip="" translate="no">apply_async_first_ok(fns, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs a list of functions in parallel and returns the first <code class="inline">{:ok, result}</code>,
+cancelling any remaining tasks immediately. Returns <code class="inline">{:error, :not_found}</code> if
+none succeed within the timeout.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_error/3" data-no-tooltip="" translate="no">apply_error(error, args, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_task/3" data-no-tooltip="" translate="no">apply_task(function \\ :async, fun, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs a function asynchronously in a Task. Simply a shorthand for calling functions in <a href="https://elixir.hexdocs.pm/Task.html"><code class="inline">Task</code></a> and <a href="https://elixir.hexdocs.pm/Task.Supervisor.html"><code class="inline">Task.Supervisor</code></a> but with support for multi-tenancy in the spawned process. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_task_supervised/3" data-no-tooltip="" translate="no">apply_task_supervised(supervisor, fun, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs a function asynchronously using <a href="https://elixir.hexdocs.pm/Task.Supervisor.html"><code class="inline">Task.Supervisor</code></a>. This is similar to <code class="inline">apply_task(:start_async, fun, opts)</code> but specifically uses <a href="https://elixir.hexdocs.pm/Task.Supervisor.html"><code class="inline">Task.Supervisor</code></a> for supervision.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_account/2" data-no-tooltip="" translate="no">current_account(current_account_or_socket_or_opts, recursing \\ false)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the current account from socket, assigns, or options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_account_and_or_user_ids/1" data-no-tooltip="" translate="no">current_account_and_or_user_ids(assigns)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a list of current account IDs and/or user IDs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_account_auth!/2" data-no-tooltip="" translate="no">current_account_auth!(context, password)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>(Re)authenticates the current account using the provided password.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_account_id/2" data-no-tooltip="" translate="no">current_account_id(current_account_or_socket_or_opts, recursing \\ false)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the current account ID from socket, assigns, or options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_account_or_id/2" data-no-tooltip="" translate="no">current_account_or_id(current_account_or_socket_or_opts, recursing \\ false)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the current account struct if available, otherwise its id. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_user/2" data-no-tooltip="" translate="no">current_user(current_user_or_socket_or_opts, recursing \\ false)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the current user from socket, assigns, or options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_user_auth!/2" data-no-tooltip="" translate="no">current_user_auth!(context, password)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>(Re)authenticates the current user using the provided password.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_user_id/2" data-no-tooltip="" translate="no">current_user_id(current_user_or_socket_or_opts, recursing \\ false)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the current user ID from socket, assigns, or options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_user_or_id/2" data-no-tooltip="" translate="no">current_user_or_id(current_user_or_socket_or_opts, recursing \\ false)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the current user or current user ID from socket, assigns, or options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_user_required!/1" data-no-tooltip="" translate="no">current_user_required!(context)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Ensures that the current user is present and raises an exception if not logged in.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#declared_extension/0" data-no-tooltip="" translate="no">declared_extension()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.ExtensionModule.html#c:declared_extension/0"><code class="inline">Bonfire.Common.ExtensionModule.declared_extension/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#empty?/1" data-no-tooltip="" translate="no">empty?(v)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if the given value is <code class="inline">nil</code>, an empty enumerable, or an empty string.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe/2" data-no-tooltip="" translate="no">maybe(val, change_fn)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Applies the given function if the first parameter is not <code class="inline">nil</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_apply/4" data-no-tooltip="" translate="no">maybe_apply(module, fun, args \\ [], opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>  Helper for calling hypothetical functions another modules. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_apply_error/3" data-no-tooltip="" translate="no">maybe_apply_error(error, args, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_apply_fallback/3" data-no-tooltip="" translate="no">maybe_apply_fallback(error, args, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_from_opts/3" data-no-tooltip="" translate="no">maybe_from_opts(opts, key, fallback \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the value of a key from options keyword list or map, or a fallback if not present or empty.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#nothing?/1" data-no-tooltip="" translate="no">nothing?(v)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if the given value is <code class="inline">nil</code>, <code class="inline">false</code>, <code class="inline">0</code>, or an empty value (using <a href="#empty?/1"><code class="inline">empty?/1</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#round_nearest/1" data-no-tooltip="" translate="no">round_nearest(num)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Rounds a number and uses <a href="Bonfire.Common.Localise.Cldr.Number.html#to_string/2"><code class="inline">Bonfire.Common.Localise.Cldr.Number.to_string/2</code></a> function to format into a human readable string.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#round_nearest/2" data-no-tooltip="" translate="no">round_nearest(num, target)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Rounds a number to the nearest specified target. </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#show_unimplemented?/0" data-no-tooltip="" translate="no">show_unimplemented?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether to show features, options, or UI whose backend isn't built yet, so work-in-progress markup can ship hidden rather than commented out. Drop the check from a section once that section works.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#to_options/1" data-no-tooltip="" translate="no">to_options(user_or_socket_or_opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts a map, user, socket, tuple, etc, to a keyword list for standardised use as function options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#with_lock/2" data-no-tooltip="" translate="no">with_lock(key, fun)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs <code class="inline">fun</code> while holding a lock on <code class="inline">key</code>, and returns what <code class="inline">fun</code> returns. A process calling this with a <code class="inline">key</code> that another process holds waits until that process is done, so work on the same thing (eg. creating a record only if it does not exist yet) is done by one process at a time, while work on different keys runs in parallel.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="apply_async_first_ok/2">
+
+    <span id="apply_async_first_ok/1"></span>
+
+  <div class="detail-header">
+    <a href="#apply_async_first_ok/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_async_first_ok(fns, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L1155" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs a list of functions in parallel and returns the first <code class="inline">{:ok, result}</code>,
+cancelling any remaining tasks immediately. Returns <code class="inline">{:error, :not_found}</code> if
+none succeed within the timeout.</p><h2 id="apply_async_first_ok/2-options" class="section-heading"><a href="#apply_async_first_ok/2-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:timeout</code> - milliseconds to wait for any result (default: 5000)</li></ul><h2 id="apply_async_first_ok/2-examples" class="section-heading"><a href="#apply_async_first_ok/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Utils</span><span class="o">.</span><span class="n">apply_async_first_ok</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="k" data-group-id="group-3">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p" data-group-id="group-4">{</span><span class="ss">:error</span><span class="p">,</span><span class="w"> </span><span class="ss">:nope</span><span class="p" data-group-id="group-4">}</span><span class="w"> </span><span class="k" data-group-id="group-3">end</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-5">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p" data-group-id="group-6">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p" data-group-id="group-6">}</span><span class="w"> </span><span class="k" data-group-id="group-5">end</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-7">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p" data-group-id="group-7">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Utils</span><span class="o">.</span><span class="n">apply_async_first_ok</span><span class="p" data-group-id="group-8">(</span><span class="p" data-group-id="group-9">[</span><span class="k" data-group-id="group-10">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p" data-group-id="group-11">{</span><span class="ss">:error</span><span class="p">,</span><span class="w"> </span><span class="ss">:a</span><span class="p" data-group-id="group-11">}</span><span class="w"> </span><span class="k" data-group-id="group-10">end</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-12">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p" data-group-id="group-13">{</span><span class="ss">:error</span><span class="p">,</span><span class="w"> </span><span class="ss">:b</span><span class="p" data-group-id="group-13">}</span><span class="w"> </span><span class="k" data-group-id="group-12">end</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-8">)</span><span class="w">
+</span><span class="p" data-group-id="group-14">{</span><span class="ss">:error</span><span class="p">,</span><span class="w"> </span><span class="ss">:not_found</span><span class="p" data-group-id="group-14">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="apply_error/3">
+
+  <div class="detail-header">
+    <a href="#apply_error/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_error(error, args, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L915" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="apply_task/3">
+
+    <span id="apply_task/1"></span>
+
+    <span id="apply_task/2"></span>
+
+  <div class="detail-header">
+    <a href="#apply_task/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_task(function \\ :async, fun, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L969" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs a function asynchronously in a Task. Simply a shorthand for calling functions in <a href="https://elixir.hexdocs.pm/Task.html"><code class="inline">Task</code></a> and <a href="https://elixir.hexdocs.pm/Task.Supervisor.html"><code class="inline">Task.Supervisor</code></a> but with support for multi-tenancy in the spawned process. </p><ul><li><p><a href="https://elixir.hexdocs.pm/Task.html#async/1"><code class="inline">Task.async/1</code></a> the caller creates a new process links and monitors it. Once the task action finishes, a message is sent to the caller with the result. <a href="https://elixir.hexdocs.pm/Task.html#await/2"><code class="inline">Task.await/2</code></a> is used to read the message sent by the task. When using <code class="inline">async</code>, you <em>must</em> <code class="inline">await</code> a reply as they are always sent. </p></li><li><p><a href="https://elixir.hexdocs.pm/Task.html#start_link/1"><code class="inline">Task.start_link/1</code></a> is suggested instead if you are not expecting a reply. It starts a statically supervised task as part of a supervision tree, linked to the calling process (meaning it will be stopped when the caller stops). </p></li><li><p><a href="https://elixir.hexdocs.pm/Task.html#start/1"><code class="inline">Task.start/1</code></a> can be used for fire-and-forget tasks, like side-effects, when you have no interest on its results nor if it completes successfully (because if the server is shut down it won't be restarted).</p></li></ul><p>For more serious tasks, consider using <a href="https://oban.hexdocs.pm/2.24.2/Oban.html"><code class="inline">Oban</code></a> or <a href="#apply_task_supervised/3"><code class="inline">apply_task_supervised/3</code></a> for supervised tasks when possible:</p><ul><li><p><a href="https://elixir.hexdocs.pm/Task.Supervisor.html#start_child/2"><code class="inline">Task.Supervisor.start_child/2</code></a> allows you to start a fire-and-forget task when you don't care about its results or if it completes successfully or not.</p></li><li><p><a href="https://elixir.hexdocs.pm/Task.Supervisor.html#async/2"><code class="inline">Task.Supervisor.async/2</code></a> + <a href="https://elixir.hexdocs.pm/Task.html#await/2"><code class="inline">Task.await/2</code></a> allows you to execute tasks concurrently and retrieve its result. If the task fails, the caller will also fail.</p></li></ul><h2 id="apply_task/3-parameters" class="section-heading"><a href="#apply_task/3-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">function</code>: The type of task to start (e.g. <code class="inline">:async</code>, <code class="inline">:start_link</code>, <code class="inline">:start</code>, or <code class="inline">:await</code>).</li><li><code class="inline">fun</code>: The function to execute async.</li><li><code class="inline">opts</code>: Options for task execution, including:<ul><li><code class="inline">:module</code> - The module to use for task execution (defaults to <a href="https://elixir.hexdocs.pm/Task.html"><code class="inline">Task</code></a>).</li><li><code class="inline">:timeout</code> - How long to wait when using <code class="inline">:await</code>, or <code class="inline">false</code> to wait indefinitely (defaults to 60000ms).</li></ul></li></ul><h2 id="apply_task/3-examples" class="section-heading"><a href="#apply_task/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="c1"># Spawn an unsupervised Task for side effects</span><span class="w">
+</span><span class="o">&gt;</span><span class="w"> </span><span class="p" data-group-id="group-1">{</span><span class="n">apply_task</span><span class="p" data-group-id="group-2">(</span><span class="ss">:start</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-3">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">IO</span><span class="o">.</span><span class="n">puts</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;Fire-and-forget task&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w"> </span><span class="k" data-group-id="group-3">end</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="c1"># Output: &quot;Fire-and-forget task&quot;</span><span class="w">
+
+</span><span class="c1"># Spawn a supervised Task</span><span class="w">
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">apply_task</span><span class="p" data-group-id="group-5">(</span><span class="ss">:start_link</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-6">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">IO</span><span class="o">.</span><span class="n">puts</span><span class="p" data-group-id="group-7">(</span><span class="s">&quot;Supervised task&quot;</span><span class="p" data-group-id="group-7">)</span><span class="w"> </span><span class="k" data-group-id="group-6">end</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="c1"># Output: &quot;Supervised task&quot;</span><span class="w">
+
+</span><span class="c1"># Start an async Task (which you must await to get the result)</span><span class="w">
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">apply_task</span><span class="p" data-group-id="group-8">(</span><span class="ss">:async</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-9">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">IO</span><span class="o">.</span><span class="n">puts</span><span class="p" data-group-id="group-10">(</span><span class="s">&quot;Async task&quot;</span><span class="p" data-group-id="group-10">)</span><span class="w"> </span><span class="k" data-group-id="group-9">end</span><span class="p" data-group-id="group-8">)</span><span class="w">
+</span><span class="c1"># Output: &quot;Async task&quot;</span><span class="w">
+
+</span><span class="c1"># Run in a Task and wait for the result, killing it if it takes too long</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">apply_task</span><span class="p" data-group-id="group-11">(</span><span class="ss">:await</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-12">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="ss">:hello</span><span class="w"> </span><span class="k" data-group-id="group-12">end</span><span class="p">,</span><span class="w"> </span><span class="ss">timeout</span><span class="p">:</span><span class="w"> </span><span class="mi">5_000</span><span class="p" data-group-id="group-11">)</span><span class="w">
+</span><span class="p" data-group-id="group-13">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="ss">:hello</span><span class="p" data-group-id="group-13">}</span><span class="w">
+
+</span><span class="c1"># Using LiveView&#39;s start_async</span><span class="w">
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">apply_task</span><span class="p" data-group-id="group-14">(</span><span class="ss">:start_async</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-15">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p" data-group-id="group-16">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-17">%{</span><span class="ss">result</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;done&quot;</span><span class="p" data-group-id="group-17">}</span><span class="p" data-group-id="group-16">}</span><span class="w"> </span><span class="k" data-group-id="group-15">end</span><span class="p">,</span><span class="w"> </span><span class="ss">socket</span><span class="p">:</span><span class="w"> </span><span class="n">socket</span><span class="p">,</span><span class="w"> </span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;task-123&quot;</span><span class="p" data-group-id="group-14">)</span><span class="w">
+</span><span class="c1"># Returns updated socket with async operation</span><span class="w">
+
+</span><span class="c1"># Using LiveView&#39;s assign_async</span><span class="w">
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">apply_task</span><span class="p" data-group-id="group-18">(</span><span class="ss">:assign_async</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-19">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p" data-group-id="group-20">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-21">%{</span><span class="ss">key_to_assign</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-21">}</span><span class="p" data-group-id="group-20">}</span><span class="w"> </span><span class="k" data-group-id="group-19">end</span><span class="p">,</span><span class="w"> </span><span class="ss">socket</span><span class="p">:</span><span class="w"> </span><span class="n">socket</span><span class="p">,</span><span class="w"> </span><span class="ss">keys</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-22">[</span><span class="ss">:key_to_assign</span><span class="p" data-group-id="group-22">]</span><span class="p" data-group-id="group-18">)</span><span class="w">
+</span><span class="c1"># Returns updated socket with async assignment</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="apply_task_supervised/3">
+
+    <span id="apply_task_supervised/2"></span>
+
+  <div class="detail-header">
+    <a href="#apply_task_supervised/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_task_supervised(supervisor, fun, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L1135" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs a function asynchronously using <a href="https://elixir.hexdocs.pm/Task.Supervisor.html"><code class="inline">Task.Supervisor</code></a>. This is similar to <code class="inline">apply_task(:start_async, fun, opts)</code> but specifically uses <a href="https://elixir.hexdocs.pm/Task.Supervisor.html"><code class="inline">Task.Supervisor</code></a> for supervision.</p><h2 id="apply_task_supervised/3-parameters" class="section-heading"><a href="#apply_task_supervised/3-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">module</code>: The supervisor module to use for task execution</li><li><code class="inline">fun</code>: The function to execute async</li><li><code class="inline">opts</code>: Options for task execution, including:<ul><li><code class="inline">:function</code> - The <a href="https://elixir.hexdocs.pm/Task.Supervisor.html"><code class="inline">Task.Supervisor</code></a> function to use for task execution (defaults to <code class="inline">:async</code>).</li></ul></li></ul><h2 id="apply_task_supervised/3-examples" class="section-heading"><a href="#apply_task_supervised/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">apply_task_supervised</span><span class="p" data-group-id="group-1">(</span><span class="nc">MySupervisor</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-2">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">IO</span><span class="o">.</span><span class="n">puts</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;Supervised async task&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w"> </span><span class="k" data-group-id="group-2">end</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="gt">** (EXIT) no process: the process is not alive or there&#39;s no process currently associated with the given name, possibly because its application isn&#39;t started</span><span class="w">
+</span><span class="c1"># because `MySupervisor` is not defined and/or started ^</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="current_account/2">
+
+    <span id="current_account/1"></span>
+
+  <div class="detail-header">
+    <a href="#current_account/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_account(current_account_or_socket_or_opts, recursing \\ false)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L439" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the current account from socket, assigns, or options.</p><p>This function traverses various possible structures to find and return the current account, as a loaded struct or <code class="inline">nil</code>, never an id (like <a href="#current_user/2"><code class="inline">current_user/2</code></a>). Use <a href="#current_account_id/2"><code class="inline">current_account_id/2</code></a> for the id, or <a href="#current_account_or_id/2"><code class="inline">current_account_or_id/2</code></a> for the struct when there is one and the id otherwise.</p><h2 id="current_account/2-examples" class="section-heading"><a href="#current_account/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">current_account</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">nil</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="ss">current_account</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-5">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;account1&quot;</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="p" data-group-id="group-6">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;account1&quot;</span><span class="p" data-group-id="group-6">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account</span><span class="p" data-group-id="group-7">(</span><span class="p" data-group-id="group-8">%{</span><span class="ss">assigns</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-9">%{</span><span class="ss">current_account</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-10">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;account2&quot;</span><span class="p" data-group-id="group-10">}</span><span class="p" data-group-id="group-9">}</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="p" data-group-id="group-11">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;account2&quot;</span><span class="p" data-group-id="group-11">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account</span><span class="p" data-group-id="group-12">(</span><span class="p" data-group-id="group-13">%{</span><span class="ss">socket</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-14">%{</span><span class="ss">assigns</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-15">%{</span><span class="ss">current_account</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-16">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;account3&quot;</span><span class="p" data-group-id="group-16">}</span><span class="p" data-group-id="group-15">}</span><span class="p" data-group-id="group-14">}</span><span class="p" data-group-id="group-13">}</span><span class="p" data-group-id="group-12">)</span><span class="w">
+</span><span class="p" data-group-id="group-17">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;account3&quot;</span><span class="p" data-group-id="group-17">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account</span><span class="p" data-group-id="group-18">(</span><span class="p" data-group-id="group-19">[</span><span class="ss">current_account</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-20">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;account4&quot;</span><span class="p" data-group-id="group-20">}</span><span class="p" data-group-id="group-19">]</span><span class="p" data-group-id="group-18">)</span><span class="w">
+</span><span class="p" data-group-id="group-21">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;account4&quot;</span><span class="p" data-group-id="group-21">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="current_account_and_or_user_ids/1">
+
+  <div class="detail-header">
+    <a href="#current_account_and_or_user_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_account_and_or_user_ids(assigns)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L661" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a list of current account IDs and/or user IDs.</p><p>This function returns a keyword list with the current account IDs and/or user IDs.</p><h2 id="current_account_and_or_user_ids/1-examples" class="section-heading"><a href="#current_account_and_or_user_ids/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_and_or_user_ids</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">current_account_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">[</span><span class="ss">account</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">user</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-3">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_and_or_user_ids</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">%{</span><span class="ss">current_account</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-6">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="p" data-group-id="group-8">[</span><span class="ss">account</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">user</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-8">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_and_or_user_ids</span><span class="p" data-group-id="group-9">(</span><span class="p" data-group-id="group-10">%{</span><span class="ss">current_account_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p" data-group-id="group-10">}</span><span class="p" data-group-id="group-9">)</span><span class="w">
+</span><span class="p" data-group-id="group-11">[</span><span class="ss">account</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p" data-group-id="group-11">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_and_or_user_ids</span><span class="p" data-group-id="group-12">(</span><span class="p" data-group-id="group-13">%{</span><span class="ss">current_user_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-13">}</span><span class="p" data-group-id="group-12">)</span><span class="w">
+</span><span class="p" data-group-id="group-14">[</span><span class="ss">user</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-14">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_and_or_user_ids</span><span class="p" data-group-id="group-15">(</span><span class="p" data-group-id="group-16">%{</span><span class="p" data-group-id="group-16">}</span><span class="p" data-group-id="group-15">)</span><span class="w">
+</span><span class="p" data-group-id="group-17">[</span><span class="p" data-group-id="group-17">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="current_account_auth!/2">
+
+  <div class="detail-header">
+    <a href="#current_account_auth!/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_account_auth!(context, password)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L398" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>(Re)authenticates the current account using the provided password.</p><p>Raises an exception if the credentials are invalid.</p><h2 id="current_account_auth!/2-examples" class="section-heading"><a href="#current_account_auth!/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_auth!</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">current_account</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;wrong-password&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="gt">** (Bonfire.Fail.Auth) We couldn&#39;t find an account with the details you provided.</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="current_account_id/2">
+
+    <span id="current_account_id/1"></span>
+
+  <div class="detail-header">
+    <a href="#current_account_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_account_id(current_account_or_socket_or_opts, recursing \\ false)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L546" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the current account ID from socket, assigns, or options.</p><p>This function traverses various possible structures to find and return the current account ID.</p><h2 id="current_account_id/2-examples" class="section-heading"><a href="#current_account_id/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_id</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">current_account_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_id</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="ss">assigns</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-5">%{</span><span class="ss">current_account_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_id</span><span class="p" data-group-id="group-6">(</span><span class="p" data-group-id="group-7">%{</span><span class="ss">socket</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="ss">assigns</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-9">%{</span><span class="ss">current_account_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p" data-group-id="group-9">}</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_account_id</span><span class="p" data-group-id="group-10">(</span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span><span class="p" data-group-id="group-10">)</span><span class="w">
+</span><span class="s">&quot;2CC0VNTSARE1S01AT10NGR0VPS&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="current_account_or_id/2">
+
+    <span id="current_account_or_id/1"></span>
+
+  <div class="detail-header">
+    <a href="#current_account_or_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_account_or_id(current_account_or_socket_or_opts, recursing \\ false)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L634" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the current account struct if available, otherwise its id. </p><p>Mirrors <a href="#current_user_or_id/2"><code class="inline">current_user_or_id/2</code></a>.</p><p>Useful when only the account id is needed and the full account struct may not be preloaded, but a <code class="inline">current_account_id</code> is present in the assigns/socket/opts (or resolvable from a loaded <code class="inline">current_user</code>). </p>
+  </section>
+</section>
+<section class="detail" id="current_user/2">
+
+    <span id="current_user/1"></span>
+
+  <div class="detail-header">
+    <a href="#current_user/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_user(current_user_or_socket_or_opts, recursing \\ false)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L161" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the current user from socket, assigns, or options.</p><p>This function traverses various possible structures to find and return the current user.</p><h2 id="current_user/2-examples" class="section-heading"><a href="#current_user/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user1&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user1&quot;</span><span class="p" data-group-id="group-4">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">%{</span><span class="ss">assigns</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user2&quot;</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="p" data-group-id="group-9">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user2&quot;</span><span class="p" data-group-id="group-9">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user</span><span class="p" data-group-id="group-10">(</span><span class="p" data-group-id="group-11">%{</span><span class="ss">socket</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-12">%{</span><span class="ss">assigns</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-13">%{</span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-14">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user3&quot;</span><span class="p" data-group-id="group-14">}</span><span class="p" data-group-id="group-13">}</span><span class="p" data-group-id="group-12">}</span><span class="p" data-group-id="group-11">}</span><span class="p" data-group-id="group-10">)</span><span class="w">
+</span><span class="p" data-group-id="group-15">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user3&quot;</span><span class="p" data-group-id="group-15">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user</span><span class="p" data-group-id="group-16">(</span><span class="p" data-group-id="group-17">[</span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-18">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user4&quot;</span><span class="p" data-group-id="group-18">}</span><span class="p" data-group-id="group-17">]</span><span class="p" data-group-id="group-16">)</span><span class="w">
+</span><span class="p" data-group-id="group-19">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user4&quot;</span><span class="p" data-group-id="group-19">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user</span><span class="p" data-group-id="group-20">(</span><span class="p" data-group-id="group-21">%{</span><span class="ss">current_user_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-21">}</span><span class="p" data-group-id="group-20">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="current_user_auth!/2">
+
+  <div class="detail-header">
+    <a href="#current_user_auth!/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_user_auth!(context, password)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L376" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>(Re)authenticates the current user using the provided password.</p><p>Raises an exception if the credentials are invalid.</p><h2 id="current_user_auth!/2-examples" class="section-heading"><a href="#current_user_auth!/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_auth!</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user1&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;password123&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="gt">** (Bonfire.Fail.Auth) We couldn&#39;t find an account with the details you provided. </span></code></pre>
+  </section>
+</section>
+<section class="detail" id="current_user_id/2">
+
+    <span id="current_user_id/1"></span>
+
+  <div class="detail-header">
+    <a href="#current_user_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_user_id(current_user_or_socket_or_opts, recursing \\ false)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L292" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the current user ID from socket, assigns, or options.</p><p>This function traverses various possible structures to find and return the current user ID.</p><h2 id="current_user_id/2-examples" class="section-heading"><a href="#current_user_id/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_id</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">current_user_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_id</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="ss">assigns</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-5">%{</span><span class="ss">current_user_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_id</span><span class="p" data-group-id="group-6">(</span><span class="p" data-group-id="group-7">%{</span><span class="ss">assigns</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="ss">__context__</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-9">%{</span><span class="ss">current_user_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-9">}</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_id</span><span class="p" data-group-id="group-10">(</span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-10">)</span><span class="w">
+</span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_id</span><span class="p" data-group-id="group-11">(</span><span class="s">&quot;invalid id&quot;</span><span class="p" data-group-id="group-11">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="current_user_or_id/2">
+
+    <span id="current_user_or_id/1"></span>
+
+  <div class="detail-header">
+    <a href="#current_user_or_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_user_or_id(current_user_or_socket_or_opts, recursing \\ false)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L265" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the current user or current user ID from socket, assigns, or options.</p><p>This function traverses various possible structures to find and return the current user (or current user ID if that's all that's available). </p><h2 id="current_user_or_id/2-examples" class="section-heading"><a href="#current_user_or_id/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_or_id</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user1&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user1&quot;</span><span class="p" data-group-id="group-4">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_or_id</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">%{</span><span class="ss">current_user_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">&quot;5EVSER1S0STENS1B1YHVMAN01D&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="current_user_required!/1">
+
+  <div class="detail-header">
+    <a href="#current_user_required!/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_user_required!(context)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L362" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Ensures that the current user is present and raises an exception if not logged in.</p><h2 id="current_user_required!/1-examples" class="section-heading"><a href="#current_user_required!/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_required!</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user1&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user1&quot;</span><span class="p" data-group-id="group-4">}</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="nc">Bonfire.Common.Utils</span><span class="o">.</span><span class="n">current_user_required!</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">%{</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="gt">** (Bonfire.Fail.Auth) You need to log in first. </span></code></pre>
+  </section>
+</section>
+<section class="detail" id="declared_extension/0">
+
+  <div class="detail-header">
+    <a href="#declared_extension/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">declared_extension()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L106" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.ExtensionModule.html#c:declared_extension/0"><code class="inline">Bonfire.Common.ExtensionModule.declared_extension/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="empty?/1">
+
+  <div class="detail-header">
+    <a href="#empty?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">empty?(v)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L1227" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if the given value is <code class="inline">nil</code>, an empty enumerable, or an empty string.</p><h2 id="empty?/1-parameters" class="section-heading"><a href="#empty?/1-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">v</code>: The value to check.</li></ul><h2 id="empty?/1-examples" class="section-heading"><a href="#empty?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">empty?</span><span class="p" data-group-id="group-1">(</span><span class="no">nil</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">empty?</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">empty?</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">empty?</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">empty?</span><span class="p" data-group-id="group-7">(</span><span class="s">&quot;hello&quot;</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe/2">
+
+  <div class="detail-header">
+    <a href="#maybe/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe(val, change_fn)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L1282" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Applies the given function if the first parameter is not <code class="inline">nil</code>.</p><h2 id="maybe/2-parameters" class="section-heading"><a href="#maybe/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">val</code>: The value to check.</li><li><code class="inline">change_fn</code>: A function to apply if <code class="inline">val</code> is not <code class="inline">nil</code>.</li></ul><h2 id="maybe/2-examples" class="section-heading"><a href="#maybe/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe</span><span class="p" data-group-id="group-1">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-2">fn</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k" data-group-id="group-2">end</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">nil</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe</span><span class="p" data-group-id="group-3">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-4">fn</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k" data-group-id="group-4">end</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="mi">6</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_apply/4">
+
+    <span id="maybe_apply/2"></span>
+
+    <span id="maybe_apply/3"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_apply/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_apply(module, fun, args \\ [], opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L701" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>  Helper for calling hypothetical functions another modules. </p><p>Attempts to apply a function from a specified module with the given arguments and returns the result. </p><p>Returns an error if the function is not defined,  unless a fallback function was provided to be invoked, or a fallback value to be returned.</p><h2 id="maybe_apply/4-parameters" class="section-heading"><a href="#maybe_apply/4-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">module</code>: The module to check for the function.</li><li><code class="inline">funs</code>: A list of function names (atoms) to try.</li><li><code class="inline">args</code>: Arguments to pass to the function.</li><li><code class="inline">opts</code>: Options for error handling and fallback. Options include:<ul><li><code class="inline">:fallback_fun</code> - A function to call if the primary function is not found.</li><li><code class="inline">:fallback_return</code> - A default return value if the function cannot be applied.</li></ul></li></ul><h2 id="maybe_apply/4-examples" class="section-heading"><a href="#maybe_apply/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_apply</span><span class="p" data-group-id="group-1">(</span><span class="nc">Enum</span><span class="p">,</span><span class="w"> </span><span class="ss">:map</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p" data-group-id="group-4">(</span><span class="ni">&amp;1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-4">)</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p" data-group-id="group-5">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_apply</span><span class="p" data-group-id="group-6">(</span><span class="nc">Enum</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-7">[</span><span class="ss">:nonexistent_fun</span><span class="p" data-group-id="group-7">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">[</span><span class="p" data-group-id="group-8">]</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="p" data-group-id="group-9">{</span><span class="ss">:error</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;None of the functions [:nonexistent_fun] are defined at Elixir.Enum with arity 0&quot;</span><span class="p" data-group-id="group-9">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_apply</span><span class="p" data-group-id="group-10">(</span><span class="nc">Enum</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-11">[</span><span class="ss">:nonexistent_fun</span><span class="p" data-group-id="group-11">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-12">[</span><span class="p" data-group-id="group-12">]</span><span class="p">,</span><span class="w"> </span><span class="ss">fallback_fun</span><span class="p">:</span><span class="w"> </span><span class="k" data-group-id="group-13">fn</span><span class="w"> </span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="c">_args</span><span class="p">,</span><span class="w"> </span><span class="c">_opts</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">raise</span><span class="w"> </span><span class="s">&quot;Failed&quot;</span><span class="w"> </span><span class="k" data-group-id="group-13">end</span><span class="p" data-group-id="group-10">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Failed</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_apply</span><span class="p" data-group-id="group-14">(</span><span class="nc">SomeModule</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-15">[</span><span class="ss">:some_fun</span><span class="p" data-group-id="group-15">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-16">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-16">]</span><span class="p">,</span><span class="w"> </span><span class="ss">fallback_return</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Failed&quot;</span><span class="p" data-group-id="group-14">)</span><span class="w">
+</span><span class="c1"># Output: [warning] maybe_apply: No such module (Elixir.SomeModule) could be loaded. - with args: ([1, 2, 3])</span><span class="w">
+</span><span class="s">&quot;Failed&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="maybe_apply_error/3">
+
+  <div class="detail-header">
+    <a href="#maybe_apply_error/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_apply_error(error, args, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L855" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_apply_fallback/3">
+
+  <div class="detail-header">
+    <a href="#maybe_apply_fallback/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_apply_fallback(error, args, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L863" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="maybe_from_opts/3">
+
+    <span id="maybe_from_opts/2"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_from_opts/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_from_opts(opts, key, fallback \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L137" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the value of a key from options keyword list or map, or a fallback if not present or empty.</p>
+  </section>
+</section>
+<section class="detail" id="nothing?/1">
+
+  <div class="detail-header">
+    <a href="#nothing?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">nothing?(v)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L1263" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if the given value is <code class="inline">nil</code>, <code class="inline">false</code>, <code class="inline">0</code>, or an empty value (using <a href="#empty?/1"><code class="inline">empty?/1</code></a>).</p><h2 id="nothing?/1-parameters" class="section-heading"><a href="#nothing?/1-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">v</code>: The value to check.</li></ul><h2 id="nothing?/1-examples" class="section-heading"><a href="#nothing?/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">nothing?</span><span class="p" data-group-id="group-1">(</span><span class="no">nil</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">nothing?</span><span class="p" data-group-id="group-2">(</span><span class="no">false</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">nothing?</span><span class="p" data-group-id="group-3">(</span><span class="mi">0</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">nothing?</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">nothing?</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">nothing?</span><span class="p" data-group-id="group-7">(</span><span class="s">&quot;hello&quot;</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="round_nearest/1">
+
+  <div class="detail-header">
+    <a href="#round_nearest/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">round_nearest(num)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L1299" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Rounds a number and uses <a href="Bonfire.Common.Localise.Cldr.Number.html#to_string/2"><code class="inline">Bonfire.Common.Localise.Cldr.Number.to_string/2</code></a> function to format into a human readable string.</p><h2 id="round_nearest/1-examples" class="section-heading"><a href="#round_nearest/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">round_nearest</span><span class="p" data-group-id="group-1">(</span><span class="mi">1234</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;1K&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">round_nearest</span><span class="p" data-group-id="group-2">(</span><span class="mi">1600000</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;2M&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="round_nearest/2">
+
+  <div class="detail-header">
+    <a href="#round_nearest/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">round_nearest(num, target)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L1333" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Rounds a number to the nearest specified target. </p><h2 id="round_nearest/2-parameters" class="section-heading"><a href="#round_nearest/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">num</code>: The number to round.</li><li><code class="inline">target</code>: The target to round to (optional).</li></ul><h2 id="round_nearest/2-examples" class="section-heading"><a href="#round_nearest/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">round_nearest</span><span class="p" data-group-id="group-1">(</span><span class="mi">1234</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="mi">1230</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">round_nearest</span><span class="p" data-group-id="group-2">(</span><span class="mi">1234</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="mi">1200</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">round_nearest</span><span class="p" data-group-id="group-3">(</span><span class="mi">1234</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="mi">1000</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="show_unimplemented?/0">
+
+  <div class="detail-header">
+    <a href="#show_unimplemented?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">show_unimplemented?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L126" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether to show features, options, or UI whose backend isn't built yet, so work-in-progress markup can ship hidden rather than commented out. Drop the check from a section once that section works.</p><p>For developers, not users. A feature that WORKS but is not yet stable belongs behind the <code class="inline">:experimental_features_enabled</code> setting instead, which users and admins can opt into.</p><p>Defaults to <code class="inline">false</code>, and is set to <code class="inline">true</code> in dev and test config. To override:</p><pre><code class="makeup elixir" translate="no"><span class="c1"># globally at runtime, eg. from an IEx session on a running instance</span><span class="w">
+</span><span class="nc">Bonfire.Common.Config</span><span class="o">.</span><span class="n">put</span><span class="p" data-group-id="group-1">(</span><span class="ss">:show_unimplemented</span><span class="p">,</span><span class="w"> </span><span class="no">false</span><span class="p" data-group-id="group-1">)</span><span class="w">
+
+</span><span class="c1"># for the current process and its descendants only (avoids the global leak in tests)</span><span class="w">
+</span><span class="nc">Process</span><span class="o">.</span><span class="n">put</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-3">[</span><span class="ss">:bonfire</span><span class="p">,</span><span class="w"> </span><span class="ss">:show_unimplemented</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="no">false</span><span class="p" data-group-id="group-2">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="to_options/1">
+
+  <div class="detail-header">
+    <a href="#to_options/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">to_options(user_or_socket_or_opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L132" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts a map, user, socket, tuple, etc, to a keyword list for standardised use as function options.</p>
+  </section>
+</section>
+<section class="detail" id="with_lock/2">
+
+  <div class="detail-header">
+    <a href="#with_lock/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">with_lock(key, fun)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/utils.ex#L1198" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs <code class="inline">fun</code> while holding a lock on <code class="inline">key</code>, and returns what <code class="inline">fun</code> returns. A process calling this with a <code class="inline">key</code> that another process holds waits until that process is done, so work on the same thing (eg. creating a record only if it does not exist yet) is done by one process at a time, while work on different keys runs in parallel.</p><p>The lock is held by the BEAM (with <a href="https://www.erlang.org/doc/apps/kernel/global.html#trans/2"><code class="inline">:global.trans/2</code></a>) rather than the database, so it holds no DB connection or transaction while waiting, and covers all connected nodes (but not nodes that are not clustered together). It is released when <code class="inline">fun</code> returns or raises.</p><p>A <code class="inline">nil</code> key runs <code class="inline">fun</code> without a lock, since there is nothing to serialise on.</p><h2 id="with_lock/2-examples" class="section-heading"><a href="#with_lock/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Utils</span><span class="o">.</span><span class="n">with_lock</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">{</span><span class="ss">:my_resource</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-3">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="ss">:done</span><span class="w"> </span><span class="k" data-group-id="group-3">end</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:done</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Utils</span><span class="o">.</span><span class="n">with_lock</span><span class="p" data-group-id="group-4">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="k" data-group-id="group-5">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="ss">:done</span><span class="w"> </span><span class="k" data-group-id="group-5">end</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="ss">:done</span></code></pre>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

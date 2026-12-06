@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.WordPress.Sync — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />WordPress.<wbr />Sync</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.WordPress.Sync.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Keeps an imported WordPress site in sync: the site pings Bonfire through WordPress's &quot;update services&quot; (Settings &gt; Writing), on publishing or editing a post, and Bonfire fetches what changed since its last sync through the site's REST API (<a href="Bonfire.WordPress.API.html"><code class="inline">Bonfire.WordPress.API</code></a>), importing each post with <a href="Bonfire.WordPress.Posts.html#import_post/2"><code class="inline">Bonfire.WordPress.Posts.import_post/2</code></a>.</p><p>One site per instance, like Ghost's (<a href="Bonfire.Ghost.html"><code class="inline">Bonfire.Ghost</code></a>), in config read with <code class="inline">Config.get</code>: <code class="inline">site_url</code>, <code class="inline">auto_import_as</code> (the user whose import it is, who the posts come in as) and <code class="inline">last_sync</code>. The export import fills in the first two (see <a href="#remember_site/2"><code class="inline">remember_site/2</code></a>), and the sync job updates the last.</p><p>The ping isn't authenticated, but all it can do is make Bonfire fetch from the configured site, from the site itself.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#auto_import_as/0" data-no-tooltip="" translate="no">auto_import_as()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The id of the user whose import the configured site is, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#check_removals/0" data-no-tooltip="" translate="no">check_removals()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Queues a check for posts gone from the configured site (unpublished or deleted there, which sends no ping) when one is due: never checked, or checked longer than <a href="#removal_check_every/0"><code class="inline">removal_check_every/0</code></a> ago. Called on a schedule (see <a href="Bonfire.WordPress.RemovalCheck.html"><code class="inline">Bonfire.WordPress.RemovalCheck</code></a>). Returns whether one was queued.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#imported?/1" data-no-tooltip="" translate="no">imported?(site)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether <code class="inline">site</code> was imported from an export, so a sync finds its uploads here and needn't ask its media API (see <a href="#mark_imported/1"><code class="inline">mark_imported/1</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#last_removal_check/0" data-no-tooltip="" translate="no">last_removal_check()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>When the last check for posts gone from the site ran, as a <a href="https://elixir.hexdocs.pm/DateTime.html"><code class="inline">DateTime</code></a>, or nil (see <a href="#check_removals/0"><code class="inline">check_removals/0</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#last_sync/0" data-no-tooltip="" translate="no">last_sync()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>When the last sync started, as a <a href="https://elixir.hexdocs.pm/DateTime.html"><code class="inline">DateTime</code></a>, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mark_imported/1" data-no-tooltip="" translate="no">mark_imported(site)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Records that <code class="inline">site</code> was imported from an export (see <a href="#imported?/1"><code class="inline">imported?/1</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#perform_import/3" data-no-tooltip="" translate="no">perform_import(binary, site, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Syncs the configured site (the job's identifier): every post and podcast episode changed there since the last sync, imported as the user whose import the site is. A post already imported gets the site's edit: the site wins, so an edit made here is overwritten (see <a href="Bonfire.WordPress.Posts.html#import_post/2"><code class="inline">Bonfire.WordPress.Posts.import_post/2</code></a> with <code class="inline">update: true</code>). Remembers when it started, so the next sync starts there.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ping/1" data-no-tooltip="" translate="no">ping(home_url)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Takes a ping from a site: queues a sync when <code class="inline">home_url</code> is the configured site's (<code class="inline">:queued</code>), else does nothing (<code class="inline">:ignored</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#post_into_group/0" data-no-tooltip="" translate="no">post_into_group()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The id of the group (or topic) the site's posts go into, or nil when unset or blank, like Ghost's <code class="inline">post_into_group</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#remember_site/2" data-no-tooltip="" translate="no">remember_site(site, user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Configures <code class="inline">site</code> as the instance's WordPress site, imported by <code class="inline">user</code>, if no site is configured yet or it's the same site. A different configured site is left as it is (returns <code class="inline">{:error, :other_site}</code>), so one import can't silently replace another's sync.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#removal_check_every/0" data-no-tooltip="" translate="no">removal_check_every()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How long after one check for posts gone from the site the next is due, in milliseconds: a day unless configured.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sanitise/0" data-no-tooltip="" translate="no">sanitise()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How the body of a post imported from the site is sanitised (see <a href="Bonfire.Common.Text.html#maybe_sane_html/2"><code class="inline">Bonfire.Common.Text.maybe_sane_html/2</code></a>): <code class="inline">:imported</code> (the default) keeps its figures, captions and block classes, <code class="inline">:strict</code> keeps only basic formatting, <code class="inline">:unsafe</code> keeps the HTML as it came.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#site_key/1" data-no-tooltip="" translate="no">site_key(url)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A site's URL as a key that doesn't depend on its scheme or a trailing slash, eg. <code class="inline">www.example.com/blog</code>, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#site_url/0" data-no-tooltip="" translate="no">site_url()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The configured WordPress site's URL, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#takeover_media/2" data-no-tooltip="" translate="no">takeover_media(user, folder)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Queues storing the configured site's imported media here, from <code class="inline">folder</code> (its uploads folder copied to this server, see <a href="Bonfire.WordPress.Takeover.Media.html#run/2"><code class="inline">Bonfire.WordPress.Takeover.Media.run/2</code></a>), as <code class="inline">user</code>, who must be an instance admin. It shows in their background jobs, with what it couldn't store.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="auto_import_as/0">
+
+  <div class="detail-header">
+    <a href="#auto_import_as/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">auto_import_as()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L28" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The id of the user whose import the configured site is, or nil.</p>
+  </section>
+</section>
+<section class="detail" id="check_removals/0">
+
+  <div class="detail-header">
+    <a href="#check_removals/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">check_removals()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L69" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Queues a check for posts gone from the configured site (unpublished or deleted there, which sends no ping) when one is due: never checked, or checked longer than <a href="#removal_check_every/0"><code class="inline">removal_check_every/0</code></a> ago. Called on a schedule (see <a href="Bonfire.WordPress.RemovalCheck.html"><code class="inline">Bonfire.WordPress.RemovalCheck</code></a>). Returns whether one was queued.</p>
+  </section>
+</section>
+<section class="detail" id="imported?/1">
+
+  <div class="detail-header">
+    <a href="#imported?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">imported?(site)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L89" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether <code class="inline">site</code> was imported from an export, so a sync finds its uploads here and needn't ask its media API (see <a href="#mark_imported/1"><code class="inline">mark_imported/1</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="last_removal_check/0">
+
+  <div class="detail-header">
+    <a href="#last_removal_check/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">last_removal_check()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L60" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>When the last check for posts gone from the site ran, as a <a href="https://elixir.hexdocs.pm/DateTime.html"><code class="inline">DateTime</code></a>, or nil (see <a href="#check_removals/0"><code class="inline">check_removals/0</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="last_sync/0">
+
+  <div class="detail-header">
+    <a href="#last_sync/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">last_sync()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L48" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>When the last sync started, as a <a href="https://elixir.hexdocs.pm/DateTime.html"><code class="inline">DateTime</code></a>, or nil.</p>
+  </section>
+</section>
+<section class="detail" id="mark_imported/1">
+
+  <div class="detail-header">
+    <a href="#mark_imported/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_imported(site)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L100" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Records that <code class="inline">site</code> was imported from an export (see <a href="#imported?/1"><code class="inline">imported?/1</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="perform_import/3">
+
+  <div class="detail-header">
+    <a href="#perform_import/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">perform_import(binary, site, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L186" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Syncs the configured site (the job's identifier): every post and podcast episode changed there since the last sync, imported as the user whose import the site is. A post already imported gets the site's edit: the site wins, so an edit made here is overwritten (see <a href="Bonfire.WordPress.Posts.html#import_post/2"><code class="inline">Bonfire.WordPress.Posts.import_post/2</code></a> with <code class="inline">update: true</code>). Remembers when it started, so the next sync starts there.</p>
+  </section>
+</section>
+<section class="detail" id="ping/1">
+
+  <div class="detail-header">
+    <a href="#ping/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ping(home_url)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L125" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Takes a ping from a site: queues a sync when <code class="inline">home_url</code> is the configured site's (<code class="inline">:queued</code>), else does nothing (<code class="inline">:ignored</code>).</p>
+  </section>
+</section>
+<section class="detail" id="post_into_group/0">
+
+  <div class="detail-header">
+    <a href="#post_into_group/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">post_into_group()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The id of the group (or topic) the site's posts go into, or nil when unset or blank, like Ghost's <code class="inline">post_into_group</code>.</p>
+  </section>
+</section>
+<section class="detail" id="remember_site/2">
+
+  <div class="detail-header">
+    <a href="#remember_site/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remember_site(site, user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L113" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Configures <code class="inline">site</code> as the instance's WordPress site, imported by <code class="inline">user</code>, if no site is configured yet or it's the same site. A different configured site is left as it is (returns <code class="inline">{:error, :other_site}</code>), so one import can't silently replace another's sync.</p>
+  </section>
+</section>
+<section class="detail" id="removal_check_every/0">
+
+  <div class="detail-header">
+    <a href="#removal_check_every/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">removal_check_every()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L63" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How long after one check for posts gone from the site the next is due, in milliseconds: a day unless configured.</p>
+  </section>
+</section>
+<section class="detail" id="sanitise/0">
+
+  <div class="detail-header">
+    <a href="#sanitise/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sanitise()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L39" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How the body of a post imported from the site is sanitised (see <a href="Bonfire.Common.Text.html#maybe_sane_html/2"><code class="inline">Bonfire.Common.Text.maybe_sane_html/2</code></a>): <code class="inline">:imported</code> (the default) keeps its figures, captions and block classes, <code class="inline">:strict</code> keeps only basic formatting, <code class="inline">:unsafe</code> keeps the HTML as it came.</p>
+  </section>
+</section>
+<section class="detail" id="site_key/1">
+
+  <div class="detail-header">
+    <a href="#site_key/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">site_key(url)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L142" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A site's URL as a key that doesn't depend on its scheme or a trailing slash, eg. <code class="inline">www.example.com/blog</code>, or nil.</p>
+  </section>
+</section>
+<section class="detail" id="site_url/0">
+
+  <div class="detail-header">
+    <a href="#site_url/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">site_url()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L25" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The configured WordPress site's URL, or nil.</p>
+  </section>
+</section>
+<section class="detail" id="takeover_media/2">
+
+  <div class="detail-header">
+    <a href="#takeover_media/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">takeover_media(user, folder)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/sync.ex#L171" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Queues storing the configured site's imported media here, from <code class="inline">folder</code> (its uploads folder copied to this server, see <a href="Bonfire.WordPress.Takeover.Media.html#run/2"><code class="inline">Bonfire.WordPress.Takeover.Media.run/2</code></a>), as <code class="inline">user</code>, who must be an instance admin. It shows in their background jobs, with what it couldn't store.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

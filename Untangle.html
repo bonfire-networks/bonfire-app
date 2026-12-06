@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.2-community">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
 
 
-    <title>Untangle — Bonfire v1.1.2-community</title>
+    <title>Untangle — Bonfire v1.1.3-community-alpha.1</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-D9272156.js"></script>
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.2-community
+          v1.1.3-community-alpha.1
         </div>
       </div>
     </div>
@@ -51,7 +51,7 @@ Bonfire
 
 <output role="status" id="toast"></output>
 
-<main class="content page-extra" id="main" data-type="extras">
+<main class="content page-module" id="main" data-type="modules">
   <div id="content" class="content-inner">
     <div class="top-search">
       <div class="search-settings">
@@ -96,7 +96,11 @@ Bonfire
 
 <div id="top-content">
   <div class="heading-with-actions top-heading">
-    <h1>Untangle</h1>
+    <h1>
+      <span translate="no">Untangle</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
 
 <a href="Untangle.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
   <i class="ri-markdown-line" aria-hidden="true"></i>
@@ -104,7 +108,8 @@ Bonfire
 </a>
 
 
-      <a href="https://github.com/bonfire-networks/untangle/blob/main/README.md#L1" title="View Source" class="icon-action" rel="help nofollow">
+
+      <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -112,7 +117,8 @@ Bonfire
   </div>
 
 
-<p>Logging/inspecting data, and timing functions, with code location information.</p><h2 id="logging-inspecting" class="section-heading"><a href="#logging-inspecting" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Logging/inspecting</span></h2><p><a href="./Untangle.html"><code class="inline">Untangle</code></a> provides alternatives for <code class="inline">IO.inspect</code> and the macros in Elixir's <a href="https://logger.hexdocs.pm/Logger.html"><code class="inline">Logger</code></a> to output code location information. It also provides a polyfill for <code class="inline">dbg</code> which was introduce in Elixir 1.14</p><p><img src="priv/screenshot.png" alt="screenshot" title="Screenshot showing sample logs (shown when running the library tests)"/></p><p>The first argument is <code class="inline">inspect</code>ed and the second argument (if provided) is used as a label:</p><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="nc">Untangle</span><span class="w">
+    <section id="moduledoc">
+<p>Logging/inspecting data, and timing functions, with code location information.</p><h2 id="module-logging-inspecting" class="section-heading"><a href="#module-logging-inspecting" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Logging/inspecting</span></h2><p><a href="Untangle.html"><code class="inline">Untangle</code></a> provides alternatives for <code class="inline">IO.inspect</code> and the macros in Elixir's <a href="https://logger.hexdocs.pm/Logger.html"><code class="inline">Logger</code></a> to output code location information. It also provides a polyfill for <code class="inline">dbg</code> which was introduce in Elixir 1.14</p><p><img src="priv/screenshot.png" alt="screenshot" title="Screenshot showing sample logs (shown when running the library tests)"/></p><p>The first argument is <code class="inline">inspect</code>ed and the second argument (if provided) is used as a label:</p><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="nc">Untangle</span><span class="w">
 </span><span class="nc">Untangle</span><span class="w">
 </span><span class="o">&gt;</span><span class="w"> </span><span class="n">debug</span><span class="p" data-group-id="group-1">(</span><span class="ss">:no</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;the answer is&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w"> </span><span class="c1"># log at debug</span><span class="w">
 </span><span class="mi">11</span><span class="p">:</span><span class="mi">19</span><span class="p">:</span><span class="mf">09.915</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="n">debug</span><span class="p" data-group-id="group-2">]</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="n">iex</span><span class="p">:</span><span class="mi">2</span><span class="p" data-group-id="group-3">]</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">answer</span><span class="w"> </span><span class="ss">is</span><span class="p">:</span><span class="w"> </span><span class="ss">:no</span><span class="w">
@@ -120,50 +126,1133 @@ Bonfire
 </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dump</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="ss">:map</span><span class="p" data-group-id="group-5">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;it&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w"> </span><span class="c1"># inspect something on stdout</span><span class="w">
 </span><span class="p" data-group-id="group-6">[</span><span class="n">iex</span><span class="p">:</span><span class="mi">3</span><span class="p" data-group-id="group-6">]</span><span class="w"> </span><span class="ss">it</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="ss">:map</span><span class="p" data-group-id="group-7">}</span><span class="w">
 </span><span class="p" data-group-id="group-8">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="ss">:map</span><span class="p" data-group-id="group-8">}</span></code></pre><p>When used in a code file, the location information becomes more useful, e.g.:</p><pre><code class="makeup elixir" translate="no"><span class="p" data-group-id="group-1">[</span><span class="n">lib</span><span class="o">/</span><span class="n">test_untangle</span><span class="o">.</span><span class="n">ex</span><span class="p">:</span><span class="mi">15</span><span class="err">@</span><span class="nc">Test.Untangle</span><span class="o">.</span><span class="n">example</span><span class="o">/</span><span class="mi">2</span><span class="p" data-group-id="group-1">]</span><span class="w"> </span><span class="nc">Here</span><span class="err">&#39;</span><span class="n">s</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">empty</span><span class="w"> </span><span class="ss">list</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-2">]</span></code></pre><p>You may also notice from the iex output that it returns its first argument. This makes it ideal for inserting into a pipeline for debugging purposes:</p><pre><code class="makeup elixir" translate="no"><span class="n">do_something</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
-</span><span class="o">|&gt;</span><span class="w"> </span><span class="n">debug</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;output of do_something/0&quot;</span><span class="p" data-group-id="group-2">)</span></code></pre><p>When you are done debugging something, the location of the debug statement is already in the output so you know where to remove it, comment it out, or simply change <code class="inline">warn</code> or <code class="inline">info</code> for <code class="inline">debug</code> if you only need it during development :-)</p><h2 id="timing-functions" class="section-heading"><a href="#timing-functions" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Timing functions</span></h2><p>You can decorate functions to measure and log their execution time:</p><pre><code class="makeup elixir" translate="no"><span class="kn">use</span><span class="w"> </span><span class="nc">Untangle</span><span class="w">
+</span><span class="o">|&gt;</span><span class="w"> </span><span class="n">debug</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;output of do_something/0&quot;</span><span class="p" data-group-id="group-2">)</span></code></pre><p>When you are done debugging something, the location of the debug statement is already in the output so you know where to remove it, comment it out, or simply change <code class="inline">warn</code> or <code class="inline">info</code> for <code class="inline">debug</code> if you only need it during development :-)</p><h2 id="module-timing-functions" class="section-heading"><a href="#module-timing-functions" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Timing functions</span></h2><p>You can decorate functions to measure and log their execution time:</p><pre><code class="makeup elixir" translate="no"><span class="kn">use</span><span class="w"> </span><span class="nc">Untangle</span><span class="w">
 
 </span><span class="na">@decorate</span><span class="w"> </span><span class="n">time</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
-</span><span class="kd">def</span><span class="w"> </span><span class="nf">fun</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-2">)</span><span class="p">,</span><span class="w"> </span><span class="ss">do</span><span class="p">:</span><span class="w"> </span><span class="ss">:stuff</span></code></pre><p>will output something like <code class="inline">[info] Time to run MyModule.fun/0: 1 ms</code></p><h2 id="installation" class="section-heading"><a href="#installation" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Installation</span></h2><p>If <a href="https://hex.pm/docs/publish">available in Hex</a>, the package can be installed by adding <code class="inline">untangle</code> to your list of dependencies in <code class="inline">mix.exs</code>:</p><pre><code class="makeup elixir" translate="no"><span class="kd">def</span><span class="w"> </span><span class="nf">deps</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
+</span><span class="kd">def</span><span class="w"> </span><span class="nf">fun</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-2">)</span><span class="p">,</span><span class="w"> </span><span class="ss">do</span><span class="p">:</span><span class="w"> </span><span class="ss">:stuff</span></code></pre><p>will output something like <code class="inline">[info] Time to run MyModule.fun/0: 1 ms</code></p><h2 id="module-installation" class="section-heading"><a href="#module-installation" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Installation</span></h2><p>If <a href="https://hex.pm/docs/publish">available in Hex</a>, the package can be installed by adding <code class="inline">untangle</code> to your list of dependencies in <code class="inline">mix.exs</code>:</p><pre><code class="makeup elixir" translate="no"><span class="kd">def</span><span class="w"> </span><span class="nf">deps</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
   </span><span class="p" data-group-id="group-2">[</span><span class="w">
     </span><span class="p" data-group-id="group-3">{</span><span class="ss">:untangle</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;~&gt; 0.5&quot;</span><span class="p" data-group-id="group-3">}</span><span class="w">
   </span><span class="p" data-group-id="group-2">]</span><span class="w">
 </span><span class="k" data-group-id="group-1">end</span></code></pre><p>and adding some config:</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:untangle</span><span class="p">,</span><span class="w"> 
-  </span><span class="ss">env</span><span class="p">:</span><span class="w"> </span><span class="n">config_env</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span></code></pre><h1>Configure as default <a href="https://elixir.hexdocs.pm/Kernel.html#dbg/2"><code class="inline">dbg/2</code></a> handler</h1><h2 id="in-config-config-exs" class="section-heading"><a href="#in-config-config-exs" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">In config/config.exs</span></h2><p><code class="inline">config :elixir, :dbg_callback, {Untangle, :custom_dbg, []}</code></p><h1>Docs</h1><p>The docs can be found at <a href="https://hexdocs.pm/untangle">https://hexdocs.pm/untangle</a>.</p><h2 id="copyright-and-license" class="section-heading"><a href="#copyright-and-license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Copyright and License</span></h2><p>Copyright (c) 2022 Bonfire contributors</p><p>Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+  </span><span class="ss">env</span><span class="p">:</span><span class="w"> </span><span class="n">config_env</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span></code></pre><h1>Configure as default <a href="https://elixir.hexdocs.pm/Kernel.html#dbg/2"><code class="inline">dbg/2</code></a> handler</h1><h2 id="module-in-config-config-exs" class="section-heading"><a href="#module-in-config-config-exs" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">In config/config.exs</span></h2><p><code class="inline">config :elixir, :dbg_callback, {Untangle, :custom_dbg, []}</code></p><h1>Docs</h1><p>The docs can be found at <a href="https://hexdocs.pm/untangle">https://hexdocs.pm/untangle</a>.</p><h2 id="module-copyright-and-license" class="section-heading"><a href="#module-copyright-and-license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Copyright and License</span></h2><p>Copyright (c) 2022 Bonfire contributors</p><p>Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at</p><p>   <a rel="nofollow" href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a></p><p>Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.</p>
+    </section>
 
 </div>
 
-<div class="bottom-actions" id="bottom-actions">
-  <div class="bottom-actions-item">
-
-      <a href="Needle.Ulid.html" class="bottom-actions-button" rel="prev">
-        <span class="subheader">
-          ← Previous Page
-        </span>
-        <span class="title">
-Needle.ULID
-        </span>
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
       </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
 
-  </div>
-  <div class="bottom-actions-item">
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#custom_dbg/3" data-no-tooltip="" translate="no">custom_dbg(code, options, env)</a>
 
-      <a href="Arrows.html" class="bottom-actions-button" rel="next">
-        <span class="subheader">
-          Next Page →
-        </span>
-        <span class="title">
-Arrows
-        </span>
-      </a>
+      </div>
 
-  </div>
+        <div class="summary-synopsis"><p>Custom backend for <a href="https://elixir.hexdocs.pm/Kernel.html#dbg/2"><code class="inline">Kernel.dbg/2</code></a>.
+This function provides a backend for <a href="https://elixir.hexdocs.pm/Kernel.html#dbg/2"><code class="inline">Kernel.dbg/2</code></a>.
+This function</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cwd/0" data-no-tooltip="" translate="no">cwd()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The working directory, looked up once per node.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#debug/3" data-no-tooltip="" translate="no">debug(thing, label \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <code class="inline">dump</code>, but for logging at debug level. A literal <code class="inline">fn -&gt; ... end</code> as first argument is only called when the level is enabled, so the work it does is skipped otherwise; it returns the value only when logging (else the fn itself), so use it as a statement, not mid-pipe.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dump/3" data-no-tooltip="" translate="no">dump(thing, label \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>IO.inspect but outputs to Logger with position information, an optional label and configured not to truncate output too much.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#err/1" data-no-tooltip="" translate="no">err(msg)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Logs or raises errors based on environment.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#err/3" data-no-tooltip="" translate="no">err(data, msg, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#error/3" data-no-tooltip="" translate="no">error(thing, label \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Similar to <code class="inline">dump</code>, but for logging at error level, and returns an error tuple</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#format_application_location/3" data-no-tooltip="" translate="no">format_application_location(app \\ nil, module, location)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#format_location/2" data-no-tooltip="" translate="no">format_location(dep_path \\ nil, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#format_mfa/3" data-no-tooltip="" translate="no">format_mfa(module, fun, arity_or_args)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Formats a module, function and arity as shown in stacktraces. The arity may also be the list of arguments a call was made with, as in the frame that raised.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#format_stacktrace/2" data-no-tooltip="" translate="no">format_stacktrace(trace \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Formats the stacktrace.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#format_stacktrace_entry/2" data-no-tooltip="" translate="no">format_stacktrace_entry(entry, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Receives a stacktrace entry and formats it into a string, taking the options <a href="#format_stacktrace/2"><code class="inline">format_stacktrace/2</code></a> does.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#format_stacktrace_label/2" data-no-tooltip="" translate="no">format_stacktrace_label(stacktrace, skip \\ 0)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#format_stacktrace_sliced/3" data-no-tooltip="" translate="no">format_stacktrace_sliced(stacktrace, starts \\ 0, amount \\ 5)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_current_stacktrace/0" data-no-tooltip="" translate="no">get_current_stacktrace()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#info/3" data-no-tooltip="" translate="no">info(thing, label \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <code class="inline">dump</code>, but for logging at info level. A literal <code class="inline">fn -&gt; ... end</code> as first argument is only called when the level is enabled, so the work it does is skipped otherwise; it returns the value only when logging (else the fn itself), so use it as a statement, not mid-pipe.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#io_inspect/1" data-no-tooltip="" translate="no">io_inspect(msg_or_data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <a href="https://elixir.hexdocs.pm/IO.html#inspect/2"><code class="inline">IO.inspect/2</code></a>, but accepts a string as second argument and does not truncate the output</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#io_inspect/2" data-no-tooltip="" translate="no">io_inspect(data, msg)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#log_enabled?/1" data-no-tooltip="" translate="no">log_enabled?(level)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a message at <code class="inline">level</code> would actually be logged (vs discarded by the current minimum level). Use to skip expensive work that only feeds a log line.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#log_or_flood/2" data-no-tooltip="" translate="no">log_or_flood(level, formatted)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#log_truncate_limit/1" data-no-tooltip="" translate="no">log_truncate_limit(default \\ 8096)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The configured Logger <code class="inline">:truncate</code> limit (bytes) beyond which log messages get cut off. Returns <code class="inline">:infinity</code> when truncation is disabled.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_dbg/3" data-no-tooltip="" translate="no">maybe_dbg(thing, label \\ &quot;&quot;, options)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <code class="inline">debug</code>, but will do nothing unless the <code class="inline">:debug</code> option is truthy</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_info/3" data-no-tooltip="" translate="no">maybe_info(thing, label \\ &quot;&quot;, options)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <code class="inline">maybe_dbg</code>, but requires the <code class="inline">:verbose</code> option to be set. Intended for large outputs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#module_name/1" data-no-tooltip="" translate="no">module_name(name)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#notice/3" data-no-tooltip="" translate="no">notice(thing, label \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <code class="inline">warn</code>, but for logging at notice level, e.g. for warnings meant for developers which a production log level should filter out. A literal <code class="inline">fn -&gt; ... end</code> as first argument is only called when the level is enabled, so the work it does is skipped otherwise; it returns the value only when logging (else the fn itself), so use it as a statement, not mid-pipe.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#slice_to_log_limit/2" data-no-tooltip="" translate="no">slice_to_log_limit(string, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Slice <code class="inline">string</code> so it fits within the Logger <code class="inline">:truncate</code> budget (keeping the head), so the useful part survives rather than being cut off mid-message. Pass <code class="inline">reserved</code> to leave room for other parts of the same log line, e.g. slice a huge exception banner while reserving space for the stacktrace
+that follows it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#smart/3" data-no-tooltip="" translate="no">smart(thing, label \\ &quot;&quot;, options)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Tries to 'do what i mean'. Requires the <code class="inline">debug</code> option to be set regardless. If <code class="inline">verbose</code> is also
+set, will inspect else will attempt to print some (hopefully smaller) type-dependent summary of
+the data (list length, map keys).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#to_io?/0" data-no-tooltip="" translate="no">to_io?()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#warn/3" data-no-tooltip="" translate="no">warn(thing, label \\ nil, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <code class="inline">dump</code>, but for logging at warn level. A literal <code class="inline">fn -&gt; ... end</code> as first argument is only called when the level is enabled, so the work it does is skipped otherwise; it returns the value only when logging (else the fn itself), so use it as a statement, not mid-pipe.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#warner/1" data-no-tooltip="" translate="no">warner(msg)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#warner/3" data-no-tooltip="" translate="no">warner(data, msg, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
 </div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="custom_dbg/3">
+
+  <div class="detail-header">
+    <a href="#custom_dbg/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">custom_dbg(code, options, env)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L415" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Custom backend for <a href="https://elixir.hexdocs.pm/Kernel.html#dbg/2"><code class="inline">Kernel.dbg/2</code></a>.
+This function provides a backend for <a href="https://elixir.hexdocs.pm/Kernel.html#dbg/2"><code class="inline">Kernel.dbg/2</code></a>.
+This function:</p><ul><li>may log or print information about the given <code class="inline">env</code></li><li>may log or print information about <code class="inline">code</code> and its returned value (using <code class="inline">opts</code> to inspect terms)</li><li>returns the value returned by evaluating <code class="inline">code</code></li></ul>
+  </section>
+</section>
+<section class="detail" id="cwd/0">
+
+  <div class="detail-header">
+    <a href="#cwd/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cwd()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L463" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The working directory, looked up once per node.</p><p><a href="https://elixir.hexdocs.pm/Path.html#relative_to_cwd/1"><code class="inline">Path.relative_to_cwd/1</code></a> calls <code class="inline">File.cwd()</code>, which is a <code class="inline">GenServer.call</code> to the single global <code class="inline">:file_server_2</code>. Formatting a stacktrace touches this once per frame, so a node logging errors in a loop serialises every one of those calls through one mailbox. A release's working directory cannot change under it, so the answer is cached.</p>
+  </section>
+</section>
+<section class="detail" id="debug/3">
+
+    <span id="debug/1"></span>
+
+    <span id="debug/2"></span>
+
+  <div class="detail-header">
+    <a href="#debug/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">debug(thing, label \\ nil, opts \\ [])</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L59" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <code class="inline">dump</code>, but for logging at debug level. A literal <code class="inline">fn -&gt; ... end</code> as first argument is only called when the level is enabled, so the work it does is skipped otherwise; it returns the value only when logging (else the fn itself), so use it as a statement, not mid-pipe.</p>
+  </section>
+</section>
+<section class="detail" id="dump/3">
+
+    <span id="dump/1"></span>
+
+    <span id="dump/2"></span>
+
+  <div class="detail-header">
+    <a href="#dump/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dump(thing, label \\ nil, opts \\ [])</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L14" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>IO.inspect but outputs to Logger with position information, an optional label and configured not to truncate output too much.</p>
+  </section>
+</section>
+<section class="detail" id="err/1">
+
+  <div class="detail-header">
+    <a href="#err/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">err(msg)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L965" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Logs or raises errors based on environment.</p><p>The <code class="inline">:untangle, :env</code> config picks the behaviour at compile time:</p><ul><li>In test: prints a warning and raises the message as a <a href="https://elixir.hexdocs.pm/RuntimeError.html"><code class="inline">RuntimeError</code></a></li><li>In dev: prints a warning and returns an error tuple wrapping the data</li><li>Otherwise: logs at error level and returns an error tuple, like <a href="#error/3"><code class="inline">error/3</code></a></li></ul><h2 id="err/1-examples" class="section-heading"><a href="#err/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>These run with <code class="inline">:env</code> unset, so they show the last behaviour:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">err</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;error message&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:error</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;error message&quot;</span><span class="p" data-group-id="group-2">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">err</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">{</span><span class="ss">:error</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;An error occurred&quot;</span><span class="p" data-group-id="group-5">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">err</span><span class="p" data-group-id="group-6">(</span><span class="p" data-group-id="group-7">%{</span><span class="ss">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Custom error message&quot;</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="p" data-group-id="group-8">{</span><span class="ss">:error</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Custom error message&quot;</span><span class="p" data-group-id="group-8">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="err/3">
+
+    <span id="err/2"></span>
+
+  <div class="detail-header">
+    <a href="#err/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">err(data, msg, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L969" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="error/3">
+
+    <span id="error/1"></span>
+
+    <span id="error/2"></span>
+
+  <div class="detail-header">
+    <a href="#error/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">error(thing, label \\ nil, opts \\ [])</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L249" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Similar to <code class="inline">dump</code>, but for logging at error level, and returns an error tuple:</p><ul><li><p>an error tuple with the label, if any</p></li><li><p>an error tuple with the passed value otherwise</p><p>iex&gt; error(:value)</p><h3 id="error/3-error-value" class="section-heading"><a href="#error/3-error-value" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">[error] :value</span></h3><p>iex&gt; error({:error, :value})</p><h3 id="error/3-error-value-1" class="section-heading"><a href="#error/3-error-value-1" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">[error] :value</span></h3><p>iex&gt; error(:value, &quot;with label&quot;)</p><h3 id="error/3-error-with-label-value" class="section-heading"><a href="#error/3-error-with-label-value" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">[error] with label: :value</span></h3><p>iex&gt; error({:error, :value}, &quot;with label&quot;)</p><h3 id="error/3-error-with-label-value-1" class="section-heading"><a href="#error/3-error-with-label-value-1" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">[error] with label: :value</span></h3></li></ul>
+  </section>
+</section>
+<section class="detail" id="format_application_location/3">
+
+    <span id="format_application_location/2"></span>
+
+  <div class="detail-header">
+    <a href="#format_application_location/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">format_application_location(app \\ nil, module, location)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L880" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="format_location/2">
+
+    <span id="format_location/1"></span>
+
+  <div class="detail-header">
+    <a href="#format_location/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">format_location(dep_path \\ nil, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L901" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="format_mfa/3">
+
+  <div class="detail-header">
+    <a href="#format_mfa/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">format_mfa(module, fun, arity_or_args)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L839" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Formats a module, function and arity as shown in stacktraces. The arity may also be the list of arguments a call was made with, as in the frame that raised.</p><p>An anonymous function reads as &quot;anonymous fn/arity in Module.fun/arity&quot;, rather than the compiler's <code class="inline">-fun/arity-fun-count-</code>.</p><p>Arguments are inspected within the log's <code class="inline">:truncate</code> budget and sliced to a quarter of it. The frame that raised carries its arguments, and one of them (a whole LiveView socket) could otherwise fill the budget by itself and cut off every frame after it. The exception's banner keeps up to half the budget, and the frames after this one need the rest.</p><h2 id="format_mfa/3-examples" class="section-heading"><a href="#format_mfa/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Untangle</span><span class="o">.</span><span class="n">format_mfa</span><span class="p" data-group-id="group-1">(</span><span class="nc">Foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:bar</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Foo.bar/1&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Untangle</span><span class="o">.</span><span class="n">format_mfa</span><span class="p" data-group-id="group-2">(</span><span class="nc">Foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:bar</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Foo.bar()&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Untangle</span><span class="o">.</span><span class="n">format_mfa</span><span class="p" data-group-id="group-4">(</span><span class="nc">Foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:bar</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">:two</span><span class="p" data-group-id="group-5">]</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="s">&quot;Foo.bar(1, :two)&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="format_stacktrace/2">
+
+    <span id="format_stacktrace/0"></span>
+
+    <span id="format_stacktrace/1"></span>
+
+  <div class="detail-header">
+    <a href="#format_stacktrace/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">format_stacktrace(trace \\ nil, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L742" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> format_stacktrace(<a href="https://elixir.hexdocs.pm/Exception.html#t:stacktrace/0">Exception.stacktrace</a>() | nil, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()</pre>
+
+      </div>
+
+<p>Formats the stacktrace.</p><p>A stacktrace must be given as an argument. If not, the stacktrace
+is retrieved from <a href="https://elixir.hexdocs.pm/Process.html#info/2"><code class="inline">Process.info/2</code></a>.</p><p>Options, for a caller showing it somewhere other than a log (such as an in-app error page):</p><ul><li><code class="inline">:indent</code>, put before each frame (default four spaces, the log's layout)</li><li><code class="inline">:link_to_code</code>, a <code class="inline">fn text, module_name, fun_name -&gt; text end</code> wrapping each frame's location, e.g. in a link to its source</li><li><code class="inline">:entry_max_length</code>, a cap on each frame's length</li></ul>
+  </section>
+</section>
+<section class="detail" id="format_stacktrace_entry/2">
+
+    <span id="format_stacktrace_entry/1"></span>
+
+  <div class="detail-header">
+    <a href="#format_stacktrace_entry/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">format_stacktrace_entry(entry, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L771" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> format_stacktrace_entry(<a href="https://elixir.hexdocs.pm/Exception.html#t:stacktrace_entry/0">Exception.stacktrace_entry</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()</pre>
+
+      </div>
+
+<p>Receives a stacktrace entry and formats it into a string, taking the options <a href="#format_stacktrace/2"><code class="inline">format_stacktrace/2</code></a> does.</p><h2 id="format_stacktrace_entry/2-examples" class="section-heading"><a href="#format_stacktrace_entry/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Untangle</span><span class="o">.</span><span class="n">format_stacktrace_entry</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">{</span><span class="nc">Foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:bar</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">file</span><span class="p">:</span><span class="w"> </span><span class="s">~c&quot;lib/foo.ex&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">line</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Foo.bar/1 @ lib/foo.ex:42&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="format_stacktrace_label/2">
+
+    <span id="format_stacktrace_label/1"></span>
+
+  <div class="detail-header">
+    <a href="#format_stacktrace_label/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">format_stacktrace_label(stacktrace, skip \\ 0)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L674" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="format_stacktrace_sliced/3">
+
+    <span id="format_stacktrace_sliced/1"></span>
+
+    <span id="format_stacktrace_sliced/2"></span>
+
+  <div class="detail-header">
+    <a href="#format_stacktrace_sliced/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">format_stacktrace_sliced(stacktrace, starts \\ 0, amount \\ 5)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L680" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_current_stacktrace/0">
+
+  <div class="detail-header">
+    <a href="#get_current_stacktrace/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_current_stacktrace()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L436" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="info/3">
+
+    <span id="info/1"></span>
+
+    <span id="info/2"></span>
+
+  <div class="detail-header">
+    <a href="#info/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">info(thing, label \\ nil, opts \\ [])</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L100" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <code class="inline">dump</code>, but for logging at info level. A literal <code class="inline">fn -&gt; ... end</code> as first argument is only called when the level is enabled, so the work it does is skipped otherwise; it returns the value only when logging (else the fn itself), so use it as a statement, not mid-pipe.</p>
+  </section>
+</section>
+<section class="detail" id="io_inspect/1">
+
+  <div class="detail-header">
+    <a href="#io_inspect/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">io_inspect(msg_or_data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L933" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <a href="https://elixir.hexdocs.pm/IO.html#inspect/2"><code class="inline">IO.inspect/2</code></a>, but accepts a string as second argument and does not truncate the output</p>
+  </section>
+</section>
+<section class="detail" id="io_inspect/2">
+
+  <div class="detail-header">
+    <a href="#io_inspect/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">io_inspect(data, msg)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L940" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="log_enabled?/1">
+
+  <div class="detail-header">
+    <a href="#log_enabled?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">log_enabled?(level)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L442" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a message at <code class="inline">level</code> would actually be logged (vs discarded by the current minimum level). Use to skip expensive work that only feeds a log line.</p>
+  </section>
+</section>
+<section class="detail" id="log_or_flood/2">
+
+  <div class="detail-header">
+    <a href="#log_or_flood/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">log_or_flood(level, formatted)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L1029" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="log_truncate_limit/1">
+
+    <span id="log_truncate_limit/0"></span>
+
+  <div class="detail-header">
+    <a href="#log_truncate_limit/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">log_truncate_limit(default \\ 8096)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L703" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The configured Logger <code class="inline">:truncate</code> limit (bytes) beyond which log messages get cut off. Returns <code class="inline">:infinity</code> when truncation is disabled.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_dbg/3">
+
+    <span id="maybe_dbg/2"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_dbg/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_dbg(thing, label \\ &quot;&quot;, options)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L378" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <code class="inline">debug</code>, but will do nothing unless the <code class="inline">:debug</code> option is truthy</p>
+  </section>
+</section>
+<section class="detail" id="maybe_info/3">
+
+    <span id="maybe_info/2"></span>
+
+  <div class="detail-header">
+    <a href="#maybe_info/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_info(thing, label \\ &quot;&quot;, options)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L393" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <code class="inline">maybe_dbg</code>, but requires the <code class="inline">:verbose</code> option to be set. Intended for large outputs.</p>
+  </section>
+</section>
+<section class="detail" id="module_name/1">
+
+  <div class="detail-header">
+    <a href="#module_name/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">module_name(name)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L914" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="notice/3">
+
+    <span id="notice/1"></span>
+
+    <span id="notice/2"></span>
+
+  <div class="detail-header">
+    <a href="#notice/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">notice(thing, label \\ nil, opts \\ [])</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L188" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <code class="inline">warn</code>, but for logging at notice level, e.g. for warnings meant for developers which a production log level should filter out. A literal <code class="inline">fn -&gt; ... end</code> as first argument is only called when the level is enabled, so the work it does is skipped otherwise; it returns the value only when logging (else the fn itself), so use it as a statement, not mid-pipe.</p>
+  </section>
+</section>
+<section class="detail" id="slice_to_log_limit/2">
+
+    <span id="slice_to_log_limit/1"></span>
+
+  <div class="detail-header">
+    <a href="#slice_to_log_limit/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">slice_to_log_limit(string, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L717" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Slice <code class="inline">string</code> so it fits within the Logger <code class="inline">:truncate</code> budget (keeping the head), so the useful part survives rather than being cut off mid-message. Pass <code class="inline">reserved</code> to leave room for other parts of the same log line, e.g. slice a huge exception banner while reserving space for the stacktrace
+that follows it.</p>
+  </section>
+</section>
+<section class="detail" id="smart/3">
+
+    <span id="smart/2"></span>
+
+  <div class="detail-header">
+    <a href="#smart/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">smart(thing, label \\ &quot;&quot;, options)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L309" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Tries to 'do what i mean'. Requires the <code class="inline">debug</code> option to be set regardless. If <code class="inline">verbose</code> is also
+set, will inspect else will attempt to print some (hopefully smaller) type-dependent summary of
+the data (list length, map keys).</p>
+  </section>
+</section>
+<section class="detail" id="to_io?/0">
+
+  <div class="detail-header">
+    <a href="#to_io?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">to_io?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L449" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="warn/3">
+
+    <span id="warn/1"></span>
+
+    <span id="warn/2"></span>
+
+  <div class="detail-header">
+    <a href="#warn/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">warn(thing, label \\ nil, opts \\ [])</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L141" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <code class="inline">dump</code>, but for logging at warn level. A literal <code class="inline">fn -&gt; ... end</code> as first argument is only called when the level is enabled, so the work it does is skipped otherwise; it returns the value only when logging (else the fn itself), so use it as a statement, not mid-pipe.</p>
+  </section>
+</section>
+<section class="detail" id="warner/1">
+
+  <div class="detail-header">
+    <a href="#warner/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">warner(msg)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L1000" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="warner/3">
+
+    <span id="warner/2"></span>
+
+  <div class="detail-header">
+    <a href="#warner/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">warner(data, msg, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/untangle/blob/main/lib/untangle.ex#L1004" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
+
     <footer class="footer">
 
         <p>

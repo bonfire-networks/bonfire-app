@@ -1,4 +1,5 @@
-# Bonfire.Epics
+# `Bonfire.Epics`
+[🔗](https://github.com/bonfire-networks/bonfire_epics/blob/main/lib/epics.ex#L1)
 
 Epics are a extensible way of structuring tasks.
 
@@ -218,3 +219,39 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
+
+# `maybe_debug`
+*macro* 
+
+# `maybe_debug`
+*macro* 
+
+# `run_epic`
+
+Runs a series of `Bonfire.Epics.Epic` operations based on configured Acts for this module.
+
+## Parameters
+
+- `config_key`: The config key from which to load the Epic definition, such as a module name.
+- `type`: The type of epic operation to run.
+- `options`: Options for the epic operation, including `:on` for the key in the epic assigns to return on success (default to `:result`).
+
+## Returns
+
+`{:ok, result}` on success, `{:error, reason}` on failure.
+
+## Examples
+
+    # runs an Epic defined in config at `config :bonfire_posts, Bonfire.Posts, epics: [publish: [...]]`
+    iex> Bonfire.Epics.run_epic(Bonfire.Posts, :publish, [on: :post])
+    {:ok, %{}}
+
+# `smart`
+*macro* 
+
+Like `debug`, but will omit fully outputting the inspectable thing
+and still print the message if only `:debug` is set
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

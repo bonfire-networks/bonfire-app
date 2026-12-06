@@ -1,4 +1,5 @@
-# Bonfire.Geolocate
+# `Bonfire.Geolocate`
+[🔗](https://github.com/bonfire-networks/bonfire_geolocate/blob/main/lib/application.ex#L1)
 
 An extension for [Bonfire](https://bonfire.cafe/) that handles:
 
@@ -29,3 +30,9 @@ Affero General Public License for more details.
 
 You should have received a copy of the GNU Affero General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# `start`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

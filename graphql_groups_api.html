@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.2-community">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
 
 
-    <title>Bonfire Groups & Topics — GraphQL API — Bonfire v1.1.2-community</title>
+    <title>Bonfire Groups & Topics — GraphQL API — Bonfire v1.1.3-community-alpha.1</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-D9272156.js"></script>
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.2-community
+          v1.1.3-community-alpha.1
         </div>
       </div>
     </div>
@@ -291,7 +291,7 @@ type GroupMemberEntry {
 type User {
   # ... existing fields ...
   groups(type: String): CategoriesPage   # type: &quot;group&quot; | &quot;topic&quot; | &quot;label&quot;
-}</code></pre><p><code class="inline">GroupMembersPage.entries</code> is <code class="inline">[{ account: User, relationship: GroupRelationship }]</code>. The <code class="inline">user.groups</code> field is resolved by <a href="./Bonfire.Classify.html#my_followed_tree/2"><code class="inline">Bonfire.Classify.my_followed_tree/2</code></a> and returns a flat list of top-level followed groups.</p><h3 id="boundaries-query" class="section-heading"><a href="#boundaries-query" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text"><code class="inline">boundaries</code> query</span></h3><pre><code class="graphql">boundaries(context: String): Boundaries</code></pre><p><code class="inline">context</code> accepts <code class="inline">&quot;post&quot;</code> (default), <code class="inline">&quot;user&quot;</code>, <code class="inline">&quot;group&quot;</code>, <code class="inline">&quot;instance&quot;</code> (TODO), or any ULID.</p><pre><code class="graphql">type Boundaries {
+}</code></pre><p><code class="inline">GroupMembersPage.entries</code> is <code class="inline">[{ account: User, relationship: GroupRelationship }]</code>. The <code class="inline">user.groups</code> field is resolved by <a href="Bonfire.Classify.html#my_followed_tree/2"><code class="inline">Bonfire.Classify.my_followed_tree/2</code></a> and returns a flat list of top-level followed groups.</p><h3 id="boundaries-query" class="section-heading"><a href="#boundaries-query" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text"><code class="inline">boundaries</code> query</span></h3><pre><code class="graphql">boundaries(context: String): Boundaries</code></pre><p><code class="inline">context</code> accepts <code class="inline">&quot;post&quot;</code> (default), <code class="inline">&quot;user&quot;</code>, <code class="inline">&quot;group&quot;</code>, <code class="inline">&quot;instance&quot;</code> (TODO), or any ULID.</p><pre><code class="graphql">type Boundaries {
   context: String!
   visibility: [String]
   visibility_labels: [BoundaryLabelledOption]
@@ -368,7 +368,7 @@ type BoundaryPermission {
   cannot: [Subject]    # mirrors BoundaryPermissionInput.cannot
   current_user_grant: Boolean   # effective grant for the requesting user (true/false/null)
   # &quot;manual&quot; approval is expressed as a separate BoundaryPermission where permission = &quot;request&quot;
-}</code></pre><p>Added to post/activity response as <code class="inline">context: AnyContext</code> (union — query specific fields with inline fragments, e.g. <code class="inline">context { ... on Category { id } ... on Other { id } }</code>; resolver returns preloaded struct or a <code class="inline">%{id: context_id}</code> stub resolved as <code class="inline">:other</code> — no DB load when only the id is needed) and <code class="inline">permission_grants: [BoundaryPermission]</code>.</p><p>Resolver (<code class="inline">extensions/bonfire_social/lib/api/social_api_graphql.ex</code>) calls <a href="./Bonfire.Boundaries.VerbGrants.html#transform_to_verb_grants_format/1"><code class="inline">Bonfire.Boundaries.VerbGrants.transform_to_verb_grants_format/1</code></a> on the post's ACL — the same logic as the UI boundary editor, moved to a shared context module. <code class="inline">Subject.label</code> is resolved from <code class="inline">boundaries.visibility_labels</code> config when the field is selected (no extra DB query).</p><p>REST serialises <code class="inline">permission_grants</code> into Mastodon <code class="inline">QuoteApproval</code>-shaped fields (<code class="inline">reply_approval</code>, <code class="inline">announce_approval</code>, <code class="inline">like_approval</code>, <code class="inline">quote_approval</code>): <code class="inline">can</code> → <code class="inline">automatic</code>, <code class="inline">cannot</code> → <code class="inline">denied</code>. The <code class="inline">manual</code> field in each approval object is derived from the <code class="inline">BoundaryPermission</code> where <code class="inline">permission = &quot;request&quot;</code>'s <code class="inline">can</code> list for the same interaction.</p>
+}</code></pre><p>Added to post/activity response as <code class="inline">context: AnyContext</code> (union — query specific fields with inline fragments, e.g. <code class="inline">context { ... on Category { id } ... on Other { id } }</code>; resolver returns preloaded struct or a <code class="inline">%{id: context_id}</code> stub resolved as <code class="inline">:other</code> — no DB load when only the id is needed) and <code class="inline">permission_grants: [BoundaryPermission]</code>.</p><p>Resolver (<code class="inline">extensions/bonfire_social/lib/api/social_api_graphql.ex</code>) calls <a href="Bonfire.Boundaries.VerbGrants.html#transform_to_verb_grants_format/1"><code class="inline">Bonfire.Boundaries.VerbGrants.transform_to_verb_grants_format/1</code></a> on the post's ACL — the same logic as the UI boundary editor, moved to a shared context module. <code class="inline">Subject.label</code> is resolved from <code class="inline">boundaries.visibility_labels</code> config when the field is selected (no extra DB query).</p><p>REST serialises <code class="inline">permission_grants</code> into Mastodon <code class="inline">QuoteApproval</code>-shaped fields (<code class="inline">reply_approval</code>, <code class="inline">announce_approval</code>, <code class="inline">like_approval</code>, <code class="inline">quote_approval</code>): <code class="inline">can</code> → <code class="inline">automatic</code>, <code class="inline">cannot</code> → <code class="inline">denied</code>. The <code class="inline">manual</code> field in each approval object is derived from the <code class="inline">BoundaryPermission</code> where <code class="inline">permission = &quot;request&quot;</code>'s <code class="inline">can</code> list for the same interaction.</p>
 
 </div>
 

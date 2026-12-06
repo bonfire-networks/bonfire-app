@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.2-community">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
 
 
-    <title>Boundaries for Access Control — Bonfire v1.1.2-community</title>
+    <title>Bonfire.Boundaries — Bonfire v1.1.3-community-alpha.1</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-D9272156.js"></script>
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.2-community
+          v1.1.3-community-alpha.1
         </div>
       </div>
     </div>
@@ -51,7 +51,7 @@ Bonfire
 
 <output role="status" id="toast"></output>
 
-<main class="content page-extra" id="main" data-type="extras">
+<main class="content page-module" id="main" data-type="modules">
   <div id="content" class="content-inner">
     <div class="top-search">
       <div class="search-settings">
@@ -96,7 +96,11 @@ Bonfire
 
 <div id="top-content">
   <div class="heading-with-actions top-heading">
-    <h1>Boundaries for Access Control</h1>
+    <h1>
+      <span translate="no">Bonfire.<wbr />Boundaries</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
 
 <a href="Bonfire.Boundaries.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
   <i class="ri-markdown-line" aria-hidden="true"></i>
@@ -104,7 +108,8 @@ Bonfire
 </a>
 
 
-      <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/README.md#L1" title="View Source" class="icon-action" rel="help nofollow">
+
+      <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -112,62 +117,1183 @@ Bonfire
   </div>
 
 
+    <section id="moduledoc">
 <p>Bonfire's boundaries framework provides a flexible way to control user access to specific actions and data. It ensures that users can only see and do what they're authorized to.</p><p>You can create custom groups of contacts (circles) and grant them specific permissions to interact with you and your content. They can help you take control of your online presence and ensure that your data is shared only with the people you want.</p><blockquote><p>Boundaries are limits that you set for yourself or others to define what you're comfortable with.
 These limits can be physical, like curtains or doors; digital, like sharing settings on social media; in writing, like codes of conduct; emotional, like feeling comfortable to take time for self-care; or mental, like choosing what you pay attention to. In Bonfire, boundaries can help limit the type of interactions that others may have with you or things you post.
-Boundaries are important because they help you protect yourself, maintain your autonomy, and communicate your needs and expectations clearly.</p></blockquote><h2 id="glossary" class="section-heading"><a href="#glossary" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Glossary</span></h2><table><thead><tr><th style="text-align: left;">Term</th><th style="text-align: left;">Definition</th></tr></thead><tbody><tr><td style="text-align: left;"><strong>Subject</strong> or <strong>User</strong></td><td style="text-align: left;">An individual who interacts with the system.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Circles.html">Circle</a></strong></td><td style="text-align: left;">A categorization method for users, allowing users to group other users (e.g., colleagues, friends).</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Verbs.html">Verb</a></strong></td><td style="text-align: left;">An action that a user can perform (e.g., read, reply).</td></tr><tr><td style="text-align: left;"><strong>Permission</strong></td><td style="text-align: left;">A value indicating whether an action is allowed (<code class="inline">true</code>), denied (<code class="inline">false</code>), or <code class="inline">nil</code>.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Grants.html">Grant</a></strong></td><td style="text-align: left;">Links a user or circle with a verb and permission.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Acls.html">ACL</a></strong></td><td style="text-align: left;">Access Control List, a collection of grants. Also called &quot;boundary&quot; or &quot;boundary preset&quot; in the app.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Controlleds.html">Controlled</a></strong></td><td style="text-align: left;">Links an object to one or more ACLs, to determine access based on the grants.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Roles.html">Role</a></strong></td><td style="text-align: left;">A group of verbs linked to a permission.</td></tr></tbody></table><h2 id="users-and-circles" class="section-heading"><a href="#users-and-circles" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Users and Circles</span></h2><p>Circles are a way of categorizing users. Each user can have their own set of circles to categorize other users. Circles allow a user to group work colleagues differently from friends for example, and to allow different interactions for users in each circle or limit content visibility on a per-item basis.</p><h2 id="verbs" class="section-heading"><a href="#verbs" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Verbs</span></h2><p>Verbs represent actions users can perform, such as reading a post or replying to a message. Each verb has a unique ID and are defined in configuration.</p><h2 id="permissions" class="section-heading"><a href="#permissions" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Permissions</span></h2><p>A permission is a decision about whether the action may be performed or not. There are 3 possible values:</p><ul><li><code class="inline">true</code>: yes, the action is allowed</li><li><code class="inline">false</code>: no, the action is explicitly denied (i.e. never permit)</li><li><code class="inline">null</code>/<code class="inline">nil</code>: unknown, the action isn't explicitly allowed (defaults to not allowed)</li></ul><h3 id="grants" class="section-heading"><a href="#grants" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Grants</span></h3><p>A <code class="inline">Grant</code> links a <code class="inline">subject</code> (user or circle) with a <code class="inline">Verb</code> and a permission. It defines the access rights for a specific user or circle in relation to a particular action.</p><h2 id="acls" class="section-heading"><a href="#acls" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">ACLs</span></h2><p>An <code class="inline">Acl</code> is a list of <code class="inline">Grant</code>s used to define access permissions for objects.</p><p>Because a user could be in more than one circle and each circle may have a different permission, when a user attempts an action on an object, the system combines all relevant grants to determine the final permission. This combination prioritizes permissions as follows: <code class="inline">false &gt; true &gt; nil</code>, resulting in:</p><table><thead><tr><th style="text-align: left;">input</th><th style="text-align: left;">input</th><th style="text-align: left;">result</th></tr></thead><tbody><tr><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">nil</code></td></tr><tr><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">true</code></td></tr><tr><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr><tr><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">true</code></td></tr><tr><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">true</code></td></tr><tr><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr><tr><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr><tr><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr><tr><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr></tbody></table><p>In simpler terms, a final permission is granted only if the combined result is <code class="inline">true</code>. Think of it as requiring an explicit &quot;yes&quot; for permission, while &quot;no&quot; always takes precedence. Notably, <code class="inline">nil</code> acts as a sort of &quot;weak no,&quot; it can be overridden by a <code class="inline">true</code> but not granting access on its own. This approach provides flexibility for implementing features like user blocking (<code class="inline">false</code> is crucial here).</p><p>For efficiency, <code class="inline">nil</code> is the assumed default and not stored in the database.</p><h2 id="controlled-applying-boundaries-to-an-object" class="section-heading"><a href="#controlled-applying-boundaries-to-an-object" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Controlled - Applying boundaries to an object</span></h2><p>The <code class="inline">Controlled</code> multimixin link an object to one or more ACLs. This allows for applying multiple boundaries to the same object. In case of overlapping permissions, the system combines them following the logic described above.</p><h3 id="roles" class="section-heading"><a href="#roles" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Roles</span></h3><p>Roles are groups of verbs associated with permissions. While not stored in the database, they are defined at the configuration level to enhance readability and user experience.</p><h2 id="practical-example-surprise-birthday-party" class="section-heading"><a href="#practical-example-surprise-birthday-party" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Practical example: Surprise birthday party</span></h2><p>Let's illustrate how boundaries work with a real-world example: planning a surprise party without the birthday girl finding out.</p><h3 id="1-setting-up-users" class="section-heading"><a href="#1-setting-up-users" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">1. Setting up users</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nc">Bonfire.Me.Fake</span><span class="w">
+Boundaries are important because they help you protect yourself, maintain your autonomy, and communicate your needs and expectations clearly.</p></blockquote><h2 id="module-glossary" class="section-heading"><a href="#module-glossary" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Glossary</span></h2><table><thead><tr><th style="text-align: left;">Term</th><th style="text-align: left;">Definition</th></tr></thead><tbody><tr><td style="text-align: left;"><strong>Subject</strong> or <strong>User</strong></td><td style="text-align: left;">An individual who interacts with the system.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Circles.html">Circle</a></strong></td><td style="text-align: left;">A categorization method for users, allowing users to group other users (e.g., colleagues, friends).</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Verbs.html">Verb</a></strong></td><td style="text-align: left;">An action that a user can perform (e.g., read, reply).</td></tr><tr><td style="text-align: left;"><strong>Permission</strong></td><td style="text-align: left;">A value indicating whether an action is allowed (<code class="inline">true</code>), denied (<code class="inline">false</code>), or <code class="inline">nil</code>.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Grants.html">Grant</a></strong></td><td style="text-align: left;">Links a user or circle with a verb and permission.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Acls.html">ACL</a></strong></td><td style="text-align: left;">Access Control List, a collection of grants. Also called &quot;boundary&quot; or &quot;boundary preset&quot; in the app.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Controlleds.html">Controlled</a></strong></td><td style="text-align: left;">Links an object to one or more ACLs, to determine access based on the grants.</td></tr><tr><td style="text-align: left;"><strong><a href="Bonfire.Boundaries.Roles.html">Role</a></strong></td><td style="text-align: left;">A group of verbs linked to a permission.</td></tr></tbody></table><h2 id="module-users-and-circles" class="section-heading"><a href="#module-users-and-circles" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Users and Circles</span></h2><p>Circles are a way of categorizing users. Each user can have their own set of circles to categorize other users. Circles allow a user to group work colleagues differently from friends for example, and to allow different interactions for users in each circle or limit content visibility on a per-item basis.</p><h2 id="module-verbs" class="section-heading"><a href="#module-verbs" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Verbs</span></h2><p>Verbs represent actions users can perform, such as reading a post or replying to a message. Each verb has a unique ID and are defined in configuration.</p><h2 id="module-permissions" class="section-heading"><a href="#module-permissions" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Permissions</span></h2><p>A permission is a decision about whether the action may be performed or not. There are 3 possible values:</p><ul><li><code class="inline">true</code>: yes, the action is allowed</li><li><code class="inline">false</code>: no, the action is explicitly denied (i.e. never permit)</li><li><code class="inline">null</code>/<code class="inline">nil</code>: unknown, the action isn't explicitly allowed (defaults to not allowed)</li></ul><h3 id="module-grants" class="section-heading"><a href="#module-grants" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Grants</span></h3><p>A <code class="inline">Grant</code> links a <code class="inline">subject</code> (user or circle) with a <code class="inline">Verb</code> and a permission. It defines the access rights for a specific user or circle in relation to a particular action.</p><h2 id="module-acls" class="section-heading"><a href="#module-acls" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">ACLs</span></h2><p>An <code class="inline">Acl</code> is a list of <code class="inline">Grant</code>s used to define access permissions for objects.</p><p>Because a user could be in more than one circle and each circle may have a different permission, when a user attempts an action on an object, the system combines all relevant grants to determine the final permission. This combination prioritizes permissions as follows: <code class="inline">false &gt; true &gt; nil</code>, resulting in:</p><table><thead><tr><th style="text-align: left;">input</th><th style="text-align: left;">input</th><th style="text-align: left;">result</th></tr></thead><tbody><tr><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">nil</code></td></tr><tr><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">true</code></td></tr><tr><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr><tr><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">true</code></td></tr><tr><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">true</code></td></tr><tr><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr><tr><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">nil</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr><tr><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">true</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr><tr><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">false</code></td><td style="text-align: left;"><code class="inline">false</code></td></tr></tbody></table><p>In simpler terms, a final permission is granted only if the combined result is <code class="inline">true</code>. Think of it as requiring an explicit &quot;yes&quot; for permission, while &quot;no&quot; always takes precedence. Notably, <code class="inline">nil</code> acts as a sort of &quot;weak no,&quot; it can be overridden by a <code class="inline">true</code> but not granting access on its own. This approach provides flexibility for implementing features like user blocking (<code class="inline">false</code> is crucial here).</p><p>For efficiency, <code class="inline">nil</code> is the assumed default and not stored in the database.</p><h2 id="module-controlled-applying-boundaries-to-an-object" class="section-heading"><a href="#module-controlled-applying-boundaries-to-an-object" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Controlled - Applying boundaries to an object</span></h2><p>The <code class="inline">Controlled</code> multimixin link an object to one or more ACLs. This allows for applying multiple boundaries to the same object. In case of overlapping permissions, the system combines them following the logic described above.</p><h3 id="module-roles" class="section-heading"><a href="#module-roles" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Roles</span></h3><p>Roles are groups of verbs associated with permissions. While not stored in the database, they are defined at the configuration level to enhance readability and user experience.</p><h2 id="module-practical-example-surprise-birthday-party" class="section-heading"><a href="#module-practical-example-surprise-birthday-party" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Practical example: Surprise birthday party</span></h2><p>Let's illustrate how boundaries work with a real-world example: planning a surprise party without the birthday girl finding out.</p><h3 id="module-1-setting-up-users" class="section-heading"><a href="#module-1-setting-up-users" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">1. Setting up users</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nc">Bonfire.Me.Fake</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="n">organizer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fake_user!</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="n">birthday_girl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fake_user!</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-2">)</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="n">friends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="n">fake_user!</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-4">)</span><span class="p">,</span><span class="w"> </span><span class="n">fake_user!</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-5">)</span><span class="p" data-group-id="group-3">]</span><span class="w">
-</span><span class="gp unselectable">iex&gt; </span><span class="n">family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="n">fake_user!</span><span class="p" data-group-id="group-7">(</span><span class="p" data-group-id="group-7">)</span><span class="p">,</span><span class="w"> </span><span class="n">fake_user!</span><span class="p" data-group-id="group-8">(</span><span class="p" data-group-id="group-8">)</span><span class="p" data-group-id="group-6">]</span></code></pre><h3 id="2-define-your-circles" class="section-heading"><a href="#2-define-your-circles" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">2. Define your Circles</span></h3><p>Organize users into relevant circles (friends and family).</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Boundaries.Circles</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="n">fake_user!</span><span class="p" data-group-id="group-7">(</span><span class="p" data-group-id="group-7">)</span><span class="p">,</span><span class="w"> </span><span class="n">fake_user!</span><span class="p" data-group-id="group-8">(</span><span class="p" data-group-id="group-8">)</span><span class="p" data-group-id="group-6">]</span></code></pre><h3 id="module-2-define-your-circles" class="section-heading"><a href="#module-2-define-your-circles" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">2. Define your Circles</span></h3><p>Organize users into relevant circles (friends and family).</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Boundaries.Circles</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">friends_circle</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Circles</span><span class="o">.</span><span class="n">create</span><span class="p" data-group-id="group-2">(</span><span class="n">organizer</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">named</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;friends&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">)</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="nc">Circles</span><span class="o">.</span><span class="n">add_to_circles</span><span class="p" data-group-id="group-5">(</span><span class="n">friends</span><span class="p">,</span><span class="w"> </span><span class="n">friends_circle</span><span class="p" data-group-id="group-5">)</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="nc">Circles</span><span class="o">.</span><span class="n">is_encircled_by?</span><span class="p" data-group-id="group-6">(</span><span class="nc">List</span><span class="o">.</span><span class="n">first</span><span class="p" data-group-id="group-7">(</span><span class="n">friends</span><span class="p" data-group-id="group-7">)</span><span class="p">,</span><span class="w"> </span><span class="n">friends_circle</span><span class="p" data-group-id="group-6">)</span><span class="w">
 </span><span class="no">true</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-8">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">family_circle</span><span class="p" data-group-id="group-8">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Circles</span><span class="o">.</span><span class="n">create</span><span class="p" data-group-id="group-9">(</span><span class="n">organizer</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-10">%{</span><span class="ss">named</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-11">%{</span><span class="ss">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;family&quot;</span><span class="p" data-group-id="group-11">}</span><span class="p" data-group-id="group-10">}</span><span class="p" data-group-id="group-9">)</span><span class="w">
-</span><span class="gp unselectable">iex&gt; </span><span class="nc">Circles</span><span class="o">.</span><span class="n">add_to_circles</span><span class="p" data-group-id="group-12">(</span><span class="n">family</span><span class="p">,</span><span class="w"> </span><span class="n">family_circle</span><span class="p" data-group-id="group-12">)</span></code></pre><h3 id="3-create-the-acl-boundary-preset" class="section-heading"><a href="#3-create-the-acl-boundary-preset" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">3. Create the ACL (boundary preset)</span></h3><p>This boundary will control access to the surprise party plans.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Boundaries.Acls</span><span class="w">
-</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">boundary</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Acls</span><span class="o">.</span><span class="n">simple_create</span><span class="p" data-group-id="group-2">(</span><span class="n">organizer</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Surprise party&quot;</span><span class="p" data-group-id="group-2">)</span></code></pre><h3 id="4-grant-permissions" class="section-heading"><a href="#4-grant-permissions" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">4. Grant permissions</span></h3><p>Allow friends to discover, read, and respond to party plans, while family members can also edit details and send invitations.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Boundaries.Grants</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Circles</span><span class="o">.</span><span class="n">add_to_circles</span><span class="p" data-group-id="group-12">(</span><span class="n">family</span><span class="p">,</span><span class="w"> </span><span class="n">family_circle</span><span class="p" data-group-id="group-12">)</span></code></pre><h3 id="module-3-create-the-acl-boundary-preset" class="section-heading"><a href="#module-3-create-the-acl-boundary-preset" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">3. Create the ACL (boundary preset)</span></h3><p>This boundary will control access to the surprise party plans.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Boundaries.Acls</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">boundary</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Acls</span><span class="o">.</span><span class="n">simple_create</span><span class="p" data-group-id="group-2">(</span><span class="n">organizer</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Surprise party&quot;</span><span class="p" data-group-id="group-2">)</span></code></pre><h3 id="module-4-grant-permissions" class="section-heading"><a href="#module-4-grant-permissions" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">4. Grant permissions</span></h3><p>Allow friends to discover, read, and respond to party plans, while family members can also edit details and send invitations.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Boundaries.Grants</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="nc">Grants</span><span class="o">.</span><span class="n">grant</span><span class="p" data-group-id="group-1">(</span><span class="n">friends_circle</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">boundary</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="ss">:see</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p">,</span><span class="w"> </span><span class="ss">:reply</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">organizer</span><span class="p" data-group-id="group-1">)</span><span class="w">
-</span><span class="gp unselectable">iex&gt; </span><span class="nc">Grants</span><span class="o">.</span><span class="n">grant</span><span class="p" data-group-id="group-3">(</span><span class="n">family_circle</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">boundary</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">:see</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p">,</span><span class="w"> </span><span class="ss">:reply</span><span class="p">,</span><span class="w"> </span><span class="ss">:edit</span><span class="p">,</span><span class="w"> </span><span class="ss">:invite</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">organizer</span><span class="p" data-group-id="group-3">)</span></code></pre><p>Prevent the birthday person from accessing any party information.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Grants</span><span class="o">.</span><span class="n">grant</span><span class="p" data-group-id="group-1">(</span><span class="n">birthday_girl</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">boundary</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="ss">:see</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="no">false</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">organizer</span><span class="p" data-group-id="group-1">)</span></code></pre><h3 id="5-post-about-the-party" class="section-heading"><a href="#5-post-about-the-party" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">5. Post about the party</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Posts</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Grants</span><span class="o">.</span><span class="n">grant</span><span class="p" data-group-id="group-3">(</span><span class="n">family_circle</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">boundary</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">:see</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p">,</span><span class="w"> </span><span class="ss">:reply</span><span class="p">,</span><span class="w"> </span><span class="ss">:edit</span><span class="p">,</span><span class="w"> </span><span class="ss">:invite</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">organizer</span><span class="p" data-group-id="group-3">)</span></code></pre><p>Prevent the birthday person from accessing any party information.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Grants</span><span class="o">.</span><span class="n">grant</span><span class="p" data-group-id="group-1">(</span><span class="n">birthday_girl</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">boundary</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="ss">:see</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="no">false</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">organizer</span><span class="p" data-group-id="group-1">)</span></code></pre><h3 id="module-5-post-about-the-party" class="section-heading"><a href="#module-5-post-about-the-party" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">5. Post about the party</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="kn">alias</span><span class="w"> </span><span class="nc">Bonfire.Posts</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">party_plan</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Posts</span><span class="o">.</span><span class="n">publish</span><span class="p" data-group-id="group-2">(</span><span class="w">
         </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">organizer</span><span class="p">,</span><span class="w">
         </span><span class="ss">boundary</span><span class="p">:</span><span class="w"> </span><span class="n">boundary</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w">
-        </span><span class="ss">post_attrs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">post_content</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Surprise party!&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">)</span></code></pre><h3 id="6-double-check-applied-boundaries" class="section-heading"><a href="#6-double-check-applied-boundaries" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">6. Double-check applied boundaries</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Boundaries</span><span class="o">.</span><span class="n">can?</span><span class="p" data-group-id="group-1">(</span><span class="nc">List</span><span class="o">.</span><span class="n">first</span><span class="p" data-group-id="group-2">(</span><span class="n">friends</span><span class="p" data-group-id="group-2">)</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p">,</span><span class="w"> </span><span class="n">party_plan</span><span class="o">.</span><span class="n">id</span><span class="p" data-group-id="group-1">)</span><span class="w">
+        </span><span class="ss">post_attrs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">post_content</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Surprise party!&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">)</span></code></pre><h3 id="module-6-double-check-applied-boundaries" class="section-heading"><a href="#module-6-double-check-applied-boundaries" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">6. Double-check applied boundaries</span></h3><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Boundaries</span><span class="o">.</span><span class="n">can?</span><span class="p" data-group-id="group-1">(</span><span class="nc">List</span><span class="o">.</span><span class="n">first</span><span class="p" data-group-id="group-2">(</span><span class="n">friends</span><span class="p" data-group-id="group-2">)</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p">,</span><span class="w"> </span><span class="n">party_plan</span><span class="o">.</span><span class="n">id</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="no">true</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="nc">Boundaries</span><span class="o">.</span><span class="n">can?</span><span class="p" data-group-id="group-3">(</span><span class="nc">List</span><span class="o">.</span><span class="n">first</span><span class="p" data-group-id="group-4">(</span><span class="n">family</span><span class="p" data-group-id="group-4">)</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="ss">:invite</span><span class="p">,</span><span class="w"> </span><span class="n">party_plan</span><span class="o">.</span><span class="n">id</span><span class="p" data-group-id="group-3">)</span><span class="w">
 </span><span class="no">true</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="nc">Boundaries</span><span class="o">.</span><span class="n">can?</span><span class="p" data-group-id="group-5">(</span><span class="n">birthday_girl</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="ss">:see</span><span class="p">,</span><span class="w"> </span><span class="n">party_plan</span><span class="o">.</span><span class="n">id</span><span class="p" data-group-id="group-5">)</span><span class="w">
 </span><span class="no">false</span><span class="w">
 </span><span class="gp unselectable">iex&gt; </span><span class="nc">Boundaries</span><span class="o">.</span><span class="n">load_pointer</span><span class="p" data-group-id="group-6">(</span><span class="n">party_plan</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">birthday_girl</span><span class="p" data-group-id="group-6">)</span><span class="w">
-</span><span class="no">nil</span></code></pre><p>By following these steps, the organizer can effectively manage access to ensure the birthday girl cannot see the party plans, while friends and family can.</p><h2 id="copyright-and-license" class="section-heading"><a href="#copyright-and-license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Copyright and License</span></h2><p>Copyright (c) 2020 Bonfire Contributors</p><p>This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at <a rel="nofollow" href="http://mozilla.org/MPL/2.0/">http://mozilla.org/MPL/2.0/</a>.</p>
+</span><span class="no">nil</span></code></pre><p>By following these steps, the organizer can effectively manage access to ensure the birthday girl cannot see the party plans, while friends and family can.</p><h2 id="module-copyright-and-license" class="section-heading"><a href="#module-copyright-and-license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Copyright and License</span></h2><p>Copyright (c) 2020 Bonfire Contributors</p><p>This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at <a rel="nofollow" href="http://mozilla.org/MPL/2.0/">http://mozilla.org/MPL/2.0/</a>.</p>
+    </section>
 
 </div>
 
-<div class="bottom-actions" id="bottom-actions">
-  <div class="bottom-actions-item">
-
-      <a href="Bonfire.Mailer.html" class="bottom-actions-button" rel="prev">
-        <span class="subheader">
-          ← Previous Page
-        </span>
-        <span class="title">
-Email Delivery in Bonfire
-        </span>
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
       </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
 
-  </div>
-  <div class="bottom-actions-item">
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundaries_on_objects/2" data-no-tooltip="" translate="no">boundaries_on_objects(list_of_ids, current_user)</a>
 
-      <a href="Bonfire.Data.SharedUser.html" class="bottom-actions-button" rel="next">
-        <span class="subheader">
-          Next Page →
-        </span>
-        <span class="title">
-Bonfire.Data.SharedUser
-        </span>
-      </a>
+      </div>
 
-  </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundaries_on_objects/3" data-no-tooltip="" translate="no">boundaries_on_objects(list_of_ids, presets, current_user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The boundary each of these objects has for the viewer, as a map of object id to <code class="inline">%{id: object_id, object_id: object_id, verbs: verbs, preset: preset}</code>, so templates can ask <a href="#can?/3"><code class="inline">can?/3</code></a> without a query each.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundary_guest_discoverable?/1" data-no-tooltip="" translate="no">boundary_guest_discoverable?(boundaries)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a boundary name (or any of a list of them), as given when publishing, applies an ACL that lets guests find the object, so an object is put in the same search index on create (by its boundary name) as on an edit (by its ACLs, <a href="#object_guest_discoverable?/1"><code class="inline">object_guest_discoverable?/1</code></a>). Read from the presets' ACLs, the same map that publishing applies.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundary_on_object/2" data-no-tooltip="" translate="no">boundary_on_object(id, current_user)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#boundary_on_object/3" data-no-tooltip="" translate="no">boundary_on_object(id, preset, current_user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>As <a href="#boundaries_on_objects/3"><code class="inline">boundaries_on_objects/3</code></a>, for one object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#can!/4" data-no-tooltip="" translate="no">can!(subject, verbs, object, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#can?/4" data-no-tooltip="" translate="no">can?(subject, verbs, object, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a subject has permission to conduct the specified action(s)/verb(s) on an object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#can_interact?/4" data-no-tooltip="" translate="no">can_interact?(subject, verb, object, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <a href="#can?/4"><code class="inline">can?/4</code></a>, but for an action that ALSO requires federation to reach the target (follow,
+reply, like, boost, DM, mention). The subject must have the boundary permission AND — when the
+target is remote — federation must be possible given the current mode (open / allowlist-only /
+manual / disabled). The federation subject is <code class="inline">opts[:target_user]</code> if given, else <code class="inline">object</code> or its creator (a
+post boundary often can't carry the author, so callers pass <code class="inline">target_user:</code> for those). Degrades to plain <code class="inline">can?</code>
+when the federate extension is disabled.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#can_interact_or_unloaded?/4" data-no-tooltip="" translate="no">can_interact_or_unloaded?(subject, verb, object_boundary, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Optimistic (template) variant of <a href="#can_interact?/4"><code class="inline">can_interact?/4</code></a>, mirroring <a href="#can_or_unloaded?/3"><code class="inline">can_or_unloaded?/3</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#can_or_unloaded?/3" data-no-tooltip="" translate="no">can_or_unloaded?(context, verb, object_boundary)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Optimistic permission check for use in feed action button templates that may
+render before <code class="inline">object_boundary</code> has been preloaded by <code class="inline">update_many</code> as
+<code class="inline">%{object_id: ..., verbs: ...}</code> (<a href="#boundaries_on_objects/3"><code class="inline">boundaries_on_objects/3</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#combine_users_grants_on/1" data-no-tooltip="" translate="no">combine_users_grants_on(entries)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Combines several <a href="#users_grants_on/2"><code class="inline">users_grants_on/2</code></a> entries for ONE object into the permissions the subject actually holds.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#do_set_boundaries/3" data-no-tooltip="" translate="no">do_set_boundaries(creator, object, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#filter_circles_who_can/4" data-no-tooltip="" translate="no">filter_circles_who_can(circles, verbs, object, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_caretaker_stereotype/3" data-no-tooltip="" translate="no">find_caretaker_stereotype(caretaker, stereotype, from \\ Pointer)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Finds a caretaker stereotype based on the specified caretaker and stereotype IDs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_caretaker_stereotypes/3" data-no-tooltip="" translate="no">find_caretaker_stereotypes(caretaker, stereotypes, from \\ Pointer)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Finds caretaker stereotypes based on the specified caretaker and stereotype IDs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#interaction_refusal/4" data-no-tooltip="" translate="no">interaction_refusal(subject, verb, object_boundary, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Why <a href="#can_interact_or_unloaded?/4"><code class="inline">can_interact_or_unloaded?/4</code></a> refuses, so a disabled button can say: <code class="inline">nil</code> when it doesn't, <code class="inline">:boundary</code> when the object's boundary does, <code class="inline">:federation</code> when the target is remote and federation can't reach it from here (off, paused, or not allowlisted).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_grants_on/1" data-no-tooltip="" translate="no">list_grants_on(things)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists the grants on a set of objects, by any subject, one entry per <code class="inline">{subject, object, value}</code> with the verbs it covers.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_grants_on/2" data-no-tooltip="" translate="no">list_grants_on(things, verbs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>As <a href="#list_grants_on/1"><code class="inline">list_grants_on/1</code></a>, narrowed to the entries covering every one of these verbs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_object_acls/2" data-no-tooltip="" translate="no">list_object_acls(object, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists ACLs for a given object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_object_boundaries/2" data-no-tooltip="" translate="no">list_object_boundaries(object, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists boundaries (ACLs and grants) for a given object </p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_user_circles_who_can/4" data-no-tooltip="" translate="no">list_user_circles_who_can(user, verbs, object, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a list of built-in and stereotyped circle structs for the subject that have permission for the given verb(s) on the object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#load_pointer/2" data-no-tooltip="" translate="no">load_pointer(item, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Loads a pointer based on the permissions which are checked based on provided options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#load_pointers/2" data-no-tooltip="" translate="no">load_pointers(items, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Loads pointers based on boundaries (which are checked based on provided options) and returns a list of permitted pointers.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#load_pointers!/2" data-no-tooltip="" translate="no">load_pointers!(items, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Loads pointers based on boundaries (which are checked based on provided options) and raises an error if not all pointers are permitted.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#object_acls_public?/1" data-no-tooltip="" translate="no">object_acls_public?(acls)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#object_guest_discoverable?/1" data-no-tooltip="" translate="no">object_guest_discoverable?(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a guest may find (<code class="inline">:see</code>) this object, used to choose its search index. <code class="inline">:see</code> is discoverability: an object a guest may see but not read (<code class="inline">preview</code>) goes in the public index too, and is shown there without its content, as feeds show it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#object_public?/1" data-no-tooltip="" translate="no">object_public?(object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#permitted_users/3" data-no-tooltip="" translate="no">permitted_users(users, verbs, object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Which of these users may do every one of these verbs on the object, each as <a href="#can?/3"><code class="inline">can?/3</code></a> would answer for them alone, in one query whatever their number. Returns those of the given users who may, as given.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#pointer_permitted?/2" data-no-tooltip="" translate="no">pointer_permitted?(item, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if a pointer has permission based on the specified options.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#set_boundaries/3" data-no-tooltip="" translate="no">set_boundaries(creator, object, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets or replace boundaries for a given object.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#take_care_of!/2" data-no-tooltip="" translate="no">take_care_of!(things, user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Assigns the user as the caretaker of the given object or objects, replacing the existing caretaker, if any.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#user_default_boundaries/1" data-no-tooltip="" translate="no">user_default_boundaries(local?)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the default boundaries to be set for new users from config.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#users_grants_on/2" data-no-tooltip="" translate="no">users_grants_on(users, things)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists the grants that count for these users on a set of objects: their own, and their locality circle's, one entry per <code class="inline">{subject, object, value}</code>.</p></div>
+
+    </div>
+
 </div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="boundaries_on_objects/2">
+
+  <div class="detail-header">
+    <a href="#boundaries_on_objects/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundaries_on_objects(list_of_ids, current_user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L130" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="boundaries_on_objects/3">
+
+  <div class="detail-header">
+    <a href="#boundaries_on_objects/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundaries_on_objects(list_of_ids, presets, current_user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L146" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The boundary each of these objects has for the viewer, as a map of object id to <code class="inline">%{id: object_id, object_id: object_id, verbs: verbs, preset: preset}</code>, so templates can ask <a href="#can?/3"><code class="inline">can?/3</code></a> without a query each.</p><ul><li><code class="inline">verbs</code>: what the viewer may do (<code class="inline">Queries.granted_verbs_on/2</code>, a guest's included), so <a href="#can?/3"><code class="inline">can?/3</code></a> answers in memory. A boundary built elsewhere with <code class="inline">verbs: nil</code> is asked about as the object it names, by its <code class="inline">id</code></li><li><code class="inline">preset</code>: the object's preset ACL, which names its boundary (&quot;Public&quot;, &quot;Local&quot;…, <code class="inline">Presets.preset_boundary_tuple_from_acl/3</code>)</li></ul><p>Kept apart rather than merged: a merge made the preset ACL's id the boundary's id, so a boundary with no verbs had <a href="#can?/3"><code class="inline">can?/3</code></a> ask about the ACL instead of the object. <code class="inline">nil</code> for an object with neither.</p>
+  </section>
+</section>
+<section class="detail" id="boundary_guest_discoverable?/1">
+
+  <div class="detail-header">
+    <a href="#boundary_guest_discoverable?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundary_guest_discoverable?(boundaries)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L82" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a boundary name (or any of a list of them), as given when publishing, applies an ACL that lets guests find the object, so an object is put in the same search index on create (by its boundary name) as on an edit (by its ACLs, <a href="#object_guest_discoverable?/1"><code class="inline">object_guest_discoverable?/1</code></a>). Read from the presets' ACLs, the same map that publishing applies.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">boundary_guest_discoverable?</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;public&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">boundary_guest_discoverable?</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;public_remote&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">boundary_guest_discoverable?</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;public:preview&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">boundary_guest_discoverable?</span><span class="p" data-group-id="group-4">(</span><span class="s">&quot;nonfederated&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">boundary_guest_discoverable?</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">[</span><span class="s">&quot;mentions&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;nonfederated:preview&quot;</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">boundary_guest_discoverable?</span><span class="p" data-group-id="group-7">(</span><span class="s">&quot;local:preview&quot;</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">boundary_guest_discoverable?</span><span class="p" data-group-id="group-8">(</span><span class="s">&quot;mentions&quot;</span><span class="p" data-group-id="group-8">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">boundary_guest_discoverable?</span><span class="p" data-group-id="group-9">(</span><span class="no">nil</span><span class="p" data-group-id="group-9">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="boundary_on_object/2">
+
+  <div class="detail-header">
+    <a href="#boundary_on_object/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundary_on_object(id, current_user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L176" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="boundary_on_object/3">
+
+  <div class="detail-header">
+    <a href="#boundary_on_object/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">boundary_on_object(id, preset, current_user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L181" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>As <a href="#boundaries_on_objects/3"><code class="inline">boundaries_on_objects/3</code></a>, for one object.</p>
+  </section>
+</section>
+<section class="detail" id="can!/4">
+
+    <span id="can!/3"></span>
+
+  <div class="detail-header">
+    <a href="#can!/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can!(subject, verbs, object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L676" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="can?/4">
+
+    <span id="can?/3"></span>
+
+  <div class="detail-header">
+    <a href="#can?/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can?(subject, verbs, object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L535" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a subject has permission to conduct the specified action(s)/verb(s) on an object.</p><p>A list means ALL of them: every verb, on every object. <code class="inline">{:any, list}</code> in place of the verbs or the objects means at least one. Several subjects in a plain list are pooled, as one person's grants and circles are; <code class="inline">{:any, subjects}</code> (each on their own) is not supported yet, and <a href="#permitted_users/3"><code class="inline">permitted_users/3</code></a> answers which of several users may.</p><h2 id="can?/4-examples" class="section-heading"><a href="#can?/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">can?</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">User</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">:see</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">can?</span><span class="p" data-group-id="group-5">(</span><span class="n">moderator</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">{</span><span class="ss">:any</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-7">[</span><span class="ss">:grant</span><span class="p">,</span><span class="w"> </span><span class="ss">:mediate</span><span class="p" data-group-id="group-7">]</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="n">post</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="no">true</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="can_interact?/4">
+
+    <span id="can_interact?/3"></span>
+
+  <div class="detail-header">
+    <a href="#can_interact?/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can_interact?(subject, verb, object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L483" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Like <a href="#can?/4"><code class="inline">can?/4</code></a>, but for an action that ALSO requires federation to reach the target (follow,
+reply, like, boost, DM, mention). The subject must have the boundary permission AND — when the
+target is remote — federation must be possible given the current mode (open / allowlist-only /
+manual / disabled). The federation subject is <code class="inline">opts[:target_user]</code> if given, else <code class="inline">object</code> or its creator (a
+post boundary often can't carry the author, so callers pass <code class="inline">target_user:</code> for those). Degrades to plain <code class="inline">can?</code>
+when the federate extension is disabled.</p>
+  </section>
+</section>
+<section class="detail" id="can_interact_or_unloaded?/4">
+
+    <span id="can_interact_or_unloaded?/3"></span>
+
+  <div class="detail-header">
+    <a href="#can_interact_or_unloaded?/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can_interact_or_unloaded?(subject, verb, object_boundary, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L489" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Optimistic (template) variant of <a href="#can_interact?/4"><code class="inline">can_interact?/4</code></a>, mirroring <a href="#can_or_unloaded?/3"><code class="inline">can_or_unloaded?/3</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="can_or_unloaded?/3">
+
+  <div class="detail-header">
+    <a href="#can_or_unloaded?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can_or_unloaded?(context, verb, object_boundary)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L469" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Optimistic permission check for use in feed action button templates that may
+render before <code class="inline">object_boundary</code> has been preloaded by <code class="inline">update_many</code> as
+<code class="inline">%{object_id: ..., verbs: ...}</code> (<a href="#boundaries_on_objects/3"><code class="inline">boundaries_on_objects/3</code></a>).</p><p>Returns <code class="inline">true</code> (so the button stays enabled) when:</p><ul><li><code class="inline">object_boundary</code> is <code class="inline">nil</code> or <code class="inline">:skip_boundary_preload</code> — defer to server-side
+validation when the action is performed</li><li>there is no current user — guest users see enabled buttons that prompt login
+on click (consistent with the existing boost/like/reply UX)</li></ul><p>Otherwise delegates to <a href="#can?/3"><code class="inline">can?/3</code></a> against the preloaded boundary, which runs
+in-memory (no DB query) when the viewer's verbs are loaded.</p><p>Use this instead of <a href="#can?/3"><code class="inline">can?/3</code></a> in any per-activity template to avoid n+1
+permission queries when the surrounding preload chain didn't finish.</p>
+  </section>
+</section>
+<section class="detail" id="combine_users_grants_on/1">
+
+  <div class="detail-header">
+    <a href="#combine_users_grants_on/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">combine_users_grants_on(entries)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L195" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Combines several <a href="#users_grants_on/2"><code class="inline">users_grants_on/2</code></a> entries for ONE object into the permissions the subject actually holds.</p><p>That function groups by <code class="inline">{subject, object, value}</code>, so one user's permissions on one object arrive as several entries: their own grants plus each locality circle they belong to, with positives and negatives split apart. Negatives win, matching <code class="inline">boundarise/3</code>'s <code class="inline">bool_and</code> in SQL rather than inventing a second rule.</p><p>Callers that took <a href="https://elixir.hexdocs.pm/List.html#first/1"><code class="inline">List.first/1</code></a>, keyed a map by <code class="inline">object_id</code>, or matched a one-element list were correct only while the query matched the user's own id alone and could return no more than one entry per object.</p>
+  </section>
+</section>
+<section class="detail" id="do_set_boundaries/3">
+
+  <div class="detail-header">
+    <a href="#do_set_boundaries/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">do_set_boundaries(creator, object, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L342" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="filter_circles_who_can/4">
+
+    <span id="filter_circles_who_can/3"></span>
+
+  <div class="detail-header">
+    <a href="#filter_circles_who_can/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">filter_circles_who_can(circles, verbs, object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L858" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="find_caretaker_stereotype/3">
+
+    <span id="find_caretaker_stereotype/2"></span>
+
+  <div class="detail-header">
+    <a href="#find_caretaker_stereotype/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_caretaker_stereotype(caretaker, stereotype, from \\ Pointer)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L818" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Finds a caretaker stereotype based on the specified caretaker and stereotype IDs.</p>
+  </section>
+</section>
+<section class="detail" id="find_caretaker_stereotypes/3">
+
+    <span id="find_caretaker_stereotypes/2"></span>
+
+  <div class="detail-header">
+    <a href="#find_caretaker_stereotypes/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_caretaker_stereotypes(caretaker, stereotypes, from \\ Pointer)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L809" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Finds caretaker stereotypes based on the specified caretaker and stereotype IDs.</p><h2 id="find_caretaker_stereotypes/3-examples" class="section-heading"><a href="#find_caretaker_stereotypes/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">find_caretaker_stereotypes</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">User</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">[</span><span class="p" data-group-id="group-6">%</span><span class="nc" data-group-id="group-6">Needle.Pointer</span><span class="p" data-group-id="group-6">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="interaction_refusal/4">
+
+    <span id="interaction_refusal/3"></span>
+
+  <div class="detail-header">
+    <a href="#interaction_refusal/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">interaction_refusal(subject, verb, object_boundary, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L495" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Why <a href="#can_interact_or_unloaded?/4"><code class="inline">can_interact_or_unloaded?/4</code></a> refuses, so a disabled button can say: <code class="inline">nil</code> when it doesn't, <code class="inline">:boundary</code> when the object's boundary does, <code class="inline">:federation</code> when the target is remote and federation can't reach it from here (off, paused, or not allowlisted).</p>
+  </section>
+</section>
+<section class="detail" id="list_grants_on/1">
+
+  <div class="detail-header">
+    <a href="#list_grants_on/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_grants_on(things)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L219" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists the grants on a set of objects, by any subject, one entry per <code class="inline">{subject, object, value}</code> with the verbs it covers.</p><p>For inspecting grants, as <a href="Bonfire.Boundaries.Debug.html"><code class="inline">Bonfire.Boundaries.Debug</code></a> does, NOT for deciding what someone may do: an entry with <code class="inline">value: false</code> is a denial, and a grant to a circle is listed under the circle rather than its members. Use <a href="#can?/4"><code class="inline">can?/4</code></a> for one subject, or <a href="#permitted_users/3"><code class="inline">permitted_users/3</code></a> for several.</p><h2 id="list_grants_on/1-examples" class="section-heading"><a href="#list_grants_on/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">list_grants_on</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_grants_on/2">
+
+  <div class="detail-header">
+    <a href="#list_grants_on/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_grants_on(things, verbs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L233" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>As <a href="#list_grants_on/1"><code class="inline">list_grants_on/1</code></a>, narrowed to the entries covering every one of these verbs.</p><p>An entry covering <code class="inline">[:see, :read]</code> may be a denial of both (<code class="inline">value: false</code>), so this is not &quot;who may see and read it&quot; either: that is <a href="#permitted_users/3"><code class="inline">permitted_users/3</code></a>.</p><h2 id="list_grants_on/2-examples" class="section-heading"><a href="#list_grants_on/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">list_grants_on</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">:see</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_object_acls/2">
+
+    <span id="list_object_acls/1"></span>
+
+  <div class="detail-header">
+    <a href="#list_object_acls/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_object_acls(object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists ACLs for a given object.</p><h2 id="list_object_acls/2-examples" class="section-heading"><a href="#list_object_acls/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">list_object_acls</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-4">%</span><span class="nc" data-group-id="group-4">Bonfire.Data.AccessControl.Acl</span><span class="p" data-group-id="group-4">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_object_boundaries/2">
+
+    <span id="list_object_boundaries/1"></span>
+
+  <div class="detail-header">
+    <a href="#list_object_boundaries/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_object_boundaries(object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L124" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists boundaries (ACLs and grants) for a given object </p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">list_object_boundaries</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-4">%</span><span class="nc" data-group-id="group-4">Bonfire.Data.AccessControl.Acl</span><span class="p" data-group-id="group-4">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="ss">grants</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-5">[</span><span class="n">...</span><span class="p" data-group-id="group-5">]</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_user_circles_who_can/4">
+
+    <span id="list_user_circles_who_can/3"></span>
+
+  <div class="detail-header">
+    <a href="#list_user_circles_who_can/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_user_circles_who_can(user, verbs, object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L852" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a list of built-in and stereotyped circle structs for the subject that have permission for the given verb(s) on the object.</p><h2 id="list_user_circles_who_can/4-options" class="section-heading"><a href="#list_user_circles_who_can/4-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:include_circles</code> - restrict which built-in circles to check (list of atoms, defaults to all)</li><li><code class="inline">:return</code> - set to <code class="inline">:names</code> to return a list of circle slugs/atoms (e.g. <code class="inline">:followers</code>, <code class="inline">:public</code>), or <code class="inline">:structs</code> to return Circle structs, or <code class="inline">:ids</code> to just return circles IDs (default)</li></ul><h2 id="list_user_circles_who_can/4-examples" class="section-heading"><a href="#list_user_circles_who_can/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">list_user_circles_who_can</span><span class="p" data-group-id="group-1">(</span><span class="n">subject</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="ss">:read</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="n">object</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">[</span><span class="p" data-group-id="group-4">%</span><span class="nc" data-group-id="group-4">Circle</span><span class="p" data-group-id="group-4">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-4">}</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-3">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">list_user_circles_who_can</span><span class="p" data-group-id="group-5">(</span><span class="n">subject</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="ss">:read</span><span class="p" data-group-id="group-6">]</span><span class="p">,</span><span class="w"> </span><span class="n">object</span><span class="p">,</span><span class="w"> </span><span class="ss">include_circles</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">[</span><span class="ss">:followers</span><span class="p">,</span><span class="w"> </span><span class="ss">:public</span><span class="p" data-group-id="group-7">]</span><span class="p">,</span><span class="w"> </span><span class="ss">return</span><span class="p">:</span><span class="w"> </span><span class="ss">:names</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="p" data-group-id="group-8">[</span><span class="ss">:followers</span><span class="p" data-group-id="group-8">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="load_pointer/2">
+
+  <div class="detail-header">
+    <a href="#load_pointer/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">load_pointer(item, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L727" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Loads a pointer based on the permissions which are checked based on provided options.</p><h2 id="load_pointer/2-examples" class="section-heading"><a href="#load_pointer/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">load_pointer</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">verbs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">:read</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">%</span><span class="nc" data-group-id="group-5">Needle.Pointer</span><span class="p" data-group-id="group-5">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-5">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="load_pointers/2">
+
+  <div class="detail-header">
+    <a href="#load_pointers/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">load_pointers(items, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L754" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Loads pointers based on boundaries (which are checked based on provided options) and returns a list of permitted pointers.</p><h2 id="load_pointers/2-examples" class="section-heading"><a href="#load_pointers/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">load_pointers</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="ss">verbs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">:read</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-5">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-7">%</span><span class="nc" data-group-id="group-7">Needle.Pointer</span><span class="p" data-group-id="group-7">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="load_pointers!/2">
+
+  <div class="detail-header">
+    <a href="#load_pointers!/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">load_pointers!(items, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L772" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Loads pointers based on boundaries (which are checked based on provided options) and raises an error if not all pointers are permitted.</p>
+  </section>
+</section>
+<section class="detail" id="object_acls_public?/1">
+
+  <div class="detail-header">
+    <a href="#object_acls_public?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">object_acls_public?(acls)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L113" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="object_guest_discoverable?/1">
+
+  <div class="detail-header">
+    <a href="#object_guest_discoverable?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">object_guest_discoverable?(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L53" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a guest may find (<code class="inline">:see</code>) this object, used to choose its search index. <code class="inline">:see</code> is discoverability: an object a guest may see but not read (<code class="inline">preview</code>) goes in the public index too, and is shown there without its content, as feeds show it.</p><p>Unlike <a href="#object_public?/1"><code class="inline">object_public?/1</code></a>, this does not decide federation: a post that guests may see but not read must not be addressed to everyone.</p>
+  </section>
+</section>
+<section class="detail" id="object_public?/1">
+
+  <div class="detail-header">
+    <a href="#object_public?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">object_public?(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="permitted_users/3">
+
+  <div class="detail-header">
+    <a href="#permitted_users/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">permitted_users(users, verbs, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L247" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Which of these users may do every one of these verbs on the object, each as <a href="#can?/3"><code class="inline">can?/3</code></a> would answer for them alone, in one query whatever their number. Returns those of the given users who may, as given.</p><h2 id="permitted_users/3-examples" class="section-heading"><a href="#permitted_users/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">permitted_users</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="n">bob</span><span class="p">,</span><span class="w"> </span><span class="n">carol</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">:see</span><span class="p">,</span><span class="w"> </span><span class="ss">:read</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="n">post</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">[</span><span class="n">bob</span><span class="p" data-group-id="group-4">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="pointer_permitted?/2">
+
+  <div class="detail-header">
+    <a href="#pointer_permitted?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">pointer_permitted?(item, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L703" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if a pointer has permission based on the specified options.</p><h2 id="pointer_permitted?/2-examples" class="section-heading"><a href="#pointer_permitted?/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">pointer_permitted?</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">verbs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">:edit</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="set_boundaries/3">
+
+  <div class="detail-header">
+    <a href="#set_boundaries/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set_boundaries(creator, object, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L329" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets or replace boundaries for a given object.</p><h2 id="set_boundaries/3-set-boundaries-on-a-black-object" class="section-heading"><a href="#set_boundaries/3-set-boundaries-on-a-black-object" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Set boundaries on a black object</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">set_boundaries</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">User</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">boundary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="ss">:granted</span><span class="p" data-group-id="group-5">}</span></code></pre><h2 id="set_boundaries/3-replace-boundaries-on-an-existing-object-that-previously-had-a-preset-applied" class="section-heading"><a href="#set_boundaries/3-replace-boundaries-on-an-existing-object-that-previously-had-a-preset-applied" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Replace boundaries on an existing object that previously had a preset applied</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">set_boundaries</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">User</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">boundary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">remove_previous_preset</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="ss">:granted</span><span class="p" data-group-id="group-5">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="take_care_of!/2">
+
+  <div class="detail-header">
+    <a href="#take_care_of!/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">take_care_of!(things, user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L415" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Assigns the user as the caretaker of the given object or objects, replacing the existing caretaker, if any.</p><h2 id="take_care_of!/2-examples" class="section-heading"><a href="#take_care_of!/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">take_care_of!</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">[</span><span class="p" data-group-id="group-6">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">caretaker</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">caretaker_id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="ss">caretaker</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="user_default_boundaries/1">
+
+  <div class="detail-header">
+    <a href="#user_default_boundaries/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">user_default_boundaries(local?)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L442" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the default boundaries to be set for new users from config.</p>
+  </section>
+</section>
+<section class="detail" id="users_grants_on/2">
+
+  <div class="detail-header">
+    <a href="#users_grants_on/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">users_grants_on(users, things)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L271" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists the grants that count for these users on a set of objects: their own, and their locality circle's, one entry per <code class="inline">{subject, object, value}</code>.</p><p>The raw material of a user's permissions rather than the answer: <a href="#combine_users_grants_on/1"><code class="inline">combine_users_grants_on/1</code></a> combines one user's entries into what they hold (as the loaded boundaries <a href="#can?/4"><code class="inline">can?/4</code></a> reads do), an entry with <code class="inline">value: false</code> is a denial, and a locality circle's grants are listed under the circle. To decide what someone may do, use <a href="#can?/4"><code class="inline">can?/4</code></a>, or <a href="#permitted_users/3"><code class="inline">permitted_users/3</code></a> for several.</p><h2 id="users_grants_on/2-examples" class="section-heading"><a href="#users_grants_on/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Boundaries</span><span class="o">.</span><span class="n">users_grants_on</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="p" data-group-id="group-5">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+
+    </div>
+  </section>
+
     <footer class="footer">
 
         <p>

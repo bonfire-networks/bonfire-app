@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.Settings — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />Settings</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.Settings.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Helpers to get app/extension settings, or to override a config key.</p><p>This module provides functionality for fetching and updating application and extension settings. The process for fetching settings follows a bottom-up system of overrides:</p><ol><li><p><strong>User-specific settings:</strong>
+If <code class="inline">opts</code> contains <code class="inline">current_user</code>, settings are fetched from the user's settings.</p></li><li><p><strong>Account-specific settings:</strong>
+If no settings are found for the user and <code class="inline">opts</code> contains <code class="inline">current_account</code>, settings are fetched from the account's settings.</p></li><li><p><strong>Instance-specific settings:</strong>
+NOTE: Changes to instance settings are stored both in the database and the OTP app config/application environment, and are loaded from the DB into OTP config at app startup by <a href="Bonfire.Common.Settings.LoadInstanceConfig.html"><code class="inline">Bonfire.Common.Settings.LoadInstanceConfig</code></a>.</p></li><li><p><strong>Default OTP config:</strong>
+If no settings are found at the user or account level, instance settings are loaded from OTP application configuration via <a href="Bonfire.Common.Config.html"><code class="inline">Bonfire.Common.Config</code></a>.</p></li><li><p><strong>Default value:</strong>
+If no settings are found in the previous steps, the provided <code class="inline">default</code> value is returned.</p></li></ol>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#can_configure_instance?/1" data-no-tooltip="" translate="no">can_configure_instance?(context)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether <code class="inline">context</code> (a socket, assigns, opts, a user or an account) may configure the instance: its account is an instance admin, or its user holds <code class="inline">:configure</code> on the instance permission list, as a custom instance role can (<code class="inline">can?(_, :configure, :instance)</code>). It is the check for pages and actions that change the whole instance, and the one instance-scope writes use for keys that declare no <code class="inline">access:</code> of their own (<code class="inline">check_declared/2</code>). An account alone, with no user, can only pass as an admin.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#check_scope/2" data-no-tooltip="" translate="no">check_scope(scope \\ nil, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#declare_and_get/4" data-no-tooltip="" translate="no">declare_and_get(declaration, a, b \\ nil, c \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Declares a setting where it is read: the first argument is the declaration, then exactly <a href="#get/3"><code class="inline">get/3</code></a>'s arguments, and the call reads the value exactly as <a href="#get/3"><code class="inline">get/3</code></a> does (the declaration exists only at compile time, in <a href="Bonfire.Common.ConfigSettingsRegistry.html"><code class="inline">Bonfire.Common.ConfigSettingsRegistry</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#declare_instance_tab/2" data-no-tooltip="" translate="no">declare_instance_tab(slug, declaration)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Declares who may open an instance settings tab (<code class="inline">/settings/instance/&lt;slug&gt;</code>) that is not a settings category, eg. a management page: <code class="inline">declare_instance_tab(:flags, access: [edit: :mediate])</code>, with <code class="inline">access:</code> as a key's (<code class="inline">edit:</code> and <code class="inline">read:</code> verbs). Call it in the body of the module that renders the tab, in the extension that owns it. <a href="Bonfire.UI.Me.InstanceSettings.html#access/2"><code class="inline">Bonfire.UI.Me.InstanceSettings.access/2</code></a> reads it (through <a href="Bonfire.Common.ConfigSettingsRegistry.html#instance_tab_access/1"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.instance_tab_access/1</code></a>) before the <code class="inline">tabs:</code> config.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#declare_key/2" data-no-tooltip="" translate="no">declare_key(keys, declaration)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Declares a setting that has no static read site (keys built at runtime), with the same declaration as <a href="#declare_and_get/4"><code class="inline">declare_and_get/4</code></a>. Call it in the module body. A <code class="inline">:*</code> segment stands for any one segment, so one declaration covers eg. every homepage widget: <code class="inline">declare_key([Bonfire.UI.Social.HomeLive, :include, :*], type: :boolean, scopes: [:user, :instance])</code>. A <code class="inline">:*</code> can't be the first segment (the first one decides the OTP app). A key declared exactly wins over a wildcard.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#declare_settings_category/2" data-no-tooltip="" translate="no">declare_settings_category(slug, declaration)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Declares a settings category, the placement that declarations name with <code class="inline">category:</code>: <code class="inline">declare_settings_category(:branding, name: l(&quot;Branding&quot;), description: l(&quot;...&quot;))</code>. Call it in the module body. <code class="inline">parent:</code> names the category it sits under (<code class="inline">declare_settings_category(:thread_sorting, name: l(&quot;Sorting&quot;), parent: :discussions)</code>), which makes the categories a tree (<a href="Bonfire.Common.ConfigSettingsRegistry.html#category_tree/0"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.category_tree/0</code></a>); a category with no <code class="inline">parent:</code> is a root. A category that declarations name but nobody declares gets a label made from its name (see <a href="Bonfire.Common.ConfigSettingsRegistry.html#category/1"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.category/1</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete/2" data-no-tooltip="" translate="no">delete(key_tree, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#do_get_in/3" data-no-tooltip="" translate="no">do_get_in(result, keys_tree, default)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves a value from nested data structures using a list of keys.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get/3" data-no-tooltip="" translate="no">get(a, b \\ nil, c \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Get settings value for a config key (optionally from a specific OTP app or Bonfire extension)
+These two calls have the same result (i.e. specifying a module as the first key will add the OTP app of that module as the first key):
+<code class="inline">get([:bonfire_me, Bonfire.Me.Users])</code>
+<code class="inline">get(Bonfire.Me.Users)</code></p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get!/3" data-no-tooltip="" translate="no">get!(a, b \\ nil, c \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Retrieves the setting value for a given config key like in <a href="#get/3"><code class="inline">get/3</code></a>, but raises an exception if the key is not found, ensuring that the setting must be present.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_for_process/2" data-no-tooltip="" translate="no">get_for_process(keys, default \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#instance_granted?/2" data-no-tooltip="" translate="no">instance_granted?(context, verbs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the user or account of <code class="inline">context</code> (a socket, assigns or opts) holds <code class="inline">verbs</code> on the instance permission list (an instance admin holds them all): the check a declared key's <code class="inline">access:</code> verbs are asked with, on a write and where settings are listed (<a href="Bonfire.Common.ConfigSettingsRegistry.html#search/3"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.search/3</code></a>). <code class="inline">false</code>, <code class="inline">nil</code> or <code class="inline">[]</code> grant nothing, as in <a href="Bonfire.UI.Me.InstanceSettings.html"><code class="inline">Bonfire.UI.Me.InstanceSettings</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#instance_scope/0" data-no-tooltip="" translate="no">instance_scope()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#load_instance_settings/0" data-no-tooltip="" translate="no">load_instance_settings()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put/3" data-no-tooltip="" translate="no">put(keys, value, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets a value for a specific key or list of nested keys.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_raw/3" data-no-tooltip="" translate="no">put_raw(keys, value, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>...</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reset_all/0" data-no-tooltip="" translate="no">reset_all()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resets all settings.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reset_instance/0" data-no-tooltip="" translate="no">reset_instance()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resets settings for the instance scope.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reset_process_overrides/1" data-no-tooltip="" translate="no">reset_process_overrides(namespaces \\ [:bonfire_common, :bonfire, :activity_pub, :bonfire_federate_activitypub, :bonfire_social])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Clears process-dictionary config/settings overrides (the <a href="https://elixir.hexdocs.pm/Process.html#put/2"><code class="inline">Process.put/2</code></a> entries that back
+<a href="https://process-tree.hexdocs.pm/0.3.0/ProcessTree.html"><code class="inline">ProcessTree</code></a>-based overrides in test/runtime), so a stale process-scoped value can't bleed into
+later work via process inheritance (e.g. an override set in a <code class="inline">setup_all</code> process that test
+processes inherit as an ancestor).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#scope_allowed?/2" data-no-tooltip="" translate="no">scope_allowed?(scopes, kind)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a declaration's <code class="inline">scopes:</code> let the key be stored at the kind of scope <code class="inline">kind</code> (<code class="inline">:user</code>, <code class="inline">:account</code>, <code class="inline">:instance</code>), the rule writes are checked with and settings pages list keys by (<a href="Bonfire.Common.ConfigSettingsRegistry.html#in_category/3"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.in_category/3</code></a>). An account is the owner of its users, so a setting declared for <code class="inline">:user</code> may be set for the account too. <code class="inline">nil</code> (a write with no scope to decide, no user nor account) is allowed: <a href="#check_scope/2"><code class="inline">check_scope/2</code></a> refuses it anyway.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#set/2" data-no-tooltip="" translate="no">set(attrs, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets multiple settings at once.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="can_configure_instance?/1">
+
+  <div class="detail-header">
+    <a href="#can_configure_instance?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can_configure_instance?(context)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1579" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether <code class="inline">context</code> (a socket, assigns, opts, a user or an account) may configure the instance: its account is an instance admin, or its user holds <code class="inline">:configure</code> on the instance permission list, as a custom instance role can (<code class="inline">can?(_, :configure, :instance)</code>). It is the check for pages and actions that change the whole instance, and the one instance-scope writes use for keys that declare no <code class="inline">access:</code> of their own (<code class="inline">check_declared/2</code>). An account alone, with no user, can only pass as an admin.</p><p>Preloads the account's admin flag first: the current-user query doesn't load it, and an unloaded flag reads as &quot;not an admin&quot; (see <a href="Bonfire.UI.Me.Plugs.AdminRequired.html"><code class="inline">Bonfire.UI.Me.Plugs.AdminRequired</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="check_scope/2">
+
+    <span id="check_scope/1"></span>
+
+  <div class="detail-header">
+    <a href="#check_scope/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">check_scope(scope \\ nil, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1590" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="declare_and_get/4">
+
+    <span id="declare_and_get/2"></span>
+
+    <span id="declare_and_get/3"></span>
+
+  <div class="detail-header">
+    <a href="#declare_and_get/4" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">declare_and_get(declaration, a, b \\ nil, c \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L116" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Declares a setting where it is read: the first argument is the declaration, then exactly <a href="#get/3"><code class="inline">get/3</code></a>'s arguments, and the call reads the value exactly as <a href="#get/3"><code class="inline">get/3</code></a> does (the declaration exists only at compile time, in <a href="Bonfire.Common.ConfigSettingsRegistry.html"><code class="inline">Bonfire.Common.ConfigSettingsRegistry</code></a>).</p><pre><code class="makeup elixir" translate="no"><span class="nc">Settings</span><span class="o">.</span><span class="n">declare_and_get</span><span class="p" data-group-id="group-1">(</span><span class="w">
+  </span><span class="p" data-group-id="group-2">[</span><span class="ss">category</span><span class="p">:</span><span class="w"> </span><span class="ss">:appearance</span><span class="p">,</span><span class="w"> </span><span class="ss">name</span><span class="p">:</span><span class="w"> </span><span class="n">l</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;Accent&quot;</span><span class="p" data-group-id="group-3">)</span><span class="p">,</span><span class="w"> </span><span class="ss">scopes</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">:user</span><span class="p">,</span><span class="w"> </span><span class="ss">:instance</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w">
+   </span><span class="ss">type</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-5">{</span><span class="ss">:enum</span><span class="p">,</span><span class="w"> </span><span class="sx">~w(blue ember moss plum ink)</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w">
+  </span><span class="p" data-group-id="group-6">[</span><span class="ss">:ui</span><span class="p">,</span><span class="w"> </span><span class="ss">:theme</span><span class="p">,</span><span class="w"> </span><span class="ss">:accent</span><span class="p" data-group-id="group-6">]</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="w">
+</span><span class="p" data-group-id="group-1">)</span></code></pre><p>One read site per key declares it; the other reads stay <a href="#get/3"><code class="inline">get/3</code></a>. The declaration is metadata (<code class="inline">name:</code>, <code class="inline">description:</code>, <code class="inline">category:</code>, <code class="inline">group:</code>, <code class="inline">keywords:</code>) plus two rules that <a href="#set/2"><code class="inline">set/2</code></a>, <a href="#put/3"><code class="inline">put/3</code></a> and <a href="#put_raw/3"><code class="inline">put_raw/3</code></a> apply to every write of the key:</p><ul><li><code class="inline">type:</code> - the value type, which a write is cast to and checked against (see <a href="Bonfire.Common.Settings.ValueType.html"><code class="inline">Bonfire.Common.Settings.ValueType</code></a>), with <code class="inline">min:</code> and <code class="inline">max:</code> where the type takes them. A literal type that isn't one is a compile error. Not to be confused with the read option <code class="inline">type: :secret</code>, which stays an option of the read.</li><li><code class="inline">scopes:</code> - the scopes the key may be stored at (eg. <code class="inline">[:instance]</code>, or <code class="inline">[:user, :instance]</code> for a member setting whose instance value is the default); a write at another scope is refused. <code class="inline">:user</code> also allows the account scope.</li></ul><p>A write that breaks either rule is refused whole, with an <code class="inline">{:error, message}</code> naming each key. The module must <code class="inline">use Bonfire.Common.Settings</code>, or this is a compile error.</p>
+  </section>
+</section>
+<section class="detail" id="declare_instance_tab/2">
+
+  <div class="detail-header">
+    <a href="#declare_instance_tab/2" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">declare_instance_tab(slug, declaration)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L151" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Declares who may open an instance settings tab (<code class="inline">/settings/instance/&lt;slug&gt;</code>) that is not a settings category, eg. a management page: <code class="inline">declare_instance_tab(:flags, access: [edit: :mediate])</code>, with <code class="inline">access:</code> as a key's (<code class="inline">edit:</code> and <code class="inline">read:</code> verbs). Call it in the body of the module that renders the tab, in the extension that owns it. <a href="Bonfire.UI.Me.InstanceSettings.html#access/2"><code class="inline">Bonfire.UI.Me.InstanceSettings.access/2</code></a> reads it (through <a href="Bonfire.Common.ConfigSettingsRegistry.html#instance_tab_access/1"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.instance_tab_access/1</code></a>) before the <code class="inline">tabs:</code> config.</p>
+  </section>
+</section>
+<section class="detail" id="declare_key/2">
+
+  <div class="detail-header">
+    <a href="#declare_key/2" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">declare_key(keys, declaration)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L127" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Declares a setting that has no static read site (keys built at runtime), with the same declaration as <a href="#declare_and_get/4"><code class="inline">declare_and_get/4</code></a>. Call it in the module body. A <code class="inline">:*</code> segment stands for any one segment, so one declaration covers eg. every homepage widget: <code class="inline">declare_key([Bonfire.UI.Social.HomeLive, :include, :*], type: :boolean, scopes: [:user, :instance])</code>. A <code class="inline">:*</code> can't be the first segment (the first one decides the OTP app). A key declared exactly wins over a wildcard.</p>
+  </section>
+</section>
+<section class="detail" id="declare_settings_category/2">
+
+  <div class="detail-header">
+    <a href="#declare_settings_category/2" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">declare_settings_category(slug, declaration)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L139" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Declares a settings category, the placement that declarations name with <code class="inline">category:</code>: <code class="inline">declare_settings_category(:branding, name: l(&quot;Branding&quot;), description: l(&quot;...&quot;))</code>. Call it in the module body. <code class="inline">parent:</code> names the category it sits under (<code class="inline">declare_settings_category(:thread_sorting, name: l(&quot;Sorting&quot;), parent: :discussions)</code>), which makes the categories a tree (<a href="Bonfire.Common.ConfigSettingsRegistry.html#category_tree/0"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.category_tree/0</code></a>); a category with no <code class="inline">parent:</code> is a root. A category that declarations name but nobody declares gets a label made from its name (see <a href="Bonfire.Common.ConfigSettingsRegistry.html#category/1"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.category/1</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="delete/2">
+
+    <span id="delete/1"></span>
+
+  <div class="detail-header">
+    <a href="#delete/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete(key_tree, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L935" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="do_get_in/3">
+
+  <div class="detail-header">
+    <a href="#do_get_in/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">do_get_in(result, keys_tree, default)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L428" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves a value from nested data structures using a list of keys.</p><p>This function supports various data types and handles errors gracefully:</p><ul><li>For keyword lists, it uses Elixir's built-in <a href="https://elixir.hexdocs.pm/Kernel.html#get_in/2"><code class="inline">get_in/2</code></a> function</li><li>For maps and lists, it uses a custom traversal function <code class="inline">ed/3</code></li><li>Falls back to the provided default value when the key path doesn't exist</li></ul><h2 id="do_get_in/3-examples" class="section-heading"><a href="#do_get_in/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">do_get_in</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="ss">foo</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">bar</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">[</span><span class="ss">:foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:bar</span><span class="p" data-group-id="group-4">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;default&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">do_get_in</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">%{</span><span class="ss">foo</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="ss">bar</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">[</span><span class="ss">:foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:bar</span><span class="p" data-group-id="group-8">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;default&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">do_get_in</span><span class="p" data-group-id="group-9">(</span><span class="p" data-group-id="group-10">[</span><span class="ss">foo</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-11">%{</span><span class="ss">bar</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-11">}</span><span class="p" data-group-id="group-10">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-12">[</span><span class="ss">:foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:bar</span><span class="p" data-group-id="group-12">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;default&quot;</span><span class="p" data-group-id="group-9">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">do_get_in</span><span class="p" data-group-id="group-13">(</span><span class="p" data-group-id="group-14">%{</span><span class="ss">foo</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-15">[</span><span class="ss">bar</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-15">]</span><span class="p" data-group-id="group-14">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-16">[</span><span class="ss">:foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:bar</span><span class="p" data-group-id="group-16">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;default&quot;</span><span class="p" data-group-id="group-13">)</span><span class="w">
+</span><span class="s">&quot;value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">do_get_in</span><span class="p" data-group-id="group-17">(</span><span class="p" data-group-id="group-18">[</span><span class="ss">foo</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-19">[</span><span class="ss">bar</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-19">]</span><span class="p" data-group-id="group-18">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-20">[</span><span class="ss">:foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:missing</span><span class="p" data-group-id="group-20">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;default&quot;</span><span class="p" data-group-id="group-17">)</span><span class="w">
+</span><span class="s">&quot;default&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">do_get_in</span><span class="p" data-group-id="group-21">(</span><span class="p" data-group-id="group-22">%{</span><span class="ss">foo</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-23">%{</span><span class="ss">bar</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p" data-group-id="group-23">}</span><span class="p" data-group-id="group-22">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-24">[</span><span class="ss">:foo</span><span class="p">,</span><span class="w"> </span><span class="ss">:missing</span><span class="p" data-group-id="group-24">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;default&quot;</span><span class="p" data-group-id="group-21">)</span><span class="w">
+</span><span class="s">&quot;default&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">do_get_in</span><span class="p" data-group-id="group-25">(</span><span class="s">&quot;invalid&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-26">[</span><span class="ss">:foo</span><span class="p" data-group-id="group-26">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;default&quot;</span><span class="p" data-group-id="group-25">)</span><span class="w">
+</span><span class="s">&quot;default&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="get/3">
+
+    <span id="get/1"></span>
+
+    <span id="get/2"></span>
+
+  <div class="detail-header">
+    <a href="#get/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get(a, b \\ nil, c \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L92" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Get settings value for a config key (optionally from a specific OTP app or Bonfire extension)
+These two calls have the same result (i.e. specifying a module as the first key will add the OTP app of that module as the first key):
+<code class="inline">get([:bonfire_me, Bonfire.Me.Users])</code>
+<code class="inline">get(Bonfire.Me.Users)</code></p><p>Same with these two (i.e. not specifying a module or app as the first key will default to the main OTP app):
+<code class="inline">get([:random_atom, :sub_key])</code>
+<code class="inline">get([:bonfire, :random_atom, :sub_key])</code></p><p>Retrieves the setting value for a given config key or nested key path.</p><p>As explained above, this function checks settings in the following order:</p><ol><li><strong>User settings</strong> (if <code class="inline">opts</code> contains <code class="inline">current_user</code>).</li><li><strong>Account settings</strong> (if <code class="inline">opts</code> contains <code class="inline">current_account</code> and no user settings are found).</li><li><strong>Instance settings</strong>.</li><li><strong>OTP application config (includes compile time and runtime config)</strong>.</li><li><strong>Default value</strong> (if no settings are found).</li></ol><h2 id="get/3-examples" class="section-heading"><a href="#get/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">get</span><span class="p" data-group-id="group-1">(</span><span class="ss">:test_key</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;test_value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">get</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-3">[</span><span class="ss">:non_existing_extension</span><span class="p">,</span><span class="w"> </span><span class="ss">:sub_key</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">nil</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">get</span><span class="p" data-group-id="group-4">(</span><span class="ss">:non_existing_key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;default&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="s">&quot;default&quot;</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">get</span><span class="p" data-group-id="group-5">(</span><span class="ss">:otp_app</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="ss">:bonfire</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">get</span><span class="p" data-group-id="group-6">(</span><span class="p" data-group-id="group-7">[</span><span class="ss">:bonfire_common</span><span class="p">,</span><span class="w"> </span><span class="ss">:otp_app</span><span class="p" data-group-id="group-7">]</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="ss">:bonfire</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">get</span><span class="p" data-group-id="group-8">(</span><span class="p" data-group-id="group-9">[</span><span class="nc">Bonfire.Common.Localise.Cldr</span><span class="p">,</span><span class="w"> </span><span class="ss">:gettext</span><span class="p" data-group-id="group-9">]</span><span class="p" data-group-id="group-8">)</span><span class="w">
+</span><span class="nc">Bonfire.Common.Localise.Gettext</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">get</span><span class="p" data-group-id="group-10">(</span><span class="p" data-group-id="group-11">[</span><span class="ss">:bonfire_common</span><span class="p">,</span><span class="w"> </span><span class="nc">Bonfire.Common.Localise.Cldr</span><span class="p">,</span><span class="w"> </span><span class="ss">:gettext</span><span class="p" data-group-id="group-11">]</span><span class="p" data-group-id="group-10">)</span><span class="w">
+</span><span class="nc">Bonfire.Common.Localise.Gettext</span></code></pre><h2 id="get/3-options" class="section-heading"><a href="#get/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:otp_app</code> - Optionally specifies the OTP application for which to fetch settings. If none is specified, it will look at the (first) key and check if it references a known OTP application (i.e. an extension) or a module, in which case it will fetch settings from that application. Otherwise it will look in the configured top-level OTP app (see <code class="inline">Config.top_level_otp_app/0</code>).</li><li><code class="inline">:scope</code> - Optionally defines the scope for settings retrieval (e.g., <code class="inline">:user</code>, <code class="inline">:account</code>, or <code class="inline">:instance</code>).</li><li><code class="inline">:default_from_env</code> - The name of an environment variable (<code class="inline">VAR_FILE</code> works too) that is the baseline: used when nothing is stored or configured for the key, in place of the <code class="inline">default</code>. It comes back as the string it is (no casting yet, see the TODO at <code class="inline">env_default/2</code>).</li><li><code class="inline">:track_overrides</code> - <code class="inline">true</code> makes <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a> record that the instance overrides the key even when no config file or environment variable set it below (<code class="inline">Baseline.overridden?/2</code> is then exact for the key; <code class="inline">type: :secret</code> implies it). Cost: one entry in the baseline store for each such key the instance has stored.</li><li><code class="inline">:type</code> - <code class="inline">:secret</code> marks the key as a secret, wherever it is read or written: <a href="#set/2"><code class="inline">set/2</code></a> and <a href="#put/3"><code class="inline">put/3</code></a> encrypt its value with <a href="Bonfire.Common.Vault.html"><code class="inline">Bonfire.Common.Vault</code></a> (the read-site registry knows the key, see <a href="Bonfire.Common.ConfigSettingsRegistry.html#secrets/0"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.secrets/0</code></a>), a read of it without <code class="inline">type: :secret</code> gets the stored ciphertext, and a read with <code class="inline">type: :secret</code> returns a <a href="Bonfire.Common.Secret.html"><code class="inline">Bonfire.Common.Secret</code></a> (opened with <code class="inline">Secret.reveal/1</code> where it is used) holding the most specific value, with where it came from in <code class="inline">Secret.source/1</code>: the current user's own (<code class="inline">:user</code>), the instance's stored one (<code class="inline">:instance</code>), or the layers below: the plain value in the app config, from the config files or the runtime config (<code class="inline">{:default_from_env, var}</code> when the read names the variable, else <code class="inline">:config</code>), then the variable itself (<code class="inline">{:default_from_env, var}</code>). The instance's stored value overwrites the config key in the app config (as ciphertext), and removing it puts the layer below back (see <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a>).</li></ul>
+  </section>
+</section>
+<section class="detail" id="get!/3">
+
+    <span id="get!/1"></span>
+
+    <span id="get!/2"></span>
+
+  <div class="detail-header">
+    <a href="#get!/3" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get!(a, b \\ nil, c \\ nil)</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L378" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Retrieves the setting value for a given config key like in <a href="#get/3"><code class="inline">get/3</code></a>, but raises an exception if the key is not found, ensuring that the setting must be present.</p><h2 id="get!/3-examples" class="section-heading"><a href="#get!/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">get!</span><span class="p" data-group-id="group-1">(</span><span class="ss">:test_key</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;test_value&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">get!</span><span class="p" data-group-id="group-2">(</span><span class="ss">:non_existing_key</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="gt">** (RuntimeError) Missing setting or configuration value: :non_existing_key</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="get_for_process/2">
+
+    <span id="get_for_process/1"></span>
+
+  <div class="detail-header">
+    <a href="#get_for_process/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_for_process(keys, default \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L312" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="instance_granted?/2">
+
+  <div class="detail-header">
+    <a href="#instance_granted?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">instance_granted?(context, verbs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1282" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the user or account of <code class="inline">context</code> (a socket, assigns or opts) holds <code class="inline">verbs</code> on the instance permission list (an instance admin holds them all): the check a declared key's <code class="inline">access:</code> verbs are asked with, on a write and where settings are listed (<a href="Bonfire.Common.ConfigSettingsRegistry.html#search/3"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.search/3</code></a>). <code class="inline">false</code>, <code class="inline">nil</code> or <code class="inline">[]</code> grant nothing, as in <a href="Bonfire.UI.Me.InstanceSettings.html"><code class="inline">Bonfire.UI.Me.InstanceSettings</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="instance_scope/0">
+
+  <div class="detail-header">
+    <a href="#instance_scope/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">instance_scope()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1954" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="load_instance_settings/0">
+
+  <div class="detail-header">
+    <a href="#load_instance_settings/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">load_instance_settings()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L714" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="put/3">
+
+    <span id="put/2"></span>
+
+  <div class="detail-header">
+    <a href="#put/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put(keys, value, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L836" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets a value for a specific key or list of nested keys.</p><p>This function updates the configuration with the provided value. You can specify a single key or a list of nested keys.</p><h2 id="put/3-examples" class="section-heading"><a href="#put/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="c1"># when no scope or current_user are passed in opts:</span><span class="w">
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">put</span><span class="p" data-group-id="group-1">(</span><span class="ss">:some_key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;new_value&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:error</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;You need to be authenticated to change settings.&quot;</span><span class="p" data-group-id="group-2">}</span><span class="w">
+
+</span><span class="c1"># when the scope is :instance but an admin isn&#39;t passed as current_user in opts:</span><span class="w">
+</span><span class="o">&gt;</span><span class="w"> </span><span class="n">put</span><span class="p" data-group-id="group-3">(</span><span class="ss">:some_key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;new_value&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">scope</span><span class="p">:</span><span class="w"> </span><span class="ss">:instance</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="gt">** (Bonfire.Fail) You do not have permission to change instance settings. Please contact an admin.</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="p" data-group-id="group-4">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-5">%</span><span class="nc" data-group-id="group-5">Bonfire.Data.Identity.Settings</span><span class="p" data-group-id="group-5">{</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">put</span><span class="p" data-group-id="group-6">(</span><span class="ss">:some_key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;new_value&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">skip_boundary_check</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="ss">scope</span><span class="p">:</span><span class="w"> </span><span class="ss">:instance</span><span class="p" data-group-id="group-6">)</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="p" data-group-id="group-7">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">%</span><span class="nc" data-group-id="group-8">Bonfire.Data.Identity.Settings</span><span class="p" data-group-id="group-8">{</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">put</span><span class="p" data-group-id="group-9">(</span><span class="p" data-group-id="group-10">[</span><span class="ss">:top_key</span><span class="p">,</span><span class="w"> </span><span class="ss">:sub_key</span><span class="p" data-group-id="group-10">]</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;new_value&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">skip_boundary_check</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="ss">scope</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;instance&quot;</span><span class="p" data-group-id="group-9">)</span></code></pre><h2 id="put/3-options" class="section-heading"><a href="#put/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:otp_app</code> - Specifies the OTP application for which to set settings. If not specified, it decides where to put it using the same logic as <a href="#get/3"><code class="inline">get/3</code></a>.</li><li><code class="inline">:scope</code> - Defines the scope for settings (e.g., <code class="inline">:user</code>, <code class="inline">:account</code>, or <code class="inline">:instance</code>). An object (such as a group) or its id needs a <code class="inline">current_user</code> that can <code class="inline">:configure</code> it, or <code class="inline">skip_boundary_check: true</code>.</li><li><code class="inline">:replace</code> - <code class="inline">true</code> to replace what is stored at <code class="inline">keys</code> rather than merge into it. Without it the value is deep-merged, and a stored map (eg. links kept as a name → address object, the config's own shape) wins over a new list. Meant for a list value (eg. a list of maps), which replaces the old one in the app config too; a map or keyword list value is replaced where it's stored, but still merges into the app config until the next restart.</li></ul><p>Note: <code class="inline">&quot;__data_type__&quot;</code> is reserved by <a href="https://json-serde.hexdocs.pm/1.1.1/JsonSerde.html"><code class="inline">JsonSerde</code></a>, so a map key with that name in the value is dropped before storing.</p>
+  </section>
+</section>
+<section class="detail" id="put_raw/3">
+
+    <span id="put_raw/2"></span>
+
+  <div class="detail-header">
+    <a href="#put_raw/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_raw(keys, value, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L900" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>...</p>
+  </section>
+</section>
+<section class="detail" id="reset_all/0">
+
+  <div class="detail-header">
+    <a href="#reset_all/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reset_all()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1033" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resets all settings.</p><p>This function deletes all settings from the database, including instance-specific settings and user-specific settings for all users. Please be careful!</p><h2 id="reset_all/0-examples" class="section-heading"><a href="#reset_all/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">reset_all</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="reset_instance/0">
+
+  <div class="detail-header">
+    <a href="#reset_instance/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reset_instance()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1013" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resets settings for the instance scope.</p><p>This function deletes the settings associated with the whole instance and returns the result.</p><h2 id="reset_instance/0-examples" class="section-heading"><a href="#reset_instance/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">reset_instance</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">Bonfire.Data.Identity.Settings</span><span class="p" data-group-id="group-3">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;some_id&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="reset_process_overrides/1">
+
+    <span id="reset_process_overrides/0"></span>
+
+  <div class="detail-header">
+    <a href="#reset_process_overrides/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reset_process_overrides(namespaces \\ [:bonfire_common, :bonfire, :activity_pub, :bonfire_federate_activitypub, :bonfire_social])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L332" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Clears process-dictionary config/settings overrides (the <a href="https://elixir.hexdocs.pm/Process.html#put/2"><code class="inline">Process.put/2</code></a> entries that back
+<a href="https://process-tree.hexdocs.pm/0.3.0/ProcessTree.html"><code class="inline">ProcessTree</code></a>-based overrides in test/runtime), so a stale process-scoped value can't bleed into
+later work via process inheritance (e.g. an override set in a <code class="inline">setup_all</code> process that test
+processes inherit as an ancestor).</p><p>Deletes only the bare <code class="inline">:federating</code> key and list keys whose head atom is in <code class="inline">namespaces</code> (default:
+known Bonfire/AP namespaces) — leaving ExUnit/DBConnection/Sandbox and <code class="inline">$ancestors</code>/<code class="inline">$callers</code>
+keys untouched. Pass a custom <code class="inline">namespaces</code> list to extend the set.</p>
+  </section>
+</section>
+<section class="detail" id="scope_allowed?/2">
+
+  <div class="detail-header">
+    <a href="#scope_allowed?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">scope_allowed?(scopes, kind)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1327" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a declaration's <code class="inline">scopes:</code> let the key be stored at the kind of scope <code class="inline">kind</code> (<code class="inline">:user</code>, <code class="inline">:account</code>, <code class="inline">:instance</code>), the rule writes are checked with and settings pages list keys by (<a href="Bonfire.Common.ConfigSettingsRegistry.html#in_category/3"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.in_category/3</code></a>). An account is the owner of its users, so a setting declared for <code class="inline">:user</code> may be set for the account too. <code class="inline">nil</code> (a write with no scope to decide, no user nor account) is allowed: <a href="#check_scope/2"><code class="inline">check_scope/2</code></a> refuses it anyway.</p>
+  </section>
+</section>
+<section class="detail" id="set/2">
+
+    <span id="set/1"></span>
+
+  <div class="detail-header">
+    <a href="#set/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set(attrs, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L974" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets multiple settings at once.</p><p>This function accepts a map or keyword list of settings to be updated. It determines the appropriate scope and updates the settings accordingly.</p><p>Note: <code class="inline">&quot;__data_type__&quot;</code> is reserved by <a href="https://json-serde.hexdocs.pm/1.1.1/JsonSerde.html"><code class="inline">JsonSerde</code></a> to mark atoms, tuples and structs in stored settings. A map key with that name in the given settings (as <a href="#put/3"><code class="inline">put/3</code></a> and <a href="#set/2"><code class="inline">set/2</code></a> take from the client) is dropped before storing.</p><h2 id="set/2-examples" class="section-heading"><a href="#set/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Bonfire.Data.Identity.Settings</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">set</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="ss">some_key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">another_key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;another_value&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p">,</span><span class="w"> </span><span class="ss">skip_boundary_check</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="ss">scope</span><span class="p">:</span><span class="w"> </span><span class="ss">:instance</span><span class="p" data-group-id="group-3">)</span><span class="w">
+
+</span><span class="o">&gt;</span><span class="w"> </span><span class="p" data-group-id="group-5">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">%</span><span class="nc" data-group-id="group-6">Bonfire.Data.Identity.Settings</span><span class="p" data-group-id="group-6">{</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">set</span><span class="p" data-group-id="group-7">(</span><span class="p" data-group-id="group-8">[</span><span class="ss">some_key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">another_key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;another_value&quot;</span><span class="p" data-group-id="group-8">]</span><span class="p">,</span><span class="w"> </span><span class="ss">skip_boundary_check</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="ss">scope</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;instance&quot;</span><span class="p" data-group-id="group-7">)</span></code></pre><h2 id="set/2-options" class="section-heading"><a href="#set/2-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:otp_app</code> - Specifies the OTP application for which to set settings.</li><li><code class="inline">:scope</code> - Defines the scope for settings (e.g., <code class="inline">:user</code>, <code class="inline">:account</code>, or <code class="inline">:instance</code>).</li></ul>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

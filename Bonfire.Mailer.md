@@ -1,4 +1,5 @@
-# Email Delivery in Bonfire
+# `Bonfire.Mailer`
+[🔗](https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L1)
 
 Email delivery is a crucial component of many web applications, including your Bonfire instance. It's used for various purposes such as:
 
@@ -8,7 +9,6 @@ Email delivery is a crucial component of many web applications, including your B
 - Sending alerts to administrators or moderators
 
 To set up email delivery for your Bonfire instance, you'll need to choose an email delivery method and configure it properly. This guide will help you through that process.
-
 
 ## Before You Begin
 
@@ -30,7 +30,6 @@ For all email delivery methods, you'll need to set the following environment var
 - `MAIL_DOMAIN` or `HOSTNAME`: Your domain name
 - `MAIL_FROM`: The email address from which emails will be sent (this should match the domain name you set up with SPF/DKIM/DMARC, which will usually be your instance's domain)
 
-
 ## Choosing an Email Delivery Method
 
 ## 1. Default Behaviour: Direct SMTP Delivery
@@ -49,13 +48,11 @@ If no specific email configuration is set, Bonfire will attempt to deliver email
 
 - **Important**: While this default method can work for testing or in very small-scale scenarios, it is strongly recommended to configure a proper email delivery service for any production use of Bonfire. If you want to try this method anyway, make sure to configure [SPF, DKIM, DMARK, etc.](https://www.cloudflare.com/en-gb/learning/email-security/dmarc-dkim-spf/) for your instance domain name and IP address.
 
-
 ### 2. Managed Email Service Providers
 
 These providers offer comprehensive email delivery services, usually featuring analytics, bounce handling, high deliverability rates, etc.
 
 > Note: the information about free tiers and pricing are only meant to serve as a rough indication of the options available and may be outdated or inaccurate (we'd welcome PRs with any updates of course). Please check with each provider's website for more details.
-
 
 #### Brevo (formerly Sendinblue)
 - Website: [brevo.com](https://www.brevo.com/)
@@ -238,7 +235,6 @@ MAIL_FROM=email@instance.domain
 Note: 
 - If not specified, `MAIL_REGION` defaults to "eu-west-1".
 
-
 ### 3. Direct Email Sending Methods
 
 These methods involve sending emails directly or through your own mail server. They require more setup and maintenance but offer more control.
@@ -291,7 +287,6 @@ MAIL_BASE_URI=https://your_postal_server_api.uri/
 MAIL_FROM=email@instance.domain
 ```
 
-
 ## Copyright and License
 
 Copyright (c) 2024 Bonfire Contributors
@@ -308,3 +303,43 @@ Affero General Public License for more details.
 
 You should have received a copy of the GNU Affero General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# `app_name`
+
+# `deliver_async`
+
+# `deliver_inline`
+
+# `from`
+
+# `handle_error`
+
+# `html_body`
+
+# `new`
+
+# `prepare_deliveries`
+
+# `send`
+
+# `send_app_feedback`
+
+# `send_async`
+
+# `send_now`
+
+# `sending_directly?`
+
+Whether mail is sent straight to the recipient's mail server, which is what happens when no mail backend is configured (see `mail_blackhole/1` in the runtime config). Such mail often never arrives.
+
+# `start`
+
+# `subject`
+
+# `text_body`
+
+# `to`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

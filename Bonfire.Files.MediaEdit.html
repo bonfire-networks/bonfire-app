@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Files.MediaEdit — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Files.<wbr />MediaEdit</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Files.MediaEdit.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apng_size/1" data-no-tooltip="" translate="no">apng_size(path)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p><code class="inline">{width, height}</code> of the image at <code class="inline">path</code> if it is an APNG (animated PNG), else <code class="inline">nil</code>. An APNG is a PNG with an <code class="inline">acTL</code> chunk before its first <code class="inline">IDAT</code> chunk: it is found from those bytes alone, since it has the type and extension of a PNG, and its size is read from the <code class="inline">IHDR</code> chunk, so neither needs a tool or the <code class="inline">Image</code> library.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apng_transform/3" data-no-tooltip="" translate="no">apng_transform(path, max_width, max_height)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What to do with the file at <code class="inline">path</code> when it may be an APNG: <code class="inline">nil</code> if it isn't one (the caller goes on to its usual transformation), <code class="inline">:noaction</code> if it is one that fits in <code class="inline">max_width</code> x <code class="inline">max_height</code> (stored as it is, so its frames and loop stay; the location check still applies), else a transformation that refuses it with a <code class="inline">%Bonfire.Fail{}</code>, since resizing it would flatten it to its first frame.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_transform/3" data-no-tooltip="" translate="no">apply_transform(transform, file, version \\ :default)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs a transform on a file, as the <code class="inline">MediaEdit</code> functions return them (<a href="#image/4"><code class="inline">image/4</code></a>, <a href="#thumbnail/3"><code class="inline">thumbnail/3</code></a>, <a href="#heif_to_webp/4"><code class="inline">heif_to_webp/4</code></a>...): <code class="inline">{cmd, args}</code>, <code class="inline">{cmd, args, ext}</code>, a 2-arity function (or <code class="inline">{function, _}</code>), <code class="inline">:noaction</code> (the file as it is), <code class="inline">:skip</code> and <code class="inline">nil</code> (no file). Gives <code class="inline">{:ok, file}</code> or <code class="inline">{:error, reason}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#banner/4" data-no-tooltip="" translate="no">banner(filename, max_width, max_height, scope \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#block_untrusted_loaders/0" data-no-tooltip="" translate="no">block_untrusted_loaders()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets <code class="inline">VIPS_BLOCK_UNTRUSTED=TRUE</code> in the OS environment (so every <code class="inline">vipsthumbnail</code> or <code class="inline">vips</code> subprocess, and libvips loaded through vix, refuses the untrusted loaders, eg. ImageMagick's) unless an admin already set it to something. Call it at boot, before <a href="#capabilities/0"><code class="inline">capabilities/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#blur/2" data-no-tooltip="" translate="no">blur(path, final_path)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#capabilities/0" data-no-tooltip="" translate="no">capabilities()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What this machine can do with an upload, probed from the tools found (so call it once, at boot, not per upload)</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#choose_executable/2" data-no-tooltip="" translate="no">choose_executable(key, name)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Use a small indirection so tests can override tool availability by setting <code class="inline">Process.put([:bonfire_files, :choose_executable, name], value)</code> where <code class="inline">value</code> can be <code class="inline">false</code> (force missing), <code class="inline">true</code> (force present), or a binary/atom to manually override the path/module.
+  Falls back to <a href="https://elixir.hexdocs.pm/System.html#find_executable/1"><code class="inline">System.find_executable/1</code></a> or <code class="inline">Extend.module_available?/1</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#declared_pixels/1" data-no-tooltip="" translate="no">declared_pixels(path)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The number of pixels an image declares in its header (width times height), or <code class="inline">nil</code> if that can't be read. Nothing is decoded: a few KB of PNG can declare billions of pixels, which is what a thumbnailer would then try to allocate.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dimensions/1" data-no-tooltip="" translate="no">dimensions(file_path_or_binary_or_stream)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the pixel dimensions of an image (given as path, binary, or stream) as <code class="inline">{width, height}</code>, or <code class="inline">nil</code> if they can't be read.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dominant_color/3" data-no-tooltip="" translate="no">dominant_color(file_path_or_binary_or_stream, bins \\ 15, fallback \\ &quot;#FFF8E7&quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the dominant color of an image (given as path, binary, or stream) as HEX value.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#frame_to_scrub/3" data-no-tooltip="" translate="no">frame_to_scrub(fps, frame_count, scrub_opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#heif_to_webp/4" data-no-tooltip="" translate="no">heif_to_webp(filename, max_width, max_height, scope \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The transformation that converts a HEIC, HEIF or AVIF image to WebP, always (even when it is small enough), shrunk to fit the given size and with its metadata removed. The file is then stored as a <code class="inline">.webp</code>. The frames of an animated AVIF are kept by ImageMagick: libvips reads an animated AVIF only through its ImageMagick loader, which is blocked as untrusted (<code class="inline">VIPS_BLOCK_UNTRUSTED</code>, set at boot by <a href="#block_untrusted_loaders/0"><code class="inline">block_untrusted_loaders/0</code></a> unless an admin set it), so <code class="inline">vipsthumbnail</code> can't open one.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#image/4" data-no-tooltip="" translate="no">image(filename, max_width, max_height, scope \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The transformation that shrinks an uploaded image to fit the given size and removes its metadata, or <code class="inline">nil</code> if its type can't be handled. A GIF or WebP keeps all its frames.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#image_ext/2" data-no-tooltip="" translate="no">image_ext(filename, scope \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The extension of the image type found in the file's bytes (as <code class="inline">scope.file_info.media_type</code>, which the uploaders get), or that of the file name where there is none or it isn't one of the types handled here.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#image_quality/0" data-no-tooltip="" translate="no">image_quality()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>JPEG/WebP quality (1-100) used when resizing uploaded images. Defaults to 90 to avoid the visible degradation of ImageMagick's implicit quality 75.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#image_resize_thumbnail/4" data-no-tooltip="" translate="no">image_resize_thumbnail(image, max_size, file \\ %Entrepot.LocalFile{}, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#image_save_temp_file/3" data-no-tooltip="" translate="no">image_save_temp_file(image, file \\ %Entrepot.LocalFile{}, tmp_path \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#resize_tool/1" data-no-tooltip="" translate="no">resize_tool(key \\ :image)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The first tool that can shrink a JPEG, PNG or WebP (<code class="inline">@resize_executables</code> in order, then the <code class="inline">Image</code> library), or <code class="inline">nil</code>. The transforms (<a href="#image/4"><code class="inline">image/4</code></a>, <a href="#thumbnail/3"><code class="inline">thumbnail/3</code></a>, <a href="#banner/4"><code class="inline">banner/4</code></a>) try the same tools in the same order.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sanitize_svg/0" data-no-tooltip="" translate="no">sanitize_svg()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The transformation that makes an SVG safe to serve: scripts, event handlers, <code class="inline">foreignObject</code>, external references and the like are removed (and with them the <code class="inline">&lt;metadata&gt;</code>), with <code class="inline">SvgSanitizer</code> (an optional dependency, only in builds that have its precompiled binaries).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sanitize_svg_binary/1" data-no-tooltip="" translate="no">sanitize_svg_binary(svg)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sanitises the bytes of an SVG, see <a href="#sanitize_svg/0"><code class="inline">sanitize_svg/0</code></a>. Returns <code class="inline">{:ok, binary}</code> or <code class="inline">{:error, %Bonfire.Fail{}}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#strip_author_metadata?/0" data-no-tooltip="" translate="no">strip_author_metadata?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether resized images have all their metadata removed, rather than keeping the author's copyright and artist tags.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#strip_metadata/2" data-no-tooltip="" translate="no">strip_metadata(filename, scope \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The transformation that removes the metadata (GPS included) from a GIF or WebP without decoding and encoding it again, so its frames come out as they went in. <code class="inline">nil</code> for other types, or where <code class="inline">gifsicle</code> (GIF) or <code class="inline">webpmux</code> (WebP) is not available.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#svg?/2" data-no-tooltip="" translate="no">svg?(filename, scope \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the file is an SVG: by the type found in its bytes (as in the <code class="inline">scope</code>, when given), else by the extension of its name.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#svg_sanitizer/0" data-no-tooltip="" translate="no">svg_sanitizer()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The module that makes an SVG safe, or <code class="inline">nil</code> when it isn't compiled in.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#thumbnail/3" data-no-tooltip="" translate="no">thumbnail(filename, max_size, scope \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#thumbnail_pdf/2" data-no-tooltip="" translate="no">thumbnail_pdf(filename, scope)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#thumbnail_video/3" data-no-tooltip="" translate="no">thumbnail_video(filename, max_size, scrub_opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#tool_available?/1" data-no-tooltip="" translate="no">tool_available?(tool)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a tool (an executable's name, or a module) is available, as <a href="#choose_executable/2"><code class="inline">choose_executable/2</code></a> says, so tests can force it on or off.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#video_convert/1" data-no-tooltip="" translate="no">video_convert(filename)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts video into a browser-supported format. NOTE: in dev mode on OSX, you can install ffmpeg with maximal features using <a href="https://gist.github.com/Piasy/b5dfd5c048eb69d1b91719988c0325d8?permalink_comment_id=3812563#gistcomment-3812563">https://gist.github.com/Piasy/b5dfd5c048eb69d1b91719988c0325d8?permalink_comment_id=3812563#gistcomment-3812563</a></p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#video_image_thumbnail/4" data-no-tooltip="" translate="no">video_image_thumbnail(filename, max_size, scrub_opts, file \\ %Entrepot.LocalFile{})</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#video_strip/1" data-no-tooltip="" translate="no">video_strip(scope)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The transformation that removes the metadata (the location included) from an MP4 or WebM without encoding it again: video and audio are copied as they are, while the global and stream metadata, the chapters and any other track (eg. a GPS data track) are dropped. The type is the one found in the file's bytes (as <code class="inline">scope.file_info.media_type</code>). <code class="inline">nil</code> for other types, or where <code class="inline">ffmpeg</code> is not available.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="apng_size/1">
+
+  <div class="detail-header">
+    <a href="#apng_size/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apng_size(path)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L613" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p><code class="inline">{width, height}</code> of the image at <code class="inline">path</code> if it is an APNG (animated PNG), else <code class="inline">nil</code>. An APNG is a PNG with an <code class="inline">acTL</code> chunk before its first <code class="inline">IDAT</code> chunk: it is found from those bytes alone, since it has the type and extension of a PNG, and its size is read from the <code class="inline">IHDR</code> chunk, so neither needs a tool or the <code class="inline">Image</code> library.</p><p>No tool here writes an APNG, so resizing one keeps only its first frame: see <a href="#apng_transform/3"><code class="inline">apng_transform/3</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="apng_transform/3">
+
+  <div class="detail-header">
+    <a href="#apng_transform/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apng_transform(path, max_width, max_height)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L660" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What to do with the file at <code class="inline">path</code> when it may be an APNG: <code class="inline">nil</code> if it isn't one (the caller goes on to its usual transformation), <code class="inline">:noaction</code> if it is one that fits in <code class="inline">max_width</code> x <code class="inline">max_height</code> (stored as it is, so its frames and loop stay; the location check still applies), else a transformation that refuses it with a <code class="inline">%Bonfire.Fail{}</code>, since resizing it would flatten it to its first frame.</p>
+  </section>
+</section>
+<section class="detail" id="apply_transform/3">
+
+    <span id="apply_transform/2"></span>
+
+  <div class="detail-header">
+    <a href="#apply_transform/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_transform(transform, file, version \\ :default)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L333" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs a transform on a file, as the <code class="inline">MediaEdit</code> functions return them (<a href="#image/4"><code class="inline">image/4</code></a>, <a href="#thumbnail/3"><code class="inline">thumbnail/3</code></a>, <a href="#heif_to_webp/4"><code class="inline">heif_to_webp/4</code></a>...): <code class="inline">{cmd, args}</code>, <code class="inline">{cmd, args, ext}</code>, a 2-arity function (or <code class="inline">{function, _}</code>), <code class="inline">:noaction</code> (the file as it is), <code class="inline">:skip</code> and <code class="inline">nil</code> (no file). Gives <code class="inline">{:ok, file}</code> or <code class="inline">{:error, reason}</code>.</p><p>It runs the transform with <a href="Entrepot.Transform.html#apply/4"><code class="inline">Entrepot.Transform.apply/4</code></a>, a tool being available as <a href="#choose_executable/2"><code class="inline">choose_executable/2</code></a> says.</p>
+  </section>
+</section>
+<section class="detail" id="banner/4">
+
+    <span id="banner/3"></span>
+
+  <div class="detail-header">
+    <a href="#banner/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">banner(filename, max_width, max_height, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L438" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="block_untrusted_loaders/0">
+
+  <div class="detail-header">
+    <a href="#block_untrusted_loaders/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">block_untrusted_loaders()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L68" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets <code class="inline">VIPS_BLOCK_UNTRUSTED=TRUE</code> in the OS environment (so every <code class="inline">vipsthumbnail</code> or <code class="inline">vips</code> subprocess, and libvips loaded through vix, refuses the untrusted loaders, eg. ImageMagick's) unless an admin already set it to something. Call it at boot, before <a href="#capabilities/0"><code class="inline">capabilities/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="blur/2">
+
+  <div class="detail-header">
+    <a href="#blur/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">blur(path, final_path)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1049" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="capabilities/0">
+
+  <div class="detail-header">
+    <a href="#capabilities/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">capabilities()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L58" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What this machine can do with an upload, probed from the tools found (so call it once, at boot, not per upload):</p><ul><li><code class="inline">:resize</code>: a tool that can shrink a JPEG, PNG or WebP (<code class="inline">vipsthumbnail</code>, ImageMagick's <code class="inline">convert</code>, or the <code class="inline">Image</code> library)</li><li><code class="inline">:heic</code> (also for HEIF) and <code class="inline">:avif</code>: a tool that decodes a sample of the format (libvips, or ImageMagick). The <code class="inline">Image</code> library alone doesn't count, as it can lack an HEVC decoder.</li><li><code class="inline">:svg</code>: <code class="inline">SvgSanitizer</code> is loaded, or this is a dev build (which stores SVG unsanitised)</li></ul><p>Each probe can be forced on or off like any tool, with <code class="inline">Process.put([:bonfire_files, :choose_executable, name], true | false)</code> for <code class="inline">&quot;vipsthumbnail&quot;</code>, <code class="inline">&quot;convert&quot;</code>, <code class="inline">Image</code> and <code class="inline">SvgSanitizer</code>. The decoder probe of a tool is forced with the name <code class="inline">&quot;&lt;tool&gt;_heif&quot;</code> (<code class="inline">&quot;vipsthumbnail_heif&quot;</code>, <code class="inline">&quot;convert_heif&quot;</code>) for every format, or <code class="inline">&quot;&lt;tool&gt;_heic&quot;</code> or <code class="inline">&quot;&lt;tool&gt;_avif&quot;</code> for one. The environment is set with<code class="inline">Process.put([:bonfire_files, :env], :dev)</code>.</p>
+  </section>
+</section>
+<section class="detail" id="choose_executable/2">
+
+  <div class="detail-header">
+    <a href="#choose_executable/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">choose_executable(key, name)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L29" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Use a small indirection so tests can override tool availability by setting <code class="inline">Process.put([:bonfire_files, :choose_executable, name], value)</code> where <code class="inline">value</code> can be <code class="inline">false</code> (force missing), <code class="inline">true</code> (force present), or a binary/atom to manually override the path/module.
+  Falls back to <a href="https://elixir.hexdocs.pm/System.html#find_executable/1"><code class="inline">System.find_executable/1</code></a> or <code class="inline">Extend.module_available?/1</code>.</p>
+  </section>
+</section>
+<section class="detail" id="declared_pixels/1">
+
+  <div class="detail-header">
+    <a href="#declared_pixels/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">declared_pixels(path)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1019" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The number of pixels an image declares in its header (width times height), or <code class="inline">nil</code> if that can't be read. Nothing is decoded: a few KB of PNG can declare billions of pixels, which is what a thumbnailer would then try to allocate.</p><p>Reads it with the <code class="inline">Image</code>/vix header when that is available, else with <code class="inline">vipsheader</code>.</p>
+  </section>
+</section>
+<section class="detail" id="dimensions/1">
+
+  <div class="detail-header">
+    <a href="#dimensions/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dimensions(file_path_or_binary_or_stream)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L996" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the pixel dimensions of an image (given as path, binary, or stream) as <code class="inline">{width, height}</code>, or <code class="inline">nil</code> if they can't be read.</p><p>Uses the <code class="inline">Image</code>/vix header so it does not fully decode the image, making it cheap enough to call at render time as a lazy backfill.</p>
+  </section>
+</section>
+<section class="detail" id="dominant_color/3">
+
+    <span id="dominant_color/1"></span>
+
+    <span id="dominant_color/2"></span>
+
+  <div class="detail-header">
+    <a href="#dominant_color/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dominant_color(file_path_or_binary_or_stream, bins \\ 15, fallback \\ &quot;#FFF8E7&quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L973" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the dominant color of an image (given as path, binary, or stream) as HEX value.</p><p><code class="inline">bins</code> is an integer number of color frequency bins the image is divided into. The default is 10.</p>
+  </section>
+</section>
+<section class="detail" id="frame_to_scrub/3">
+
+  <div class="detail-header">
+    <a href="#frame_to_scrub/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">frame_to_scrub(fps, frame_count, scrub_opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L849" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="heif_to_webp/4">
+
+    <span id="heif_to_webp/3"></span>
+
+  <div class="detail-header">
+    <a href="#heif_to_webp/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">heif_to_webp(filename, max_width, max_height, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L704" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The transformation that converts a HEIC, HEIF or AVIF image to WebP, always (even when it is small enough), shrunk to fit the given size and with its metadata removed. The file is then stored as a <code class="inline">.webp</code>. The frames of an animated AVIF are kept by ImageMagick: libvips reads an animated AVIF only through its ImageMagick loader, which is blocked as untrusted (<code class="inline">VIPS_BLOCK_UNTRUSTED</code>, set at boot by <a href="#block_untrusted_loaders/0"><code class="inline">block_untrusted_loaders/0</code></a> unless an admin set it), so <code class="inline">vipsthumbnail</code> can't open one.</p><p>It tries <code class="inline">vipsthumbnail</code>, then ImageMagick, then the <code class="inline">Image</code> library, whichever is available and able to read the format (the libheif support of each is a separate package on some systems). When none can, the result is an error naming the file and its format, so the original is never stored as it was.</p>
+  </section>
+</section>
+<section class="detail" id="image/4">
+
+    <span id="image/3"></span>
+
+  <div class="detail-header">
+    <a href="#image/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">image(filename, max_width, max_height, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L149" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The transformation that shrinks an uploaded image to fit the given size and removes its metadata, or <code class="inline">nil</code> if its type can't be handled. A GIF or WebP keeps all its frames.</p>
+  </section>
+</section>
+<section class="detail" id="image_ext/2">
+
+    <span id="image_ext/1"></span>
+
+  <div class="detail-header">
+    <a href="#image_ext/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">image_ext(filename, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L560" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The extension of the image type found in the file's bytes (as <code class="inline">scope.file_info.media_type</code>, which the uploaders get), or that of the file name where there is none or it isn't one of the types handled here.</p>
+  </section>
+</section>
+<section class="detail" id="image_quality/0">
+
+  <div class="detail-header">
+    <a href="#image_quality/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">image_quality()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L546" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>JPEG/WebP quality (1-100) used when resizing uploaded images. Defaults to 90 to avoid the visible degradation of ImageMagick's implicit quality 75.</p>
+  </section>
+</section>
+<section class="detail" id="image_resize_thumbnail/4">
+
+    <span id="image_resize_thumbnail/3"></span>
+
+  <div class="detail-header">
+    <a href="#image_resize_thumbnail/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">image_resize_thumbnail(image, max_size, file \\ %Entrepot.LocalFile{}, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L870" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="image_save_temp_file/3">
+
+    <span id="image_save_temp_file/1"></span>
+
+    <span id="image_save_temp_file/2"></span>
+
+  <div class="detail-header">
+    <a href="#image_save_temp_file/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">image_save_temp_file(image, file \\ %Entrepot.LocalFile{}, tmp_path \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L941" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="resize_tool/1">
+
+    <span id="resize_tool/0"></span>
+
+  <div class="detail-header">
+    <a href="#resize_tool/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">resize_tool(key \\ :image)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L77" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The first tool that can shrink a JPEG, PNG or WebP (<code class="inline">@resize_executables</code> in order, then the <code class="inline">Image</code> library), or <code class="inline">nil</code>. The transforms (<a href="#image/4"><code class="inline">image/4</code></a>, <a href="#thumbnail/3"><code class="inline">thumbnail/3</code></a>, <a href="#banner/4"><code class="inline">banner/4</code></a>) try the same tools in the same order.</p>
+  </section>
+</section>
+<section class="detail" id="sanitize_svg/0">
+
+  <div class="detail-header">
+    <a href="#sanitize_svg/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sanitize_svg()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L489" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The transformation that makes an SVG safe to serve: scripts, event handlers, <code class="inline">foreignObject</code>, external references and the like are removed (and with them the <code class="inline">&lt;metadata&gt;</code>), with <code class="inline">SvgSanitizer</code> (an optional dependency, only in builds that have its precompiled binaries).</p><p>Where that is not available the SVG is stored as it is in dev only, and refused elsewhere. An SVG that can't be sanitised is refused too.</p>
+  </section>
+</section>
+<section class="detail" id="sanitize_svg_binary/1">
+
+  <div class="detail-header">
+    <a href="#sanitize_svg_binary/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sanitize_svg_binary(svg)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L507" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sanitises the bytes of an SVG, see <a href="#sanitize_svg/0"><code class="inline">sanitize_svg/0</code></a>. Returns <code class="inline">{:ok, binary}</code> or <code class="inline">{:error, %Bonfire.Fail{}}</code>.</p>
+  </section>
+</section>
+<section class="detail" id="strip_author_metadata?/0">
+
+  <div class="detail-header">
+    <a href="#strip_author_metadata?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">strip_author_metadata?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L913" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether resized images have all their metadata removed, rather than keeping the author's copyright and artist tags.</p>
+  </section>
+</section>
+<section class="detail" id="strip_metadata/2">
+
+    <span id="strip_metadata/1"></span>
+
+  <div class="detail-header">
+    <a href="#strip_metadata/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">strip_metadata(filename, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L554" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The transformation that removes the metadata (GPS included) from a GIF or WebP without decoding and encoding it again, so its frames come out as they went in. <code class="inline">nil</code> for other types, or where <code class="inline">gifsicle</code> (GIF) or <code class="inline">webpmux</code> (WebP) is not available.</p>
+  </section>
+</section>
+<section class="detail" id="svg?/2">
+
+    <span id="svg?/1"></span>
+
+  <div class="detail-header">
+    <a href="#svg?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">svg?(filename, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L477" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the file is an SVG: by the type found in its bytes (as in the <code class="inline">scope</code>, when given), else by the extension of its name.</p>
+  </section>
+</section>
+<section class="detail" id="svg_sanitizer/0">
+
+  <div class="detail-header">
+    <a href="#svg_sanitizer/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">svg_sanitizer()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L83" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The module that makes an SVG safe, or <code class="inline">nil</code> when it isn't compiled in.</p>
+  </section>
+</section>
+<section class="detail" id="thumbnail/3">
+
+    <span id="thumbnail/2"></span>
+
+  <div class="detail-header">
+    <a href="#thumbnail/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">thumbnail(filename, max_size, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L197" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="thumbnail_pdf/2">
+
+  <div class="detail-header">
+    <a href="#thumbnail_pdf/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">thumbnail_pdf(filename, scope)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L403" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="thumbnail_video/3">
+
+  <div class="detail-header">
+    <a href="#thumbnail_video/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">thumbnail_video(filename, max_size, scrub_opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L232" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="tool_available?/1">
+
+  <div class="detail-header">
+    <a href="#tool_available?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">tool_available?(tool)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L341" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a tool (an executable's name, or a module) is available, as <a href="#choose_executable/2"><code class="inline">choose_executable/2</code></a> says, so tests can force it on or off.</p>
+  </section>
+</section>
+<section class="detail" id="video_convert/1">
+
+  <div class="detail-header">
+    <a href="#video_convert/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">video_convert(filename)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L373" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts video into a browser-supported format. NOTE: in dev mode on OSX, you can install ffmpeg with maximal features using <a rel="nofollow" href="https://gist.github.com/Piasy/b5dfd5c048eb69d1b91719988c0325d8?permalink_comment_id=3812563#gistcomment-3812563">https://gist.github.com/Piasy/b5dfd5c048eb69d1b91719988c0325d8?permalink_comment_id=3812563#gistcomment-3812563</a></p>
+  </section>
+</section>
+<section class="detail" id="video_image_thumbnail/4">
+
+    <span id="video_image_thumbnail/3"></span>
+
+  <div class="detail-header">
+    <a href="#video_image_thumbnail/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">video_image_thumbnail(filename, max_size, scrub_opts, file \\ %Entrepot.LocalFile{})</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L807" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="video_strip/1">
+
+  <div class="detail-header">
+    <a href="#video_strip/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">video_strip(scope)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L354" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The transformation that removes the metadata (the location included) from an MP4 or WebM without encoding it again: video and audio are copied as they are, while the global and stream metadata, the chapters and any other track (eg. a GPS data track) are dropped. The type is the one found in the file's bytes (as <code class="inline">scope.file_info.media_type</code>). <code class="inline">nil</code> for other types, or where <code class="inline">ffmpeg</code> is not available.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -1,50 +1,34 @@
-# Bonfire.Notify
+# `Bonfire.Notify`
+[🔗](https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/notify.ex#L1)
 
-An extension for [Bonfire](https://bonfire.cafe/) that handles:
+The extension itself: what it declares, and the VAPID keys web push needs.
 
-- Records user notifications
-- Sends web push notifications
+Sending is not here. Who to notify is `Bonfire.Notify.FanOut`, what a notification says is
+`Bonfire.Notify.Content`, where it goes is a `Bonfire.Notify.Channel`, and the deliveries are
+`Bonfire.Notify.Worker`'s.
 
-## Configuration
+# `declared_extension`
 
-For Web Push, you need to generate keys: 
-`Bonfire.Notify.WebPush.generate_keys_env()`
+# `enabled?`
 
-Then set these env variables:
-WEB_PUSH_PUBLIC_KEY 	VAPID public key.
-WEB_PUSH_PRIVATE_KEY 	VAPID private key.
+# `maybe_generate_keys`
 
-## Sample usage
+Generates VAPID keys for web push notifications if none are configured.
 
-See the tests.
-## Handy commands
+Called after `Bonfire.Common.Settings.LoadInstanceConfig` completes (via telemetry hook),
+so DB-stored keys are already loaded into OTP config before we check.
+Generated keys are persisted to instance settings so they survive restarts.
 
-## Copyright and License
+# `maybe_set_vapid_subject`
 
-Copyright (c) 2020 Bonfire Contributors
+Names this instance as the sender of its web pushes, unless something already does.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as
-published by the Free Software Foundation, either version 3 of the
-License, or (at your option) any later version.
+The VAPID `sub` claim is how a push service reaches whoever is sending (RFC 8292), so it has to be this instance: an operator who sets `WEB_PUSH_SUBJECT` (usually a `mailto:`) is kept, and otherwise the instance's own URL is used. Runs once the endpoint config is loaded, since that is when the URL is knowable.
 
-This program is distributed in the hope that it will be useful, but
-WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-Affero General Public License for more details.
+Not persisted, unlike the keys: it is derived from the instance's URL, so a stored copy would go stale the moment a domain changed, while working it out each boot fixes itself.
 
-You should have received a copy of the GNU Affero General Public
-License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+# `start`
 
 ---
 
-A portion of this code (specifically the WebPush related modules) have been forked from https://github.com/unstacked/level which comes with “Commons Clause” License Condition v1.0:
-
-License: Apache 2.0 (http://www.apache.org/licenses/LICENSE-2.0.txt)
-Licensor: Level Technologies, LLC
-
-The Software is provided to you by the Licensor under the License subject to the following condition.
-
-Without limiting other conditions in the License, the grant of rights under the License will not include, and the License does not grant to you, the right to Sell the Software.
-
-For purposes of the foregoing, “Sell” means practicing any or all of the rights granted to you under the License to provide to third parties, for a fee or other consideration (including without limitation fees for hosting or consulting/ support services related to the Software), a product or service whose value derives, entirely or substantially, from the functionality of the Software. Any license notice or attribution required by the License must also include this Commons Cause License Condition notice.
+*Consult [api-reference.md](api-reference.md) for complete listing*

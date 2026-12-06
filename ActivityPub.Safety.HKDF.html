@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>ActivityPub.Safety.HKDF — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">ActivityPub.<wbr />Safety.<wbr />HKDF</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="ActivityPub.Safety.HKDF.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L29" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Provides a simple Hashed Message Authentication Code (HMAC)-based
+key derivation function (HKDF).</p><h2 id="module-process" class="section-heading"><a href="#module-process" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Process</span></h2><p>Keys are derived in two steps:</p><ol><li>Extract - a pseudorandom key is extracted from an input key material and optional salt.</li><li>Expand - an output key material of a specific length is expanded from hashes of the pseudorandom key and an optional info message.</li></ol><h2 id="module-source" class="section-heading"><a href="#module-source" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Source</span></h2><p>Defined in <a rel="nofollow" href="https://tools.ietf.org/html/rfc5869">RFC 5869</a>. OTP's <code class="inline">:crypto</code> has no HKDF. Tested against the RFC's own test vectors.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-types summary">
+  <h3>
+    <a href="#types">Types</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:compatibility_only_hash/0" data-no-tooltip="" translate="no">compatibility_only_hash()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The <code class="inline">compatibility_only_hash/0</code> algorithms are recommended only for compatibility with existing applications.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:hash_fun/0" data-no-tooltip="" translate="no">hash_fun()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:info/0" data-no-tooltip="" translate="no">info()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:input_key_material/0" data-no-tooltip="" translate="no">input_key_material()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:length/0" data-no-tooltip="" translate="no">length()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:output_key_material/0" data-no-tooltip="" translate="no">output_key_material()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:pseudorandom_key/0" data-no-tooltip="" translate="no">pseudorandom_key()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:salt/0" data-no-tooltip="" translate="no">salt()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:sha1/0" data-no-tooltip="" translate="no">sha1()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:sha2/0" data-no-tooltip="" translate="no">sha2()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:sha3/0" data-no-tooltip="" translate="no">sha3()</a>
+
+      </div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#derive/5" data-no-tooltip="" translate="no">derive(hash_fun, ikm, len, salt \\ &quot;&quot;, info \\ &quot;&quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Derives a key of a specific length using the specified hash function.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#expand/4" data-no-tooltip="" translate="no">expand(hash_fun, prk, len, info \\ &quot;&quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Expands a pseudorandom key to an output key material of a defined length.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#extract/3" data-no-tooltip="" translate="no">extract(hash_fun, ikm, salt \\ &quot;&quot;)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Extract a psuedorandom key from an input key material.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="types" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#types">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Types</span>
+    </h2>
+
+    <div class="types-list">
+<section class="detail" id="t:compatibility_only_hash/0">
+
+  <div class="detail-header">
+    <a href="#t:compatibility_only_hash/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">compatibility_only_hash()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L50" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> compatibility_only_hash() :: :md5</pre>
+
+      </div>
+
+<p>The <code class="inline">compatibility_only_hash/0</code> algorithms are recommended only for compatibility with existing applications.</p>
+  </section>
+</section>
+<section class="detail" id="t:hash_fun/0">
+
+  <div class="detail-header">
+    <a href="#t:hash_fun/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">hash_fun()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L45" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> hash_fun() :: <a href="#t:sha1/0">sha1</a>() | <a href="#t:sha2/0">sha2</a>() | <a href="#t:sha3/0">sha3</a>() | <a href="#t:compatibility_only_hash/0">compatibility_only_hash</a>()</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:info/0">
+
+  <div class="detail-header">
+    <a href="#t:info/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">info()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L55" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> info() :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:input_key_material/0">
+
+  <div class="detail-header">
+    <a href="#t:input_key_material/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">input_key_material()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L51" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> input_key_material() :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:length/0">
+
+  <div class="detail-header">
+    <a href="#t:length/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">length()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> length() :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">non_neg_integer</a>()</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:output_key_material/0">
+
+  <div class="detail-header">
+    <a href="#t:output_key_material/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">output_key_material()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L56" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> output_key_material() :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:pseudorandom_key/0">
+
+  <div class="detail-header">
+    <a href="#t:pseudorandom_key/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">pseudorandom_key()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L53" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> pseudorandom_key() :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:salt/0">
+
+  <div class="detail-header">
+    <a href="#t:salt/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">salt()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L52" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> salt() :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:sha1/0">
+
+  <div class="detail-header">
+    <a href="#t:sha1/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sha1()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L46" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> sha1() :: :sha</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:sha2/0">
+
+  <div class="detail-header">
+    <a href="#t:sha2/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sha2()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L47" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> sha2() :: :sha224 | :sha256 | :sha384 | :sha512</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="t:sha3/0">
+
+  <div class="detail-header">
+    <a href="#t:sha3/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sha3()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L48" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> sha3() :: :sha3_224 | :sha3_256 | :sha3_384 | :sha3_512</pre>
+
+      </div>
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="derive/5">
+
+    <span id="derive/3"></span>
+
+    <span id="derive/4"></span>
+
+  <div class="detail-header">
+    <a href="#derive/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">derive(hash_fun, ikm, len, salt \\ &quot;&quot;, info \\ &quot;&quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L74" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> derive(<a href="#t:hash_fun/0">hash_fun</a>(), <a href="#t:input_key_material/0">input_key_material</a>(), <a href="#t:length/0">length</a>(), <a href="#t:salt/0">salt</a>(), <a href="#t:info/0">info</a>()) ::
+  <a href="#t:output_key_material/0">output_key_material</a>()</pre>
+
+      </div>
+
+<p>Derives a key of a specific length using the specified hash function.</p><p>An optional salt (extract phase) and/or info message (expand phase)
+can be supplied.</p><h2 id="derive/5-example" class="section-heading"><a href="#derive/5-example" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Example</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">ActivityPub.Safety.HKDF</span><span class="o">.</span><span class="n">derive</span><span class="p" data-group-id="group-1">(</span><span class="ss">:sha256</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;some input&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">&lt;&lt;</span><span class="mi">47</span><span class="p">,</span><span class="w"> </span><span class="mi">231</span><span class="p">,</span><span class="w"> </span><span class="mi">129</span><span class="p">,</span><span class="w"> </span><span class="mi">75</span><span class="p">,</span><span class="w"> </span><span class="mi">82</span><span class="p">,</span><span class="w"> </span><span class="mi">47</span><span class="p">,</span><span class="w"> </span><span class="mi">198</span><span class="p">,</span><span class="w"> </span><span class="mi">78</span><span class="p">,</span><span class="w"> </span><span class="mi">55</span><span class="p">,</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w"> </span><span class="mi">167</span><span class="p">,</span><span class="w"> </span><span class="mi">66</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="mi">63</span><span class="p">,</span><span class="w"> </span><span class="mi">243</span><span class="p" data-group-id="group-2">&gt;&gt;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">ActivityPub.Safety.HKDF</span><span class="o">.</span><span class="n">derive</span><span class="p" data-group-id="group-3">(</span><span class="ss">:sha256</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;some input&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;salt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;secret message&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">&lt;&lt;</span><span class="mi">28</span><span class="p">,</span><span class="w"> </span><span class="mi">213</span><span class="p">,</span><span class="w"> </span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="mi">204</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">226</span><span class="p">,</span><span class="w"> </span><span class="mi">160</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">69</span><span class="p">,</span><span class="w"> </span><span class="mi">47</span><span class="p">,</span><span class="w"> </span><span class="mi">46</span><span class="p">,</span><span class="w"> </span><span class="mi">58</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mi">54</span><span class="p">,</span><span class="w"> </span><span class="mi">52</span><span class="p" data-group-id="group-4">&gt;&gt;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="expand/4">
+
+    <span id="expand/3"></span>
+
+  <div class="detail-header">
+    <a href="#expand/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">expand(hash_fun, prk, len, info \\ &quot;&quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L113" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> expand(<a href="#t:hash_fun/0">hash_fun</a>(), <a href="#t:pseudorandom_key/0">pseudorandom_key</a>(), <a href="#t:length/0">length</a>(), <a href="#t:info/0">info</a>()) ::
+  <a href="#t:output_key_material/0">output_key_material</a>()</pre>
+
+      </div>
+
+<p>Expands a pseudorandom key to an output key material of a defined length.</p><h2 id="expand/4-example" class="section-heading"><a href="#expand/4-example" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Example</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex(1)&gt; </span><span class="n">prk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">ActivityPub.Safety.HKDF</span><span class="o">.</span><span class="n">extract</span><span class="p" data-group-id="group-1">(</span><span class="ss">:sha256</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;some input&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;salt&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="gp unselectable">iex(2)&gt; </span><span class="nc">ActivityPub.Safety.HKDF</span><span class="o">.</span><span class="n">expand</span><span class="p" data-group-id="group-2">(</span><span class="ss">:sha256</span><span class="p">,</span><span class="w"> </span><span class="n">prk</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">&lt;&lt;</span><span class="mi">227</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="mi">198</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">203</span><span class="p">,</span><span class="w"> </span><span class="mi">171</span><span class="p">,</span><span class="w"> </span><span class="mi">124</span><span class="p">,</span><span class="w"> </span><span class="mi">253</span><span class="p">,</span><span class="w"> </span><span class="mi">132</span><span class="p">,</span><span class="w"> </span><span class="mi">131</span><span class="p">,</span><span class="w"> </span><span class="mi">59</span><span class="p">,</span><span class="w"> </span><span class="mi">202</span><span class="p">,</span><span class="w"> </span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="p" data-group-id="group-3">&gt;&gt;</span><span class="w">
+
+</span><span class="gp unselectable">iex(1)&gt; </span><span class="n">prk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">ActivityPub.Safety.HKDF</span><span class="o">.</span><span class="n">extract</span><span class="p" data-group-id="group-4">(</span><span class="ss">:sha256</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;some input&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;salt&quot;</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="gp unselectable">iex(2)&gt; </span><span class="nc">ActivityPub.Safety.HKDF</span><span class="o">.</span><span class="n">expand</span><span class="p" data-group-id="group-5">(</span><span class="ss">:sha256</span><span class="p">,</span><span class="w"> </span><span class="n">prk</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;secret message&quot;</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="p" data-group-id="group-6">&lt;&lt;</span><span class="mi">28</span><span class="p">,</span><span class="w"> </span><span class="mi">213</span><span class="p">,</span><span class="w"> </span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="mi">204</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">226</span><span class="p">,</span><span class="w"> </span><span class="mi">160</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">69</span><span class="p">,</span><span class="w"> </span><span class="mi">47</span><span class="p">,</span><span class="w"> </span><span class="mi">46</span><span class="p">,</span><span class="w"> </span><span class="mi">58</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mi">54</span><span class="p">,</span><span class="w"> </span><span class="mi">52</span><span class="p" data-group-id="group-6">&gt;&gt;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="extract/3">
+
+    <span id="extract/2"></span>
+
+  <div class="detail-header">
+    <a href="#extract/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">extract(hash_fun, ikm, salt \\ &quot;&quot;)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/hkdf.ex#L94" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> extract(<a href="#t:hash_fun/0">hash_fun</a>(), <a href="#t:input_key_material/0">input_key_material</a>(), <a href="#t:salt/0">salt</a>()) :: <a href="#t:pseudorandom_key/0">pseudorandom_key</a>()</pre>
+
+      </div>
+
+<p>Extract a psuedorandom key from an input key material.</p><h2 id="extract/3-example" class="section-heading"><a href="#extract/3-example" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Example</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">ActivityPub.Safety.HKDF</span><span class="o">.</span><span class="n">extract</span><span class="p" data-group-id="group-1">(</span><span class="ss">:sha256</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;some input&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">&lt;&lt;</span><span class="mi">130</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">,</span><span class="w"> </span><span class="mi">29</span><span class="p">,</span><span class="w"> </span><span class="mi">160</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">,</span><span class="w"> </span><span class="mi">71</span><span class="p">,</span><span class="w"> </span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">204</span><span class="p">,</span><span class="w"> </span><span class="mi">124</span><span class="p">,</span><span class="w"> </span><span class="mi">201</span><span class="p">,</span><span class="w">
+  </span><span class="mi">141</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span><span class="w"> </span><span class="mi">223</span><span class="p">,</span><span class="w"> </span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">189</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">147</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">196</span><span class="p">,</span><span class="w"> </span><span class="mi">66</span><span class="p">,</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span><span class="w"> </span><span class="mi">65</span><span class="p">,</span><span class="w"> </span><span class="mi">153</span><span class="p" data-group-id="group-2">&gt;&gt;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">ActivityPub.Safety.HKDF</span><span class="o">.</span><span class="n">extract</span><span class="p" data-group-id="group-3">(</span><span class="ss">:sha256</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;some input&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;salt&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">&lt;&lt;</span><span class="mi">165</span><span class="p">,</span><span class="w"> </span><span class="mi">68</span><span class="p">,</span><span class="w"> </span><span class="mi">136</span><span class="p">,</span><span class="w"> </span><span class="mi">223</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">149</span><span class="p">,</span><span class="w"> </span><span class="mi">73</span><span class="p">,</span><span class="w"> </span><span class="mi">161</span><span class="p">,</span><span class="w"> </span><span class="mi">172</span><span class="p">,</span><span class="w"> </span><span class="mi">133</span><span class="p">,</span><span class="w"> </span><span class="mi">175</span><span class="p">,</span><span class="w"> </span><span class="mi">129</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="mi">46</span><span class="p">,</span><span class="w"> </span><span class="mi">132</span><span class="p">,</span><span class="w"> </span><span class="mi">27</span><span class="p">,</span><span class="w"> </span><span class="mi">219</span><span class="p">,</span><span class="w">
+  </span><span class="mi">137</span><span class="p">,</span><span class="w"> </span><span class="mi">155</span><span class="p">,</span><span class="w"> </span><span class="mi">191</span><span class="p">,</span><span class="w"> </span><span class="mi">199</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">251</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">155</span><span class="p">,</span><span class="w"> </span><span class="mi">173</span><span class="p">,</span><span class="w"> </span><span class="mi">33</span><span class="p">,</span><span class="w"> </span><span class="mi">97</span><span class="p">,</span><span class="w"> </span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">92</span><span class="p" data-group-id="group-4">&gt;&gt;</span></code></pre>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Federate.ActivityPub.Nomad — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-behaviour" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Federate.<wbr />ActivityPub.<wbr />Nomad</span> <small>behaviour</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Federate.ActivityPub.Nomad.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/nomad/nomad.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Acting as one account, on whichever server it is on.</p><p>A context runs an action through <a href="#run/3"><code class="inline">run/3</code></a>, giving what the action is for each transport: <code class="inline">Nomad.run(:publish, [opts], local: &amp;publish/1)</code>. The account is the <code class="inline">current_user</code> in the args' opts. Nomad picks the transport for that account and runs what the context gave for it. Where the context gave nothing for that transport, it refuses with <code class="inline">{:error, {:not_supported, action, transport}}</code>, and never runs the local function instead: an action is never done here in the name of someone from elsewhere.</p><p>Reads (<a href="#resolve/2"><code class="inline">resolve/2</code></a>, <a href="#find_post/2"><code class="inline">find_post/2</code></a>) are Nomad's own, as they are about the account's server, not about one context's action.</p><p>This module is both the behaviour each transport implements and the functions callers use. Callers never call a transport module directly.</p><p>Transports, by the key a context gives them under:</p><ul><li><code class="inline">:local</code>: our own instance, for a local user (<code class="inline">Nomad.Local</code>)</li><li><code class="inline">:graphql</code>: the same document (<code class="inline">graphql: {document, variables}</code>, <code class="inline">variables</code> a function of the args), run two ways: <code class="inline">{:graphql, :local}</code>, our own instance through its GraphQL API in process, for a local user when the opts ask for it (<code class="inline">nomad_transport: :graphql</code>, so the same action can be run each way and come out the same) (<code class="inline">Nomad.GraphQL.Local</code>); and <code class="inline">{:graphql, :remote}</code>, a user from elsewhere through their Bonfire's GraphQL API over HTTP, with a token for it in the same opts (<code class="inline">bonfire_graphql_token</code>) (<code class="inline">Nomad.GraphQL.Remote</code>)</li><li><code class="inline">:mastodon_api</code>: a user from elsewhere, through their own server's Mastodon API, with a token for it in the same opts (<code class="inline">mastodon_api_token</code>) (<code class="inline">Nomad.MastoAPI</code>)</li><li><code class="inline">:remote</code>: a user from elsewhere with no token, so no way to act through their own server, and nothing runs for them</li></ul>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-callbacks summary">
+  <h3>
+    <a href="#callbacks">Callbacks</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:find_post/2" data-no-tooltip="" translate="no">find_post(uri, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The post at <code class="inline">uri</code>, as the server has it, in the transport's own form (a Bonfire post for our own instance, a status for the Mastodon API).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:resolve/2" data-no-tooltip="" translate="no">resolve(uri, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Something by its URI, as the server knows it: what it holds already, else fetched.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:run/2" data-no-tooltip="" translate="no">run(given, args)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs the function or call the context gave for this transport, with the args.</p></div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_post/2" data-no-tooltip="" translate="no">find_post(uri, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The post at <code class="inline">uri</code>, as the server of the <code class="inline">current_user</code> in <code class="inline">opts</code> has it, in its transport's own form.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#opts_in/1" data-no-tooltip="" translate="no">opts_in(args)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The opts with the account, among a context's args: the last of them with a <code class="inline">current_user</code> (a context's opts, usually its last arg), as the token for its transport sits beside it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#resolve/2" data-no-tooltip="" translate="no">resolve(uri, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What the server of the <code class="inline">current_user</code> in <code class="inline">opts</code> knows <code class="inline">uri</code> as.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#run/3" data-no-tooltip="" translate="no">run(action, args, given)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs <code class="inline">action</code> as the <code class="inline">current_user</code> in <code class="inline">args</code>, with what <code class="inline">given</code> has for that user's transport, or refuses.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#server/1" data-no-tooltip="" translate="no">server(opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The base URL of the server of the <code class="inline">current_user</code> in <code class="inline">opts</code> (the scheme, host and port of their actor), for a transport reaching it over HTTP; <code class="inline">nil</code> when it has none.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="callbacks" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#callbacks">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Callbacks</span>
+    </h2>
+
+    <div class="callbacks-list">
+<section class="detail" id="c:find_post/2">
+
+  <div class="detail-header">
+    <a href="#c:find_post/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_post(uri, opts)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/nomad/nomad.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> find_post(uri :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), opts :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) ::
+  {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()}</pre>
+
+      </div>
+
+<p>The post at <code class="inline">uri</code>, as the server has it, in the transport's own form (a Bonfire post for our own instance, a status for the Mastodon API).</p>
+  </section>
+</section>
+<section class="detail" id="c:resolve/2">
+
+  <div class="detail-header">
+    <a href="#c:resolve/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">resolve(uri, opts)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/nomad/nomad.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> resolve(uri :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), opts :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) ::
+  {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()}</pre>
+
+      </div>
+
+<p>Something by its URI, as the server knows it: what it holds already, else fetched.</p>
+  </section>
+</section>
+<section class="detail" id="c:run/2">
+
+  <div class="detail-header">
+    <a href="#c:run/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">run(given, args)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/nomad/nomad.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> run(given :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>(), args :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">list</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()</pre>
+
+      </div>
+
+<p>Runs the function or call the context gave for this transport, with the args.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="find_post/2">
+
+  <div class="detail-header">
+    <a href="#find_post/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_post(uri, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/nomad/nomad.ex#L60" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The post at <code class="inline">uri</code>, as the server of the <code class="inline">current_user</code> in <code class="inline">opts</code> has it, in its transport's own form.</p>
+  </section>
+</section>
+<section class="detail" id="opts_in/1">
+
+  <div class="detail-header">
+    <a href="#opts_in/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">opts_in(args)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/nomad/nomad.ex#L122" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The opts with the account, among a context's args: the last of them with a <code class="inline">current_user</code> (a context's opts, usually its last arg), as the token for its transport sits beside it.</p>
+  </section>
+</section>
+<section class="detail" id="resolve/2">
+
+  <div class="detail-header">
+    <a href="#resolve/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">resolve(uri, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/nomad/nomad.ex#L60" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What the server of the <code class="inline">current_user</code> in <code class="inline">opts</code> knows <code class="inline">uri</code> as.</p>
+  </section>
+</section>
+<section class="detail" id="run/3">
+
+  <div class="detail-header">
+    <a href="#run/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">run(action, args, given)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/nomad/nomad.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs <code class="inline">action</code> as the <code class="inline">current_user</code> in <code class="inline">args</code>, with what <code class="inline">given</code> has for that user's transport, or refuses.</p>
+  </section>
+</section>
+<section class="detail" id="server/1">
+
+  <div class="detail-header">
+    <a href="#server/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">server(opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/nomad/nomad.ex#L111" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The base URL of the server of the <code class="inline">current_user</code> in <code class="inline">opts</code> (the scheme, host and port of their actor), for a transport reaching it over HTTP; <code class="inline">nil</code> when it has none.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

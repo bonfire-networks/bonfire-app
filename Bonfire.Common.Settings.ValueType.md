@@ -1,0 +1,38 @@
+# `Bonfire.Common.Settings.ValueType`
+[🔗](https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/value_type.ex#L2)
+
+The value types a setting's declaration can name with `type:` (see `Bonfire.Common.Settings.declare_and_get/4`), and the casting and checking that every write of a declared key goes through.
+
+`cast/3` takes the value as it arrives (a form sends text, code sends terms) and returns it as it is stored, or why it can't be:
+
+  * `:boolean` - `true`/`false`, or the texts `"true"`, `"on"`, `"1"`, `"yes"` and their opposites (`Bonfire.Common.Types.maybe_to_boolean/1`)
+  * `:integer` - an integer, or a text that is one; `min:` and `max:` bound it
+  * `:string`, `:text` - a text (an atom or a number is turned into its text); `max:` bounds its length
+  * `:markdown` - a text written in Markdown, checked as `:text`
+  * `{:enum, values}` - one of `values`, stored exactly as declared: a string enum stores strings and an atom enum atoms, whichever form the value arrives in
+  * `{:enum_from, keys}` - one of the values listed in the app config at `keys` when the value is written (eg. `{:enum_from, [:ui, :font_families]}`), checked as `{:enum, values}`
+  * `:atom` - an atom, or a text naming an atom that exists
+  * `{:list, type}` - a list (or a form's `%{"0" => ..., "1" => ...}`) of values of `type`; `max:` bounds its length. A list replaces what is stored rather than merging into it
+  * `:link` - a `%{name: label, url: address}` with a label, going to a safe address (`Bonfire.Common.URIs.safe_link?/1`)
+  * `:image` - the address of an image: a web address or a path of this instance (`Bonfire.Common.URIs.safe_link?/1`), as an upload stores it
+  * `:map` - a map
+
+`nil` (how a key is removed) and `""` (how a form unsets a key) always pass.
+
+Modelled on `Bonfire.Common.InstanceTuning`'s typed knobs (`normalize_typed/2`), which return `nil` for a value they refuse; here the reason comes back instead, so a write can say what was refused.
+
+# `cast`
+
+Casts `value` to `type`, checking the `min:` and `max:` of the declaration (`opts`), returning `{:ok, value}` or `{:error, reason}`. An unknown type lets the value through as it is (the registry warns about the declaration).
+
+# `known?`
+
+Whether `type` is a value type this module knows.
+
+# `replaces?`
+
+Whether a value of `type` replaces what is stored rather than being merged into it.
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

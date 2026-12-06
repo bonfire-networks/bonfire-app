@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.WordPress.Posts — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />WordPress.<wbr />Posts</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.WordPress.Posts.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Importing WordPress posts, wherever they come from: an export file (<a href="Bonfire.WordPress.Import.WXR.html"><code class="inline">Bonfire.WordPress.Import.WXR</code></a>), and later the site's REST API or a ping from it. Each source turns what it has into a normalised post and calls <a href="#import_post/2"><code class="inline">import_post/2</code></a>, as Ghost's sync, webhooks and embed all go through <a href="Bonfire.Ghost.EmbedHelper.html#import_article/2"><code class="inline">Bonfire.Ghost.EmbedHelper.import_article/2</code></a>.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-types summary">
+  <h3>
+    <a href="#types">Types</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:post/0" data-no-tooltip="" translate="no">post()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A WordPress post, whatever it came from</p></div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#author/3" data-no-tooltip="" translate="no">author(author, importer, site \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The user to import a post as: the user here for its author, else the person importing (a post with no author, or one whose author is neither known nor has an email).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#author_counts/1" data-no-tooltip="" translate="no">author_counts(authors)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How many of <code class="inline">authors</code> (<code class="inline">%{login:, email:, display_name:}</code>, each with an email) would get a <code class="inline">new:</code> user here, and how many already have an <code class="inline">existing:</code> account with their email, without making any: for saying so before importing. One lookup per author.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#can_post_in?/2" data-no-tooltip="" translate="no">can_post_in?(user, group_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether <code class="inline">user</code> can post in <code class="inline">group_or_id</code> (a group or topic, or its id), as when they post there themselves: <code class="inline">Bonfire.Boundaries.can?(user, :tag, group)</code>, the check <a href="Bonfire.Social.Tags.html"><code class="inline">Bonfire.Social.Tags</code></a> makes before putting a post in a group.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ensure_authors/2" data-no-tooltip="" translate="no">ensure_authors(authors, site \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Makes sure each of <code class="inline">authors</code> (<code class="inline">%{id:, login:, email:, display_name:}</code>) has a user here, as <a href="#author/3"><code class="inline">author/3</code></a> would when importing their posts, so an import can say up front who it created, and records each as the author with their id on <code class="inline">site</code>. Returns the users <code class="inline">created:</code> and the ones whose email <code class="inline">matched:</code> an existing account. Authors without an email are left out: their posts are the importer's.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ensure_topics/3" data-no-tooltip="" translate="no">ensure_topics(group_id, categories, creator)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Makes sure the group <code class="inline">group_id</code> has a topic for each of <code class="inline">categories</code> (<code class="inline">%{name:, slug:}</code>, as <a href="#import_post/2"><code class="inline">import_post/2</code></a> takes them), made by <code class="inline">creator</code> when it hasn't, so each post's job only has to find them. Topics are made only if <code class="inline">creator</code> may make topics in the group (<a href="Bonfire.Classify.html#can_create_topic?/2"><code class="inline">Bonfire.Classify.can_create_topic?/2</code></a>, as when making one by hand); the ones that would have been made are counted as <code class="inline">not_created:</code>. Returns the topics <code class="inline">created:</code> and <code class="inline">found:</code>, and that count. A topic id as <code class="inline">group_id</code> gets nothing made: posts go into that topic.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#hide_gone/2" data-no-tooltip="" translate="no">hide_gone(site, published)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Hides the posts imported from <code class="inline">site</code> whose link isn't among <code class="inline">published</code> (the links of every post the site publishes, see <a href="Bonfire.WordPress.API.html#published_links/1"><code class="inline">Bonfire.WordPress.API.published_links/1</code></a>), as Ghost does with an article unpublished or deleted: out of the feeds, with its replies and likes kept, by its creator here (see <a href="Bonfire.Posts.html#retract_imported/2"><code class="inline">Bonfire.Posts.retract_imported/2</code></a>). A sync shows it again when the site publishes it again. Returns how many were hidden.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#import_post/2" data-no-tooltip="" translate="no">import_post(post, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Imports one WordPress post: as the user here for its author (made by email, or found by their author id on <code class="inline">site:</code>, see <a href="#author/3"><code class="inline">author/3</code></a>), else as <code class="inline">current_user:</code> (the person importing), with its embedded players kept as links, its body sanitised, backdated to <code class="inline">published_at</code>, and recorded as coming from <code class="inline">link</code> (see <a href="Bonfire.Posts.html#publish_imported/3"><code class="inline">Bonfire.Posts.publish_imported/3</code></a>). Other <code class="inline">opts</code> (eg. <code class="inline">boundary:</code>) go to the publish; posts are public unless they say otherwise.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#imported_links/1" data-no-tooltip="" translate="no">imported_links(links)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The links among <code class="inline">links</code> that a post here was already imported from, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a>, in one query (see <a href="Bonfire.Posts.html#publish_imported/3"><code class="inline">Bonfire.Posts.publish_imported/3</code></a>, which records each post's link).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#redir_storage/1" data-no-tooltip="" translate="no">redir_storage(site)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The name <code class="inline">/files/redir/&lt;name&gt;/…</code> uses for <code class="inline">site</code>'s files (see <a href="Bonfire.Files.html#redir_url/2"><code class="inline">Bonfire.Files.redir_url/2</code></a>), eg. <code class="inline">blog-example-com</code>, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#register_redir_storage/1" data-no-tooltip="" translate="no">register_redir_storage(site)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Makes <code class="inline">site</code>'s files reachable through <code class="inline">/files/redir/&lt;redir_storage(site)&gt;/…</code>, as a lookup of each <code class="inline">Media</code> (instance config, see <a href="Bonfire.Files.html#redir_url/2"><code class="inline">Bonfire.Files.redir_url/2</code></a>). Left as it is when the name is already configured, eg. once the files are stored here and it stands for this instance's storage.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="types" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#types">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Types</span>
+    </h2>
+
+    <div class="types-list">
+<section class="detail" id="t:post/0">
+
+  <div class="detail-header">
+    <a href="#t:post/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">post()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L20" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> post() :: %{
+  :title =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
+  :link =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(),
+  :published_at =&gt; <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil,
+  :html =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
+  :author =&gt;
+    %{
+      optional(:id) =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">integer</a>() | nil,
+      optional(:login) =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
+      optional(:email) =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
+      optional(:display_name) =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil
+    }
+    | nil,
+  optional(:password_protected?) =&gt; <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>(),
+  optional(:categories) =&gt; [%{name: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), slug: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil}],
+  optional(:media) =&gt; [
+    %{
+      url: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(),
+      media_type: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
+      alt: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
+      primary?: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>()
+    }
+  ]
+}</pre>
+
+      </div>
+
+<p>A WordPress post, whatever it came from:</p><ul><li><code class="inline">title</code>: the post's title</li><li><code class="inline">link</code>: where it is on the site, kept as the imported post's canonical URL</li><li><code class="inline">published_at</code>: when it was published there (a <a href="https://elixir.hexdocs.pm/DateTime.html"><code class="inline">DateTime</code></a>), or nil</li><li><code class="inline">html</code>: its body as the site renders it, not yet sanitised</li><li><code class="inline">author</code>: <code class="inline">%{id:, login:, email:, display_name:}</code> from the site, or nil when it has none (eg. a deleted account). An export gives all four; the site's REST API only <code class="inline">id</code>, its author id there</li><li><code class="inline">password_protected?</code>: true when the site only shows it behind a password (its REST API says so in <code class="inline">content.protected</code>), so it's refused</li><li><code class="inline">media</code>: its media files on the site, each <code class="inline">%{url:, media_type:, alt:, primary?:}</code> (<code class="inline">primary?</code> for its featured image), attached as links to where they are, never downloaded. One that is an upload on the site (with a <code class="inline">wp_id:</code>, see <code class="inline">images</code>) comes in as that upload's <code class="inline">Media</code></li><li><code class="inline">images</code>: the uploads its body shows (from an export, which lists them), each <code class="inline">%{wp_id:, url:, width:, urls:, srcs:, media_type:, alt:, caption:, description:}</code>: shown at <code class="inline">url</code> (the largest size it shows), <code class="inline">urls</code> being every size the upload has and <code class="inline">srcs</code> each <code class="inline">src</code> that shows it in the body. Each upload is one <code class="inline">Media</code> whatever posts show it, at the largest size any of them shows, and each <code class="inline">src</code> is replaced by its <code class="inline">Media</code>'s URL, so the post shows it once, where it is (see <a href="Bonfire.Files.html#inline_url/1"><code class="inline">Bonfire.Files.inline_url/1</code></a>)</li><li><code class="inline">categories</code>: its categories on the site, each <code class="inline">%{name:, slug:}</code>, in the site's order, which place it in topics when it's imported into a group (see <a href="#import_post/2"><code class="inline">import_post/2</code></a>)</li></ul>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="author/3">
+
+    <span id="author/2"></span>
+
+  <div class="detail-header">
+    <a href="#author/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">author(author, importer, site \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L429" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The user to import a post as: the user here for its author, else the person importing (a post with no author, or one whose author is neither known nor has an email).</p><p>An author with an email (as an export gives them) is found or made by it (see <a href="Bonfire.Me.Users.html#get_or_create_for_external_author/3"><code class="inline">Bonfire.Me.Users.get_or_create_for_external_author/3</code></a>), and recorded as the author with their id on <code class="inline">site</code> (see <a href="Bonfire.WordPress.Identities.html"><code class="inline">Bonfire.WordPress.Identities</code></a>). An author with only an id (as the site's REST API gives them) is the user recorded for that id on <code class="inline">site</code>, if any.</p>
+  </section>
+</section>
+<section class="detail" id="author_counts/1">
+
+  <div class="detail-header">
+    <a href="#author_counts/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">author_counts(authors)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L460" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How many of <code class="inline">authors</code> (<code class="inline">%{login:, email:, display_name:}</code>, each with an email) would get a <code class="inline">new:</code> user here, and how many already have an <code class="inline">existing:</code> account with their email, without making any: for saying so before importing. One lookup per author.</p>
+  </section>
+</section>
+<section class="detail" id="can_post_in?/2">
+
+  <div class="detail-header">
+    <a href="#can_post_in?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can_post_in?(user, group_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L362" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether <code class="inline">user</code> can post in <code class="inline">group_or_id</code> (a group or topic, or its id), as when they post there themselves: <code class="inline">Bonfire.Boundaries.can?(user, :tag, group)</code>, the check <a href="Bonfire.Social.Tags.html"><code class="inline">Bonfire.Social.Tags</code></a> makes before putting a post in a group.</p>
+  </section>
+</section>
+<section class="detail" id="ensure_authors/2">
+
+    <span id="ensure_authors/1"></span>
+
+  <div class="detail-header">
+    <a href="#ensure_authors/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ensure_authors(authors, site \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L474" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Makes sure each of <code class="inline">authors</code> (<code class="inline">%{id:, login:, email:, display_name:}</code>) has a user here, as <a href="#author/3"><code class="inline">author/3</code></a> would when importing their posts, so an import can say up front who it created, and records each as the author with their id on <code class="inline">site</code>. Returns the users <code class="inline">created:</code> and the ones whose email <code class="inline">matched:</code> an existing account. Authors without an email are left out: their posts are the importer's.</p>
+  </section>
+</section>
+<section class="detail" id="ensure_topics/3">
+
+  <div class="detail-header">
+    <a href="#ensure_topics/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ensure_topics(group_id, categories, creator)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L376" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Makes sure the group <code class="inline">group_id</code> has a topic for each of <code class="inline">categories</code> (<code class="inline">%{name:, slug:}</code>, as <a href="#import_post/2"><code class="inline">import_post/2</code></a> takes them), made by <code class="inline">creator</code> when it hasn't, so each post's job only has to find them. Topics are made only if <code class="inline">creator</code> may make topics in the group (<a href="Bonfire.Classify.html#can_create_topic?/2"><code class="inline">Bonfire.Classify.can_create_topic?/2</code></a>, as when making one by hand); the ones that would have been made are counted as <code class="inline">not_created:</code>. Returns the topics <code class="inline">created:</code> and <code class="inline">found:</code>, and that count. A topic id as <code class="inline">group_id</code> gets nothing made: posts go into that topic.</p>
+  </section>
+</section>
+<section class="detail" id="hide_gone/2">
+
+  <div class="detail-header">
+    <a href="#hide_gone/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">hide_gone(site, published)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L86" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Hides the posts imported from <code class="inline">site</code> whose link isn't among <code class="inline">published</code> (the links of every post the site publishes, see <a href="Bonfire.WordPress.API.html#published_links/1"><code class="inline">Bonfire.WordPress.API.published_links/1</code></a>), as Ghost does with an article unpublished or deleted: out of the feeds, with its replies and likes kept, by its creator here (see <a href="Bonfire.Posts.html#retract_imported/2"><code class="inline">Bonfire.Posts.retract_imported/2</code></a>). A sync shows it again when the site publishes it again. Returns how many were hidden.</p><p>An empty <code class="inline">published</code> hides nothing, since a site that answers with no posts at all is more likely broken than emptied.</p>
+  </section>
+</section>
+<section class="detail" id="import_post/2">
+
+  <div class="detail-header">
+    <a href="#import_post/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">import_post(post, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> import_post(<a href="#t:post/0">post</a>(), <a href="https://elixir.hexdocs.pm/Keyword.html#t:t/0">Keyword.t</a>()) :: {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+<p>Imports one WordPress post: as the user here for its author (made by email, or found by their author id on <code class="inline">site:</code>, see <a href="#author/3"><code class="inline">author/3</code></a>), else as <code class="inline">current_user:</code> (the person importing), with its embedded players kept as links, its body sanitised, backdated to <code class="inline">published_at</code>, and recorded as coming from <code class="inline">link</code> (see <a href="Bonfire.Posts.html#publish_imported/3"><code class="inline">Bonfire.Posts.publish_imported/3</code></a>). Other <code class="inline">opts</code> (eg. <code class="inline">boundary:</code>) go to the publish; posts are public unless they say otherwise.</p><p>A post already imported from <code class="inline">link</code> is left as it is, unless <code class="inline">update: true</code> (as a sync passes): then its title and body become the site's, overwriting an edit made here, and it's placed where its categories now say.</p><p>With <code class="inline">post_into_group:</code> (a group's or topic's id), the post goes into that group: into the topic its first category has there, boosted into the topics of its others, else into the group itself, shared as the group shares its posts. Topics are found, never made here (see <a href="#ensure_topics/3"><code class="inline">ensure_topics/3</code></a>). The author is made a member, and allowed to post in each topic (see <a href="Bonfire.Classify.Routing.html#ensure_author_can_post/3"><code class="inline">Bonfire.Classify.Routing.ensure_author_can_post/3</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="imported_links/1">
+
+  <div class="detail-header">
+    <a href="#imported_links/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">imported_links(links)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L69" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The links among <code class="inline">links</code> that a post here was already imported from, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a>, in one query (see <a href="Bonfire.Posts.html#publish_imported/3"><code class="inline">Bonfire.Posts.publish_imported/3</code></a>, which records each post's link).</p>
+  </section>
+</section>
+<section class="detail" id="redir_storage/1">
+
+  <div class="detail-header">
+    <a href="#redir_storage/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">redir_storage(site)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L543" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The name <code class="inline">/files/redir/&lt;name&gt;/…</code> uses for <code class="inline">site</code>'s files (see <a href="Bonfire.Files.html#redir_url/2"><code class="inline">Bonfire.Files.redir_url/2</code></a>), eg. <code class="inline">blog-example-com</code>, or nil.</p>
+  </section>
+</section>
+<section class="detail" id="register_redir_storage/1">
+
+  <div class="detail-header">
+    <a href="#register_redir_storage/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">register_redir_storage(site)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_wordpress/blob/main/lib/posts.ex#L556" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Makes <code class="inline">site</code>'s files reachable through <code class="inline">/files/redir/&lt;redir_storage(site)&gt;/…</code>, as a lookup of each <code class="inline">Media</code> (instance config, see <a href="Bonfire.Files.html#redir_url/2"><code class="inline">Bonfire.Files.redir_url/2</code></a>). Left as it is when the name is already configured, eg. once the files are stored here and it stands for this instance's storage.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

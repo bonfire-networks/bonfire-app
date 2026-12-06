@@ -1,4 +1,5 @@
-# Bonfire.Me
+# `Bonfire.Me`
+[🔗](https://github.com/bonfire-networks/bonfire_me/blob/main/lib/me.ex#L1)
 
 An extension for [Bonfire](https://bonfire.cafe/) that handles:
 
@@ -28,3 +29,13 @@ Affero General Public License for more details.
 
 You should have received a copy of the GNU Affero General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# `make_account_and_user`
+
+# `make_account_only`
+
+# `make_admin`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

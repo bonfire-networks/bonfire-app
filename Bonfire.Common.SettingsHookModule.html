@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.SettingsHookModule — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-behaviour" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />SettingsHookModule</span> <small>behaviour</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.SettingsHookModule.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/settings_hook_module.ex#L2" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>A global registry of modules that follow a setting: they process its stored value when it is read (<code class="inline">settings_loaded/2</code>), and they react when it is written at instance scope (<code class="inline">settings_set/2</code>). A module implements either callback, or both, besides <code class="inline">settings_hook_paths/0</code>.</p><p>A setting's meaning belongs to the extension that owns it: the compiled pattern behind a user's filtered keywords is <code class="inline">bonfire_boundaries</code>'. <a href="Bonfire.Common.Settings.html"><code class="inline">Bonfire.Common.Settings</code></a> cannot name that extension, which depends on it, so each module declares the paths it follows here instead, and <code class="inline">Settings</code> asks this registry. Same reasoning as <a href="Bonfire.Common.FeedFilterModule.html"><code class="inline">Bonfire.Common.FeedFilterModule</code></a>.</p><h2 id="module-read-settings_loaded-2" class="section-heading"><a href="#module-read-settings_loaded-2" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Read: <code class="inline">settings_loaded/2</code></span></h2><p>A hook receives the stored value at one of its paths and returns the value to use in its place. It runs on a copy of the stored data, on every read of that path's otp_app (the first element of the path), so it must be cheap: cache anything expensive, keyed by the value. Nothing a hook returns is written back to the database, so it may hold data that cannot be serialised, such as a compiled pattern.</p><p>Several modules may declare the same path. They run in module-name order, each receiving the previous one's result.</p><h2 id="module-write-settings_set-2" class="section-heading"><a href="#module-write-settings_set-2" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Write: <code class="inline">settings_set/2</code></span></h2><p>Called after an instance setting was written (<a href="Bonfire.Common.Settings.html#set/2"><code class="inline">Bonfire.Common.Settings.set/2</code></a>, <code class="inline">put/3</code> and <code class="inline">delete/2</code>, at instance scope), with the value written at one of the module's paths, or <code class="inline">nil</code> when the setting was deleted. An example: the Stripe extension makes or deletes a webhook endpoint when its Connect switch is written. It runs after the write, so it cannot refuse it: whatever it returns is ignored, and a failure is its to log (one that is raised is logged here, and the write stays). It is not called for a write at another scope, and the write was already checked, so a hook needs no check of its own.</p><h2 id="module-cost" class="section-heading"><a href="#module-cost" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Cost</span></h2><p>Each runner skips the modules that do not export the callback it runs, so a module with only <code class="inline">settings_set/2</code> is never called on a read, and one with only <code class="inline">settings_loaded/2</code> never on a write. Which modules export which callback is worked out once per list of modules and kept in <code class="inline">:persistent_term</code> (see <a href="#hooks/1"><code class="inline">hooks/1</code></a>), so a read costs the lookup of the otp_app's entry, and a write costs one lookup, and a walk of the written settings for each path of an app that is in them.</p><h2 id="module-not-moved-yet" class="section-heading"><a href="#module-not-moved-yet" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Not moved yet</span></h2><p><a href="Bonfire.Common.Settings.html"><code class="inline">Bonfire.Common.Settings</code></a> still has hard-coded clauses that react to a write (in <code class="inline">set_with_hooks</code>): the instance's undiscoverable users setting, <a href="Bonfire.Common.ObanPresets.html"><code class="inline">Bonfire.Common.ObanPresets</code></a>, <a href="Bonfire.Common.Settings.Calm.InstanceTuning.html"><code class="inline">Bonfire.Common.Settings.Calm.InstanceTuning</code></a> and <a href="Bonfire.Common.Localise.Cldr.html"><code class="inline">Bonfire.Common.Localise.Cldr</code></a>. They are candidates to become modules of this behaviour (<code class="inline">settings_set/2</code>), and have not been moved.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-callbacks summary">
+  <h3>
+    <a href="#callbacks">Callbacks</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:settings_hook_paths/0" data-no-tooltip="" translate="no">settings_hook_paths()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The settings paths this module follows, each starting with the otp_app, eg. <code class="inline">[[:activity_pub, :mrf_keyword]]</code></p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:settings_loaded/2" data-no-tooltip="" translate="no">settings_loaded(path, value)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the value to use in place of the <code class="inline">value</code> stored at <code class="inline">path</code> (one of the paths declared by <code class="inline">settings_hook_paths/0</code>), when it is read.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:settings_set/2" data-no-tooltip="" translate="no">settings_set(path, value)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Called after the instance setting at <code class="inline">path</code> (one of the paths declared by <code class="inline">settings_hook_paths/0</code>) was written, with the value written, or <code class="inline">nil</code> when it was deleted.</p></div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_hooks/2" data-no-tooltip="" translate="no">apply_hooks(settings, otp_app \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs the read hooks of one otp_app, or of every app when <code class="inline">otp_app</code> is <code class="inline">nil</code>, over a map of settings, and returns the processed copy.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_set_hooks/1" data-no-tooltip="" translate="no">apply_set_hooks(written)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Calls the write hooks whose path is in the written settings (a map or a keyword list, as <code class="inline">Settings</code> was given them). Cost: a lookup in the cached table, and a walk of the written settings for each path of an app that is in them.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#hooks/1" data-no-tooltip="" translate="no">hooks(callback \\ :settings_loaded)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The <code class="inline">{path, module}</code> pairs of the registered modules that export <code class="inline">callback</code> (<code class="inline">:settings_loaded</code>, the default, or <code class="inline">:settings_set</code>), grouped by otp_app and in the order they run.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#modules/0" data-no-tooltip="" translate="no">modules()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.ExtensionBehaviour.html#c:modules/0"><code class="inline">Bonfire.Common.ExtensionBehaviour.modules/0</code></a>.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="callbacks" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#callbacks">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Callbacks</span>
+    </h2>
+
+    <div class="callbacks-list">
+<section class="detail" id="c:settings_hook_paths/0">
+
+  <div class="detail-header">
+    <a href="#c:settings_hook_paths/0" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">settings_hook_paths()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/settings_hook_module.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> settings_hook_paths() :: [[<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">atom</a>()]]</pre>
+
+      </div>
+
+<p>The settings paths this module follows, each starting with the otp_app, eg. <code class="inline">[[:activity_pub, :mrf_keyword]]</code></p>
+  </section>
+</section>
+<section class="detail" id="c:settings_loaded/2">
+
+  <div class="detail-header">
+    <a href="#c:settings_loaded/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">settings_loaded(path, value)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/settings_hook_module.ex#L34" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> settings_loaded(path :: [<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">atom</a>()], value :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()</pre>
+
+      </div>
+
+<p>Returns the value to use in place of the <code class="inline">value</code> stored at <code class="inline">path</code> (one of the paths declared by <code class="inline">settings_hook_paths/0</code>), when it is read.</p>
+  </section>
+</section>
+<section class="detail" id="c:settings_set/2">
+
+  <div class="detail-header">
+    <a href="#c:settings_set/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">settings_set(path, value)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/settings_hook_module.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> settings_set(path :: [<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">atom</a>()], value :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()) :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()</pre>
+
+      </div>
+
+<p>Called after the instance setting at <code class="inline">path</code> (one of the paths declared by <code class="inline">settings_hook_paths/0</code>) was written, with the value written, or <code class="inline">nil</code> when it was deleted.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="apply_hooks/2">
+
+    <span id="apply_hooks/1"></span>
+
+  <div class="detail-header">
+    <a href="#apply_hooks/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_hooks(settings, otp_app \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/settings_hook_module.ex#L51" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs the read hooks of one otp_app, or of every app when <code class="inline">otp_app</code> is <code class="inline">nil</code>, over a map of settings, and returns the processed copy.</p><p>A read for an app with no hooks costs a lookup in the cached table (see <a href="#hooks/1"><code class="inline">hooks/1</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="apply_set_hooks/1">
+
+  <div class="detail-header">
+    <a href="#apply_set_hooks/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_set_hooks(written)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/settings_hook_module.ex#L78" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Calls the write hooks whose path is in the written settings (a map or a keyword list, as <code class="inline">Settings</code> was given them). Cost: a lookup in the cached table, and a walk of the written settings for each path of an app that is in them.</p>
+  </section>
+</section>
+<section class="detail" id="hooks/1">
+
+    <span id="hooks/0"></span>
+
+  <div class="detail-header">
+    <a href="#hooks/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">hooks(callback \\ :settings_loaded)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/settings_hook_module.ex#L124" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> hooks(:settings_loaded | :settings_set) :: %{
+  required(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">atom</a>()) =&gt; [{[<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">atom</a>()], <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">module</a>()}]
+}</pre>
+
+      </div>
+
+<p>The <code class="inline">{path, module}</code> pairs of the registered modules that export <code class="inline">callback</code> (<code class="inline">:settings_loaded</code>, the default, or <code class="inline">:settings_set</code>), grouped by otp_app and in the order they run.</p><p>The paths come from <code class="inline">ExtensionBehaviour.apply_modules_cached/2</code>, which keeps what the modules declare (enabled or not) and rebuilds when the list of modules changes. Which modules export the callback is kept the same way, in one <code class="inline">:persistent_term</code> per callback and list of modules, set once: adding a term does not trigger the global garbage collection that replacing one does, and a different list of modules is a different key. The price is that a code reload which adds or removes the callback, with the same modules, is not picked up until restart.</p>
+  </section>
+</section>
+<section class="detail" id="modules/0">
+
+  <div class="detail-header">
+    <a href="#modules/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">modules()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/settings_hook_module.ex#L42" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> modules() :: [<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">atom</a>()]</pre>
+
+      </div>
+
+<p>Callback implementation for <a href="Bonfire.Common.ExtensionBehaviour.html#c:modules/0"><code class="inline">Bonfire.Common.ExtensionBehaviour.modules/0</code></a>.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

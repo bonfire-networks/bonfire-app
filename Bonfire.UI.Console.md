@@ -1,4 +1,5 @@
-# Bonfire.UI.Console
+# `Bonfire.UI.Console`
+[🔗](https://github.com/bonfire-networks/bonfire_ui_console/blob/main/lib/integration.ex#L1)
 
 Gives an admin a live Elixir (IEx) shell inside the running instance, from a page in the browser, for a window that closes by itself. It exists so an operator can hand someone debugging access for a day without giving them SSH keys or a deploy account.
 
@@ -76,3 +77,11 @@ That deletion only sticks where the VM preloads code (`embedded` mode), which is
 Copyright (c) 2026 Bonfire contributors
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+# `declared_extension`
+
+# `repo`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

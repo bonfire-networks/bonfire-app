@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Poll.Votes — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Poll.<wbr />Votes</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Poll.Votes.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ap_publish_activity/3" data-no-tooltip="" translate="no">ap_publish_activity(subject, verb, vote)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Prepares outgoing federation for a vote: one <code class="inline">Create</code> of an <code class="inline">Answer</code> per chosen option: the object's <code class="inline">name</code> is the option's text, <code class="inline">inReplyTo</code> is the Question, and it is addressed only to the poll's author (not public). Our <code class="inline">Answer</code> type is rewritten to <code class="inline">Note</code> on the wire by <a href="ActivityPub.Federator.Transformer.html#prepare_outgoing/1"><code class="inline">ActivityPub.Federator.Transformer.prepare_outgoing/1</code></a>, per Mastodon semantics.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ap_receive_activity/3" data-no-tooltip="" translate="no">ap_receive_activity(creator, activity, ap_object)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#by_voter/2" data-no-tooltip="" translate="no">by_voter(subject, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cached_voted_question_ids/1" data-no-tooltip="" translate="no">cached_voted_question_ids(voter)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Question ids the user voted on since their list was last cached (a cache read only, never a query;
+an empty set on a miss). Written by <a href="#vote/4"><code class="inline">vote/4</code></a>, read by the &quot;Polls closing soon&quot; widget to hide polls
+the viewer already voted on.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#calculate_average_base_score/2" data-no-tooltip="" translate="no">calculate_average_base_score(total, num_voters)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the average base score (rounded) for a choice.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#calculate_average_if_visible/3" data-no-tooltip="" translate="no">calculate_average_if_visible(choice, poll, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the average vote weight (rounded) for a choice, gated on result
+visibility. Returns nil if results are not visible.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#calculate_if_visible/3" data-no-tooltip="" translate="no">calculate_if_visible(choice, poll, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns votes count or weighted total for a choice, only if the poll's results
+are visible to the viewer (see <code class="inline">Questions.results_visible?/2</code> and the instance
+<code class="inline">:results_visibility</code> policy).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#calculate_total/3" data-no-tooltip="" translate="no">calculate_total(votes, weighting, sum \\ 0)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sums the weights of all votes for a choice.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#count/2" data-no-tooltip="" translate="no">count(filters \\ [], opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#counts_for_choices/1" data-no-tooltip="" translate="no">counts_for_choices(question_ids)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Vote counts per CHOICE across the given question(s), as <code class="inline">%{choice_id =&gt; count}</code>, in ONE grouped query (avoids N+1 when formatting a poll's per-choice tallies, e.g. for outgoing AP federation).
+Same Ranked→Edge→Vote join as <a href="#counts_for_questions/1"><code class="inline">counts_for_questions/1</code></a> but grouped by the choice (<code class="inline">ranked.item_id</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#counts_for_questions/1" data-no-tooltip="" translate="no">counts_for_questions(question_ids)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Total vote count per question, as a single grouped SQL query.
+Returns <code class="inline">%{question_id =&gt; count}</code>. Missing keys mean zero.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#empty_preview_vote_state/0" data-no-tooltip="" translate="no">empty_preview_vote_state()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Empty read model for a question's poll preview vote state.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#federation_module/0" data-no-tooltip="" translate="no">federation_module()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Federate.ActivityPub.FederationModules.html#c:federation_module/0"><code class="inline">Bonfire.Federate.ActivityPub.FederationModules.federation_module/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#for_choice/2" data-no-tooltip="" translate="no">for_choice(choice, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get/3" data-no-tooltip="" translate="no">get(subject, object, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get!/3" data-no-tooltip="" translate="no">get!(subject, object, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_average_emoji/4" data-no-tooltip="" translate="no">get_average_emoji(total, num_voters, question, scores \\ scores())</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list/2" data-no-tooltip="" translate="no">list(filters \\ [], opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#my_votes_for_questions/2" data-no-tooltip="" translate="no">my_votes_for_questions(voter, questions)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The viewer's own votes on many questions, keyed by question id (<code class="inline">%{question_id =&gt; %{choice_id =&gt; weight}}</code>), in one query; no query for a nil viewer.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preview_vote_state_for_question/2" data-no-tooltip="" translate="no">preview_vote_state_for_question(question, current_user \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Vote state for a single question preview.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#preview_vote_state_for_questions/2" data-no-tooltip="" translate="no">preview_vote_state_for_questions(questions, current_user \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Vote state for many question previews, keyed by question id.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_nested_histogram/5" data-no-tooltip="" translate="no">put_nested_histogram(acc, question_id, choice_id, vote_weight, count)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Inserts a <code class="inline">count</code> at a <code class="inline">vote_weight</code> bucket into a 3-level histogram map
+<code class="inline">%{question_id =&gt; %{choice_id =&gt; %{vote_weight =&gt; count}}}</code>, building any
+missing levels on the way. The <code class="inline">nil</code> vote_weight bucket is Block/veto, kept
+distinct from the <code class="inline">0</code> (Neutral) bucket.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query/2" data-no-tooltip="" translate="no">query(filters, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#query_module/0" data-no-tooltip="" translate="no">query_module()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.ContextModule.html#c:query_module/0"><code class="inline">Bonfire.Common.ContextModule.query_module/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#register_vote_choice/4" data-no-tooltip="" translate="no">register_vote_choice(voter, question, choice, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#results_visible?/3" data-no-tooltip="" translate="no">results_visible?(choice, poll, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a poll's results are visible to the viewer. Delegates to the single
+policy in <code class="inline">Questions.results_visible?/2</code>; the <code class="inline">choice</code> arg is unused (results
+visibility is a poll-level decision) but kept for the existing call sites.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#schema_module/0" data-no-tooltip="" translate="no">schema_module()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.ContextModule.html#c:schema_module/0"><code class="inline">Bonfire.Common.ContextModule.schema_module/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#scores/0" data-no-tooltip="" translate="no">scores()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#send_vote_activity/4" data-no-tooltip="" translate="no">send_vote_activity(voter, question, registered_votes, opts)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#tallies_for_questions/1" data-no-tooltip="" translate="no">tallies_for_questions(questions)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The tallies of many questions, keyed by question id, in two queries (the per-choice vote-weight histogram and the distinct voter count). Each value has <code class="inline">:counts_by_choice_id</code>, <code class="inline">:vetoed_choice_ids</code>, <code class="inline">:score_histogram_by_choice_id</code> and <code class="inline">:voter_count</code>, as in <a href="#preview_vote_state_for_questions/2"><code class="inline">preview_vote_state_for_questions/2</code></a>, without the viewer's own votes.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#vote/4" data-no-tooltip="" translate="no">vote(voter, question, choices, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#voted_question_ids/2" data-no-tooltip="" translate="no">voted_question_ids(voter, question_ids)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The subset of <code class="inline">question_ids</code> the <code class="inline">voter</code> has cast any vote on, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a>.
+One grouped query; lets a glanceable widget show a per-poll &quot;you've voted&quot;
+state without loading each poll's full vote model. Empty for a nil voter.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="ap_publish_activity/3">
+
+  <div class="detail-header">
+    <a href="#ap_publish_activity/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ap_publish_activity(subject, verb, vote)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L771" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Prepares outgoing federation for a vote: one <code class="inline">Create</code> of an <code class="inline">Answer</code> per chosen option: the object's <code class="inline">name</code> is the option's text, <code class="inline">inReplyTo</code> is the Question, and it is addressed only to the poll's author (not public). Our <code class="inline">Answer</code> type is rewritten to <code class="inline">Note</code> on the wire by <a href="ActivityPub.Federator.Transformer.html#prepare_outgoing/1"><code class="inline">ActivityPub.Federator.Transformer.prepare_outgoing/1</code></a>, per Mastodon semantics.</p><p>Called by the federation dispatcher with the question-level <code class="inline">Vote</code> edge (voter→question); the per-choice Vote edges are (re)queried here since the worker reloads the vote by id.</p>
+  </section>
+</section>
+<section class="detail" id="ap_receive_activity/3">
+
+  <div class="detail-header">
+    <a href="#ap_receive_activity/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ap_receive_activity(creator, activity, ap_object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L844" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="by_voter/2">
+
+    <span id="by_voter/1"></span>
+
+  <div class="detail-header">
+    <a href="#by_voter/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">by_voter(subject, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L61" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="cached_voted_question_ids/1">
+
+  <div class="detail-header">
+    <a href="#cached_voted_question_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cached_voted_question_ids(voter)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L527" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Question ids the user voted on since their list was last cached (a cache read only, never a query;
+an empty set on a miss). Written by <a href="#vote/4"><code class="inline">vote/4</code></a>, read by the &quot;Polls closing soon&quot; widget to hide polls
+the viewer already voted on.</p>
+  </section>
+</section>
+<section class="detail" id="calculate_average_base_score/2">
+
+  <div class="detail-header">
+    <a href="#calculate_average_base_score/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">calculate_average_base_score(total, num_voters)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L732" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the average base score (rounded) for a choice.</p><h2 id="calculate_average_base_score/2-examples" class="section-heading"><a href="#calculate_average_base_score/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Poll.Votes</span><span class="o">.</span><span class="n">calculate_average_base_score</span><span class="p" data-group-id="group-1">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="mi">2</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Poll.Votes</span><span class="o">.</span><span class="n">calculate_average_base_score</span><span class="p" data-group-id="group-2">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">nil</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Poll.Votes</span><span class="o">.</span><span class="n">calculate_average_base_score</span><span class="p" data-group-id="group-3">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="mi">0</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="calculate_average_if_visible/3">
+
+    <span id="calculate_average_if_visible/2"></span>
+
+  <div class="detail-header">
+    <a href="#calculate_average_if_visible/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">calculate_average_if_visible(choice, poll, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L125" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the average vote weight (rounded) for a choice, gated on result
+visibility. Returns nil if results are not visible.</p>
+  </section>
+</section>
+<section class="detail" id="calculate_if_visible/3">
+
+    <span id="calculate_if_visible/2"></span>
+
+  <div class="detail-header">
+    <a href="#calculate_if_visible/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">calculate_if_visible(choice, poll, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L106" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns votes count or weighted total for a choice, only if the poll's results
+are visible to the viewer (see <code class="inline">Questions.results_visible?/2</code> and the instance
+<code class="inline">:results_visibility</code> policy).</p><p>For weighted_multiple polls, returns the sum of weights for all votes on the choice.
+For other formats, returns the count of votes.
+Returns nil if results are not visible.</p>
+  </section>
+</section>
+<section class="detail" id="calculate_total/3">
+
+    <span id="calculate_total/2"></span>
+
+  <div class="detail-header">
+    <a href="#calculate_total/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">calculate_total(votes, weighting, sum \\ 0)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L689" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sums the weights of all votes for a choice.</p><h2 id="calculate_total/3-examples" class="section-heading"><a href="#calculate_total/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Poll.Votes</span><span class="o">.</span><span class="n">calculate_total</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%{</span><span class="ss">vote_weight</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">vote_weight</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="mi">3</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Poll.Votes</span><span class="o">.</span><span class="n">calculate_total</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-7">%{</span><span class="ss">vote_weight</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="ss">vote_weight</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-6">]</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="mi">0</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="count/2">
+
+    <span id="count/0"></span>
+
+    <span id="count/1"></span>
+
+  <div class="detail-header">
+    <a href="#count/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count(filters \\ [], opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L173" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="counts_for_choices/1">
+
+  <div class="detail-header">
+    <a href="#counts_for_choices/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">counts_for_choices(question_ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L214" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Vote counts per CHOICE across the given question(s), as <code class="inline">%{choice_id =&gt; count}</code>, in ONE grouped query (avoids N+1 when formatting a poll's per-choice tallies, e.g. for outgoing AP federation).
+Same Ranked→Edge→Vote join as <a href="#counts_for_questions/1"><code class="inline">counts_for_questions/1</code></a> but grouped by the choice (<code class="inline">ranked.item_id</code>).</p>
+  </section>
+</section>
+<section class="detail" id="counts_for_questions/1">
+
+  <div class="detail-header">
+    <a href="#counts_for_questions/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">counts_for_questions(question_ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L197" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Total vote count per question, as a single grouped SQL query.
+Returns <code class="inline">%{question_id =&gt; count}</code>. Missing keys mean zero.</p><p>Joins Ranked (choices belonging to a question) → Edge (votes targeting
+those choices) → Vote (filters edges to vote rows via <code class="inline">Vote.id == Edge.id</code>).</p>
+  </section>
+</section>
+<section class="detail" id="empty_preview_vote_state/0">
+
+  <div class="detail-header">
+    <a href="#empty_preview_vote_state/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">empty_preview_vote_state()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L251" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Empty read model for a question's poll preview vote state.</p>
+  </section>
+</section>
+<section class="detail" id="federation_module/0">
+
+  <div class="detail-header">
+    <a href="#federation_module/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">federation_module()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L16" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Federate.ActivityPub.FederationModules.html#c:federation_module/0"><code class="inline">Bonfire.Federate.ActivityPub.FederationModules.federation_module/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="for_choice/2">
+
+    <span id="for_choice/1"></span>
+
+  <div class="detail-header">
+    <a href="#for_choice/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">for_choice(choice, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L76" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get/3">
+
+    <span id="get/2"></span>
+
+  <div class="detail-header">
+    <a href="#get/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get(subject, object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L36" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get!/3">
+
+    <span id="get!/2"></span>
+
+  <div class="detail-header">
+    <a href="#get!/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get!(subject, object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L49" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_average_emoji/4">
+
+    <span id="get_average_emoji/3"></span>
+
+  <div class="detail-header">
+    <a href="#get_average_emoji/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_average_emoji(total, num_voters, question, scores \\ scores())</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L752" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="list/2">
+
+    <span id="list/0"></span>
+
+    <span id="list/1"></span>
+
+  <div class="detail-header">
+    <a href="#list/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list(filters \\ [], opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L88" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="my_votes_for_questions/2">
+
+  <div class="detail-header">
+    <a href="#my_votes_for_questions/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">my_votes_for_questions(voter, questions)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L329" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The viewer's own votes on many questions, keyed by question id (<code class="inline">%{question_id =&gt; %{choice_id =&gt; weight}}</code>), in one query; no query for a nil viewer.</p>
+  </section>
+</section>
+<section class="detail" id="preview_vote_state_for_question/2">
+
+    <span id="preview_vote_state_for_question/1"></span>
+
+  <div class="detail-header">
+    <a href="#preview_vote_state_for_question/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preview_vote_state_for_question(question, current_user \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L267" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Vote state for a single question preview.</p><p>This keeps the preview component from deriving totals or viewer-specific
+state from preloaded vote edges. Use <a href="#preview_vote_state_for_questions/2"><code class="inline">preview_vote_state_for_questions/2</code></a>
+when rendering many polls.</p>
+  </section>
+</section>
+<section class="detail" id="preview_vote_state_for_questions/2">
+
+    <span id="preview_vote_state_for_questions/1"></span>
+
+  <div class="detail-header">
+    <a href="#preview_vote_state_for_questions/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">preview_vote_state_for_questions(questions, current_user \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L292" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Vote state for many question previews, keyed by question id.</p><p>Each value contains:</p><ul><li><code class="inline">:counts_by_choice_id</code> - aggregate vote counts, <code class="inline">%{choice_id =&gt; count}</code></li><li><code class="inline">:vetoed_choice_ids</code> - choices with at least one veto vote</li><li><code class="inline">:my_vote_weights</code> - the current viewer's own votes, <code class="inline">%{choice_id =&gt; weight}</code></li><li><code class="inline">:score_histogram_by_choice_id</code> - per-choice vote-weight histogram,
+<code class="inline">%{vote_weight =&gt; count}</code> (nil key = Block/veto)</li><li><code class="inline">:voter_count</code> - distinct number of people who cast any vote on the
+question (the honest denominator for &quot;% of voters&quot; in multi-select polls,
+where the sum of per-choice counts overcounts people who picked several)</li></ul><p>Missing choices mean zero votes / no viewer vote.</p>
+  </section>
+</section>
+<section class="detail" id="put_nested_histogram/5">
+
+  <div class="detail-header">
+    <a href="#put_nested_histogram/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_nested_histogram(acc, question_id, choice_id, vote_weight, count)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L446" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Inserts a <code class="inline">count</code> at a <code class="inline">vote_weight</code> bucket into a 3-level histogram map
+<code class="inline">%{question_id =&gt; %{choice_id =&gt; %{vote_weight =&gt; count}}}</code>, building any
+missing levels on the way. The <code class="inline">nil</code> vote_weight bucket is Block/veto, kept
+distinct from the <code class="inline">0</code> (Neutral) bucket.</p><h2 id="put_nested_histogram/5-examples" class="section-heading"><a href="#put_nested_histogram/5-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Poll.Votes</span><span class="o">.</span><span class="n">put_nested_histogram</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;q1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c1&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">%{</span><span class="s">&quot;q1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="s">&quot;c1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-5">%{</span><span class="mi">1</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Poll.Votes</span><span class="o">.</span><span class="n">put_nested_histogram</span><span class="p" data-group-id="group-6">(</span><span class="p" data-group-id="group-7">%{</span><span class="s">&quot;q1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-8">%{</span><span class="s">&quot;c1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-9">%{</span><span class="mi">2</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-9">}</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;q1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c1&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="p" data-group-id="group-10">%{</span><span class="s">&quot;q1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-11">%{</span><span class="s">&quot;c1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-12">%{</span><span class="mi">2</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="group-12">}</span><span class="p" data-group-id="group-11">}</span><span class="p" data-group-id="group-10">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Poll.Votes</span><span class="o">.</span><span class="n">put_nested_histogram</span><span class="p" data-group-id="group-13">(</span><span class="p" data-group-id="group-14">%{</span><span class="s">&quot;q1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-15">%{</span><span class="s">&quot;c1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-16">%{</span><span class="mi">2</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-16">}</span><span class="p" data-group-id="group-15">}</span><span class="p" data-group-id="group-14">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;q1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c2&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-13">)</span><span class="w">
+</span><span class="p" data-group-id="group-17">%{</span><span class="s">&quot;q1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-18">%{</span><span class="s">&quot;c1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-19">%{</span><span class="mi">2</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-19">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c2&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-20">%{</span><span class="no">nil</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-20">}</span><span class="p" data-group-id="group-18">}</span><span class="p" data-group-id="group-17">}</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Poll.Votes</span><span class="o">.</span><span class="n">put_nested_histogram</span><span class="p" data-group-id="group-21">(</span><span class="p" data-group-id="group-22">%{</span><span class="s">&quot;q1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-23">%{</span><span class="s">&quot;c1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-24">%{</span><span class="mi">2</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-24">}</span><span class="p" data-group-id="group-23">}</span><span class="p" data-group-id="group-22">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;q2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c3&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p" data-group-id="group-21">)</span><span class="w">
+</span><span class="p" data-group-id="group-25">%{</span><span class="s">&quot;q1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-26">%{</span><span class="s">&quot;c1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-27">%{</span><span class="mi">2</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-27">}</span><span class="p" data-group-id="group-26">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;q2&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-28">%{</span><span class="s">&quot;c3&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-29">%{</span><span class="mi">0</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">7</span><span class="p" data-group-id="group-29">}</span><span class="p" data-group-id="group-28">}</span><span class="p" data-group-id="group-25">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="query/2">
+
+  <div class="detail-header">
+    <a href="#query/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query(filters, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L674" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="query_module/0">
+
+  <div class="detail-header">
+    <a href="#query_module/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">query_module()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L13" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.ContextModule.html#c:query_module/0"><code class="inline">Bonfire.Common.ContextModule.query_module/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="register_vote_choice/4">
+
+    <span id="register_vote_choice/3"></span>
+
+  <div class="detail-header">
+    <a href="#register_vote_choice/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">register_vote_choice(voter, question, choice, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L574" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="results_visible?/3">
+
+    <span id="results_visible?/2"></span>
+
+  <div class="detail-header">
+    <a href="#results_visible?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">results_visible?(choice, poll, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L147" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a poll's results are visible to the viewer. Delegates to the single
+policy in <code class="inline">Questions.results_visible?/2</code>; the <code class="inline">choice</code> arg is unused (results
+visibility is a poll-level decision) but kept for the existing call sites.</p><p>The API path (unlike the UI preview) doesn't precompute <code class="inline">viewer_voted?</code>, so we
+pass a lazy, request-memoized lookup: under <code class="inline">:after_vote</code> a voter sees results
+just as in the UI, while closed/owner/<code class="inline">:always</code> polls never run the query.</p>
+  </section>
+</section>
+<section class="detail" id="schema_module/0">
+
+  <div class="detail-header">
+    <a href="#schema_module/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">schema_module()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L12" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.ContextModule.html#c:schema_module/0"><code class="inline">Bonfire.Common.ContextModule.schema_module/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="scores/0">
+
+  <div class="detail-header">
+    <a href="#scores/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">scores()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L23" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="send_vote_activity/4">
+
+  <div class="detail-header">
+    <a href="#send_vote_activity/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">send_vote_activity(voter, question, registered_votes, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L606" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="tallies_for_questions/1">
+
+  <div class="detail-header">
+    <a href="#tallies_for_questions/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">tallies_for_questions(questions)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L308" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The tallies of many questions, keyed by question id, in two queries (the per-choice vote-weight histogram and the distinct voter count). Each value has <code class="inline">:counts_by_choice_id</code>, <code class="inline">:vetoed_choice_ids</code>, <code class="inline">:score_histogram_by_choice_id</code> and <code class="inline">:voter_count</code>, as in <a href="#preview_vote_state_for_questions/2"><code class="inline">preview_vote_state_for_questions/2</code></a>, without the viewer's own votes.</p>
+  </section>
+</section>
+<section class="detail" id="vote/4">
+
+    <span id="vote/3"></span>
+
+  <div class="detail-header">
+    <a href="#vote/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">vote(voter, question, choices, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L470" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="voted_question_ids/2">
+
+  <div class="detail-header">
+    <a href="#voted_question_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">voted_question_ids(voter, question_ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_poll/blob/main/lib/contexts/votes.ex#L232" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The subset of <code class="inline">question_ids</code> the <code class="inline">voter</code> has cast any vote on, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a>.
+One grouped query; lets a glanceable widget show a per-poll &quot;you've voted&quot;
+state without loading each poll's full vote model. Empty for a nil voter.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

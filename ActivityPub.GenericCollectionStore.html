@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>ActivityPub.GenericCollectionStore — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">ActivityPub.<wbr />GenericCollectionStore</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="ActivityPub.GenericCollectionStore.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/generic_collection_store.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>The fallback backing store for ActivityPub collections that the lib itself owns, i.e. AP-native collections with no host-domain home, such as an actor's <code class="inline">keyPackages</code> (per the MLS-over-AP spec).</p><p>Used when no adapter claims a collection via <a href="ActivityPub.Federator.Adapter.html#collection_items/2"><code class="inline">ActivityPub.Federator.Adapter.collection_items/2</code></a>.
+Collections projected from host data (outbox/followers/…) do <em>not</em> use this; they're served by the adapter callback.</p><p>Design: the collection's <strong>identity/metadata</strong> is a normal cached <code class="inline">ap_object</code> (rarely changes), while <strong>membership</strong> lives in <code class="inline">ap_collection_member</code> and is read fresh/uncached so single-use consumption (e.g. a consumed key package) is reflected immediately. Members are loaded for embedded rendering via <a href="ActivityPub.Object.html#get_cached/1"><code class="inline">ActivityPub.Object.get_cached/1</code></a> (objects cached once, by id).</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#add_member/3" data-no-tooltip="" translate="no">add_member(collection, object, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Add <code class="inline">object</code> (an <code class="inline">%Object{}</code>, an ap_id URI, or a map with an <code class="inline">&quot;id&quot;</code>) to <code class="inline">collection</code>. Idempotent.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_or_create_collection/4" data-no-tooltip="" translate="no">get_or_create_collection(type, uuid, owner_ap_id, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Get (or lazily create) the Collection <code class="inline">ap_object</code> identified by <code class="inline">(type, uuid)</code>, owned by <code class="inline">owner_ap_id</code> (its <code class="inline">attributedTo</code>). Idempotent.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#member_ap_ids/2" data-no-tooltip="" translate="no">member_ap_ids(collection, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fresh, ordered list of member ap_ids (URIs) — the URI-only fast path, no object loads. Supports <code class="inline">limit:</code>/<code class="inline">offset:</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#member_count/1" data-no-tooltip="" translate="no">member_count(collection)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Count of members (for <code class="inline">totalItems</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#member_objects/2" data-no-tooltip="" translate="no">member_objects(collection, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fresh, ordered list of member objects (embedded rendering): member ap_ids then a single batched <code class="inline">Object.list_cached/2</code> (no n+1).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#remove_member/2" data-no-tooltip="" translate="no">remove_member(collection, object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Remove the member with the given ap_id (URI) from <code class="inline">collection</code>. Idempotent.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#remove_object_everywhere/1" data-no-tooltip="" translate="no">remove_object_everywhere(object_ap_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Remove an object from <em>every</em> lib-owned collection it belongs to, by ap_id.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="add_member/3">
+
+    <span id="add_member/2"></span>
+
+  <div class="detail-header">
+    <a href="#add_member/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">add_member(collection, object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/generic_collection_store.ex#L72" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Add <code class="inline">object</code> (an <code class="inline">%Object{}</code>, an ap_id URI, or a map with an <code class="inline">&quot;id&quot;</code>) to <code class="inline">collection</code>. Idempotent.</p><p>Records the local FK (<code class="inline">object_id</code>) when the member is a materialised <code class="inline">ap_object</code>, and always the
+URI (<code class="inline">object_ap_id</code>). Membership itself is uncached, so no cache to bust.</p>
+  </section>
+</section>
+<section class="detail" id="get_or_create_collection/4">
+
+    <span id="get_or_create_collection/3"></span>
+
+  <div class="detail-header">
+    <a href="#get_or_create_collection/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_or_create_collection(type, uuid, owner_ap_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/generic_collection_store.ex#L23" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Get (or lazily create) the Collection <code class="inline">ap_object</code> identified by <code class="inline">(type, uuid)</code>, owned by <code class="inline">owner_ap_id</code> (its <code class="inline">attributedTo</code>). Idempotent.</p><p>Options: <code class="inline">ordered: true</code> for an <code class="inline">OrderedCollection</code>, <code class="inline">order_type:</code> for an explicit FEP-1985 <code class="inline">orderType</code>, <code class="inline">local:</code> (default <code class="inline">true</code>).</p>
+  </section>
+</section>
+<section class="detail" id="member_ap_ids/2">
+
+    <span id="member_ap_ids/1"></span>
+
+  <div class="detail-header">
+    <a href="#member_ap_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">member_ap_ids(collection, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/generic_collection_store.ex#L105" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Fresh, ordered list of member ap_ids (URIs) — the URI-only fast path, no object loads. Supports <code class="inline">limit:</code>/<code class="inline">offset:</code>.</p>
+  </section>
+</section>
+<section class="detail" id="member_count/1">
+
+  <div class="detail-header">
+    <a href="#member_count/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">member_count(collection)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/generic_collection_store.ex#L118" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Count of members (for <code class="inline">totalItems</code>).</p>
+  </section>
+</section>
+<section class="detail" id="member_objects/2">
+
+    <span id="member_objects/1"></span>
+
+  <div class="detail-header">
+    <a href="#member_objects/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">member_objects(collection, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/generic_collection_store.ex#L112" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Fresh, ordered list of member objects (embedded rendering): member ap_ids then a single batched <code class="inline">Object.list_cached/2</code> (no n+1).</p>
+  </section>
+</section>
+<section class="detail" id="remove_member/2">
+
+  <div class="detail-header">
+    <a href="#remove_member/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remove_member(collection, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/generic_collection_store.ex#L87" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Remove the member with the given ap_id (URI) from <code class="inline">collection</code>. Idempotent.</p>
+  </section>
+</section>
+<section class="detail" id="remove_object_everywhere/1">
+
+  <div class="detail-header">
+    <a href="#remove_object_everywhere/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remove_object_everywhere(object_ap_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/generic_collection_store.ex#L129" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Remove an object from <em>every</em> lib-owned collection it belongs to, by ap_id.</p><p>Called on <code class="inline">Delete</code>: since <code class="inline">Object.delete/1</code> tombstones (keeps the row) rather than hard-deleting,
+the FK <code class="inline">ON DELETE CASCADE</code> doesn't fire, so we prune memberships explicitly.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

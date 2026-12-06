@@ -1,4 +1,6 @@
-# Bonfire.UI.Me
+# `Bonfire.UI.Me`
+[🔗](https://github.com/bonfire-networks/bonfire_ui_me/blob/main/lib/integration.ex#L1)
+
 ![](https://i.imgur.com/XoQvDCW.png)
 
 [Bonfire.UI.Me](http://bonfirenetworks.org/extensions/ui_social.html) is an extension that includes the main User Interfaces (routes, pages and components) for functionality around accounts, users, profiles, authentication, etc.
@@ -29,7 +31,6 @@ The relevant folders are:
 ### Other resources
 - [A blog post that introduces the concept of themeable bonfire apps](https://bonfirenetworks.org/posts/let_thousand_bonfires_bloom/)
 
-
 ## Copyright and License
 
 Copyright (c) 2022 Bonfire Contributors
@@ -46,3 +47,11 @@ Affero General Public License for more details.
 
 You should have received a copy of the GNU Affero General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# `mailer`
+
+# `repo`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

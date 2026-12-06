@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.ExtensionBehaviour — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-behaviour" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />ExtensionBehaviour</span> <small>behaviour</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.ExtensionBehaviour.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L2" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>A Global cache of known Behaviours in Bonfire</p><p>Use of the ExtensionBehaviour Service requires declaring <code class="inline">@behaviour Bonfire.Common.ExtensionBehaviour</code> in your behaviour module. This module will then index those behaviours <em>and</em> all the modules that implement those behaviours at app startup.</p><p>While this module is a GenServer, it is only responsible for setup
+of the cache and then exits with :ignore having done so. It is not
+recommended to restart the service as this will lead to a stop the
+world garbage collection of all processes and the copying of the
+entire cache to each process that has queried it since its last
+local garbage collection.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-callbacks summary">
+  <h3>
+    <a href="#callbacks">Callbacks</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:modules/0" data-no-tooltip="" translate="no">modules()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>List modules that implement a behaviour</p></div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#adopters_of_behaviour/2" data-no-tooltip="" translate="no">adopters_of_behaviour(behaviour \\ __MODULE__, app_modules_to_scan \\ ModuleAnalyzer.app_modules_to_scan())</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Given a behaviour module, filters app modules to only those that implement that behaviour</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#app_started?/0" data-no-tooltip="" translate="no">app_started?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the app is running, as opposed to eg. being compiled.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_modules/2" data-no-tooltip="" translate="no">apply_modules(modules, fun)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Note: use <a href="#apply_modules_cached/2"><code class="inline">apply_modules_cached/2</code></a> instead, as it caches the result.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_modules_cached/2" data-no-tooltip="" translate="no">apply_modules_cached(modules, fun)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs/applies a given function name on each of a list of given modules, returning a map (listing the modules with their result as value) and vice versa (listing the results as key with their calling module as value). It also caches the result on first run.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apps_to_scan/0" data-no-tooltip="" translate="no">apps_to_scan()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>See <a href="Bonfire.Common.ModuleAnalyzer.html#apps_to_scan/0"><code class="inline">Bonfire.Common.ModuleAnalyzer.apps_to_scan/0</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#behaviour_app_modules/2" data-no-tooltip="" translate="no">behaviour_app_modules(behaviour, behaviours \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#behaviour_modules/2" data-no-tooltip="" translate="no">behaviour_modules(behaviour, behaviours \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#behaviours/0" data-no-tooltip="" translate="no">behaviours()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the cached registry, rebuilding it first if the loaded applications have changed since it was cached.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cached_behaviours/0" data-no-tooltip="" translate="no">cached_behaviours()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#child_spec/1" data-no-tooltip="" translate="no">child_spec(init_arg)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a specification to start this module under a supervisor.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_adopters_of_behaviours/2" data-no-tooltip="" translate="no">find_adopters_of_behaviours(behaviours \\ find_extension_behaviours(), app_modules_to_scan \\ ModuleAnalyzer.app_modules_to_scan())</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_extension_behaviours/1" data-no-tooltip="" translate="no">find_extension_behaviours(app_modules_to_scan \\ ModuleAnalyzer.app_modules_to_scan())</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#modules_pointed_at/2" data-no-tooltip="" translate="no">modules_pointed_at(behaviour_module, callback)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the modules that <code class="inline">behaviour_module</code>'s declared modules name via <code class="inline">callback</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#populate/1" data-no-tooltip="" translate="no">populate(opts \\ [cache: true])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#start_link/1" data-no-tooltip="" translate="no">start_link(_)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Populates the global cache with behaviour data via introspection.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="callbacks" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#callbacks">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Callbacks</span>
+    </h2>
+
+    <div class="callbacks-list">
+<section class="detail" id="c:modules/0">
+
+  <div class="detail-header">
+    <a href="#c:modules/0" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">modules()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L23" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> modules() :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()</pre>
+
+      </div>
+
+<p>List modules that implement a behaviour</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="adopters_of_behaviour/2">
+
+    <span id="adopters_of_behaviour/0"></span>
+
+    <span id="adopters_of_behaviour/1"></span>
+
+  <div class="detail-header">
+    <a href="#adopters_of_behaviour/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">adopters_of_behaviour(behaviour \\ __MODULE__, app_modules_to_scan \\ ModuleAnalyzer.app_modules_to_scan())</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L55" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Given a behaviour module, filters app modules to only those that implement that behaviour</p>
+  </section>
+</section>
+<section class="detail" id="app_started?/0">
+
+  <div class="detail-header">
+    <a href="#app_started?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">app_started?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L154" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the app is running, as opposed to eg. being compiled.</p>
+  </section>
+</section>
+<section class="detail" id="apply_modules/2">
+
+  <div class="detail-header">
+    <a href="#apply_modules/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_modules(modules, fun)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L2" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Note: use <a href="#apply_modules_cached/2"><code class="inline">apply_modules_cached/2</code></a> instead, as it caches the result.</p>
+  </section>
+</section>
+<section class="detail" id="apply_modules_cached/2">
+
+  <div class="detail-header">
+    <a href="#apply_modules_cached/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_modules_cached(modules, fun)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L175" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs/applies a given function name on each of a list of given modules, returning a map (listing the modules with their result as value) and vice versa (listing the results as key with their calling module as value). It also caches the result on first run.</p><p>The result is what the modules declare, with no check of whether a module is enabled. Extensions are enabled and disabled at runtime (at instance level, and for a single user), so that check belongs where the result is used (see <a href="Bonfire.Common.Extend.html#module_enabled?/2"><code class="inline">Bonfire.Common.Extend.module_enabled?/2</code></a>): a cached map must not keep whatever the first caller happened to find.</p><p>Cached in <code class="inline">:persistent_term</code>, one term per callback and list of modules, set once and then left alone: replacing or erasing a persistent term triggers a global garbage collection of every process, adding a new one does not. A different list of modules (an extension loaded, a test planting modules) is a different key, so there is nothing to invalidate; the term of a list that is no longer used stays, which is small. The price is that a change to what a callback returns, with the same modules (a code reload in development), is not picked up until restart.</p>
+  </section>
+</section>
+<section class="detail" id="apps_to_scan/0">
+
+  <div class="detail-header">
+    <a href="#apps_to_scan/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apps_to_scan()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L263" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>See <a href="Bonfire.Common.ModuleAnalyzer.html#apps_to_scan/0"><code class="inline">Bonfire.Common.ModuleAnalyzer.apps_to_scan/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="behaviour_app_modules/2">
+
+    <span id="behaviour_app_modules/1"></span>
+
+  <div class="detail-header">
+    <a href="#behaviour_app_modules/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">behaviour_app_modules(behaviour, behaviours \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L156" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="behaviour_modules/2">
+
+    <span id="behaviour_modules/1"></span>
+
+  <div class="detail-header">
+    <a href="#behaviour_modules/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">behaviour_modules(behaviour, behaviours \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L163" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="behaviours/0">
+
+  <div class="detail-header">
+    <a href="#behaviours/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">behaviours()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L129" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the cached registry, rebuilding it first if the loaded applications have changed since it was cached.</p><p>The registry reflects whatever was reachable when it was populated. Before the app starts that is incidental: <code class="inline">use_modules/0</code>-style macros expand while compiling, so a snapshot taken then is whatever the first caller happened to trip, and was then reused for the rest of the build. One prod build compiled a router from 11 route modules while the running system reported 17, silently dropping <code class="inline">/messages</code> among others — even though a scan at that point finds 21.</p><p>Two ways it can be stale, hence two checks. Applications may have loaded since, which <code class="inline">apps_changed?/0</code> catches. Or the scan ran while <a href="https://mix.hexdocs.pm/Mix.Project.html#in_project/4"><code class="inline">Mix.Project.in_project/4</code></a> had the code path narrowed to one dependency's own tree, which <a href="Bonfire.Common.ModuleAnalyzer.html#code_path_changed?/0"><code class="inline">Bonfire.Common.ModuleAnalyzer.code_path_changed?/0</code></a> catches: everything outside that tree is loaded and listed in its application spec, but cannot be loaded, so it fails every behaviour check and leaves no trace of having been missed.</p><p>Both are skipped entirely once the app is running, where the code path and the loaded applications are settled: they cost ~1ms against 0.02µs to read the cache, on a path hit for every module lookup. While compiling it is the other way round, ~1ms against ~80ms to rescan, and buys a rescan only when something actually changed.</p>
+  </section>
+</section>
+<section class="detail" id="cached_behaviours/0">
+
+  <div class="detail-header">
+    <a href="#cached_behaviours/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cached_behaviours()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L118" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="child_spec/1">
+
+  <div class="detail-header">
+    <a href="#child_spec/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">child_spec(init_arg)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L15" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a specification to start this module under a supervisor.</p><p>See <a href="https://elixir.hexdocs.pm/Supervisor.html"><code class="inline">Supervisor</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="find_adopters_of_behaviours/2">
+
+    <span id="find_adopters_of_behaviours/0"></span>
+
+    <span id="find_adopters_of_behaviours/1"></span>
+
+  <div class="detail-header">
+    <a href="#find_adopters_of_behaviours/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_adopters_of_behaviours(behaviours \\ find_extension_behaviours(), app_modules_to_scan \\ ModuleAnalyzer.app_modules_to_scan())</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L39" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="find_extension_behaviours/1">
+
+    <span id="find_extension_behaviours/0"></span>
+
+  <div class="detail-header">
+    <a href="#find_extension_behaviours/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_extension_behaviours(app_modules_to_scan \\ ModuleAnalyzer.app_modules_to_scan())</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L47" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="modules_pointed_at/2">
+
+  <div class="detail-header">
+    <a href="#modules_pointed_at/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">modules_pointed_at(behaviour_module, callback)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L196" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the modules that <code class="inline">behaviour_module</code>'s declared modules name via <code class="inline">callback</code>.</p><p>Used to infer one behaviour's members from the other two: a context module declaring <code class="inline">schema_module/0</code> tells us about a schema that may never declare <code class="inline">SchemaModule</code> itself.</p><p>Only the declared list is read, never another behaviour's inferred list, which is what keeps the three <code class="inline">modules_inferred/0</code> implementations from recursing into each other.</p>
+  </section>
+</section>
+<section class="detail" id="populate/1">
+
+    <span id="populate/0"></span>
+
+  <div class="detail-header">
+    <a href="#populate/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">populate(opts \\ [cache: true])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L258" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="start_link/1">
+
+  <div class="detail-header">
+    <a href="#start_link/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">start_link(_)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/extension_behaviour.ex#L250" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> start_link(ignored :: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()) :: <a href="https://elixir.hexdocs.pm/GenServer.html#t:on_start/0">GenServer.on_start</a>()</pre>
+
+      </div>
+
+<p>Populates the global cache with behaviour data via introspection.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

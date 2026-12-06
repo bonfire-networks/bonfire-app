@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.Settings.ValueType — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />Settings.<wbr />ValueType</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.Settings.ValueType.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/value_type.ex#L2" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>The value types a setting's declaration can name with <code class="inline">type:</code> (see <a href="Bonfire.Common.Settings.html#declare_and_get/4"><code class="inline">Bonfire.Common.Settings.declare_and_get/4</code></a>), and the casting and checking that every write of a declared key goes through.</p><p><a href="#cast/3"><code class="inline">cast/3</code></a> takes the value as it arrives (a form sends text, code sends terms) and returns it as it is stored, or why it can't be:</p><ul><li><code class="inline">:boolean</code> - <code class="inline">true</code>/<code class="inline">false</code>, or the texts <code class="inline">&quot;true&quot;</code>, <code class="inline">&quot;on&quot;</code>, <code class="inline">&quot;1&quot;</code>, <code class="inline">&quot;yes&quot;</code> and their opposites (<a href="Bonfire.Common.Types.html#maybe_to_boolean/1"><code class="inline">Bonfire.Common.Types.maybe_to_boolean/1</code></a>)</li><li><code class="inline">:integer</code> - an integer, or a text that is one; <code class="inline">min:</code> and <code class="inline">max:</code> bound it</li><li><code class="inline">:string</code>, <code class="inline">:text</code> - a text (an atom or a number is turned into its text); <code class="inline">max:</code> bounds its length</li><li><code class="inline">:markdown</code> - a text written in Markdown, checked as <code class="inline">:text</code></li><li><code class="inline">{:enum, values}</code> - one of <code class="inline">values</code>, stored exactly as declared: a string enum stores strings and an atom enum atoms, whichever form the value arrives in</li><li><code class="inline">{:enum_from, keys}</code> - one of the values listed in the app config at <code class="inline">keys</code> when the value is written (eg. <code class="inline">{:enum_from, [:ui, :font_families]}</code>), checked as <code class="inline">{:enum, values}</code></li><li><code class="inline">:atom</code> - an atom, or a text naming an atom that exists</li><li><code class="inline">{:list, type}</code> - a list (or a form's <code class="inline">%{&quot;0&quot; =&gt; ..., &quot;1&quot; =&gt; ...}</code>) of values of <code class="inline">type</code>; <code class="inline">max:</code> bounds its length. A list replaces what is stored rather than merging into it</li><li><code class="inline">:link</code> - a <code class="inline">%{name: label, url: address}</code> with a label, going to a safe address (<a href="Bonfire.Common.URIs.html#safe_link?/1"><code class="inline">Bonfire.Common.URIs.safe_link?/1</code></a>)</li><li><code class="inline">:image</code> - the address of an image: a web address or a path of this instance (<a href="Bonfire.Common.URIs.html#safe_link?/1"><code class="inline">Bonfire.Common.URIs.safe_link?/1</code></a>), as an upload stores it</li><li><code class="inline">:map</code> - a map</li></ul><p><code class="inline">nil</code> (how a key is removed) and <code class="inline">&quot;&quot;</code> (how a form unsets a key) always pass.</p><p>Modelled on <code class="inline">Bonfire.Common.InstanceTuning</code>'s typed knobs (<code class="inline">normalize_typed/2</code>), which return <code class="inline">nil</code> for a value they refuse; here the reason comes back instead, so a write can say what was refused.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cast/3" data-no-tooltip="" translate="no">cast(type, value, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Casts <code class="inline">value</code> to <code class="inline">type</code>, checking the <code class="inline">min:</code> and <code class="inline">max:</code> of the declaration (<code class="inline">opts</code>), returning <code class="inline">{:ok, value}</code> or <code class="inline">{:error, reason}</code>. An unknown type lets the value through as it is (the registry warns about the declaration).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#known?/1" data-no-tooltip="" translate="no">known?(type)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether <code class="inline">type</code> is a value type this module knows.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#replaces?/1" data-no-tooltip="" translate="no">replaces?(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a value of <code class="inline">type</code> replaces what is stored rather than being merged into it.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="cast/3">
+
+    <span id="cast/2"></span>
+
+  <div class="detail-header">
+    <a href="#cast/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cast(type, value, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/value_type.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Casts <code class="inline">value</code> to <code class="inline">type</code>, checking the <code class="inline">min:</code> and <code class="inline">max:</code> of the declaration (<code class="inline">opts</code>), returning <code class="inline">{:ok, value}</code> or <code class="inline">{:error, reason}</code>. An unknown type lets the value through as it is (the registry warns about the declaration).</p>
+  </section>
+</section>
+<section class="detail" id="known?/1">
+
+  <div class="detail-header">
+    <a href="#known?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">known?(type)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/value_type.ex#L30" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether <code class="inline">type</code> is a value type this module knows.</p>
+  </section>
+</section>
+<section class="detail" id="replaces?/1">
+
+  <div class="detail-header">
+    <a href="#replaces?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">replaces?(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/value_type.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a value of <code class="inline">type</code> replaces what is stored rather than being merged into it.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

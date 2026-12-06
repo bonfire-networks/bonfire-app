@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Notify.PushDevice — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Notify.<wbr />PushDevice</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Notify.PushDevice.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/data/push_device.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>One device we can reach, whatever the transport.</p><p>A device, not a subscription: a subscription is a person's relationship to a device, which is <a href="Bonfire.Notify.UserPushSubscription.html"><code class="inline">Bonfire.Notify.UserPushSubscription</code></a>. Keeping the two apart is what lets a browser or a phone be shared, with a link per account, and it is why registering a device cannot take it away from whoever registered it first.</p><p>Two transports live here, and <code class="inline">provider</code> says which, at the grain of &quot;what is listening&quot;: <code class="inline">web</code> and <code class="inline">web_masto</code> are Web Push endpoints, <code class="inline">apns</code> and <code class="inline">fcm</code> are the native gateways. Only one field in each transport's addressing was ever the address, so there is one <code class="inline">address</code> (a push endpoint URL, or a device token) under one unique index. <code class="inline">auth_key</code> and <code class="inline">p256dh_key</code> are RFC 8291 encryption material and belong to the Web Push providers alone, which a check constraint enforces: APNs and FCM carry the payload to themselves in the clear.</p><p>What each transport needs on top of this lives with that transport, in <a href="Bonfire.Notify.WebPushDevice.html"><code class="inline">Bonfire.Notify.WebPushDevice</code></a> and <a href="Bonfire.Notify.NativePushDevice.html"><code class="inline">Bonfire.Notify.NativePushDevice</code></a>: a changeset asking for the fields it actually requires, and its own vocabulary. Everything both of them do is here.</p><p>Whether a device still works (<code class="inline">active</code>, <code class="inline">last_status</code>, <code class="inline">last_used_at</code>, <code class="inline">last_error</code>) is written by whichever channel last tried to reach it, which is what lets the settings UI say a device stopped working rather than showing a dead one as healthy.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#client_hint/1" data-no-tooltip="" translate="no">client_hint(endpoint)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A guess at what kind of client a Web Push endpoint belongs to, for display only.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#find_or_create/3" data-no-tooltip="" translate="no">find_or_create(provider, attrs, changeset_fun)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Finds or creates a device by address, through the given transport's changeset.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_by_address/2" data-no-tooltip="" translate="no">get_by_address(provider, address)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Finds a device by its address, within its transport.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#known_provider/2" data-no-tooltip="" translate="no">known_provider(provider, allowed)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resolves whatever a client called its provider to one of the ones a channel claims, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#label/1" data-no-tooltip="" translate="no">label(device)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What to call a device in a list of someone's devices.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mark_status/2" data-no-tooltip="" translate="no">mark_status(push_device, outcome)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Records what happened to a device: delivered, gone, or failed.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#platform/1" data-no-tooltip="" translate="no">platform(device_agent)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What platform a device is, as far as we can tell, for display only.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#shared_cast/0" data-no-tooltip="" translate="no">shared_cast()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The fields every transport writes, for either transport's changeset to cast.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="client_hint/1">
+
+  <div class="detail-header">
+    <a href="#client_hint/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">client_hint(endpoint)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/data/push_device.ex#L135" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A guess at what kind of client a Web Push endpoint belongs to, for display only.</p><p>What the endpoint's host actually identifies is the <strong>push service</strong> that issued it, and what that implies about the client is approximate, because a service spans browsers and platforms: Google's FCM serves Chrome on any operating system as well as Android apps, and Apple's serves Safari and iOS. Hence &quot;Chrome or Android&quot; rather than a claim to know which, and hence a hint rather than an answer. Where a device said what it is (<code class="inline">device_name</code>, <code class="inline">device_agent</code>) that is better evidence and <a href="#label/1"><code class="inline">label/1</code></a> prefers it.</p><p>Beside <a href="#platform/1"><code class="inline">platform/1</code></a> rather than in the panel that shows it, since reading a stored row is the same job wherever it is rendered, and the settings page, the preferences panel and the API would otherwise each have their own guess.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">client_hint</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;https://fcm.googleapis.com/fcm/send/abc&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Chrome or Android&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">client_hint</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;https://updates.push.services.mozilla.com/wpush/v2/abc&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Firefox&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">client_hint</span><span class="p" data-group-id="group-3">(</span><span class="no">nil</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;Browser&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="find_or_create/3">
+
+  <div class="detail-header">
+    <a href="#find_or_create/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">find_or_create(provider, attrs, changeset_fun)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/data/push_device.ex#L214" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Finds or creates a device by address, through the given transport's changeset.</p><p>Finding rather than always inserting is what keeps a shared device one row: two accounts registering the same browser or the same phone get one row here and a link each. Re-running the changeset over the row that was found is what picks up a rotated key or a renamed device.</p>
+  </section>
+</section>
+<section class="detail" id="get_by_address/2">
+
+  <div class="detail-header">
+    <a href="#get_by_address/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_by_address(provider, address)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/data/push_device.ex#L201" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Finds a device by its address, within its transport.</p><p>Takes the transport as one of the enum's atoms, not as whatever a client sent: an unknown provider pinned into the query would raise, where a client's typo deserves a changeset error. Each transport module resolves its own names before asking.</p>
+  </section>
+</section>
+<section class="detail" id="known_provider/2">
+
+  <div class="detail-header">
+    <a href="#known_provider/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">known_provider(provider, allowed)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/data/push_device.ex#L188" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resolves whatever a client called its provider to one of the ones a channel claims, or nil.</p><p>Anything that queries on <code class="inline">provider</code> needs this first, since an unknown value pinned into a query over an enum column raises rather than finding nothing, and a client's typo deserves a changeset error instead. Each channel passes its own list, so neither can accidentally claim the other's rows.</p>
+  </section>
+</section>
+<section class="detail" id="label/1">
+
+  <div class="detail-header">
+    <a href="#label/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">label(device)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/data/push_device.ex#L111" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What to call a device in a list of someone's devices.</p><p>What the client called itself wins, since a person who named their phone &quot;Work iPhone&quot; has said the most useful thing anyone can say about it. Failing that, what can be worked out: which browser issued a Web Push endpoint, or which platform a native client declared. Failing both, the transport, which is at least true.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">label</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Bonfire.Notify.PushDevice</span><span class="p" data-group-id="group-2">{</span><span class="ss">device_name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Work iPhone&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Work iPhone&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">label</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%</span><span class="nc" data-group-id="group-4">Bonfire.Notify.PushDevice</span><span class="p" data-group-id="group-4">{</span><span class="ss">provider</span><span class="p">:</span><span class="w"> </span><span class="ss">:web</span><span class="p">,</span><span class="w"> </span><span class="ss">address</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://push.apple.com/abc&quot;</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;Safari or iOS&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">label</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">%</span><span class="nc" data-group-id="group-6">Bonfire.Notify.PushDevice</span><span class="p" data-group-id="group-6">{</span><span class="ss">provider</span><span class="p">:</span><span class="w"> </span><span class="ss">:web</span><span class="p">,</span><span class="w"> </span><span class="ss">address</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://push.example.test/abc&quot;</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="s">&quot;Browser&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">label</span><span class="p" data-group-id="group-7">(</span><span class="p" data-group-id="group-8">%</span><span class="nc" data-group-id="group-8">Bonfire.Notify.PushDevice</span><span class="p" data-group-id="group-8">{</span><span class="ss">provider</span><span class="p">:</span><span class="w"> </span><span class="ss">:apns</span><span class="p">,</span><span class="w"> </span><span class="ss">device_agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ios&quot;</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">)</span><span class="w">
+</span><span class="s">&quot;ios&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="mark_status/2">
+
+  <div class="detail-header">
+    <a href="#mark_status/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_status(push_device, outcome)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/data/push_device.ex#L167" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Records what happened to a device: delivered, gone, or failed.</p><p>One copy for every transport, since after the merge there is one row shape to write to. A device the push service says is gone is deactivated rather than deleted, so the row survives long enough for the settings UI to explain why it stopped working, and a prune can clear it later.</p>
+  </section>
+</section>
+<section class="detail" id="platform/1">
+
+  <div class="detail-header">
+    <a href="#platform/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">platform(device_agent)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/data/push_device.ex#L77" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What platform a device is, as far as we can tell, for display only.</p><p>Reads <code class="inline">device_agent</code>, which holds either a User-Agent header or the client's own word for its platform. A better parser here improves every existing row, which a guess stored at subscribe time could not.</p><p>Nothing decides anything on this: what varies by device is the transport, and an iPhone running our PWA (web push) and one running the native app (APNs) differ by <code class="inline">provider</code>, not by a platform label.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">platform</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;ios&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">platform</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;ios&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;ios&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">platform</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;Mozilla/5.0 (X11; Linux x86_64)&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;linux&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Notify.PushDevice</span><span class="o">.</span><span class="n">platform</span><span class="p" data-group-id="group-4">(</span><span class="no">nil</span><span class="p" data-group-id="group-4">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="shared_cast/0">
+
+  <div class="detail-header">
+    <a href="#shared_cast/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">shared_cast()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_notify/blob/main/lib/data/push_device.ex#L55" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The fields every transport writes, for either transport's changeset to cast.</p><p><code class="inline">provider</code>, the address and the encryption keys are left out: each transport knows its own gateway, builds its address from what its clients send, and either has keys or must not have them.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,113 @@
+# `Bonfire.Gatherings.Events`
+[🔗](https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1)
+
+Creating, reading and listing native events (`Bonfire.Gatherings.Event`).
+
+# `ap_publish_activity`
+
+Builds the activity that sends an event made here: its `Create`, or an `Update` for the verbs `:update` and `:edit`, with the event as an FEP-8a8e `Event`.
+
+The recipients, content, media, interaction policy and addressing are those of a post (`Bonfire.Federate.ActivityPub.AdapterUtils.ap_build_outgoing_object/5`); the event adds `startTime` and `endTime`, `timezone`, `location` (a `Place` for its primary geolocation, and a `VirtualLocation` for its online address), `externalParticipationUrl` and how it takes answers (`with_attendance/1`).
+
+# `ap_receive_activity`
+
+# `base_changeset`
+
+The event's own changeset (its mixins); the epic adds post content, thread, boundaries, activity and creator.
+
+# `category_facets`
+
+The ids of the categories (topics, groups, labels; not hashtags) that tag the events of a list (`:upcoming` for now), most used first, at most `limit`: the facets of that list, as a search shows only the filters found in its results.
+
+Counted over every event of the list with no boundary check, and cached instance-wide (`cache: :reset` or `:refresh` to recompute), so a page filters them for its viewer (they may not see every category).
+
+# `category_facets_my`
+
+As `category_facets/2`, but counted over the events of the user's `:my` feed (the people they follow and their own), and cached for that user, with the same expiry.
+
+One counting query per user per expiry, run when they open My events: the feed's query gives the ids of the events, which are grouped by category in the database.
+
+# `create`
+
+Creates an event by running the `:create` epic configured in `Bonfire.Gatherings.RuntimeConfig`.
+
+Options: `current_user`, `event_attrs` (`post_content`, `time_span`, optionally `primary_geolocation`), `boundary`, and `membership` (who may attend, a slug of the membership dimension, applied in the transaction that stores the event, so a refused one leaves no event, and before it is sent, as what it says of taking answers is read from it; without one, the creator's default event preset applies, and `false` applies nothing).
+
+# `federation_module`
+
+# `indexing_object_format`
+
+The document `Bonfire.Search` indexes for an event, under its own type: its name, summary and body, its creator, and its place. Loads only what isn't loaded yet; given a bare pointer, loads the event first, as a pointer has no place mixin.
+
+# `known_timezone`
+
+The IANA zone if known, else nil.
+
+# `list_by_feed`
+
+Lists events through the feed loader (`Bonfire.Social.FeedLoader`), so the feed filters apply (`time_span`, `happening_from`, `happening_until`, `sort_by: :starts_at`, `nearby`, `tags`, `time_limit`, ...), a page at a time, as `%{edges: events, page_info: page_info}`: the events are the objects of the activities the feed returns.
+
+`time` (`:upcoming` or `:past`) sets the defaults, which `filters` override: the side of now, and the order of the start dates (earliest first for upcoming, latest first for past). Options: those of the feed loader (`current_user`, `after`, ...), `feed_name` (`:custom` by default; `:my` for the events of the people the viewer follows and their own), and `ids` to keep to those events only (eg. a search's hits, `search/2`; none when the list is empty).
+
+# `list_paginated`
+
+Lists events the viewer may see, a page at a time.
+
+# `list_past`
+
+Lists the events the viewer may see that have ended (the opposite of `list_upcoming/1`: an end passed, or with no end the end of the day it starts passed), most recent start first, a page at a time.
+
+# `list_upcoming`
+
+Lists the events the viewer may see that have not ended yet (happening now included: an end still ahead, or with no end the end of the day it starts still ahead), earliest start first, a page at a time.
+
+The time span is inner-joined (every event has one), so the order can use the index on `has_beginning`.
+
+# `offset_timezone`
+
+The `Etc/GMT±N` zone of a time's whole-hour offset (its sign is inverted, as in IANA: `+02:00` is `Etc/GMT-2`), else nil: for `Z`, `+00:00`, `-00:00`, an offset with minutes, or no offset.
+
+# `query`
+
+# `query_module`
+
+# `query_paginated`
+
+The query behind `list_paginated/2`.
+
+# `read`
+
+Reads one event, checking that the viewer may read it.
+
+# `schema_module`
+
+# `search`
+
+The ids of the events the search index finds for `term`, at most `search_limit` (config, default 100) from each index read, to pass as `ids:` to `list_upcoming/1`, which keeps its own filters, order, paging and the viewer's boundaries. Reads the public index, and the closed one too for a signed-in viewer. Returns nil when there is no search index (the page then offers no search), as `Bonfire.Classify.Categories.search_groups/2` does.
+
+# `search_available?`
+
+Whether there is a search index to ask (else `search/2` returns nil and the page offers no search).
+
+# `update`
+
+Updates an event's name, summary and body, its time span, its place, and its hashtags and categories.
+
+`attrs` as for `create/1`'s `event_attrs`, plus `hashtags` (a map, as `Bonfire.Tag.ap_receive_hashtags/1` gives) and `tags`.
+
+Once saved, an `Update` is sent out for an event made here, unless `skip_federation` is given in `opts`: an update that arrived as an ActivityPub activity (from a remote server, or a C2S client, whose own activity goes out) is not built again.
+
+# `with_attendance`
+
+An event document (the map of an AP `Event`) with how it takes answers, where it says nothing of it, from who may attend it (a slug of the membership dimension, as `Bonfire.Boundaries.Presets.membership_slug/1` reads it off an event): `joinMode`, and who may attend as `interactionPolicy.canAttend`, beside what the policy already holds (eg. `canReply`).
+
+- `open`: `free`, with the event's audience approved automatically.
+- `on_request`: `restricted`, with the event's audience approved manually.
+- `invite_only`: `invite`, with no one approved.
+- `local:members`: `invite`, with only the event's author (`attributedTo`) approved: people of other instances are not let in, and there is no way to name only the people of this instance on the wire.
+
+An event that sends people elsewhere to answer is `external`, and states no `canAttend`, whatever its slug.
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

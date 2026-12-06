@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Classify.Boundaries — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Classify.<wbr />Boundaries</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Classify.Boundaries.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Manages the 4 boundary dimensions for groups:</p><ol><li>membership   — who can join</li><li>visibility   — who can see/read the group</li><li>participation — who can post/interact</li><li>default_content_visibility — how posts in the group federate (stored in group settings; used to pre-populate the composer's boundary selector when posting in the group)</li></ol><p>The first 3 dimensions are applied as preset ACL bundles on the group object itself.
+For <code class="inline">preview*</code> visibility slugs an extra per-group :read grant is added to the group's own members circle, since &quot;see but not read for non-members&quot; requires a targeted circle grant that can't be expressed as a global ACL bundle.</p><p><code class="inline">default_content_visibility</code> is only stored in group settings — the post's own boundary is set at publish time by the smart input using <code class="inline">to_boundaries</code>.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#acl_ids_for_published_in/1" data-no-tooltip="" translate="no">acl_ids_for_published_in(group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The ACLs that come with publishing in a group, to attach to the post alongside its own boundary: always the group's moderators ACL, so its moderators can moderate what is published in it, and the group's shared members ACL when its default content visibility is members-only, the same case in which <a href="#post_circles_for_group/1"><code class="inline">post_circles_for_group/1</code></a> used to address its members and moderators on each post.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_changes/4" data-no-tooltip="" translate="no">apply_changes(group, creator, changes, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resolves a boundary change request and applies it, in one pass.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_parent_boundaries/3" data-no-tooltip="" translate="no">apply_parent_boundaries(topic, parent_group, creator)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gives a topic its parent group's audience: the group's visibility, whether it federates, and the role its members circle holds. The one place that does it, for a topic made now (<code class="inline">init_topic_visibility/3</code>) and for one that catches up with a group whose boundaries changed (<a href="#apply_to_topics/3"><code class="inline">apply_to_topics/3</code></a>), so the two can't diverge.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_to_topics/3" data-no-tooltip="" translate="no">apply_to_topics(group, user, topic_ids)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Applies a group's boundaries to the given topics (ids) of it, which only copy them when they are made. Checked once, as for changing the group's settings (<a href="Bonfire.Classify.html#ensure_update_allowed/2"><code class="inline">Bonfire.Classify.ensure_update_allowed/2</code></a>); only direct topics of the group are touched, whatever ids are sent. <code class="inline">{:ok, ids}</code> of the topics applied to.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#archive_recipients/1" data-no-tooltip="" translate="no">archive_recipients(ap_actor)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Who an archive's <code class="inline">Delete</code> goes to: the group's followers elsewhere, read BEFORE archiving, as the delete epic reads them before deleting (<a href="Bonfire.Social.Acts.Objects.Delete.html"><code class="inline">Bonfire.Social.Acts.Objects.Delete</code></a>). The <code class="inline">Delete</code> is addressed to the group's followers collection, which can't be resolved once the group is archived, so delivery would find nobody to send it to.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cascade_from_membership/1" data-no-tooltip="" translate="no">cascade_from_membership(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the default visibility and participation slugs when a membership slug is selected.
+Used by UI components to cascade dimension defaults.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#default_content_visibility_for/1" data-no-tooltip="" translate="no">default_content_visibility_for(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the default <code class="inline">default_content_visibility</code> slug for a given group visibility slug.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#default_participation_for/1" data-no-tooltip="" translate="no">default_participation_for(visibility)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the participation slug for a group that states a visibility but no participation of its own, since who may post follows from who may read.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dims_from_layer2_overrides/2" data-no-tooltip="" translate="no">dims_from_layer2_overrides(current_dims, overrides)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Translates a layer2 toggle override map (e.g. <code class="inline">%{discoverable: true}</code>) into updated
+dimension slug attrs. Mirrors <code class="inline">apply_layer2_to_primitives</code> in the group boundary editor UI.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#disabled_dcv_scopes/1" data-no-tooltip="" translate="no">disabled_dcv_scopes(visibility)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns scope strings (e.g. <code class="inline">[&quot;global&quot;, &quot;nonfederated&quot;, &quot;archipelago&quot;]</code>) that should be disabled in the DCV scope selector based on the current group visibility slug.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#disabled_default_content_visibility_options/1" data-no-tooltip="" translate="no">disabled_default_content_visibility_options(visibility)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the <code class="inline">default_content_visibility</code> slugs to disable for a group visibility slug: those that <code class="inline">cap_post_audience/2</code> would change anyway, so the settings offer only defaults that publishing keeps.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#disabled_options_by_reach/2" data-no-tooltip="" translate="no">disabled_options_by_reach(arg1, visibility)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the <code class="inline">:membership</code> or <code class="inline">:participation</code> slugs to disable for a group visibility slug: those letting people wider than who can reach the group join freely or post (eg. <code class="inline">open</code> or <code class="inline">anyone</code> in a group only users of this instance can see, or a public one that doesn't federate), per the <code class="inline">:participant_scopes_by_reach</code> config. The others (<code class="inline">on_request</code>, <code class="inline">invite_only</code>, <code class="inline">group_members</code>, <code class="inline">moderators</code>) are never disabled.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#federated_scope?/1" data-no-tooltip="" translate="no">federated_scope?(slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a visibility preset federates, so people on other servers can find the group by its address: any scope but those kept to this instance.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#grant_member_access/4" data-no-tooltip="" translate="no">grant_member_access(group, visibility, participation, creator)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Public so the backfills of groups scaffolded before members were granted access can call it. Safe to re-run, as <code class="inline">regrant_role/4</code> clears only the participation roles. <code class="inline">creator</code> is whoever acts, and may be the group itself.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#grant_parent_members_follow/2" data-no-tooltip="" translate="no">grant_parent_members_follow(topic, parent_group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lets a topic's parent group members follow it when the group's visibility carries no <code class="inline">:follow</code> (a members-only group), as a topic made today is set up (<code class="inline">grant_parent_members_access/4</code>). For topics made before that, by <a href="Bonfire.Classify.TopicMembersFollow.DataMigration.html"><code class="inline">Bonfire.Classify.TopicMembersFollow.DataMigration</code></a>. Safe to re-run: the grant is an upsert.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#group_default_preset/0" data-no-tooltip="" translate="no">group_default_preset()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Default group preset slug, from <code class="inline">:bonfire_classify, :group_default_preset</code> config.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#group_preset_order/0" data-no-tooltip="" translate="no">group_preset_order()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Ordered list of group preset slugs, from <code class="inline">:bonfire_classify, :group_preset_order</code> config.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#init_boundaries/4" data-no-tooltip="" translate="no">init_boundaries(type, group, creator, attrs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Initialises all boundaries for a newly created category. Called once from <code class="inline">Categories.do_create</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#layer2_from_dims/1" data-no-tooltip="" translate="no">layer2_from_dims(dims)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Derives the layer2 toggle state from a group's current dimension slugs.
+Mirrors the logic in <code class="inline">Bonfire.UI.Groups.GroupBoundaryEditorLive.derive_layer2_state/2</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#layer2_locked?/2" data-no-tooltip="" translate="no">layer2_locked?(preset_slug, key)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a Layer 2 toggle is locked for the given preset (from <code class="inline">layer2_locked</code> in the preset's config).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#layer2_toggles/0" data-no-tooltip="" translate="no">layer2_toggles()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Layer-2 toggle definitions from <code class="inline">:bonfire_classify, :layer2_toggles</code> config. The <code class="inline">label</code>/ <code class="inline">description</code>/<code class="inline">help</code> strings use <code class="inline">l/1</code> in config (evaluated once at boot under the default locale), so they're re-localised per-request for display via the shared <code class="inline">localise_tree/3</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_post_audiences/1" data-no-tooltip="" translate="no">list_post_audiences(topic)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists the post audiences to offer in a group, its default first: the group's default and the broadest audience it allows, both through <code class="inline">cap_post_audience/2</code>, then members and moderators, only in a group hosted here that doesn't federate (per the <code class="inline">also_offered</code> config). Topics use their parent group's.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_reply_audiences/3" data-no-tooltip="" translate="no">list_reply_audiences(category, reply_to, current_user \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lists conservative reply audiences: inherited access, and group audiences already present on the parent. Public parents may also narrow to members. Members and moderators are offered only where the group's new posts are offered <code class="inline">members:private</code> and <code class="inline">moderators</code> (<code class="inline">also_offered/1</code>). Denials are retained when publishing.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#local_ap_actor/1" data-no-tooltip="" translate="no">local_ap_actor(group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The AP actor of a group we host that has already federated, or nil: what an outgoing <code class="inline">Update</code> or <code class="inline">Delete</code> of the group is about.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_federate_actor_update/1" data-no-tooltip="" translate="no">maybe_federate_actor_update(group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Federates an actor <code class="inline">Update</code> for a group whose actor has changed.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_federate_archive/4" data-no-tooltip="" translate="no">maybe_federate_archive(group, user, ap_actor, recipients)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Federates the <code class="inline">Delete</code> that announces archiving a group, from <code class="inline">user</code>, who archived it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_federate_unarchive/2" data-no-tooltip="" translate="no">maybe_federate_unarchive(group, user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Federates the restoring of an archived group (<code class="inline">Categories.unarchive/2</code>), from <code class="inline">user</code>, who restored it: an <code class="inline">Undo</code> of the archive's <code class="inline">Delete</code>, then an actor <code class="inline">Update</code> (<code class="inline">Outgoing.push_undelete/2</code>). Only for groups we host, once restored, so the group's lookups find it again.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#post_boundary_options/3" data-no-tooltip="" translate="no">post_boundary_options(category, options, reply_to)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Enforces a published-in group's audience ceiling and shared ACLs. Replies inherit their parent's audience and denials, or select a validated narrower group audience.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#post_circles_for_group/1" data-no-tooltip="" translate="no">post_circles_for_group(group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the circles to include when publishing a post in a group: the group itself, for feed targeting. Its members and moderators aren't addressed on each post, as they get in through the ACLs that come with publishing in it (<a href="#acl_ids_for_published_in/1"><code class="inline">acl_ids_for_published_in/1</code></a>): the moderators ACL always, and the members ACL when the group's default content visibility is members-only.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#read_default_content_visibility/2" data-no-tooltip="" translate="no">read_default_content_visibility(object, preload \\ true)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Reads the stored <code class="inline">default_content_visibility</code> from the object's settings.
+If the object has no stored value (e.g. a topic/subcategory), falls back to
+the parent category's setting, so topics inherit their parent group's DCV.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#replace/4" data-no-tooltip="" translate="no">replace(group, creator, dims, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets a group's four boundary dimensions to exactly these, applying the ACL presets and storing <code class="inline">default_content_visibility</code> in the group's settings.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#resolve_changes/2" data-no-tooltip="" translate="no">resolve_changes(changes, current_dims \\ %{})</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resolves a boundary change request into dimension slugs.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unchosen_dims/1" data-no-tooltip="" translate="no">unchosen_dims(dims)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The group boundary fields a request names but leaves empty (<code class="inline">&quot;&quot;</code>), eg. one a visibility pick cleared in the form: saving refuses them rather than filling in a default for the person. A field the request doesn't name isn't one of them (a preset or the defaults supply it).</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="acl_ids_for_published_in/1">
+
+  <div class="detail-header">
+    <a href="#acl_ids_for_published_in/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">acl_ids_for_published_in(group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L1071" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The ACLs that come with publishing in a group, to attach to the post alongside its own boundary: always the group's moderators ACL, so its moderators can moderate what is published in it, and the group's shared members ACL when its default content visibility is members-only, the same case in which <a href="#post_circles_for_group/1"><code class="inline">post_circles_for_group/1</code></a> used to address its members and moderators on each post.</p><p>Only for what is published INTO the group (its tree parent), never for something shared into it, whose author did not hand it to the group's moderators.</p>
+  </section>
+</section>
+<section class="detail" id="apply_changes/4">
+
+    <span id="apply_changes/3"></span>
+
+  <div class="detail-header">
+    <a href="#apply_changes/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_changes(group, creator, changes, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L429" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resolves a boundary change request and applies it, in one pass.</p><p>The entry point for both the group settings UI and the GraphQL API, so that the same request produces the same boundaries whichever asked. See <a href="#resolve_changes/2"><code class="inline">resolve_changes/2</code></a> for how the three kinds of change layer.</p>
+  </section>
+</section>
+<section class="detail" id="apply_parent_boundaries/3">
+
+  <div class="detail-header">
+    <a href="#apply_parent_boundaries/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_parent_boundaries(topic, parent_group, creator)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gives a topic its parent group's audience: the group's visibility, whether it federates, and the role its members circle holds. The one place that does it, for a topic made now (<code class="inline">init_topic_visibility/3</code>) and for one that catches up with a group whose boundaries changed (<a href="#apply_to_topics/3"><code class="inline">apply_to_topics/3</code></a>), so the two can't diverge.</p><p>Safe to re-run: the topic's current dimension ACLs are replaced, and the members circle's participation role is regranted, not added. <code class="inline">creator</code> is whoever acts (a person, or the topic itself once the caller has checked who may).</p>
+  </section>
+</section>
+<section class="detail" id="apply_to_topics/3">
+
+  <div class="detail-header">
+    <a href="#apply_to_topics/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_to_topics(group, user, topic_ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L107" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Applies a group's boundaries to the given topics (ids) of it, which only copy them when they are made. Checked once, as for changing the group's settings (<a href="Bonfire.Classify.html#ensure_update_allowed/2"><code class="inline">Bonfire.Classify.ensure_update_allowed/2</code></a>); only direct topics of the group are touched, whatever ids are sent. <code class="inline">{:ok, ids}</code> of the topics applied to.</p>
+  </section>
+</section>
+<section class="detail" id="archive_recipients/1">
+
+  <div class="detail-header">
+    <a href="#archive_recipients/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">archive_recipients(ap_actor)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L546" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Who an archive's <code class="inline">Delete</code> goes to: the group's followers elsewhere, read BEFORE archiving, as the delete epic reads them before deleting (<a href="Bonfire.Social.Acts.Objects.Delete.html"><code class="inline">Bonfire.Social.Acts.Objects.Delete</code></a>). The <code class="inline">Delete</code> is addressed to the group's followers collection, which can't be resolved once the group is archived, so delivery would find nobody to send it to.</p>
+  </section>
+</section>
+<section class="detail" id="cascade_from_membership/1">
+
+  <div class="detail-header">
+    <a href="#cascade_from_membership/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cascade_from_membership(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L637" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the default visibility and participation slugs when a membership slug is selected.
+Used by UI components to cascade dimension defaults.</p>
+  </section>
+</section>
+<section class="detail" id="default_content_visibility_for/1">
+
+  <div class="detail-header">
+    <a href="#default_content_visibility_for/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">default_content_visibility_for(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L681" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the default <code class="inline">default_content_visibility</code> slug for a given group visibility slug.</p><p>A <code class="inline">global</code> group is federated by definition, so its posts default to <code class="inline">public</code>. This is also the default every MIRRORED remote community currently lands on, since <code class="inline">Categories.create_remote/2</code> cascades an open membership to <code class="inline">global</code> visibility: a post written into a mirror exists in order to be sent back to that community, so a non-federating default there means the post never leaves.</p>
+  </section>
+</section>
+<section class="detail" id="default_participation_for/1">
+
+  <div class="detail-header">
+    <a href="#default_participation_for/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">default_participation_for(visibility)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L655" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the participation slug for a group that states a visibility but no participation of its own, since who may post follows from who may read.</p><p>A visibility that withholds <code class="inline">:read</code> from non-members gives <code class="inline">group_members</code>: a contributor role carries <code class="inline">:read</code>, so contributing-by-default would hand the content to the very people the visibility keeps it from. Other local visibilities give <code class="inline">local:contributors</code>. <code class="inline">nil</code> leaves the choice to <code class="inline">resolve_dims/1</code>, which falls back to <code class="inline">group_members</code>.</p>
+  </section>
+</section>
+<section class="detail" id="dims_from_layer2_overrides/2">
+
+  <div class="detail-header">
+    <a href="#dims_from_layer2_overrides/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dims_from_layer2_overrides(current_dims, overrides)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L223" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Translates a layer2 toggle override map (e.g. <code class="inline">%{discoverable: true}</code>) into updated
+dimension slug attrs. Mirrors <code class="inline">apply_layer2_to_primitives</code> in the group boundary editor UI.</p><p>TODO: currently hardcoded — should be config-driven (see <a href="#layer2_from_dims/1"><code class="inline">layer2_from_dims/1</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="disabled_dcv_scopes/1">
+
+  <div class="detail-header">
+    <a href="#disabled_dcv_scopes/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">disabled_dcv_scopes(visibility)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L689" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns scope strings (e.g. <code class="inline">[&quot;global&quot;, &quot;nonfederated&quot;, &quot;archipelago&quot;]</code>) that should be disabled in the DCV scope selector based on the current group visibility slug.</p>
+  </section>
+</section>
+<section class="detail" id="disabled_default_content_visibility_options/1">
+
+  <div class="detail-header">
+    <a href="#disabled_default_content_visibility_options/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">disabled_default_content_visibility_options(visibility)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L703" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the <code class="inline">default_content_visibility</code> slugs to disable for a group visibility slug: those that <code class="inline">cap_post_audience/2</code> would change anyway, so the settings offer only defaults that publishing keeps.</p>
+  </section>
+</section>
+<section class="detail" id="disabled_options_by_reach/2">
+
+  <div class="detail-header">
+    <a href="#disabled_options_by_reach/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">disabled_options_by_reach(arg1, visibility)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L713" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the <code class="inline">:membership</code> or <code class="inline">:participation</code> slugs to disable for a group visibility slug: those letting people wider than who can reach the group join freely or post (eg. <code class="inline">open</code> or <code class="inline">anyone</code> in a group only users of this instance can see, or a public one that doesn't federate), per the <code class="inline">:participant_scopes_by_reach</code> config. The others (<code class="inline">on_request</code>, <code class="inline">invite_only</code>, <code class="inline">group_members</code>, <code class="inline">moderators</code>) are never disabled.</p>
+  </section>
+</section>
+<section class="detail" id="federated_scope?/1">
+
+  <div class="detail-header">
+    <a href="#federated_scope?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">federated_scope?(slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L314" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a visibility preset federates, so people on other servers can find the group by its address: any scope but those kept to this instance.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Classify.Boundaries</span><span class="o">.</span><span class="n">federated_scope?</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;global&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">true</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Classify.Boundaries</span><span class="o">.</span><span class="n">federated_scope?</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;nonfederated&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Classify.Boundaries</span><span class="o">.</span><span class="n">federated_scope?</span><span class="p" data-group-id="group-3">(</span><span class="s">&quot;local:preview&quot;</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">false</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="grant_member_access/4">
+
+  <div class="detail-header">
+    <a href="#grant_member_access/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">grant_member_access(group, visibility, participation, creator)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L1163" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Public so the backfills of groups scaffolded before members were granted access can call it. Safe to re-run, as <code class="inline">regrant_role/4</code> clears only the participation roles. <code class="inline">creator</code> is whoever acts, and may be the group itself.</p>
+  </section>
+</section>
+<section class="detail" id="grant_parent_members_follow/2">
+
+  <div class="detail-header">
+    <a href="#grant_parent_members_follow/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">grant_parent_members_follow(topic, parent_group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L140" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lets a topic's parent group members follow it when the group's visibility carries no <code class="inline">:follow</code> (a members-only group), as a topic made today is set up (<code class="inline">grant_parent_members_access/4</code>). For topics made before that, by <a href="Bonfire.Classify.TopicMembersFollow.DataMigration.html"><code class="inline">Bonfire.Classify.TopicMembersFollow.DataMigration</code></a>. Safe to re-run: the grant is an upsert.</p>
+  </section>
+</section>
+<section class="detail" id="group_default_preset/0">
+
+  <div class="detail-header">
+    <a href="#group_default_preset/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">group_default_preset()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L185" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Default group preset slug, from <code class="inline">:bonfire_classify, :group_default_preset</code> config.</p>
+  </section>
+</section>
+<section class="detail" id="group_preset_order/0">
+
+  <div class="detail-header">
+    <a href="#group_preset_order/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">group_preset_order()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L180" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Ordered list of group preset slugs, from <code class="inline">:bonfire_classify, :group_preset_order</code> config.</p>
+  </section>
+</section>
+<section class="detail" id="init_boundaries/4">
+
+  <div class="detail-header">
+    <a href="#init_boundaries/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">init_boundaries(type, group, creator, attrs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Initialises all boundaries for a newly created category. Called once from <code class="inline">Categories.do_create</code>.</p><p>For <code class="inline">:group</code> type: creates the members circle, resolves and applies dimensional ACLs, grants the creator <code class="inline">:administer</code>, grants the members circle access, and stores <code class="inline">default_content_visibility</code>.</p><p>For other types: just grants the creator the <code class="inline">:administer</code> role on the category.</p>
+  </section>
+</section>
+<section class="detail" id="layer2_from_dims/1">
+
+  <div class="detail-header">
+    <a href="#layer2_from_dims/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">layer2_from_dims(dims)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L204" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Derives the layer2 toggle state from a group's current dimension slugs.
+Mirrors the logic in <code class="inline">Bonfire.UI.Groups.GroupBoundaryEditorLive.derive_layer2_state/2</code>.</p><p>TODO: <code class="inline">:discoverable</code>, <code class="inline">:nonmembers_may_post</code>, <code class="inline">:federate</code> mappings are currently hardcoded here and in <a href="#dims_from_layer2_overrides/2"><code class="inline">dims_from_layer2_overrides/2</code></a>; they should instead be driven by config (e.g. each <code class="inline">layer2_toggles</code> entry declaring which dim key/value it maps to).</p>
+  </section>
+</section>
+<section class="detail" id="layer2_locked?/2">
+
+  <div class="detail-header">
+    <a href="#layer2_locked?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">layer2_locked?(preset_slug, key)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L190" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a Layer 2 toggle is locked for the given preset (from <code class="inline">layer2_locked</code> in the preset's config).</p>
+  </section>
+</section>
+<section class="detail" id="layer2_toggles/0">
+
+  <div class="detail-header">
+    <a href="#layer2_toggles/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">layer2_toggles()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L174" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Layer-2 toggle definitions from <code class="inline">:bonfire_classify, :layer2_toggles</code> config. The <code class="inline">label</code>/ <code class="inline">description</code>/<code class="inline">help</code> strings use <code class="inline">l/1</code> in config (evaluated once at boot under the default locale), so they're re-localised per-request for display via the shared <code class="inline">localise_tree/3</code>.</p>
+  </section>
+</section>
+<section class="detail" id="list_post_audiences/1">
+
+  <div class="detail-header">
+    <a href="#list_post_audiences/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_post_audiences(topic)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L782" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists the post audiences to offer in a group, its default first: the group's default and the broadest audience it allows, both through <code class="inline">cap_post_audience/2</code>, then members and moderators, only in a group hosted here that doesn't federate (per the <code class="inline">also_offered</code> config). Topics use their parent group's.</p>
+  </section>
+</section>
+<section class="detail" id="list_reply_audiences/3">
+
+    <span id="list_reply_audiences/2"></span>
+
+  <div class="detail-header">
+    <a href="#list_reply_audiences/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_reply_audiences(category, reply_to, current_user \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L873" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lists conservative reply audiences: inherited access, and group audiences already present on the parent. Public parents may also narrow to members. Members and moderators are offered only where the group's new posts are offered <code class="inline">members:private</code> and <code class="inline">moderators</code> (<code class="inline">also_offered/1</code>). Denials are retained when publishing.</p>
+  </section>
+</section>
+<section class="detail" id="local_ap_actor/1">
+
+  <div class="detail-header">
+    <a href="#local_ap_actor/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">local_ap_actor(group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L579" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The AP actor of a group we host that has already federated, or nil: what an outgoing <code class="inline">Update</code> or <code class="inline">Delete</code> of the group is about.</p><p>Only for groups we host: <a href="https://elixir.hexdocs.pm/Kernel.html#apply/3"><code class="inline">apply/3</code></a> is also what applies a MIRRORED group's declarations on the way in, where announcing them would be speaking for someone else's community. And only once it has an actor: an <code class="inline">Update</code> for a group that never federated has nobody to reach and nothing to update, and serialising its actor to send one would GENERATE signing keys for a group that never needed them.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_federate_actor_update/1">
+
+  <div class="detail-header">
+    <a href="#maybe_federate_actor_update/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_federate_actor_update(group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L512" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Federates an actor <code class="inline">Update</code> for a group whose actor has changed.</p><p>A group's rules are part of what its actor DECLARES (<code class="inline">postingRestrictedToMods</code>, <code class="inline">openness</code>, <code class="inline">manuallyApprovesFollowers</code>, the moderators collection), so a change to any of them is an actor <code class="inline">Update</code> — without one, a remote mirror keeps enforcing whatever the group declared when it was first fetched. Called for a dimension change here, and from <code class="inline">Categories.update/4</code> for a profile edit (name, summary, images), which a mirror otherwise keeps showing as it was.</p><p>Only for groups we host: <a href="https://elixir.hexdocs.pm/Kernel.html#apply/3"><code class="inline">apply/3</code></a> is also what applies a MIRRORED group's declarations on the way in (<code class="inline">Categories.update_remote_actor/2</code> → <code class="inline">reapply_remote_declarations/2</code>), where announcing them would be speaking for someone else's community. The push gates on the group's own boundaries too, so a nonfederated one stays silent.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_federate_archive/4">
+
+  <div class="detail-header">
+    <a href="#maybe_federate_archive/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_federate_archive(group, user, ap_actor, recipients)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L530" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Federates the <code class="inline">Delete</code> that announces archiving a group, from <code class="inline">user</code>, who archived it.</p><p>Archiving is what Lemmy calls deleting a community: reversible, by an <code class="inline">Undo</code> of this <code class="inline">Delete</code>. Sending it also stores the tombstone the group is served as until it is unarchived, which is what lets a peer verify the <code class="inline">Delete</code> (it acts on one only once the origin stops serving the object). <code class="inline">ap_actor</code> is read by the caller BEFORE archiving (<a href="#local_ap_actor/1"><code class="inline">local_ap_actor/1</code></a>), since an archived group is no longer found by the lookups that format its actor.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_federate_unarchive/2">
+
+  <div class="detail-header">
+    <a href="#maybe_federate_unarchive/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_federate_unarchive(group, user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L561" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Federates the restoring of an archived group (<code class="inline">Categories.unarchive/2</code>), from <code class="inline">user</code>, who restored it: an <code class="inline">Undo</code> of the archive's <code class="inline">Delete</code>, then an actor <code class="inline">Update</code> (<code class="inline">Outgoing.push_undelete/2</code>). Only for groups we host, once restored, so the group's lookups find it again.</p>
+  </section>
+</section>
+<section class="detail" id="post_boundary_options/3">
+
+  <div class="detail-header">
+    <a href="#post_boundary_options/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">post_boundary_options(category, options, reply_to)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L905" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Enforces a published-in group's audience ceiling and shared ACLs. Replies inherit their parent's audience and denials, or select a validated narrower group audience.</p>
+  </section>
+</section>
+<section class="detail" id="post_circles_for_group/1">
+
+  <div class="detail-header">
+    <a href="#post_circles_for_group/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">post_circles_for_group(group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L1058" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the circles to include when publishing a post in a group: the group itself, for feed targeting. Its members and moderators aren't addressed on each post, as they get in through the ACLs that come with publishing in it (<a href="#acl_ids_for_published_in/1"><code class="inline">acl_ids_for_published_in/1</code></a>): the moderators ACL always, and the members ACL when the group's default content visibility is members-only.</p>
+  </section>
+</section>
+<section class="detail" id="read_default_content_visibility/2">
+
+    <span id="read_default_content_visibility/1"></span>
+
+  <div class="detail-header">
+    <a href="#read_default_content_visibility/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">read_default_content_visibility(object, preload \\ true)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L764" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Reads the stored <code class="inline">default_content_visibility</code> from the object's settings.
+If the object has no stored value (e.g. a topic/subcategory), falls back to
+the parent category's setting, so topics inherit their parent group's DCV.</p><p>The object's OWN <code class="inline">:settings</code> are preloaded first, because <code class="inline">Settings.get(scope: …)</code> reads what is on the struct and never loads it: handed a group whose settings assoc is unloaded, it returns the default, so a group with a perfectly good stored value reads back as having none. Callers pass whatever the page assigned (<code class="inline">group_live.sface</code> hands over <code class="inline">@category</code>), so this cannot assume a loaded assoc. <code class="inline">preload: false</code> is for the recursive parent call, which was already loaded with its settings.</p>
+  </section>
+</section>
+<section class="detail" id="replace/4">
+
+    <span id="replace/3"></span>
+
+  <div class="detail-header">
+    <a href="#replace/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">replace(group, creator, dims, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L474" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets a group's four boundary dimensions to exactly these, applying the ACL presets and storing <code class="inline">default_content_visibility</code> in the group's settings.</p><p>REPLACES rather than merges: a dimension this map does not name is not left alone, it goes to <code class="inline">resolve_dims/1</code>'s default. So <code class="inline">replace(group, creator, %{membership: &quot;open&quot;})</code> also resets the group's visibility to <code class="inline">local:unlisted</code>. Callers who mean &quot;change these, keep the rest&quot; want <a href="#apply_changes/4"><code class="inline">apply_changes/4</code></a>.</p><p>The caller that wants exactly this is a mirrored remote group (<code class="inline">Categories.reapply_remote_declarations/2</code>): the remote community is the authority on its own rules, so when it stops declaring something the mirror should fall back to the default rather than keep what it last said.</p><h2 id="replace/4-examples" class="section-heading"><a href="#replace/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Classify.Boundaries</span><span class="o">.</span><span class="n">replace</span><span class="p" data-group-id="group-1">(</span><span class="n">group</span><span class="p">,</span><span class="w"> </span><span class="n">creator</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="w">
+</span><span class="gp unselectable">...&gt; </span><span class="w">  </span><span class="ss">membership</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;on_request&quot;</span><span class="p">,</span><span class="w">
+</span><span class="gp unselectable">...&gt; </span><span class="w">  </span><span class="ss">visibility</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;preview&quot;</span><span class="p">,</span><span class="w">
+</span><span class="gp unselectable">...&gt; </span><span class="w">  </span><span class="ss">participation</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;group_members&quot;</span><span class="p">,</span><span class="w">
+</span><span class="gp unselectable">...&gt; </span><span class="w">  </span><span class="ss">default_content_visibility</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="w">
+</span><span class="gp unselectable">...&gt; </span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="resolve_changes/2">
+
+    <span id="resolve_changes/1"></span>
+
+  <div class="detail-header">
+    <a href="#resolve_changes/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">resolve_changes(changes, current_dims \\ %{})</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L377" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resolves a boundary change request into dimension slugs.</p><p>A caller expresses a change in up to three ways, and they layer in this order: a <code class="inline">:preset</code> names a whole set of dimensions, <code class="inline">:dims</code> overrides individual ones, and <code class="inline">:overrides</code> are the layer-2 toggles, which are read back OUT of the dimensions they enact. Anything a caller does not mention keeps <code class="inline">current_dims</code>.</p><p>Pure, so the create path can put the result into its create attrs while the edit path hands it to <a href="#replace/4"><code class="inline">replace/4</code></a>. Both then apply ONCE: resolving the toggles here rather than re-applying afterwards means a request that names both a preset and a toggle does not write the group's boundaries twice, with the second write reading the first back through lossy detection.</p><p>Returns <code class="inline">{:ok, dims}</code>, or <code class="inline">{:error, reason}</code> when a dimension is named but left empty. A slug the dimension doesn't offer is refused when the dims are applied (<code class="inline">resolve_dims/1</code>), which creation and <a href="#replace/4"><code class="inline">replace/4</code></a> both go through.</p>
+  </section>
+</section>
+<section class="detail" id="unchosen_dims/1">
+
+  <div class="detail-header">
+    <a href="#unchosen_dims/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unchosen_dims(dims)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/boundaries/classify_boundaries.ex#L418" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The group boundary fields a request names but leaves empty (<code class="inline">&quot;&quot;</code>), eg. one a visibility pick cleared in the form: saving refuses them rather than filling in a default for the person. A field the request doesn't name isn't one of them (a preset or the defaults supply it).</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

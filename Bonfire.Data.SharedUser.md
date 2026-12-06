@@ -1,11 +1,40 @@
-# Bonfire.Data.SharedUser
+# `Bonfire.Data.SharedUser`
+[🔗](https://github.com/bonfire-networks/bonfire_data_shared_user/blob/main/lib/shared_user.ex#L1)
 
+A mixin for shared user personas (which multiple accounts can use)
 
+# `t`
 
-## Copyright and License
+```elixir
+@type t() :: %Bonfire.Data.SharedUser{
+  __meta__: Ecto.Schema.Metadata.t(),
+  caretaker_accounts:
+    Ecto.Schema.many_to_many(Bonfire.Data.Identity.Account.t()),
+  caretaker_users: Ecto.Schema.many_to_many(Bonfire.Data.Identity.User.t()),
+  id: Needle.UID.t() | nil,
+  label: String.t() | nil,
+  pointer: Ecto.Schema.belongs_to(Needle.Pointer.t()) | nil,
+  user: Ecto.Schema.belongs_to(Bonfire.Data.Identity.User.t()) | nil
+}
+```
 
-    Copyright (c) 2020 Bonfire Contributors
-    
-    This Source Code Form is subject to the terms of the Mozilla Public
-    License, v. 2.0. If a copy of the MPL was not distributed with this
-    file, You can obtain one at http://mozilla.org/MPL/2.0/.
+## Fields
+
+- `pointer` (`Ecto.Schema.belongs_to(Needle.Pointer.t()) | nil`)
+- `id` (`Needle.UID.t() | nil`)
+- `label` (`String.t() | nil`)
+- `user` (`Ecto.Schema.belongs_to(User.t()) | nil`)
+- `caretaker_accounts` (`Ecto.Schema.many_to_many(Account.t())`)
+- `caretaker_users` (`Ecto.Schema.many_to_many(User.t())`)
+
+# `changeset`
+
+# `delete`
+
+# `get`
+
+# `put`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

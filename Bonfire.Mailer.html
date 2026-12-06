@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.2-community">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
 
 
-    <title>Email Delivery in Bonfire — Bonfire v1.1.2-community</title>
+    <title>Bonfire.Mailer — Bonfire v1.1.3-community-alpha.1</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-D9272156.js"></script>
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.2-community
+          v1.1.3-community-alpha.1
         </div>
       </div>
     </div>
@@ -51,7 +51,7 @@ Bonfire
 
 <output role="status" id="toast"></output>
 
-<main class="content page-extra" id="main" data-type="extras">
+<main class="content page-module" id="main" data-type="modules">
   <div id="content" class="content-inner">
     <div class="top-search">
       <div class="search-settings">
@@ -96,7 +96,11 @@ Bonfire
 
 <div id="top-content">
   <div class="heading-with-actions top-heading">
-    <h1>Email Delivery in Bonfire</h1>
+    <h1>
+      <span translate="no">Bonfire.<wbr />Mailer</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
 
 <a href="Bonfire.Mailer.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
   <i class="ri-markdown-line" aria-hidden="true"></i>
@@ -104,7 +108,8 @@ Bonfire
 </a>
 
 
-      <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/README.md#L1" title="View Source" class="icon-action" rel="help nofollow">
+
+      <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -112,7 +117,8 @@ Bonfire
   </div>
 
 
-<p>Email delivery is a crucial component of many web applications, including your Bonfire instance. It's used for various purposes such as:</p><ul><li>Sending signup confirmation emails</li><li>Delivering password reset links</li><li>Notifying users of new messages or activities</li><li>Sending alerts to administrators or moderators</li></ul><p>To set up email delivery for your Bonfire instance, you'll need to choose an email delivery method and configure it properly. This guide will help you through that process.</p><h2 id="before-you-begin" class="section-heading"><a href="#before-you-begin" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Before You Begin</span></h2><ol><li><p><strong>Choose Email Delivery Method and/or Provider</strong>: You may choose to sign up with one of the email service providers listed in this guide. Each provider has its own pricing, features, and delivery rates.</p></li><li><p><strong>Domain Configuration</strong>: To ensure reliable email delivery and avoid spam filters, you should configure your <a rel="nofollow" href="https://www.cloudflare.com/en-gb/learning/email-security/dmarc-dkim-spf/">email-related DNS settings</a> for your instance's domain name. This typically involves setting up:</p><ul><li>MX (Mail Exchanger) records</li><li>SPF (Sender Policy Framework) records</li><li>DKIM (DomainKeys Identified Mail) records</li><li>DMARC (Domain-based Message Authentication, Reporting, and Conformance) records</li></ul></li></ol><p>Your chosen email provider should provide instructions on how to set these up for your domain.</p><ol start="3"><li><strong>Environment Variables</strong>: Bonfire uses environment variables for configuration. You'll need to set these variables in your deployment environment or in a <code class="inline">.env</code> file if you're running Bonfire locally or using Co-op Cloud.</li></ol><p>For all email delivery methods, you'll need to set the following environment variables:</p><ul><li><code class="inline">MAIL_BACKEND</code> environment variable to choose your email delivery method or provider. </li><li><code class="inline">MAIL_DOMAIN</code> or <code class="inline">HOSTNAME</code>: Your domain name</li><li><code class="inline">MAIL_FROM</code>: The email address from which emails will be sent (this should match the domain name you set up with SPF/DKIM/DMARC, which will usually be your instance's domain)</li></ul><h2 id="choosing-an-email-delivery-method" class="section-heading"><a href="#choosing-an-email-delivery-method" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Choosing an Email Delivery Method</span></h2><h2 id="1-default-behaviour-direct-smtp-delivery" class="section-heading"><a href="#1-default-behaviour-direct-smtp-delivery" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">1. Default Behaviour: Direct SMTP Delivery</span></h2><p>If no specific email configuration is set, Bonfire will attempt to deliver emails directly to the recipients' SMTP servers. Here's what you need to know about this default behaviour:</p><ul><li><p><strong>What it means</strong>: Your server will try to connect directly to the recipient's email server (e.g. a provider such as Gmail or an organisation's own mail server) to deliver the email.</p></li><li><p><strong>Pros</strong>: It requires no additional configuration and can work for basic setups.</p></li><li><p><strong>Cons</strong>: This method is often unreliable and prone to several issues:</p><ol><li><strong>Spam Filters</strong>: Emails sent this way are more likely to be marked as spam or rejected entirely.</li><li><strong>Deliverability</strong>: Many recipient servers may flat-out reject IP addresses not properly set up for email sending.</li><li><strong>DNS Configuration</strong>: Without proper DNS records (SPF, DKIM, DMARK, etc.), your emails are more likely to be treated as suspicious.</li><li><strong>IP Reputation</strong>: If your server's IP address isn't established as a legitimate email sender, deliverability will suffer.</li></ol></li><li><p><strong>Important</strong>: While this default method can work for testing or in very small-scale scenarios, it is strongly recommended to configure a proper email delivery service for any production use of Bonfire. If you want to try this method anyway, make sure to configure <a rel="nofollow" href="https://www.cloudflare.com/en-gb/learning/email-security/dmarc-dkim-spf/">SPF, DKIM, DMARK, etc.</a> for your instance domain name and IP address.</p></li></ul><h3 id="2-managed-email-service-providers" class="section-heading"><a href="#2-managed-email-service-providers" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">2. Managed Email Service Providers</span></h3><p>These providers offer comprehensive email delivery services, usually featuring analytics, bounce handling, high deliverability rates, etc.</p><blockquote><p>Note: the information about free tiers and pricing are only meant to serve as a rough indication of the options available and may be outdated or inaccurate (we'd welcome PRs with any updates of course). Please check with each provider's website for more details.</p></blockquote><h4>Brevo (formerly Sendinblue)</h4><ul><li>Website: <a rel="nofollow" href="https://www.brevo.com/">brevo.com</a></li><li>Free Tier: 300 emails per day, then $15+/month or pay-as-you-go ($59 per 10,000 emails)  <pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">brevo</span><span class="w">
+    <section id="moduledoc">
+<p>Email delivery is a crucial component of many web applications, including your Bonfire instance. It's used for various purposes such as:</p><ul><li>Sending signup confirmation emails</li><li>Delivering password reset links</li><li>Notifying users of new messages or activities</li><li>Sending alerts to administrators or moderators</li></ul><p>To set up email delivery for your Bonfire instance, you'll need to choose an email delivery method and configure it properly. This guide will help you through that process.</p><h2 id="module-before-you-begin" class="section-heading"><a href="#module-before-you-begin" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Before You Begin</span></h2><ol><li><p><strong>Choose Email Delivery Method and/or Provider</strong>: You may choose to sign up with one of the email service providers listed in this guide. Each provider has its own pricing, features, and delivery rates.</p></li><li><p><strong>Domain Configuration</strong>: To ensure reliable email delivery and avoid spam filters, you should configure your <a rel="nofollow" href="https://www.cloudflare.com/en-gb/learning/email-security/dmarc-dkim-spf/">email-related DNS settings</a> for your instance's domain name. This typically involves setting up:</p><ul><li>MX (Mail Exchanger) records</li><li>SPF (Sender Policy Framework) records</li><li>DKIM (DomainKeys Identified Mail) records</li><li>DMARC (Domain-based Message Authentication, Reporting, and Conformance) records</li></ul></li></ol><p>Your chosen email provider should provide instructions on how to set these up for your domain.</p><ol start="3"><li><strong>Environment Variables</strong>: Bonfire uses environment variables for configuration. You'll need to set these variables in your deployment environment or in a <code class="inline">.env</code> file if you're running Bonfire locally or using Co-op Cloud.</li></ol><p>For all email delivery methods, you'll need to set the following environment variables:</p><ul><li><code class="inline">MAIL_BACKEND</code> environment variable to choose your email delivery method or provider. </li><li><code class="inline">MAIL_DOMAIN</code> or <code class="inline">HOSTNAME</code>: Your domain name</li><li><code class="inline">MAIL_FROM</code>: The email address from which emails will be sent (this should match the domain name you set up with SPF/DKIM/DMARC, which will usually be your instance's domain)</li></ul><h2 id="module-choosing-an-email-delivery-method" class="section-heading"><a href="#module-choosing-an-email-delivery-method" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Choosing an Email Delivery Method</span></h2><h2 id="module-1-default-behaviour-direct-smtp-delivery" class="section-heading"><a href="#module-1-default-behaviour-direct-smtp-delivery" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">1. Default Behaviour: Direct SMTP Delivery</span></h2><p>If no specific email configuration is set, Bonfire will attempt to deliver emails directly to the recipients' SMTP servers. Here's what you need to know about this default behaviour:</p><ul><li><p><strong>What it means</strong>: Your server will try to connect directly to the recipient's email server (e.g. a provider such as Gmail or an organisation's own mail server) to deliver the email.</p></li><li><p><strong>Pros</strong>: It requires no additional configuration and can work for basic setups.</p></li><li><p><strong>Cons</strong>: This method is often unreliable and prone to several issues:</p><ol><li><strong>Spam Filters</strong>: Emails sent this way are more likely to be marked as spam or rejected entirely.</li><li><strong>Deliverability</strong>: Many recipient servers may flat-out reject IP addresses not properly set up for email sending.</li><li><strong>DNS Configuration</strong>: Without proper DNS records (SPF, DKIM, DMARK, etc.), your emails are more likely to be treated as suspicious.</li><li><strong>IP Reputation</strong>: If your server's IP address isn't established as a legitimate email sender, deliverability will suffer.</li></ol></li><li><p><strong>Important</strong>: While this default method can work for testing or in very small-scale scenarios, it is strongly recommended to configure a proper email delivery service for any production use of Bonfire. If you want to try this method anyway, make sure to configure <a rel="nofollow" href="https://www.cloudflare.com/en-gb/learning/email-security/dmarc-dkim-spf/">SPF, DKIM, DMARK, etc.</a> for your instance domain name and IP address.</p></li></ul><h3 id="module-2-managed-email-service-providers" class="section-heading"><a href="#module-2-managed-email-service-providers" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">2. Managed Email Service Providers</span></h3><p>These providers offer comprehensive email delivery services, usually featuring analytics, bounce handling, high deliverability rates, etc.</p><blockquote><p>Note: the information about free tiers and pricing are only meant to serve as a rough indication of the options available and may be outdated or inaccurate (we'd welcome PRs with any updates of course). Please check with each provider's website for more details.</p></blockquote><h4>Brevo (formerly Sendinblue)</h4><ul><li>Website: <a rel="nofollow" href="https://www.brevo.com/">brevo.com</a></li><li>Free Tier: 300 emails per day, then $15+/month or pay-as-you-go ($59 per 10,000 emails)  <pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">brevo</span><span class="w">
 </span><span class="nc">MAIL_KEY</span><span class="o">=</span><span class="n">your_brevo_api_key</span><span class="w">
 </span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre></li></ul><h4>Mailjet</h4><ul><li>Website: <a rel="nofollow" href="https://www.mailjet.com/">mailjet.com</a></li><li>Free Tier: 200 emails per day, then $17+/month<pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">mailjet</span><span class="w">
 </span><span class="nc">MAIL_KEY</span><span class="o">=</span><span class="n">your_mailjet_api_key</span><span class="w">
@@ -154,11 +160,11 @@ Bonfire
 </span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre></li></ul><h4>Campaign Monitor</h4><ul><li>Website: <a rel="nofollow" href="https://www.campaignmonitor.com/">campaignmonitor.com</a></li><li>No free tier, pay-as-you-go pricing<pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">campaign_monitor</span><span class="w">
 </span><span class="nc">MAIL_KEY</span><span class="o">=</span><span class="n">your_campaign_monitor_api_key</span><span class="w">
 </span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre></li></ul><h4>Amazon AWS SES</h4><ul><li>Website: <a rel="nofollow" href="https://aws.amazon.com/ses/">aws.amazon.com</a></li><li>Free Tier: 3,000 message / month (only for the first 12 months, and extra AWS charges may still apply)</li></ul><p>Amazon SES can be configured in two ways:</p><ol><li><p>Using existing AWS credentials (if already configured for S3 file storage, you can simplify configuration and use the same AWS credentials for both file storage and email delivery):</p><pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">aws</span><span class="w">
-</span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre><p>Note: This method will automatically use the credentials set by <code class="inline">UPLOADS_S3_ACCESS_KEY_ID</code> and <code class="inline">UPLOADS_S3_SECRET_ACCESS_KEY</code>. No additional configuration is needed if these are already set up for a Bonfire extension (such as <a href="./Bonfire.Files.html"><code class="inline">Bonfire.Files</code></a>) which uses S3 file storage.</p></li><li><p>Using dedicated credentials, if you don't use AWS for S3 file storage or you want to use different AWS accounts for file storage and email delivery:</p><pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">aws</span><span class="w">
+</span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre><p>Note: This method will automatically use the credentials set by <code class="inline">UPLOADS_S3_ACCESS_KEY_ID</code> and <code class="inline">UPLOADS_S3_SECRET_ACCESS_KEY</code>. No additional configuration is needed if these are already set up for a Bonfire extension (such as <a href="Bonfire.Files.html"><code class="inline">Bonfire.Files</code></a>) which uses S3 file storage.</p></li><li><p>Using dedicated credentials, if you don't use AWS for S3 file storage or you want to use different AWS accounts for file storage and email delivery:</p><pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">aws</span><span class="w">
 </span><span class="nc">MAIL_KEY</span><span class="o">=</span><span class="n">your_aws_access_key_id</span><span class="w">
 </span><span class="nc">MAIL_PRIVATE_KEY</span><span class="o">=</span><span class="n">your_aws_secret_access_key</span><span class="w">
 </span><span class="nc">MAIL_REGION</span><span class="o">=</span><span class="n">your_aws_region</span><span class="w">
-</span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre></li></ol><p>Note: </p><ul><li>If not specified, <code class="inline">MAIL_REGION</code> defaults to &quot;eu-west-1&quot;.</li></ul><h3 id="3-direct-email-sending-methods" class="section-heading"><a href="#3-direct-email-sending-methods" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">3. Direct Email Sending Methods</span></h3><p>These methods involve sending emails directly or through your own mail server. They require more setup and maintenance but offer more control.</p><h4>Default: Direct SMTP Delivery</h4><ul><li>When no specific email configuration is set, Bonfire will attempt to deliver emails directly to the recipients' SMTP servers.</li><li>No additional configuration is needed as this is the default behaviour, but it's not recommended for production use due to deliverability issues (<a href="#module-default-behaviour-direct-smtp-delivery">see above</a>).</li></ul><h4>SMTP</h4><p>SMTP (Simple Mail Transfer Protocol) is the standard method for sending emails across the internet. It's like the postal service for digital messages, ensuring your emails reach their destination regardless of the systems involved. While many opt for using a dedicated email delivery provider (see above), if you already run your own email server or use a provider that's not listed above which provides you with SMTP credentials, you can configure Bonfire to use that:</p><pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">smtp</span><span class="w">
+</span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre></li></ol><p>Note: </p><ul><li>If not specified, <code class="inline">MAIL_REGION</code> defaults to &quot;eu-west-1&quot;.</li></ul><h3 id="module-3-direct-email-sending-methods" class="section-heading"><a href="#module-3-direct-email-sending-methods" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">3. Direct Email Sending Methods</span></h3><p>These methods involve sending emails directly or through your own mail server. They require more setup and maintenance but offer more control.</p><h4>Default: Direct SMTP Delivery</h4><ul><li>When no specific email configuration is set, Bonfire will attempt to deliver emails directly to the recipients' SMTP servers.</li><li>No additional configuration is needed as this is the default behaviour, but it's not recommended for production use due to deliverability issues (<a href="#module-default-behaviour-direct-smtp-delivery">see above</a>).</li></ul><h4>SMTP</h4><p>SMTP (Simple Mail Transfer Protocol) is the standard method for sending emails across the internet. It's like the postal service for digital messages, ensuring your emails reach their destination regardless of the systems involved. While many opt for using a dedicated email delivery provider (see above), if you already run your own email server or use a provider that's not listed above which provides you with SMTP credentials, you can configure Bonfire to use that:</p><pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">smtp</span><span class="w">
 </span><span class="nc">MAIL_SERVER</span><span class="o">=</span><span class="n">your_smtp_server</span><span class="w">
 </span><span class="nc">MAIL_PORT</span><span class="o">=</span><span class="mi">587</span><span class="w">
 </span><span class="nc">MAIL_USER</span><span class="o">=</span><span class="n">your_smtp_username</span><span class="w">
@@ -171,7 +177,7 @@ Bonfire
 </span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre></li></ul><p>Notes: </p><ul><li><code class="inline">MAIL_SERVER</code> defaults to <code class="inline">/usr/bin/sendmail</code> if not specified.</li><li><code class="inline">MAIL_ARGS</code> defaults to <code class="inline">-N delay,failure,success</code> if not specified.</li><li>While sendmail can send mail directly (similar to the default behaviour), it can be set up to hand off emails to a local or remote SMTP server for delivery.</li><li>Using sendmail usually provides more control and logging capabilities compared to the default direct SMTP delivery.</li></ul><h4>Postal</h4><ul><li>Self-hosted email delivery platform</li><li>Website: <a rel="nofollow" href="https://docs.postalserver.io">postalserver.io</a><pre><code class="makeup elixir" translate="no"><span class="nc">MAIL_BACKEND</span><span class="o">=</span><span class="n">postal</span><span class="w">
 </span><span class="nc">MAIL_KEY</span><span class="o">=</span><span class="n">your_postal_api_key</span><span class="w">
 </span><span class="nc">MAIL_BASE_URI</span><span class="o">=</span><span class="n">https</span><span class="ss">://</span><span class="n">your_postal_server_api</span><span class="o">.</span><span class="n">uri</span><span class="o">/</span><span class="w">
-</span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre></li></ul><h2 id="copyright-and-license" class="section-heading"><a href="#copyright-and-license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Copyright and License</span></h2><p>Copyright (c) 2024 Bonfire Contributors</p><p>This program is free software: you can redistribute it and/or modify
+</span><span class="nc">MAIL_FROM</span><span class="o">=</span><span class="n">email</span><span class="na">@instance</span><span class="o">.</span><span class="n">domain</span></code></pre></li></ul><h2 id="module-copyright-and-license" class="section-heading"><a href="#module-copyright-and-license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Copyright and License</span></h2><p>Copyright (c) 2024 Bonfire Contributors</p><p>This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as
 published by the Free Software Foundation, either version 3 of the
 License, or (at your option) any later version.</p><p>This program is distributed in the hope that it will be useful, but
@@ -179,35 +185,584 @@ WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
 Affero General Public License for more details.</p><p>You should have received a copy of the GNU Affero General Public
 License along with this program.  If not, see <a rel="nofollow" href="https://www.gnu.org/licenses/">https://www.gnu.org/licenses/</a>.</p>
+    </section>
 
 </div>
 
-<div class="bottom-actions" id="bottom-actions">
-  <div class="bottom-actions-item">
-
-      <a href="Needle.html" class="bottom-actions-button" rel="prev">
-        <span class="subheader">
-          ← Previous Page
-        </span>
-        <span class="title">
-Needles and Pointers: Universal foreign keys, virtual schemas, and shared data fields for Ecto
-        </span>
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
       </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
 
-  </div>
-  <div class="bottom-actions-item">
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#app_name/0" data-no-tooltip="" translate="no">app_name()</a>
 
-      <a href="Bonfire.Boundaries.html" class="bottom-actions-button" rel="next">
-        <span class="subheader">
-          Next Page →
-        </span>
-        <span class="title">
-Boundaries for Access Control
-        </span>
-      </a>
+      </div>
 
-  </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#deliver_async/1" data-no-tooltip="" translate="no">deliver_async(email)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:deliver_async/1"><code class="inline">Bonfire.Mailer.Behaviour.deliver_async/1</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#deliver_inline/1" data-no-tooltip="" translate="no">deliver_inline(email)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:deliver_inline/1"><code class="inline">Bonfire.Mailer.Behaviour.deliver_inline/1</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#from/2" data-no-tooltip="" translate="no">from(email, address)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:from/2"><code class="inline">Bonfire.Mailer.Behaviour.from/2</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#handle_error/2" data-no-tooltip="" translate="no">handle_error(error, stacktrace \\ nil)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#html_body/2" data-no-tooltip="" translate="no">html_body(email, body)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:html_body/2"><code class="inline">Bonfire.Mailer.Behaviour.html_body/2</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#new/1" data-no-tooltip="" translate="no">new(data \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:new/1"><code class="inline">Bonfire.Mailer.Behaviour.new/1</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prepare_deliveries/1" data-no-tooltip="" translate="no">prepare_deliveries(email)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#send/4" data-no-tooltip="" translate="no">send(email, to, mode \\ :async, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#send_app_feedback/3" data-no-tooltip="" translate="no">send_app_feedback(subject, body, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#send_async/3" data-no-tooltip="" translate="no">send_async(email, to, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#send_now/3" data-no-tooltip="" translate="no">send_now(email, to, opts \\ [])</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sending_directly?/0" data-no-tooltip="" translate="no">sending_directly?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether mail is sent straight to the recipient's mail server, which is what happens when no mail backend is configured (see <code class="inline">mail_blackhole/1</code> in the runtime config). Such mail often never arrives.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#start/2" data-no-tooltip="" translate="no">start(_, _)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="https://elixir.hexdocs.pm/Application.html#c:start/2"><code class="inline">Application.start/2</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#subject/2" data-no-tooltip="" translate="no">subject(email, subject)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:subject/2"><code class="inline">Bonfire.Mailer.Behaviour.subject/2</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#text_body/2" data-no-tooltip="" translate="no">text_body(email, body)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:text_body/2"><code class="inline">Bonfire.Mailer.Behaviour.text_body/2</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#to/2" data-no-tooltip="" translate="no">to(email, address)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:to/2"><code class="inline">Bonfire.Mailer.Behaviour.to/2</code></a>.</p></div>
+
+    </div>
+
 </div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="app_name/0">
+
+  <div class="detail-header">
+    <a href="#app_name/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">app_name()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L59" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="deliver_async/1">
+
+  <div class="detail-header">
+    <a href="#deliver_async/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">deliver_async(email)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:deliver_async/1"><code class="inline">Bonfire.Mailer.Behaviour.deliver_async/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="deliver_inline/1">
+
+  <div class="detail-header">
+    <a href="#deliver_inline/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">deliver_inline(email)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L36" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:deliver_inline/1"><code class="inline">Bonfire.Mailer.Behaviour.deliver_inline/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="from/2">
+
+  <div class="detail-header">
+    <a href="#from/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">from(email, address)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L32" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:from/2"><code class="inline">Bonfire.Mailer.Behaviour.from/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="handle_error/2">
+
+    <span id="handle_error/1"></span>
+
+  <div class="detail-header">
+    <a href="#handle_error/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">handle_error(error, stacktrace \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L127" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="html_body/2">
+
+  <div class="detail-header">
+    <a href="#html_body/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">html_body(email, body)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L35" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:html_body/2"><code class="inline">Bonfire.Mailer.Behaviour.html_body/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="new/1">
+
+    <span id="new/0"></span>
+
+  <div class="detail-header">
+    <a href="#new/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">new(data \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L30" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:new/1"><code class="inline">Bonfire.Mailer.Behaviour.new/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="prepare_deliveries/1">
+
+  <div class="detail-header">
+    <a href="#prepare_deliveries/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prepare_deliveries(email)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L104" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="send/4">
+
+    <span id="send/2"></span>
+
+    <span id="send/3"></span>
+
+  <div class="detail-header">
+    <a href="#send/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">send(email, to, mode \\ :async, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L45" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="send_app_feedback/3">
+
+    <span id="send_app_feedback/2"></span>
+
+  <div class="detail-header">
+    <a href="#send_app_feedback/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">send_app_feedback(subject, body, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L48" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="send_async/3">
+
+    <span id="send_async/2"></span>
+
+  <div class="detail-header">
+    <a href="#send_async/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">send_async(email, to, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L42" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="send_now/3">
+
+    <span id="send_now/2"></span>
+
+  <div class="detail-header">
+    <a href="#send_now/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">send_now(email, to, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L39" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="sending_directly?/0">
+
+  <div class="detail-header">
+    <a href="#sending_directly?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sending_directly?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L27" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether mail is sent straight to the recipient's mail server, which is what happens when no mail backend is configured (see <code class="inline">mail_blackhole/1</code> in the runtime config). Such mail often never arrives.</p>
+  </section>
+</section>
+<section class="detail" id="start/2">
+
+  <div class="detail-header">
+    <a href="#start/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">start(_, _)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L17" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="https://elixir.hexdocs.pm/Application.html#c:start/2"><code class="inline">Application.start/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="subject/2">
+
+  <div class="detail-header">
+    <a href="#subject/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">subject(email, subject)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:subject/2"><code class="inline">Bonfire.Mailer.Behaviour.subject/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="text_body/2">
+
+  <div class="detail-header">
+    <a href="#text_body/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">text_body(email, body)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L34" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:text_body/2"><code class="inline">Bonfire.Mailer.Behaviour.text_body/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="to/2">
+
+  <div class="detail-header">
+    <a href="#to/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">to(email, address)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_mailer/blob/main/lib/mailer.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Mailer.Behaviour.html#c:to/2"><code class="inline">Bonfire.Mailer.Behaviour.to/2</code></a>.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
     <footer class="footer">
 
         <p>

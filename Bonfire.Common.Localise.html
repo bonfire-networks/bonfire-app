@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>Bonfire.Common.Localise — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />Localise</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.Localise.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Various helpers for localisation</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#accept_language_extras/1" data-no-tooltip="" translate="no">accept_language_extras(header)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The languages in an <code class="inline">Accept-Language</code> header value, in weight order, as the names the visitor sent. Entries ex_cldr cannot parse are left out. The first is the visitor's main language, which <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a> drops as a repeat of the current locale.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#browser_extras_from_process/0" data-no-tooltip="" translate="no">browser_extras_from_process()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The browser's extras that <a href="#put_fallback_extras_from_conn/1"><code class="inline">put_fallback_extras_from_conn/1</code></a> kept in this process: what the on_mount of a guest LiveView page reads, as a guest has no session to read them from (and the first render, which is all a guest page does, runs in the process of the request).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#default_locale/0" data-no-tooltip="" translate="no">default_locale()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets the default locale from the configuration or returns &quot;en&quot;.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fallback_session_key/0" data-no-tooltip="" translate="no">fallback_session_key()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The session key under which the <code class="inline">set_locale</code> plug keeps the browser's extra languages, for the LiveView on_mount to read.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_locale/0" data-no-tooltip="" translate="no">get_locale()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets the current locale from the Cldr module.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_locale_id/0" data-no-tooltip="" translate="no">get_locale_id()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets the current locale ID.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#html_lang/0" data-no-tooltip="" translate="no">html_lang()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The language of the interface text, for the <code class="inline">lang</code> of the page's root element: the Gettext locale with <code class="inline">-</code> for <code class="inline">_</code> (<code class="inline">fr-FR</code> for <code class="inline">fr_FR</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#known_locales/0" data-no-tooltip="" translate="no">known_locales()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets the known locales from both Cldr and Gettext.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#known_locales_names_localised/0" data-no-tooltip="" translate="no">known_locales_names_localised()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns known locales paired with their localised display names, sorted alphabetically by display name.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#locale_name/1" data-no-tooltip="" translate="no">locale_name(locale)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Converts a locale atom to its string representation.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#locales_with_names/1" data-no-tooltip="" translate="no">locales_with_names(locales)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a list of locales paired with their localised display names, sorted alphabetically by display name.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#localisation_locales/0" data-no-tooltip="" translate="no">localisation_locales()</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#localise_object_type_names/0" data-no-tooltip="" translate="no">localise_object_type_names()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Registers the object type names for gettext extraction, at compile time.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#max_fallback_extras/0" data-no-tooltip="" translate="no">max_fallback_extras()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How many extra languages (see <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a>) a single missing string is tried in, counting only those that have a catalogue for its domain.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_best_locale_match/2" data-no-tooltip="" translate="no">put_best_locale_match(desired, default \\ default_locale())</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets the two languages of a request from the <code class="inline">desired</code> ones, most wanted first. The chosen language (CLDR: dates, numbers, post translation) is the best match among every compiled language, and the text language (Gettext) is the best match among those with a translation catalogue, English if none: they differ only when the chosen language has no catalogue. Then stores the rest of <code class="inline">desired</code> as extras (see <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a>). Returns <code class="inline">{:ok, chosen}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_browser_extras_in_session/1" data-no-tooltip="" translate="no">put_browser_extras_in_session(conn)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Writes the browser's <code class="inline">Accept-Language</code> extras to the session for the LiveView on_mount of a logged-in user (which does not see request headers), without choosing a locale. Only when they differ from what the session holds, so the session cookie is not rewritten on every response. Call it only for a request that has a login: a guest must get no session write.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_fallback_extras/1" data-no-tooltip="" translate="no">put_fallback_extras(extras)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Stores, in the current process, the languages to try for a string that the current Gettext locale (and its base language) has not translated: the user's &quot;Other languages I understand&quot;, the browser's <code class="inline">Accept-Language</code> extras and the instance's, in that order. <a href="Bonfire.Common.Localise.Gettext.html"><code class="inline">Bonfire.Common.Localise.Gettext</code></a> reads them on a miss.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_fallback_extras_from_conn/1" data-no-tooltip="" translate="no">put_fallback_extras_from_conn(conn)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>For the <code class="inline">set_locale</code> plug, after <code class="inline">Cldr.Plug.SetLocale</code>: stores the browser's <code class="inline">Accept-Language</code> languages, then the instance's, with <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a> for the controller page, and keeps the browser's (cut at twice <a href="#max_fallback_extras/0"><code class="inline">max_fallback_extras/0</code></a>) in the process, for <a href="#browser_extras_from_process/0"><code class="inline">browser_extras_from_process/0</code></a>. It never writes the session, so a guest stays cookieless: see <a href="#put_browser_extras_in_session/1"><code class="inline">put_browser_extras_in_session/1</code></a> for a logged-in user.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_locale/1" data-no-tooltip="" translate="no">put_locale(locale)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets the given locale for both Cldr and Gettext.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_requested_gettext_locale/2" data-no-tooltip="" translate="no">put_requested_gettext_locale(desired, chosen)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Switches the Gettext locale to the first of the <code class="inline">desired</code> locales that has a catalogue of exactly that name, as long as it is in the same language as the <code class="inline">chosen</code> locale (the one already set from the best match), so the CLDR locale and the language picked stay as ex_cldr resolved them.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_text_locale/2" data-no-tooltip="" translate="no">put_text_locale(desired, supported \\ localisation_locales())</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets only the Gettext locale, to the best match of the <code class="inline">desired</code> locales among those with a translation catalogue (<code class="inline">supported</code>), or English if none match, and clears the extras as <a href="#put_locale/1"><code class="inline">put_locale/1</code></a> does. Returns the Gettext locale name.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#requested_gettext_locale/1" data-no-tooltip="" translate="no">requested_gettext_locale(locale)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the requested locale as a Gettext locale name (eg. <code class="inline">&quot;fr_FR&quot;</code> for <code class="inline">&quot;fr-FR&quot;</code>) if a catalogue with exactly that name exists, otherwise <code class="inline">nil</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#set_locale_config/0" data-no-tooltip="" translate="no">set_locale_config()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Config for the <code class="inline">Cldr.Plug.SetLocale</code> plug</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="accept_language_extras/1">
+
+  <div class="detail-header">
+    <a href="#accept_language_extras/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">accept_language_extras(header)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L278" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The languages in an <code class="inline">Accept-Language</code> header value, in weight order, as the names the visitor sent. Entries ex_cldr cannot parse are left out. The first is the visitor's main language, which <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a> drops as a repeat of the current locale.</p>
+  </section>
+</section>
+<section class="detail" id="browser_extras_from_process/0">
+
+  <div class="detail-header">
+    <a href="#browser_extras_from_process/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">browser_extras_from_process()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L308" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The browser's extras that <a href="#put_fallback_extras_from_conn/1"><code class="inline">put_fallback_extras_from_conn/1</code></a> kept in this process: what the on_mount of a guest LiveView page reads, as a guest has no session to read them from (and the first render, which is all a guest page does, runs in the process of the request).</p>
+  </section>
+</section>
+<section class="detail" id="default_locale/0">
+
+  <div class="detail-header">
+    <a href="#default_locale/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">default_locale()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L62" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets the default locale from the configuration or returns &quot;en&quot;.</p><h2 id="default_locale/0-examples" class="section-heading"><a href="#default_locale/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">default_locale</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;en&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="fallback_session_key/0">
+
+  <div class="detail-header">
+    <a href="#fallback_session_key/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fallback_session_key()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L234" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The session key under which the <code class="inline">set_locale</code> plug keeps the browser's extra languages, for the LiveView on_mount to read.</p>
+  </section>
+</section>
+<section class="detail" id="get_locale/0">
+
+  <div class="detail-header">
+    <a href="#get_locale/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_locale()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L132" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets the current locale from the Cldr module.</p><h2 id="get_locale/0-examples" class="section-heading"><a href="#get_locale/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">get_locale</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="nc">Bonfire.Common.Localise.Cldr.Locale</span><span class="o">.</span><span class="n">new!</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;en&quot;</span><span class="p" data-group-id="group-2">)</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="get_locale_id/0">
+
+  <div class="detail-header">
+    <a href="#get_locale_id/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_locale_id()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L149" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets the current locale ID.</p><h2 id="get_locale_id/0-examples" class="section-heading"><a href="#get_locale_id/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">get_locale_id</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="ss">:en</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="html_lang/0">
+
+  <div class="detail-header">
+    <a href="#html_lang/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">html_lang()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L469" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The language of the interface text, for the <code class="inline">lang</code> of the page's root element: the Gettext locale with <code class="inline">-</code> for <code class="inline">_</code> (<code class="inline">fr-FR</code> for <code class="inline">fr_FR</code>).</p>
+  </section>
+</section>
+<section class="detail" id="known_locales/0">
+
+  <div class="detail-header">
+    <a href="#known_locales/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">known_locales()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L78" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets the known locales from both Cldr and Gettext.</p><h2 id="known_locales/0-examples" class="section-heading"><a href="#known_locales/0-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">known_locales</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="ss">:en</span><span class="p">,</span><span class="w"> </span><span class="ss">:es</span><span class="p">,</span><span class="w"> </span><span class="ss">:fr</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="known_locales_names_localised/0">
+
+  <div class="detail-header">
+    <a href="#known_locales_names_localised/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">known_locales_names_localised()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L463" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns known locales paired with their localised display names, sorted alphabetically by display name.</p>
+  </section>
+</section>
+<section class="detail" id="locale_name/1">
+
+  <div class="detail-header">
+    <a href="#locale_name/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">locale_name(locale)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L424" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Converts a locale atom to its string representation.</p><h2 id="locale_name/1-examples" class="section-heading"><a href="#locale_name/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">locale_name</span><span class="p" data-group-id="group-1">(</span><span class="ss">:en</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;English&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="n">locale_name</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;fr&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;français&quot;</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="locales_with_names/1">
+
+  <div class="detail-header">
+    <a href="#locales_with_names/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">locales_with_names(locales)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L448" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a list of locales paired with their localised display names, sorted alphabetically by display name.</p>
+  </section>
+</section>
+<section class="detail" id="localisation_locales/0">
+
+  <div class="detail-header">
+    <a href="#localisation_locales/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">localisation_locales()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L98" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="localise_object_type_names/0">
+
+  <div class="detail-header">
+    <a href="#localise_object_type_names/0" class="detail-link" data-no-tooltip="" aria-label="Link to this macro">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">localise_object_type_names()</h1>
+
+        <span class="note">(macro)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Registers the object type names for gettext extraction, at compile time.</p><p>Object type names (&quot;post&quot;, &quot;user&quot;, &quot;article&quot;) are derived from the loaded schema modules rather than written out in source, so <a href="https://gettext.hexdocs.pm/1.0.2/Mix.Tasks.Gettext.Extract.html"><code class="inline">mix gettext.extract</code></a> cannot find them by walking <code class="inline">l/1</code> call sites — they have to be enumerated and handed to <code class="inline">localise_strings/3</code> explicitly. They are looked up at runtime by <a href="Bonfire.Common.Types.html#object_type_display/1"><code class="inline">Bonfire.Common.Types.object_type_display/1</code></a>.</p><h2 id="localise_object_type_names/0-where-to-call-this-from" class="section-heading"><a href="#localise_object_type_names/0-where-to-call-this-from" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Where to call this from</span></h2><p><strong>A flavour extension, not the root app.</strong> Under <code class="inline">AS_UMBRELLA=1</code> — which <code class="inline">just localise-extract</code> requires, so that extraction can see extension sources at all — <code class="inline">apps_path</code> makes the root project an umbrella <em>container</em>, and umbrella roots do not own source. Anything in the root's <code class="inline">lib/</code> is therefore never compiled during extraction, its macros never expand, and it contributes nothing. (This is why <code class="inline">bonfire.po</code> sat empty and only a handful of hand-added object types ever existed.)</p><p>A flavour extension is the right home because it is by definition the thing that depends on every extension in its build, so all sibling apps are loaded by the time it compiles — which is what <a href="Bonfire.Common.Types.html#all_object_type_names/0"><code class="inline">Bonfire.Common.Types.all_object_type_names/0</code></a> needs, since it enumerates via <a href="https://elixir.hexdocs.pm/Application.html#loaded_applications/0"><code class="inline">Application.loaded_applications/0</code></a>.</p><pre><code class="makeup elixir" translate="no"><span class="kd">defmodule</span><span class="w"> </span><span class="nc">Social.Localise</span><span class="w"> </span><span class="k" data-group-id="group-1">do</span><span class="w">
+  </span><span class="kn">use</span><span class="w"> </span><span class="nc">Bonfire.Common.Localise</span><span class="w">
+  </span><span class="nc">Bonfire.Common.Localise</span><span class="o">.</span><span class="n">localise_object_type_names</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="k" data-group-id="group-1">end</span></code></pre><h2 id="localise_object_type_names/0-why-only-object-types" class="section-heading"><a href="#localise_object_type_names/0-why-only-object-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Why only object types</span></h2><p>Every other runtime-derived set belongs to the extension that declares it, and is emitted there — activity verbs by <code class="inline">bonfire_social</code>, base verb forms by <code class="inline">bonfire_boundaries</code> via plain <code class="inline">l/4</code> (they stay context-less, being the base sense). Only object types span every extension at once, so only they need a vantage point that can see them all. Emitting another extension's strings from here would also put them in the wrong gettext domain.</p>
+  </section>
+</section>
+<section class="detail" id="max_fallback_extras/0">
+
+  <div class="detail-header">
+    <a href="#max_fallback_extras/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">max_fallback_extras()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L231" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How many extra languages (see <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a>) a single missing string is tried in, counting only those that have a catalogue for its domain.</p>
+  </section>
+</section>
+<section class="detail" id="put_best_locale_match/2">
+
+    <span id="put_best_locale_match/1"></span>
+
+  <div class="detail-header">
+    <a href="#put_best_locale_match/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_best_locale_match(desired, default \\ default_locale())</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L350" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets the two languages of a request from the <code class="inline">desired</code> ones, most wanted first. The chosen language (CLDR: dates, numbers, post translation) is the best match among every compiled language, and the text language (Gettext) is the best match among those with a translation catalogue, English if none: they differ only when the chosen language has no catalogue. Then stores the rest of <code class="inline">desired</code> as extras (see <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a>). Returns <code class="inline">{:ok, chosen}</code>.</p><p><code class="inline">supported</code> is the list of languages with a catalogue.</p>
+  </section>
+</section>
+<section class="detail" id="put_browser_extras_in_session/1">
+
+  <div class="detail-header">
+    <a href="#put_browser_extras_in_session/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_browser_extras_in_session(conn)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L313" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Writes the browser's <code class="inline">Accept-Language</code> extras to the session for the LiveView on_mount of a logged-in user (which does not see request headers), without choosing a locale. Only when they differ from what the session holds, so the session cookie is not rewritten on every response. Call it only for a request that has a login: a guest must get no session write.</p>
+  </section>
+</section>
+<section class="detail" id="put_fallback_extras/1">
+
+  <div class="detail-header">
+    <a href="#put_fallback_extras/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_fallback_extras(extras)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L243" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Stores, in the current process, the languages to try for a string that the current Gettext locale (and its base language) has not translated: the user's &quot;Other languages I understand&quot;, the browser's <code class="inline">Accept-Language</code> extras and the instance's, in that order. <a href="Bonfire.Common.Localise.Gettext.html"><code class="inline">Bonfire.Common.Localise.Gettext</code></a> reads them on a miss.</p><p>Call it after the Gettext locale is set (<a href="#put_locale/1"><code class="inline">put_locale/1</code></a> clears them). An extra is dropped if ex_cldr does not know it, or if it has no Gettext catalogue at all, neither of its own nor for its base language (<code class="inline">de_CH</code> is kept for <code class="inline">de</code>). Then the list is deduped, left out where it repeats the current locale or its base (the base is always tried first), cut at the first English (the language of the msgids, so nothing after it can be reached) and at twice <a href="#max_fallback_extras/0"><code class="inline">max_fallback_extras/0</code></a>. An English current locale stores nothing. The cap is stored with the list, so a miss reads both at once.</p><p>Returns the locale names stored.</p>
+  </section>
+</section>
+<section class="detail" id="put_fallback_extras_from_conn/1">
+
+  <div class="detail-header">
+    <a href="#put_fallback_extras_from_conn/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_fallback_extras_from_conn(conn)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L298" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>For the <code class="inline">set_locale</code> plug, after <code class="inline">Cldr.Plug.SetLocale</code>: stores the browser's <code class="inline">Accept-Language</code> languages, then the instance's, with <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a> for the controller page, and keeps the browser's (cut at twice <a href="#max_fallback_extras/0"><code class="inline">max_fallback_extras/0</code></a>) in the process, for <a href="#browser_extras_from_process/0"><code class="inline">browser_extras_from_process/0</code></a>. It never writes the session, so a guest stays cookieless: see <a href="#put_browser_extras_in_session/1"><code class="inline">put_browser_extras_in_session/1</code></a> for a logged-in user.</p>
+  </section>
+</section>
+<section class="detail" id="put_locale/1">
+
+  <div class="detail-header">
+    <a href="#put_locale/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_locale(locale)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L163" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets the given locale for both Cldr and Gettext.</p><h2 id="put_locale/1-examples" class="section-heading"><a href="#put_locale/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">put_locale</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;es&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="put_requested_gettext_locale/2">
+
+  <div class="detail-header">
+    <a href="#put_requested_gettext_locale/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_requested_gettext_locale(desired, chosen)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L213" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Switches the Gettext locale to the first of the <code class="inline">desired</code> locales that has a catalogue of exactly that name, as long as it is in the same language as the <code class="inline">chosen</code> locale (the one already set from the best match), so the CLDR locale and the language picked stay as ex_cldr resolved them.</p>
+  </section>
+</section>
+<section class="detail" id="put_text_locale/2">
+
+    <span id="put_text_locale/1"></span>
+
+  <div class="detail-header">
+    <a href="#put_text_locale/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_text_locale(desired, supported \\ localisation_locales())</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L376" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets only the Gettext locale, to the best match of the <code class="inline">desired</code> locales among those with a translation catalogue (<code class="inline">supported</code>), or English if none match, and clears the extras as <a href="#put_locale/1"><code class="inline">put_locale/1</code></a> does. Returns the Gettext locale name.</p>
+  </section>
+</section>
+<section class="detail" id="requested_gettext_locale/1">
+
+  <div class="detail-header">
+    <a href="#requested_gettext_locale/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">requested_gettext_locale(locale)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L199" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the requested locale as a Gettext locale name (eg. <code class="inline">&quot;fr_FR&quot;</code> for <code class="inline">&quot;fr-FR&quot;</code>) if a catalogue with exactly that name exists, otherwise <code class="inline">nil</code>.</p><p>ex_cldr resolves <code class="inline">fr-FR</code> to <code class="inline">fr</code> for Gettext because both score the same and <code class="inline">fr</code> sorts first, so the user's regional choice would otherwise never reach the regional catalogue.</p>
+  </section>
+</section>
+<section class="detail" id="set_locale_config/0">
+
+  <div class="detail-header">
+    <a href="#set_locale_config/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set_locale_config()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/localise.ex#L473" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Config for the <code class="inline">Cldr.Plug.SetLocale</code> plug</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.1">
+
+
+    <title>ActivityPub.Safety.HTTP.Signatures — Bonfire v1.1.3-community-alpha.1</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.1
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">ActivityPub.<wbr />Safety.<wbr />HTTP.<wbr />Signatures</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.1)</small>
+
+    </h1>
+
+<a href="ActivityPub.Safety.HTTP.Signatures.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Implementation for behaviour from <a href="https://http-signatures.hexdocs.pm/0.1.1/HTTPSignatures.html"><code class="inline">HTTPSignatures</code></a> library.</p><p>Also provides signature format discovery helpers for adaptive signing
+(RFC 9421 vs draft-cavage), using the per-host cache (<a href="ActivityPub.Instances.html#get_host_cache/2"><code class="inline">ActivityPub.Instances.get_host_cache/2</code></a>) for the format
+and FEP-844e for capability detection.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#accepted_key?/1" data-no-tooltip="" translate="no">accepted_key?(key)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a signature by this kind of key may be accepted: not when its algorithm is disabled in <code class="inline">http_signature_algs</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#choose_signature_alg/1" data-no-tooltip="" translate="no">choose_signature_alg(host)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The algorithm to sign an RFC 9421 request to a host with, or nil for RSA: the first of <a href="#signature_algs/0"><code class="inline">signature_algs/0</code></a> the host is known to verify (see <a href="#get_signature_algs/1"><code class="inline">get_signature_algs/1</code></a>). RSA, which every host verifies, ends the search, and is the last resort even when disabled, as some hosts verify nothing else.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#determine_signature_format/2" data-no-tooltip="" translate="no">determine_signature_format(host, recipient_actor_data \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Determines the signature format to use for a given host.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fetch_fresh_public_key/1" data-no-tooltip="" translate="no">fetch_fresh_public_key(conn)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fetch public key from remote actor</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fetch_public_key/1" data-no-tooltip="" translate="no">fetch_public_key(conn)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Get or fetch public key from local cache/DB</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_public_key/1" data-no-tooltip="" translate="no">get_public_key(conn)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Get public key from local cache/DB</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_signature_algs/1" data-no-tooltip="" translate="no">get_signature_algs(host)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The algorithms other than RSA (<code class="inline">&quot;ed25519&quot;</code>, <code class="inline">&quot;ml-dsa-44&quot;</code>, <code class="inline">&quot;ml-dsa-65&quot;</code>, <code class="inline">&quot;ml-dsa-87&quot;</code>) a host is known to verify RFC 9421 signatures with: learned from the <code class="inline">alg</code>s of its <code class="inline">Accept-Signature</code> responses, from the <code class="inline">alg</code> of requests it signs to us, and (ML-DSA only) from the Multikeys its actors publish (see <a href="#maybe_note_multikey_algs/1"><code class="inline">maybe_note_multikey_algs/1</code></a>). <code class="inline">[]</code> when none is known, and then it gets RSA.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_signature_format/1" data-no-tooltip="" translate="no">get_signature_format(host)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gets the cached signature format for a host.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_cache_accept_signature/2" data-no-tooltip="" translate="no">maybe_cache_accept_signature(host_or_uri, headers)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks response headers for <code class="inline">Accept-Signature</code> (RFC 9421 §5.1) and caches the format if present. Works with both GET and POST responses.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_extract_generator_info/2" data-no-tooltip="" translate="no">maybe_extract_generator_info(host, data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Extracts service_actor_uri and RFC 9421 support from actor data.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_note_multikey_algs/1" data-no-tooltip="" translate="no">maybe_note_multikey_algs(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Notes the algorithms of an actor's published Multikeys as ones its host verifies. Only keys the actor itself controls count.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_put_signature_algs/2" data-no-tooltip="" translate="no">maybe_put_signature_algs(host, algs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Adds to the algorithms a host is known to verify (see <a href="#get_signature_algs/1"><code class="inline">get_signature_algs/1</code></a>); any but those we sign with is left out.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maybe_put_signature_format/2" data-no-tooltip="" translate="no">maybe_put_signature_format(host, format)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Caches the signature format for a host.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prefer_for/2" data-no-tooltip="" translate="no">prefer_for(order, built_in \\ [&quot;ml-dsa-44&quot;, &quot;ml-dsa-65&quot;, &quot;ml-dsa-87&quot;, &quot;rsa-v1_5-sha256&quot;, &quot;ed25519&quot;])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The shortest <code class="inline">prefer</code> for <code class="inline">http_signature_algs</code> that gives <code class="inline">order</code> back from <a href="#signature_algs/1"><code class="inline">signature_algs/1</code></a>, up to RSA (nothing after it is signed with), ignoring algorithms that aren't in <code class="inline">order</code> (eg. disabled ones). An order that keeps the built-in one gives <code class="inline">[]</code>, so what a later release adds to the built-in order still takes its place.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#signature_algs/1" data-no-tooltip="" translate="no">signature_algs(built_in \\ [&quot;ml-dsa-44&quot;, &quot;ml-dsa-65&quot;, &quot;ml-dsa-87&quot;, &quot;rsa-v1_5-sha256&quot;, &quot;ed25519&quot;])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The HTTP signature algorithms, most preferred to sign with first, from the built-in order (ML-DSA-44, ML-DSA-65, ML-DSA-87, RSA, Ed25519) and the changes configured in <code class="inline">http_signature_algs</code>: those in <code class="inline">prefer</code> first, in that order (a set <code class="inline">pq_signature_level</code> after them), and none of those in <code class="inline">disabled</code>. Holding only changes, the config leaves room for what a later release adds to the built-in order.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#supported_signature_algs/0" data-no-tooltip="" translate="no">supported_signature_algs()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The built-in algorithms this node can sign with, in the built-in order: the ML-DSA levels only when OTP has them (built against OpenSSL 3.5 or later).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#supports_rfc9421?/1" data-no-tooltip="" translate="no">supports_rfc9421?(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks if actor data advertises RFC 9421 support via FEP-844e.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="accepted_key?/1">
+
+  <div class="detail-header">
+    <a href="#accepted_key?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">accepted_key?(key)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L256" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a signature by this kind of key may be accepted: not when its algorithm is disabled in <code class="inline">http_signature_algs</code>.</p>
+  </section>
+</section>
+<section class="detail" id="choose_signature_alg/1">
+
+  <div class="detail-header">
+    <a href="#choose_signature_alg/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">choose_signature_alg(host)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L242" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The algorithm to sign an RFC 9421 request to a host with, or nil for RSA: the first of <a href="#signature_algs/0"><code class="inline">signature_algs/0</code></a> the host is known to verify (see <a href="#get_signature_algs/1"><code class="inline">get_signature_algs/1</code></a>). RSA, which every host verifies, ends the search, and is the last resort even when disabled, as some hosts verify nothing else.</p>
+  </section>
+</section>
+<section class="detail" id="determine_signature_format/2">
+
+    <span id="determine_signature_format/1"></span>
+
+  <div class="detail-header">
+    <a href="#determine_signature_format/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">determine_signature_format(host, recipient_actor_data \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L399" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Determines the signature format to use for a given host.</p><p>Checks (in order):</p><ol><li>Cachex cache</li><li>FEP-844e on recipient actor data (if provided)</li><li>Stored service actor in DB</li><li>Default to <code class="inline">:cavage</code></li></ol>
+  </section>
+</section>
+<section class="detail" id="fetch_fresh_public_key/1">
+
+  <div class="detail-header">
+    <a href="#fetch_fresh_public_key/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch_fresh_public_key(conn)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L101" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Fetch public key from remote actor</p>
+  </section>
+</section>
+<section class="detail" id="fetch_public_key/1">
+
+  <div class="detail-header">
+    <a href="#fetch_public_key/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch_public_key(conn)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L79" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Get or fetch public key from local cache/DB</p>
+  </section>
+</section>
+<section class="detail" id="get_public_key/1">
+
+  <div class="detail-header">
+    <a href="#get_public_key/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_public_key(conn)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L24" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Get public key from local cache/DB</p>
+  </section>
+</section>
+<section class="detail" id="get_signature_algs/1">
+
+  <div class="detail-header">
+    <a href="#get_signature_algs/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_signature_algs(host)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L161" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The algorithms other than RSA (<code class="inline">&quot;ed25519&quot;</code>, <code class="inline">&quot;ml-dsa-44&quot;</code>, <code class="inline">&quot;ml-dsa-65&quot;</code>, <code class="inline">&quot;ml-dsa-87&quot;</code>) a host is known to verify RFC 9421 signatures with: learned from the <code class="inline">alg</code>s of its <code class="inline">Accept-Signature</code> responses, from the <code class="inline">alg</code> of requests it signs to us, and (ML-DSA only) from the Multikeys its actors publish (see <a href="#maybe_note_multikey_algs/1"><code class="inline">maybe_note_multikey_algs/1</code></a>). <code class="inline">[]</code> when none is known, and then it gets RSA.</p>
+  </section>
+</section>
+<section class="detail" id="get_signature_format/1">
+
+  <div class="detail-header">
+    <a href="#get_signature_format/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_signature_format(host)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L135" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gets the cached signature format for a host.</p><p>Returns <code class="inline">:rfc9421</code>, <code class="inline">:cavage</code>, or <code class="inline">nil</code> if unknown.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_cache_accept_signature/2">
+
+  <div class="detail-header">
+    <a href="#maybe_cache_accept_signature/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_cache_accept_signature(host_or_uri, headers)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L440" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks response headers for <code class="inline">Accept-Signature</code> (RFC 9421 §5.1) and caches the format if present. Works with both GET and POST responses.</p><p>Accepts either a <code class="inline">%{headers: list}</code> response struct or a plain headers list, plus a host string or URI/URL to extract the host from.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_extract_generator_info/2">
+
+  <div class="detail-header">
+    <a href="#maybe_extract_generator_info/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_extract_generator_info(host, data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L365" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Extracts service_actor_uri and RFC 9421 support from actor data.</p><p>Handles two cases:</p><ul><li>User actors with a <code class="inline">generator</code> field (FEP-844e) pointing to the Application</li><li>Application/service actors with <code class="inline">implements</code> directly on themselves</li></ul>
+  </section>
+</section>
+<section class="detail" id="maybe_note_multikey_algs/1">
+
+  <div class="detail-header">
+    <a href="#maybe_note_multikey_algs/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_note_multikey_algs(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L288" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Notes the algorithms of an actor's published Multikeys as ones its host verifies. Only keys the actor itself controls count.</p><ul><li>In <code class="inline">authentication</code> (CID 1.0), the keys the actor signs HTTP requests with: Ed25519 and ML-DSA.</li><li>In <code class="inline">assertionMethod</code> (FEP-521a): ML-DSA only. Servers publish an Ed25519 key there for object integrity proofs (FEP-8b32) without verifying Ed25519 HTTP signatures, so a request signed with it gets a 401. Such a host gets Ed25519 once it signs a request to us with it, names it in <code class="inline">Accept-Signature</code>, or lists it in <code class="inline">authentication</code>.</li></ul>
+  </section>
+</section>
+<section class="detail" id="maybe_put_signature_algs/2">
+
+  <div class="detail-header">
+    <a href="#maybe_put_signature_algs/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_put_signature_algs(host, algs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L171" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Adds to the algorithms a host is known to verify (see <a href="#get_signature_algs/1"><code class="inline">get_signature_algs/1</code></a>); any but those we sign with is left out.</p>
+  </section>
+</section>
+<section class="detail" id="maybe_put_signature_format/2">
+
+  <div class="detail-header">
+    <a href="#maybe_put_signature_format/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maybe_put_signature_format(host, format)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L147" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Caches the signature format for a host.</p>
+  </section>
+</section>
+<section class="detail" id="prefer_for/2">
+
+    <span id="prefer_for/1"></span>
+
+  <div class="detail-header">
+    <a href="#prefer_for/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">prefer_for(order, built_in \\ [&quot;ml-dsa-44&quot;, &quot;ml-dsa-65&quot;, &quot;ml-dsa-87&quot;, &quot;rsa-v1_5-sha256&quot;, &quot;ed25519&quot;])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L220" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The shortest <code class="inline">prefer</code> for <code class="inline">http_signature_algs</code> that gives <code class="inline">order</code> back from <a href="#signature_algs/1"><code class="inline">signature_algs/1</code></a>, up to RSA (nothing after it is signed with), ignoring algorithms that aren't in <code class="inline">order</code> (eg. disabled ones). An order that keeps the built-in one gives <code class="inline">[]</code>, so what a later release adds to the built-in order still takes its place.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">prefer_for</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;ed25519&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ml-dsa-44&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ml-dsa-65&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ml-dsa-87&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;rsa-v1_5-sha256&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;ed25519&quot;</span><span class="p" data-group-id="group-3">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="signature_algs/1">
+
+    <span id="signature_algs/0"></span>
+
+  <div class="detail-header">
+    <a href="#signature_algs/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">signature_algs(built_in \\ [&quot;ml-dsa-44&quot;, &quot;ml-dsa-65&quot;, &quot;ml-dsa-87&quot;, &quot;rsa-v1_5-sha256&quot;, &quot;ed25519&quot;])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L196" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The HTTP signature algorithms, most preferred to sign with first, from the built-in order (ML-DSA-44, ML-DSA-65, ML-DSA-87, RSA, Ed25519) and the changes configured in <code class="inline">http_signature_algs</code>: those in <code class="inline">prefer</code> first, in that order (a set <code class="inline">pq_signature_level</code> after them), and none of those in <code class="inline">disabled</code>. Holding only changes, the config leaves room for what a later release adds to the built-in order.</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:activity_pub</span><span class="p">,</span><span class="w"> </span><span class="ss">http_signature_algs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="ss">prefer</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;ed25519&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="ss">disabled</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;ml-dsa-87&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="supported_signature_algs/0">
+
+  <div class="detail-header">
+    <a href="#supported_signature_algs/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">supported_signature_algs()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L206" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The built-in algorithms this node can sign with, in the built-in order: the ML-DSA levels only when OTP has them (built against OpenSSL 3.5 or later).</p>
+  </section>
+</section>
+<section class="detail" id="supports_rfc9421?/1">
+
+  <div class="detail-header">
+    <a href="#supports_rfc9421?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">supports_rfc9421?(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/safety/http_signatures_adapter.ex#L320" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks if actor data advertises RFC 9421 support via FEP-844e.</p><p>Looks for an entry whose URI contains <code class="inline">rfc9421</code> in <code class="inline">actor.generator.implements</code> (user actors),
+or directly in <code class="inline">actor.implements</code> (Application/service actors which are
+themselves the generator).</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>
