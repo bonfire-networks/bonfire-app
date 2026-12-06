@@ -343,7 +343,7 @@ dev-federate-dance-tunnel bore_port1="1" bore_port2="2": (dev-federate-tunnel-da
 # Obtain an OAuth token for E2E tests and print shell export lines.
 # Usage: eval $(just oauth-token) — requires E2E_LOGIN, E2E_PASSWORD in env.
 # If E2E_CLIENT_ID and E2E_CLIENT_SECRET are already set, registration is skipped (client reuse).
-@oauth-token client_jsonld_file="extensions/bonfire_ui_common/assets/static/tauri/client.jsonld":
+oauth-token client_jsonld_file="extensions/bonfire_ui_common/assets/static/tauri/client.jsonld":
 	#!/usr/bin/env bash
 	set -e
 	E2E_APP_URL="${E2E_APP_URL:-http://${HOSTNAME:-localhost}:${PUBLIC_PORT:-4000}}"
@@ -486,7 +486,7 @@ test-tauri-e2e-federated-co-device grep="@federated-co-device(?!-)" exclude_grep
 # with_s1_alice2=true  → s1_alice_d2 (same actor as alice, socket 2)
 # with_s2_charlie=true → s2_charlie_d1 (server 2, socket 3)
 # with_s1_bob=true     → s1_bob_d1 (2nd actor on server 1, socket 4)
-@_test-tauri-e2e grep="@single-device(?!-)" with_s1_alice2="false" with_s2_charlie="false" with_s1_bob="false" pw_flags="" exclude_grep="'@proposal'":
+_test-tauri-e2e grep="@single-device(?!-)" with_s1_alice2="false" with_s2_charlie="false" with_s1_bob="false" pw_flags="" exclude_grep="'@proposal'":
 	#!/usr/bin/env bash
 	set -e
 	cleanup() {
@@ -740,7 +740,7 @@ dev-dance-db-down:
 	TEST_INSTANCE=yes just mix ecto.drop --force -r Bonfire.Common.TestInstanceRepo
 
 # Internal: spawn a bore tunnel on bore_port, set HOSTNAME, then run TUNNELED_CMD
-@_with-bore-tunnel bore_port="1": services
+_with-bore-tunnel bore_port="1": services
 	#!/usr/bin/env bash
 	( trap '' INT; just tunnel-bore {{bore_port}} ) &
 	tunnel_pid=$!
@@ -748,7 +748,7 @@ dev-dance-db-down:
 	HOSTNAME="{{bore_port}}.{{BORE_SERVER}}" PUBLIC_PORT=443 FEDERATE=yes HOT_CODE_RELOAD=0 PHX_SERVER=yes TUNNELED=yes eval "$TUNNELED_CMD"
 
 # runs `cmd` (the dev server by default) tunnelled, and in "dance" mode the test instance tunnelled too
-@_with-federate-tunneled bore_port1="1" bore_port2="2" mode='' cmd="just _dev":
+_with-federate-tunneled bore_port1="1" bore_port2="2" mode='' cmd="just _dev":
 	#!/usr/bin/env bash
 	if [ "{{mode}}" = "dance" ]; then
 		( trap '' INT; just tunnel-bore {{bore_port2}} ${TEST_INSTANCE_SERVER_PORT:-4002} ) &
@@ -1759,7 +1759,7 @@ rel-docker-compose *args:
 	{{ if WITH_DOCKER != "no" { "(echo Starting docker services to run in the background: $services && just _start-services docker-compose \"$services\") || echo \"WARNING: You may want to make sure the docker daemon is started or run 'colima start' first.\"" } else { "just nix-services \"$services\"" } }}
 
 # Start docker services via the given compose recipe (docker-compose or rel-docker-compose), using SEARCH_ADAPTER env to choose between meili and sonic when "search" is in the list, and DB_ADAPTER env to choose between postgres and yugabyte when "db" is in the list
-@_start-services compose="docker-compose" services="db search":
+_start-services compose="docker-compose" services="db search":
 	#!/usr/bin/env bash
 	set -euo pipefail
 	other=""
@@ -1841,7 +1841,7 @@ shell:
 @docker *args='':
 	just docker-cmd docker {{args}}
 
-@docker-cmd cmd="docker" *args='':
+docker-cmd cmd="docker" *args='':
 	#!/usr/bin/env bash
 	export $(./tool-versions-to-env.sh 3 | xargs)
 	ELIXIR_VERSION_CLEAN="${ELIXIR_VERSION%%-otp-*}"

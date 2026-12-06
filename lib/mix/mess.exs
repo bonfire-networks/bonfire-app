@@ -255,7 +255,7 @@ if not Code.ensure_loaded?(Mess) do
           #    dep
           # end || []
         end)
-        |> IO.inspect(label: "dep_specs")
+        # |> IO.inspect(label: "dep_specs")
         |> maybe_filter_umbrella(opts)
 
         # |> Enum.reject(&is_nil/1)
@@ -273,7 +273,8 @@ if not Code.ensure_loaded?(Mess) do
          (read_umbrella(opts)
           |> Keyword.keys()))
       |> Enum.uniq()
-      |> IO.inspect(label: "umbrella apps for #{inspect(opts)}")
+
+      # |> IO.inspect(label: "umbrella apps for #{inspect(opts)}")
     end
 
     @doc """

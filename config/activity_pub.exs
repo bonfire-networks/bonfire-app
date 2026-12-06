@@ -20,7 +20,22 @@ config :activity_pub,
   object_integrity_cryptosuite: "eddsa-jcs-2022",
   # how a proof's `domain` is checked: `:relay` accepts our own host, or the group relaying the activity (FEP-1b12); see `ActivityPub.Safety.IntegrityProofs`
   object_integrity_domain_check: :relay,
-  # the ML-DSA level of the post-quantum key an actor signs RFC 9421 HTTP signatures with, for servers that verify ML-DSA: "ml-dsa-44", "ml-dsa-65" or "ml-dsa-87" (a key is made at this level on first use; one made at another level is kept and stays published). 65 and 87 make a `Signature` header of 4.4 and 6.2 KB, over Cowboy's default 4096-byte limit for one header value
+  # HTTP signature algorithms: changes to the built-in order (ML-DSA-44, ML-DSA-65, ML-DSA-87, RSA, Ed25519), which a new release may add to. Outgoing RFC 9421 requests are signed with the first one a host is known to verify; every host verifies RSA, so nothing after it is used (Ed25519 is accepted but not signed with). An actor's ML-DSA key is made at the first ML-DSA level (65 and 87 make a `Signature` header of 4.4 and 6.2 KB, over Cowboy's default 4096-byte limit for one header value)
+  http_signature_algs: [
+    # moved ahead of the built-in order, in this order, eg. ["ed25519"] to sign with Ed25519 to hosts that verify it
+    prefer: [],
+    # never signed with, and refused when verifying, eg. an algorithm an advisory discourages (RSA stays the last resort to sign with, as some hosts verify nothing else)
+    disabled: [],
+    # what the instance settings call each algorithm (translated there); one a release adds to the built-in order needs one here
+    labels: %{
+      "ml-dsa-44" => "ML-DSA-44 (post-quantum, accepted most widely)",
+      "ml-dsa-65" => "ML-DSA-65 (post-quantum, stronger, larger requests)",
+      "ml-dsa-87" => "ML-DSA-87 (post-quantum, strongest, largest requests, refused by some servers)",
+      "rsa-v1_5-sha256" => "RSA (most widely supported)",
+      "ed25519" => "Ed25519 (elliptic curve, fast)"
+    }
+  ],
+  # an ML-DSA level ("ml-dsa-44", "ml-dsa-65" or "ml-dsa-87") preferred right after `http_signature_algs: [prefer: …]`, so it is the actor's level unless `prefer` names another (a key made at another level is kept and stays published). Saving the signature algorithms in the instance settings clears it
   pq_signature_level: "ml-dsa-44",
   # how an actor's ML-DSA keys are written in its `assertionMethod` (`publicKeyMultibase`): `:base64url` (`u…`, as the W3C quantum-resistant Data Integrity draft requires and FEP-521b proposes, and as tootik and Pixelfed publish them) or `:base58btc` (`z…`, what FEP-521a as accepted requires). Every implementation that reads ML-DSA keys (Mastodon, Pixelfed, tootik) reads both. The Ed25519 key is always base58btc, the only encoding Friendica, Hubzilla, streams and forte read
   mldsa_multikey_encoding: :base64url,
@@ -156,13 +171,7 @@ config :activity_pub, :http,
   send_user_agent: true,
   adapter: [
     recv_timeout: 30_000,
-    connect_timeout: 10_000,
-    ssl_options: [
-      # Workaround for remote server certificate chain issues
-      # partial_chain: &:hackney_connect.partial_chain/1,
-      # We don't support TLS v1.3 yet
-      versions: [:tlsv1, :"tlsv1.1", :"tlsv1.2"]
-    ]
+    connect_timeout: 10_000
   ]
 
 config :activity_pub, ActivityPub.Web.Endpoint,

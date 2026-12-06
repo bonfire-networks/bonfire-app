@@ -12,7 +12,7 @@ dnf install -q -y \
   openssl-devel ncurses-devel \
   unixODBC-devel unixODBC \
   libatomic \
-  sqlite cmake
+  sqlite cmake rsync
 
 # optional: SCTP support for Erlang (not critical)
 dnf install -q -y lksctp-tools-devel || true

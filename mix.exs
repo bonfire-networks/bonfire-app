@@ -63,7 +63,8 @@ defmodule Bonfire.Umbrella.MixProject do
     else
       []
     end
-    |> Mixer.log(label: "main_deps")
+
+  # |> Mixer.log(label: "main_deps")
 
   maybe_api_deps =
     if(System.get_env("WITH_API_GRAPHQL") not in no?,
@@ -347,12 +348,13 @@ defmodule Bonfire.Umbrella.MixProject do
 
   deps =
     Mixer.mess_sources(flavour)
-    |> Mixer.log(label: "mess sources", limit: :infinity)
+    # |> Mixer.log(label: "mess sources", limit: :infinity)
     |> Mess.deps(
       extra_deps,
       @mess_opts
     )
-    |> Mixer.log(label: "top level deps", limit: :infinity)
+
+  # |> Mixer.log(label: "top level deps", limit: :infinity)
 
   extra_release_apps =
     deps
@@ -373,7 +375,8 @@ defmodule Bonfire.Umbrella.MixProject do
     |> Enum.reject(&(&1 in [:bonfire, :ex_doc]))
     # ++ [:phoenix_live_head, :phoenix_live_favicon] # to avoid error with ex_doc being set to :load
     |> Enum.map(&{&1, :load})
-    |> Mixer.log("disabled extensions to still include in release")
+
+  # |> Mixer.log("disabled extensions to still include in release")
 
   test_federation = [
     "activity_pub",
