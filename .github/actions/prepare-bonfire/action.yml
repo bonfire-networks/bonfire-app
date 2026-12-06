@@ -54,10 +54,22 @@ runs:
         sudo apt-get install -q -y make build-essential docker-compose-plugin
     # from GitHub releases rather than snap, so a Snap Store outage does not fail every job
     - uses: extractions/setup-just@v4
+    # Hex and rebar are installed by the two steps below instead: setup-beam installs them from the project dir, where `mix` loads `config/`, whose `Mix.Project.deps_paths()` checks need Hex already, so it waits on "Shall I install Hex? [Yn]" until the job times out
     - uses: erlef/setup-beam@v1
       with:
         otp-version: ${{ inputs.otp }}
         elixir-version: ${{ inputs.elixir }}
+        install-hex: false
+        install-rebar: false
+    # outside the project dir, so `mix` doesn't load `config/` (see above), and before any step that runs `mix` in the project
+    - name: Install hex
+      shell: bash
+      working-directory: ${{ runner.temp }}
+      run: mix local.hex --force
+    - name: Install rebar
+      shell: bash
+      working-directory: ${{ runner.temp }}
+      run: mix local.rebar --force
 
     # ── Two DIFFERENT jobs, deliberately not sharing one cache ────────────────────────────────────
     # 1. BETWEEN runs: reuse the expensive fetch+compile. A hit here can come from an older commit (the key is mix.lock-based, and source changes without touching the lock), so it holds ONLY lock-derived content, never tracked source. Caching e.g. `config/` or `lib/` here would let a stale hit silently overwrite a checked-out change and test the wrong code.
@@ -83,12 +95,6 @@ runs:
       shell: bash
       run: just deps-clean-stitched
 
-    - name: Install hex
-      shell: bash
-      run: mix local.hex --force
-    - name: Install rebar
-      shell: bash
-      run: mix local.rebar --force
     - name: Configure Git authentication for GitHub
       shell: bash
       run: git config --global url."https://${{ inputs.github-token }}@github.com/".insteadOf "https://github.com/"
