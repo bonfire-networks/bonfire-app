@@ -280,6 +280,10 @@ See the [pull request adding WSL support](https://github.com/bonfire-networks/bo
 
 Then run `just setup-dev` again.
 
+### `just dev` exits with signal 4, error 132, or `SIGILL`
+
+A precompiled Rust NIF may contain CPU instructions that are unavailable to the virtual machine. On Proxmox/QEMU, change the VM's CPU type to `host` (or expose the required instruction set) and restart the VM. If the CPU model cannot be changed, force the Rust NIFs to compile locally instead of using precompiled binaries by running `RUSTLER_BUILD_ALL=true just dev` after installing the required Rust toolchain. The first startup will take longer because the NIFs are compiled from source.
+
 ### EACCES Permissions Error
 
 If you get a permissions error when following any of the steps, run the following command and it should be fixed:
