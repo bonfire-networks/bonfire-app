@@ -146,7 +146,7 @@ This cautious approach ensures that actions are never accidentally permitted. If
 
 Understanding the final set of permissions applied to a user who belongs to multiple circles can be challenging. That’s why Bonfire provides a feature that allows you to look up a single user and preview the computed permissions associated with them.
 
-![Boundary set who can or cannot quote](assets/boundary-set-who-can-or-cannot-quote.png)
+[Try the toggle](example:Bonfire.UI.Boundaries.YesMaybeFalseLive.Examples/can)
 
 #### How Boundaries federate
 

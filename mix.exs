@@ -226,6 +226,8 @@ defmodule Bonfire.Umbrella.MixProject do
           only: :dev
         },
         {:live_debugger, "~> 1.0", only: :dev},
+        # component catalogue at /storybook, see `Bonfire.Web.Storybook`
+        {:phoenix_storybook, "~> 1.5.0", only: :dev},
         {:phoenix_live_reload, "~> 1.3", only: :dev, targets: [:host], override: true},
         # needed for building forked NIFs locally (e.g. decent with keychain support)
         {:rustler, ">= 0.0.0", only: rustler_envs},
@@ -720,6 +722,8 @@ defmodule Bonfire.Umbrella.MixProject do
 
   defp aliases do
     [
+      # ExDoc's own `docs` task ignores `source_beam:` since ExDoc 0.40, so extensions would get no module pages
+      docs: ["bonfire.docs"],
       "hex.setup": ["local.hex --force"],
       "rebar.setup": ["local.rebar --force"],
       hex_setup: [
