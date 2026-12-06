@@ -100,17 +100,19 @@ config :bonfire_common, Bonfire.Common.Repo,
   log: false,
   stacktrace: true
 
-config :sql,
-  pools: [
-    default: %{
-      username: pg_username,
-      password: pg_pw,
-      hostname: pg_host,
-      database: database,
-      adapter: SQL.Adapters.Postgres,
-      repo: Bonfire.Common.Repo,
-      ssl: false
-    }
-  ]
+if Map.has_key?(Mix.Project.deps_paths(), :sql) do
+  config :sql,
+    pools: [
+      default: %{
+        username: pg_username,
+        password: pg_pw,
+        hostname: pg_host,
+        database: database,
+        adapter: SQL.Adapters.Postgres,
+        repo: Bonfire.Common.Repo,
+        ssl: false
+      }
+    ]
+end
 
 config :rustler_precompiled, force_build_all: System.get_env("RUSTLER_BUILD_ALL") in ["true", "1"]

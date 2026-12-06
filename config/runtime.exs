@@ -569,50 +569,56 @@ end
 
 # Error reporting
 
-case System.get_env("SENTRY_DSN", "") do
-  "" ->
-    config :sentry, modularity: :disabled
+# the `sentry` dep is only included in dev and prod
+if config_env() != :test do
+  case System.get_env("SENTRY_DSN", "") do
+    "" ->
+      config :sentry, modularity: :disabled
 
-  dsn ->
-    IO.puts("NOTE: errors will be reported to Sentry.")
+    dsn ->
+      IO.puts("NOTE: errors will be reported to Sentry.")
 
-    config :sentry,
-      dsn: dsn,
-      integrations: [
-        oban: [
-          capture_errors: true,
-          cron: [enabled: true]
+      config :sentry,
+        dsn: dsn,
+        integrations: [
+          oban: [
+            capture_errors: true,
+            cron: [enabled: true]
+          ]
         ]
-      ]
 
-    if System.get_env("SENTRY_NAME") do
-      config :sentry, server_name: System.get_env("SENTRY_NAME")
-    end
+      if System.get_env("SENTRY_NAME") do
+        config :sentry, server_name: System.get_env("SENTRY_NAME")
+      end
+  end
+
+  config :sentry,
+    source_code_exclude_patterns: [
+      ~r/\/flavours\//,
+      ~r/\/extensions\//,
+      ~r/\/deps\//,
+      ~r/\/_build\//,
+      ~r/\/priv\//,
+      ~r/\/test\//
+    ]
 end
 
-config :sentry,
-  source_code_exclude_patterns: [
-    ~r/\/flavours\//,
-    ~r/\/extensions\//,
-    ~r/\/deps\//,
-    ~r/\/_build\//,
-    ~r/\/priv\//,
-    ~r/\/test\//
-  ]
+# the `appsignal` dep is only included when an API key is set at build time
+if :code.lib_dir(:appsignal) != {:error, :bad_name} do
+  case EnvSecrets.env_or_file("APPSIGNAL_PUSH_API_KEY", "") do
+    "" ->
+      config :appsignal, :config, active: false
 
-case EnvSecrets.env_or_file("APPSIGNAL_PUSH_API_KEY", "") do
-  "" ->
-    config :appsignal, :config, active: false
+    api_key ->
+      IO.puts("NOTE: errors and performance metrics will be reported to AppSignal.")
 
-  api_key ->
-    IO.puts("NOTE: errors and performance metrics will be reported to AppSignal.")
-
-    config :appsignal, :config,
-      otp_app: :bonfire,
-      name: System.get_env("APPSIGNAL_APP_NAME", "bonfire"),
-      push_api_key: api_key,
-      env: config_env(),
-      active: true
+      config :appsignal, :config,
+        otp_app: :bonfire,
+        name: System.get_env("APPSIGNAL_APP_NAME", "bonfire"),
+        push_api_key: api_key,
+        env: config_env(),
+        active: true
+  end
 end
 
 config :untangle,

@@ -493,6 +493,7 @@ if not Code.ensure_loaded?(Bonfire.Mixer) do
     end
 
     # Specifies which paths to compile per environment
+    # TODO: only the `test/support` of the extensions matching the CLI test paths is compiled, so a run targeting a different extension than the last one changes the source set and recompiles the app's dependents (64 files); time it, then consider always including every extension's `test/support`
     def elixirc_paths(config, :test) do
       paths_to_test = cli_args_paths_to_test()
 

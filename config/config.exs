@@ -22,6 +22,9 @@ bonfire_deps =
 dep_paths =
   if Code.ensure_loaded?(Bonfire.Mixer), do: Bonfire.Mixer.dep_paths(bonfire_deps), else: []
 
+# whether an app is part of this build, to avoid warnings about configuring an app that is not available
+in_build? = fn app -> Map.has_key?(Mix.Project.deps_paths(), app) end
+
 #### Basic configuration
 
 # You probably won't want to touch these. You might override some in
@@ -141,16 +144,18 @@ repos = [repo]
 config :bonfire, ecto_repos: repos
 config :paginator, ecto_repos: repos
 config :activity_pub, ecto_repos: repos
-config :rauversion_extension, :repo_module, repo
 config :activity_pub, :repo, repo
 config :activity_pub, :endpoint_module, Bonfire.Web.Endpoint
 config :paper_trail, repo: repo
 
-config :rauversion_extension, :user_schema, Bonfire.Data.Identity.User
-config :rauversion_extension, :router_helper, Bonfire.Web.Router.Helpers
-config :rauversion_extension, :default_layout_module, Bonfire.UI.Common.LayoutView
-config :rauversion_extension, :user_table, "pointers_pointer"
-config :rauversion_extension, :user_key_type, :uuid
+if in_build?.(:rauversion_extension) do
+  config :rauversion_extension, :repo_module, repo
+  config :rauversion_extension, :user_schema, Bonfire.Data.Identity.User
+  config :rauversion_extension, :router_helper, Bonfire.Web.Router.Helpers
+  config :rauversion_extension, :default_layout_module, Bonfire.UI.Common.LayoutView
+  config :rauversion_extension, :user_table, "pointers_pointer"
+  config :rauversion_extension, :user_key_type, :uuid
+end
 
 config :bonfire, Bonfire.Common.Repo, types: Bonfire.Geolocate.PostgresTypes
 
@@ -192,7 +197,10 @@ config :surf_context,
   skip_modules: [LiveSelect, SEO, Bonfire.UI.Common.CoreComponents]
 
 config :needle_uid, pride_enabled: false
-config :pride, use_rust: true
+
+if in_build?.(:pride) do
+  config :pride, use_rust: true
+end
 
 config :paper_trail,
   item_type: Needle.UID,
@@ -227,28 +235,36 @@ config :mime, :extensions, Bonfire.Files.MimeTypes.unique_extension_for_mime()
 
 IO.puts("Mime types prepared")
 
-config :os_mon,
-  disk_space_check_interval: 60,
-  memory_check_interval: 15,
-  disk_almost_full_threshold: 0.85,
-  start_cpu_sup: false
+# `os_mon` is only started by an extension that lists it in its `extra_applications`
+if in_build?.(:article_ai) do
+  config :os_mon,
+    disk_space_check_interval: 60,
+    memory_check_interval: 15,
+    disk_almost_full_threshold: 0.85,
+    start_cpu_sup: false
+end
 
-config :wobserver,
-  mode: :plug,
-  remote_url_prefix: "/admin/system/wobserver"
+if in_build?.(:wobserver) do
+  config :wobserver,
+    mode: :plug,
+    remote_url_prefix: "/admin/system/wobserver"
+end
 
-config :sentry,
-  # dsn: "this-should-be-set-in-env-and-loaded-in-runtime.exs",
-  environment_name: Mix.env(),
-  # TODO? see https://hexdocs.pm/sentry/upgrade-10-x.html#actively-package-your-source-code
-  # NOTE: enabling `enable_source_code_context` errors with `Found two source files in different source root paths with the same relative path`
-  enable_source_code_context: false,
-  root_source_code_paths: [project_root] ++ dep_paths,
-  # NOTE: source_code_exclude_patterns moved to runtime.exs (cannot include regex in release config with Elixir 1.19+)
-  context_lines: 15,
-  # to not send client IP addresses to Sentry:
-  before_send: {Bonfire.Common.Errors, :sentry_before_send},
-  tags: %{app_version: Mix.Project.config()[:version]}
+# the `sentry` dep is only included in dev and prod
+if config_env() != :test do
+  config :sentry,
+    # dsn: "this-should-be-set-in-env-and-loaded-in-runtime.exs",
+    environment_name: Mix.env(),
+    # TODO? see https://hexdocs.pm/sentry/upgrade-10-x.html#actively-package-your-source-code
+    # NOTE: enabling `enable_source_code_context` errors with `Found two source files in different source root paths with the same relative path`
+    enable_source_code_context: false,
+    root_source_code_paths: [project_root] ++ dep_paths,
+    # NOTE: source_code_exclude_patterns moved to runtime.exs (cannot include regex in release config with Elixir 1.19+)
+    context_lines: 15,
+    # to not send client IP addresses to Sentry:
+    before_send: {Bonfire.Common.Errors, :sentry_before_send},
+    tags: %{app_version: Mix.Project.config()[:version]}
+end
 
 # OpenTelemetry base configuration
 # This ensures OpenTelemetry is properly initialized with minimal setup
@@ -276,18 +292,22 @@ if System.get_env("WITH_LV_NATIVE") in ["1", "true"] do
 
   IO.puts("Native app config prepared")
 else
-  config :live_view_native,
-    modularity: :disabled
+  if in_build?.(:live_view_native) do
+    config :live_view_native,
+      modularity: :disabled
+  end
 
   IO.puts("Native app config skipped")
 end
 
 # NOTE: putting this here to avoid (LiveViewNative.PluginError) error in CI even when disabled
-config :live_view_native,
-  plugins: [
-    LiveViewNative.SwiftUI
-    # LiveViewNative.Jetpack
-  ]
+if in_build?.(:live_view_native) do
+  config :live_view_native,
+    plugins: [
+      LiveViewNative.SwiftUI
+      # LiveViewNative.Jetpack
+    ]
+end
 
 # TODO: refactor
 # if Code.ensure_loaded?(Bonfire.Mixer) and Code.ensure_loaded?(Hex) and Bonfire.Mixer.compile_disabled?() do

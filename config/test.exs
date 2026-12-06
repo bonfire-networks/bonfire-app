@@ -82,7 +82,9 @@ if !federate? do
 end
 
 # Configure Req.Test stubs
-config :bonfire_rss, :req_options, plug: {Req.Test, Bonfire.RSS}
+if Map.has_key?(Mix.Project.deps_paths(), :bonfire_rss) do
+  config :bonfire_rss, :req_options, plug: {Req.Test, Bonfire.RSS}
+end
 
 #  enable federation in tests, since we're either using mocks or integration testing with TEST_INSTANCE 
 config :activity_pub, :instance, federating: true
@@ -113,16 +115,20 @@ config :bonfire,
 
 config :pbkdf2_elixir, :rounds, 1
 
-config :argon2_elixir,
-  t_cost: 1,
-  m_cost: 8
+if Map.has_key?(Mix.Project.deps_paths(), :argon2_elixir) do
+  config :argon2_elixir,
+    t_cost: 1,
+    m_cost: 8
+end
 
 config :mix_test_interactive,
   clear: true
 
-config :exsync,
-  src_monitor: false,
-  extra_extensions: [".leex", ".heex", ".js", ".css", ".sface"]
+if Map.has_key?(Mix.Project.deps_paths(), :exsync) do
+  config :exsync,
+    src_monitor: false,
+    extra_extensions: [".leex", ".heex", ".js", ".css", ".sface"]
+end
 
 {chromedriver_path, _} = System.cmd("sh", ["-c", "command -v chromedriver"])
 

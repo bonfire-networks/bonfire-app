@@ -27,9 +27,11 @@ config :activity_pub, :instance, federating: false
 
 # config :surface, :compiler, warn_on_undefined_props: false
 
-config :live_view_native_stylesheet,
-  annotations: false,
-  pretty: false
+if Map.has_key?(Mix.Project.deps_paths(), :live_view_native_stylesheet) do
+  config :live_view_native_stylesheet,
+    annotations: false,
+    pretty: false
+end
 
 # temporarily disable the following  
 config :bonfire_ui_social, Bonfire.UI.Social.WidgetFeedControlsLive, modularity: :disabled

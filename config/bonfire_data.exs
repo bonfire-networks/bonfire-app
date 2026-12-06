@@ -1306,67 +1306,69 @@ config :bonfire_files, Media,
 
 ######### other extensions
 
-config :bonfire_pages, Page,
-  code:
-    (quote do
-       # mixins
-       unquote_splicing(
-         common.([
-           :activities,
-           :activity,
-           :caretaker,
-           :created,
-           :post_content,
-           :like_count,
-           :boost_count
-         ])
-       )
+if Map.has_key?(Mix.Project.deps_paths(), :bonfire_pages) do
+  config :bonfire_pages, Page,
+    code:
+      (quote do
+         # mixins
+         unquote_splicing(
+           common.([
+             :activities,
+             :activity,
+             :caretaker,
+             :created,
+             :post_content,
+             :like_count,
+             :boost_count
+           ])
+         )
 
-       # multimixins
-       unquote_splicing(common.([:controlled, :tags, :media, :feed_publishes, :ranked]))
+         # multimixins
+         unquote_splicing(common.([:controlled, :tags, :media, :feed_publishes, :ranked]))
 
-       # special
-       #  has_one(:permitted, unquote(Permitted), foreign_key: :object_id)
+         # special
+         #  has_one(:permitted, unquote(Permitted), foreign_key: :object_id)
 
-       # add references of page sections
-       many_to_many(:sections, unquote(Pointer),
-         join_through: unquote(Bonfire.Data.Assort.Ranked),
-         unique: true,
-         join_keys: [scope_id: :id, item_id: :id],
-         on_replace: :delete
-       )
-     end)
+         # add references of page sections
+         many_to_many(:sections, unquote(Pointer),
+           join_through: unquote(Bonfire.Data.Assort.Ranked),
+           unique: true,
+           join_keys: [scope_id: :id, item_id: :id],
+           on_replace: :delete
+         )
+       end)
 
-config :bonfire_pages, Section,
-  code:
-    (quote do
-       # mixins
-       unquote_splicing(
-         common.([
-           :activities,
-           :activity,
-           :caretaker,
-           :created,
-           :post_content,
-           :like_count,
-           :boost_count
-         ])
-       )
+  config :bonfire_pages, Section,
+    code:
+      (quote do
+         # mixins
+         unquote_splicing(
+           common.([
+             :activities,
+             :activity,
+             :caretaker,
+             :created,
+             :post_content,
+             :like_count,
+             :boost_count
+           ])
+         )
 
-       # multimixins
-       unquote_splicing(common.([:controlled, :tags, :media, :feed_publishes, :ranked]))
+         # multimixins
+         unquote_splicing(common.([:controlled, :tags, :media, :feed_publishes, :ranked]))
 
-       # special
-       #  has_one(:permitted, unquote(Permitted), foreign_key: :object_id)
+         # special
+         #  has_one(:permitted, unquote(Permitted), foreign_key: :object_id)
 
-       # add references of page sections
-       many_to_many(:pages, unquote(Pointer),
-         join_through: unquote(Bonfire.Data.Assort.Ranked),
-         unique: true,
-         join_keys: [item_id: :id, scope_id: :id],
-         on_replace: :delete
-       )
-     end)
+         # add references of page sections
+         many_to_many(:pages, unquote(Pointer),
+           join_through: unquote(Bonfire.Data.Assort.Ranked),
+           unique: true,
+           join_keys: [item_id: :id, scope_id: :id],
+           on_replace: :delete
+         )
+       end)
+end
 
 config :bonfire_files, Media,
   code:
@@ -1547,16 +1549,18 @@ config :bonfire_valueflows, ValueFlows.Proposal,
        unquote_splicing(common.([:direct_replies]))
      end)
 
-config :bonfire_valueflows_observe, ValueFlows.Observe.Observation,
-  code:
-    (quote do
-       # mixins
-       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
-       # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
-       # has
-       unquote_splicing(common.([:direct_replies]))
-     end)
+if Map.has_key?(Mix.Project.deps_paths(), :bonfire_valueflows_observe) do
+  config :bonfire_valueflows_observe, ValueFlows.Observe.Observation,
+    code:
+      (quote do
+         # mixins
+         unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+         # multimixins
+         unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+         # has
+         unquote_splicing(common.([:direct_replies]))
+       end)
+end
 
 config :bonfire_poll, Bonfire.Poll.Question,
   code:

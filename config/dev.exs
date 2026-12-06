@@ -175,19 +175,23 @@ config :phoenix, :stacktrace_depth, 60
 
 config :phoenix, :plug_init_mode, :runtime
 
-config :exsync,
-  src_monitor: true,
-  reload_timeout: to_timeout(millisecond: 75),
-  # addition_dirs: ["/forks"],
-  extra_extensions: [".leex", ".heex", ".js", ".css", ".sface"]
+if Map.has_key?(Mix.Project.deps_paths(), :exsync) do
+  config :exsync,
+    src_monitor: true,
+    reload_timeout: to_timeout(millisecond: 75),
+    # addition_dirs: ["/forks"],
+    extra_extensions: [".leex", ".heex", ".js", ".css", ".sface"]
+end
 
 # config :source_inspector, :enabled, true
 config :phoenix_live_view,
   debug_attributes: true,
   debug_heex_annotations: true
 
-config :live_view_native_stylesheet,
-  annotations: true,
-  pretty: true
+if Map.has_key?(Mix.Project.deps_paths(), :live_view_native_stylesheet) do
+  config :live_view_native_stylesheet,
+    annotations: true,
+    pretty: true
+end
 
 config :bonfire_ui_common, static_cache_dev: System.get_env("STATIC_CACHE_DEV") in yes?
