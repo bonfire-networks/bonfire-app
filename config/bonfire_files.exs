@@ -77,7 +77,8 @@ config :bonfire_files, Bonfire.Files,
       SportsOrganization SportsTeam StadiumOrArena Store TattooParlor TelevisionStation
       TennisComplex TheaterGroup TireShop TouristInformationCenter ToyStore TravelAgency
       VacationRental VeterinaryCare WholesaleStore Winery WorkersUnion),
-    event: ~w(BroadcastEvent BusinessEvent ChildrensEvent ComedyEvent ConferenceEvent CourseInstance
+    event:
+      ~w(BroadcastEvent BusinessEvent ChildrensEvent ComedyEvent ConferenceEvent CourseInstance
       DanceEvent DeliveryEvent EducationEvent Event EventSeries ExhibitionEvent Festival
       FoodEvent Hackathon LiteraryEvent MusicEvent OnDemandEvent PerformingArtsEvent
       PublicationEvent SaleEvent ScreeningEvent SocialEvent SportsEvent TheaterEvent
@@ -119,7 +120,8 @@ config :bonfire_files, Bonfire.Files,
       TelevisionStation TennisComplex TireShop TouristAttraction TouristDestination
       TouristInformationCenter ToyStore TrainStation TravelAgency VacationRental Volcano
       Waterfall WholesaleStore Winery Zoo),
-    product: ~w(BusOrCoach Car DietarySupplement Drug IndividualProduct Motorcycle MotorizedBicycle
+    product:
+      ~w(BusOrCoach Car DietarySupplement Drug IndividualProduct Motorcycle MotorizedBicycle
       Product ProductCollection ProductGroup ProductModel SomeProducts Vehicle)
   ],
   # the kinds a page's Open Graph type also says, when its JSON-LD says none
@@ -132,4 +134,7 @@ config :bonfire_files, Bonfire.Files.EmojiUploader, max_size: 128
 config :bonfire_files, Bonfire.Files.LocationMetadata, tool_timeout: to_timeout(second: 10)
 
 # the library's `%URI{}` uploads are fetched through `Bonfire.Common.HTTP` (private and loopback hosts refused on every hop, body size capped) instead of its default `:httpc` fetch
-config :entrepot, :uri_fetcher, {Bonfire.Files, :fetch_body}
+config :entrepot, :uri_fetcher, Bonfire.Files.UriFetcher
+
+# commands (`ffmpeg`, `vips`...) run through `ExCmd`, which kills the operating system process of one that runs past its timeout (the default runner leaves it running)
+config :entrepot, :runner, Bonfire.Files.ExCmdRunner

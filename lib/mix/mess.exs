@@ -236,7 +236,7 @@ if not Code.ensure_loaded?(Mess) do
     def read_umbrella(opts) do
       config_dir = opts[:config_dir] || "../../config/"
       path = "#{config_dir}deps.path"
-      ext_path = Bonfire.Mixer.forks_path()
+      # ext_path = Bonfire.Mixer.forks_path()
 
       opts =
         opts
