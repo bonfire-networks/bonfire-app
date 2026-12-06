@@ -1302,7 +1302,15 @@ config :bonfire_data_social, Profile,
 
 # the Media columns a profile points at, which `Bonfire.Files.Media.referenced_elsewhere?/2` checks before a Media row is deleted
 config :bonfire_files, Media,
-  referenced_by: [{Bonfire.Data.Social.Profile, [:icon_id, :image_id]}]
+  referenced_by: [{Bonfire.Data.Social.Profile, [:icon_id, :image_id]}],
+  # the uploader that stored a Waffle-era Media such a column points at, for `Bonfire.Files.DataMigrations.MigrateWaffleEraFiles`. A list is a set: a profile's `image_id` holds banners and images, so the folder of the file decides
+  uploader_by_reference: [
+    {Bonfire.Data.Social.Profile,
+     [
+       icon_id: Bonfire.Files.IconUploader,
+       image_id: [Bonfire.Files.ImageUploader, Bonfire.Files.BannerUploader]
+     ]}
+  ]
 
 ######### other extensions
 

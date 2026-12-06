@@ -9,4 +9,10 @@ config :bonfire_files, Bonfire.Files.Media,
     {ValueFlows.Planning.Intent, [:image_id]},
     {ValueFlows.EconomicResource, [:image_id]},
     {ValueFlows.Knowledge.ResourceSpecification, [:image_id]}
+  ],
+  # the uploader that stored a Waffle-era Media such a column points at: the GraphQL upload maps `image` to `ImageUploader`
+  uploader_by_reference: [
+    {ValueFlows.Planning.Intent, [image_id: Bonfire.Files.ImageUploader]},
+    {ValueFlows.EconomicResource, [image_id: Bonfire.Files.ImageUploader]},
+    {ValueFlows.Knowledge.ResourceSpecification, [image_id: Bonfire.Files.ImageUploader]}
   ]
