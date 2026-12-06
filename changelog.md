@@ -7,6 +7,17 @@ SPDX-License-Identifier: CC0-1.0
 
 # Changelog: past releases
 
+## Unreleased
+
+### Added
+
+- ✨ ActivityPub actors now list the keys that can sign their HTTP requests (Ed25519 and post-quantum ML-DSA) under `authentication`, as the W3C Controlled Identifiers spec asks, next to `assertionMethod` for object proofs. Bonfire also reads it from other servers: a key listed there can sign a delivery, and tells Bonfire which algorithms that server checks, so it can sign to it with Ed25519 or ML-DSA instead of RSA. Keys that `authentication` or `assertionMethod` names by id, listed elsewhere in the JSON document, are found too (thanks @mayel)
+- ✨ Admins can choose which HTTP signature algorithms this instance prioritises when signing, and which it refuses, eg. to de-prioritise or drop one that a security advisory discourages without waiting for a new Bonfire release. The instance settings list them in order, to move up or down and turn on or off, in place of the post-quantum signature level select. (thanks @mayel)
+
+### Changed
+
+- 🔒 This instance no longer signs requests with Ed25519 by default, as the NSA's December 2026 advisory expects 256-bit elliptic curves to fall first. Servers that check post-quantum (ML-DSA) signatures get those, and the rest get RSA. Ed25519 signatures from other servers are still accepted, and `prefer: ["ed25519"]` signs with it again (thanks @mayel)
+
 ## Bonfire [1.1.2 (2026-12-03)]
 
 ### Security
