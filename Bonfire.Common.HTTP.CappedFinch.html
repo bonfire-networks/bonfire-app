@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="dist/sidebar_items-57BE1FD9.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,11 +118,72 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>A Tesla adapter over Finch that stops reading a response at a size limit, instead of reading all of it and comparing afterwards.</p><p>As URLs may come from users or remote servers that answer with whatever they like, with the <code class="inline">:max_body_bytes</code> adapter option set:</p><ul><li>a <code class="inline">content-length</code> over the limit is refused as soon as the headers are in, before any of the body is read</li><li>a body with no (or a wrong) <code class="inline">content-length</code> is read only until it goes over the limit, and the connection is then closed</li></ul><p>Either way the result is <code class="inline">{:error, :body_too_large}</code>. Without the option this is <a href="https://tesla.hexdocs.pm/1.23.0/Tesla.Adapter.Finch.html"><code class="inline">Tesla.Adapter.Finch</code></a>, and so are requests with a body that is not a binary (multipart, streams), as those are uploads.</p><p>The same adapter exists as <a href="ActivityPub.Federator.HTTP.CappedFinch.html"><code class="inline">ActivityPub.Federator.HTTP.CappedFinch</code></a>, since the ActivityPub library doesn't depend on this one: a fix here belongs there too.</p>
+<p>A Tesla adapter over Finch that stops reading a response at a size limit, instead of reading all of it and comparing afterwards.</p><p>As URLs may come from users or remote servers that answer with whatever they like, with the <code class="inline">:max_body_bytes</code> adapter option set:</p><ul><li>a <code class="inline">content-length</code> over the limit is refused as soon as the headers are in, before any of the body is read</li><li>a body with no (or a wrong) <code class="inline">content-length</code> is read only until it goes over the limit, and the connection is then closed</li></ul><p>Either way the result is <code class="inline">{:error, :body_too_large}</code>.</p><p>With <code class="inline">response: :stream</code> as well, the call returns as soon as the status and headers are in, with <code class="inline">body</code> a lazy stream of chunks (an empty one for a status outside 200 to 299, whose connection is closed at once). The stream reads one chunk at a time, only when it is asked for, and closing it, or the death of the process that made the call, closes the connection. A body that ends incomplete raises <a href="Bonfire.Common.HTTP.Error.html"><code class="inline">Bonfire.Common.HTTP.Error</code></a> when the stream is read (<code class="inline">:body_too_large</code> past the limit, <code class="inline">:deadline_exceeded</code>, or the failed read's own reason). The stream can be read by any process (a <a href="https://elixir.hexdocs.pm/Task.html"><code class="inline">Task</code></a>, a tool's stdin feeder): each chunk goes to the process that asked for it. The <code class="inline">:deadline</code> option (milliseconds) limits the whole call, the wait for the headers and for the consumer included. The task is in the env's <code class="inline">opts</code> (<code class="inline">:stream_task</code>), and <a href="#stop_stream/1"><code class="inline">stop_stream/1</code></a> stops it.</p><p>Without the <code class="inline">:max_body_bytes</code> option this is <a href="https://tesla.hexdocs.pm/1.23.0/Tesla.Adapter.Finch.html"><code class="inline">Tesla.Adapter.Finch</code></a>, and so are requests with a body that is not a binary (multipart, streams), as those are uploads.</p><p>The same adapter exists as <a href="ActivityPub.Federator.HTTP.CappedFinch.html"><code class="inline">ActivityPub.Federator.HTTP.CappedFinch</code></a>, since the ActivityPub library doesn't depend on this one: a fix here belongs there too.</p>
     </section>
 
 </div>
 
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#stop_stream/1" data-no-tooltip="" translate="no">stop_stream(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Stops the task that reads the response of a streamed call (and so closes its connection), given the <a href="https://tesla.hexdocs.pm/1.23.0/Tesla.Env.html"><code class="inline">Tesla.Env</code></a> it returned. For a caller that decides, once it has the headers, not to read the body. Does nothing for an env that has no such task, and can be called again.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="stop_stream/1">
+
+  <div class="detail-header">
+    <a href="#stop_stream/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">stop_stream(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/capped_finch.ex#L151" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Stops the task that reads the response of a streamed call (and so closes its connection), given the <a href="https://tesla.hexdocs.pm/1.23.0/Tesla.Env.html"><code class="inline">Tesla.Env</code></a> it returned. For a caller that decides, once it has the headers, not to read the body. Does nothing for an env that has no such task, and can be called again.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
 
     <footer class="footer">
 

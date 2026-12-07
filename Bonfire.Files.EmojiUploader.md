@@ -39,6 +39,10 @@ The width and height (in pixels) an emoji is shrunk to fit within.
 
 # `prepare_setting`
 
+# `preset_size`
+
+The `{width, height}` an upload is resized to exactly (a cover preset), or `nil` where it is only fitted within a box.
+
 # `put_setting`
 
 # `remote_url`

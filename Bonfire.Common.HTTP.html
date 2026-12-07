@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="dist/sidebar_items-57BE1FD9.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -207,6 +207,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#get_stream/3" data-no-tooltip="" translate="no">get_stream(url, headers \\ [], options \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Fetches a URL and returns <code class="inline">{:ok, %{status: status, headers: headers, body: body}}</code> as soon as the headers are in, with <code class="inline">body</code> a lazy stream of the response body's chunks, read one at a time as they are asked for. The caller picks where it goes (<code class="inline">Enum.into(File.stream!(path))</code>, a converter's stdin, an upload…). Same options as <a href="#request/5"><code class="inline">request/5</code></a> (the private address check, <code class="inline">follow_redirects:</code> and <code class="inline">max_body_bytes:</code> apply as there), and</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#max_body_bytes/0" data-no-tooltip="" translate="no">max_body_bytes()</a>
 
       </div>
@@ -326,7 +336,7 @@ Bonfire
       <h1 class="signature" translate="no">delete(url, body \\ &quot;&quot;, headers \\ [], options \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L243" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L297" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -348,7 +358,7 @@ Bonfire
       <h1 class="signature" translate="no">ensure_ready()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L246" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L300" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -424,7 +434,7 @@ Bonfire
       <h1 class="signature" translate="no">get_cached(url, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L173" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L227" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -448,7 +458,7 @@ Bonfire
       <h1 class="signature" translate="no">get_cached_body(url, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L189" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L243" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -458,6 +468,32 @@ Bonfire
   <section class="docstring">
 
 <p>Like <a href="#get_body/3"><code class="inline">get_body/3</code></a>, cached, but returns the body or <code class="inline">nil</code> (a failed fetch is cached for a short time only, as an error tuple).</p>
+  </section>
+</section>
+<section class="detail" id="get_stream/3">
+
+    <span id="get_stream/1"></span>
+
+    <span id="get_stream/2"></span>
+
+  <div class="detail-header">
+    <a href="#get_stream/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_stream(url, headers \\ [], options \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L181" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Fetches a URL and returns <code class="inline">{:ok, %{status: status, headers: headers, body: body}}</code> as soon as the headers are in, with <code class="inline">body</code> a lazy stream of the response body's chunks, read one at a time as they are asked for. The caller picks where it goes (<code class="inline">Enum.into(File.stream!(path))</code>, a converter's stdin, an upload…). Same options as <a href="#request/5"><code class="inline">request/5</code></a> (the private address check, <code class="inline">follow_redirects:</code> and <code class="inline">max_body_bytes:</code> apply as there), and:</p><ul><li><code class="inline">:check_headers</code> - a function of the final response's status and headers (after any redirects), returning <code class="inline">:ok</code> or <code class="inline">{:error, reason}</code>. On an error the connection is closed, no stream is returned, and <code class="inline">{:error, reason}</code> is returned. A function that raises gives an error tuple the same way.</li><li><code class="inline">:deadline</code> - milliseconds for the whole download, the wait for the headers and for the consumer included</li></ul><p>A status the caller did not expect (e.g. one outside 200 to 299) comes back as it is, with an empty body and its connection already closed. A body that ends incomplete (a failed read, the size limit, the deadline) raises <a href="Bonfire.Common.HTTP.Error.html"><code class="inline">Bonfire.Common.HTTP.Error</code></a> while the stream is read, so a halt never stands for a whole body: a consumer must not rescue it and go on with what it has. The stream can be read by any process, and a caller that dies closes the connection (a reader then gets the error while it reads). A request that was refused, or that failed, returns the error as <a href="#request/5"><code class="inline">request/5</code></a> does. An adapter that returns a whole body (e.g. the mocked one in tests) gives a one-element stream.</p>
   </section>
 </section>
 <section class="detail" id="max_body_bytes/0">
@@ -496,7 +532,7 @@ Bonfire
       <h1 class="signature" translate="no">patch(url, body, headers \\ [], options \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L235" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L289" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -522,7 +558,7 @@ Bonfire
       <h1 class="signature" translate="no">post(url, body, headers \\ [], options \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L219" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L273" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -548,7 +584,7 @@ Bonfire
       <h1 class="signature" translate="no">put(url, body, headers \\ [], options \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L227" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/http.ex#L281" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

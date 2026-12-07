@@ -35,6 +35,15 @@ Returns `{:ok, body}` only for a 200 answer with a binary body, `{:error, {:unex
 
 Like `get_body/3`, cached, but returns the body or `nil` (a failed fetch is cached for a short time only, as an error tuple).
 
+# `get_stream`
+
+Fetches a URL and returns `{:ok, %{status: status, headers: headers, body: body}}` as soon as the headers are in, with `body` a lazy stream of the response body's chunks, read one at a time as they are asked for. The caller picks where it goes (`Enum.into(File.stream!(path))`, a converter's stdin, an upload…). Same options as `request/5` (the private address check, `follow_redirects:` and `max_body_bytes:` apply as there), and:
+
+  - `:check_headers` - a function of the final response's status and headers (after any redirects), returning `:ok` or `{:error, reason}`. On an error the connection is closed, no stream is returned, and `{:error, reason}` is returned. A function that raises gives an error tuple the same way.
+  - `:deadline` - milliseconds for the whole download, the wait for the headers and for the consumer included
+
+A status the caller did not expect (e.g. one outside 200 to 299) comes back as it is, with an empty body and its connection already closed. A body that ends incomplete (a failed read, the size limit, the deadline) raises `Bonfire.Common.HTTP.Error` while the stream is read, so a halt never stands for a whole body: a consumer must not rescue it and go on with what it has. The stream can be read by any process, and a caller that dies closes the connection (a reader then gets the error while it reads). A request that was refused, or that failed, returns the error as `request/5` does. An adapter that returns a whole body (e.g. the mocked one in tests) gives a one-element stream.
+
 # `max_body_bytes`
 
 The size over which a response body is refused: the `:max_body_bytes` option of a request, else `config :bonfire_common, :http, max_body_bytes: …` (10 MB by default).

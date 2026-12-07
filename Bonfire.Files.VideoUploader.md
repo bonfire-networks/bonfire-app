@@ -25,6 +25,10 @@ Uploader for smaller image icons, usually used as avatars.
 
 TODO: Support resizing.
 
+# `preset_size`
+
+The `{width, height}` an upload is resized to exactly (a cover preset), or `nil` where it is only fitted within a box.
+
 # `remote_url`
 
 # `storage_dir`

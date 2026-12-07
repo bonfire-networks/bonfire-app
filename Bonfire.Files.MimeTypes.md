@@ -25,10 +25,25 @@ Image types that are accepted by the image and emoji uploaders only because they
 
 Normalizes detected WAV aliases so the stored type matches the upload allowlist.
 
-Other types are left unchanged; the detector remains responsible for identifying file contents.
+Other types are left unchanged; the detector remains responsible for identifying file contents. The aliases of the JPEG, PNG and WAV types that servers send in a Content-Type header are mapped too.
 
     iex> Bonfire.Files.MimeTypes.normalize_type("audio/x-wav")
     "audio/wav"
+
+    iex> Bonfire.Files.MimeTypes.normalize_type("audio/wave")
+    "audio/wav"
+
+    iex> Bonfire.Files.MimeTypes.normalize_type("audio/vnd.wave")
+    "audio/wav"
+
+    iex> Bonfire.Files.MimeTypes.normalize_type("image/jpg")
+    "image/jpeg"
+
+    iex> Bonfire.Files.MimeTypes.normalize_type("image/pjpeg")
+    "image/jpeg"
+
+    iex> Bonfire.Files.MimeTypes.normalize_type("image/x-png")
+    "image/png"
 
     iex> Bonfire.Files.MimeTypes.normalize_type("audio/wav")
     "audio/wav"

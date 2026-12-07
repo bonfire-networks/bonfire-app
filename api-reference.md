@@ -549,6 +549,8 @@ or listing available extensions and their metadata.
   - [Bonfire.Common.HTTP.CappedFinch](Bonfire.Common.HTTP.CappedFinch.md): A Tesla adapter over Finch that stops reading a response at a size limit, instead of reading all of it and comparing afterwards.
   - [Bonfire.Common.HTTP.Connection](Bonfire.Common.HTTP.Connection.md): Specifies connection options for HTTP requests
 
+  - [Bonfire.Common.HTTP.Error](Bonfire.Common.HTTP.Error.md): Raised while a streamed response body is read (see `Bonfire.Common.HTTP.get_stream/3`) when the body ends incomplete, so that a halt never stands for a whole body. The `reason` is, for example, `:body_too_large`, `:deadline_exceeded`, `:timeout` or the transport's own error.
+
   - [Bonfire.Common.HTTP.MetadataEndpointCheck](Bonfire.Common.HTTP.MetadataEndpointCheck.md): Startup task (see `Bonfire.Common.StartupTasks`) that logs a warning when the cloud metadata address (169.254.169.254) accepts a connection from this server.
   - [Bonfire.Common.HTTP.RequestBuilder](Bonfire.Common.HTTP.RequestBuilder.md): Helper functions for building HTTP requests
 
@@ -774,12 +776,12 @@ File management extension for Bonfire.
   - [Bonfire.Files.Prepare](Bonfire.Files.Prepare.md)
   - [Bonfire.Files.Queues.VideoTranscode](Bonfire.Files.Queues.VideoTranscode.md): WIP https://github.com/bonfire-networks/bonfire-app/issues/920
 
+  - [Bonfire.Files.RemoteChecks](Bonfire.Files.RemoteChecks.md): Checks on a file fetched from a URL that run before the whole file is downloaded, so a refused file costs a few headers or one chunk of bandwidth instead of the whole body.
   - [Bonfire.Files.ResponsiveImage](Bonfire.Files.ResponsiveImage.md): Resizes images at compile time (when possible) or runtime
   - [Bonfire.Files.Routes](Bonfire.Files.Routes.md)
   - [Bonfire.Files.RuntimeConfig](Bonfire.Files.RuntimeConfig.md)
   - [Bonfire.Files.Simulation](Bonfire.Files.Simulation.md)
   - [Bonfire.Files.UriFetcher](Bonfire.Files.UriFetcher.md): The `:entrepot, :uri_fetcher` of Bonfire: fetches the body of a `%URI{}` through `Bonfire.Common.HTTP`, which refuses a private or loopback host (unless allowlisted in `:ssrf_allow_hosts`) on every hop, caps the body size, and here follows a few redirects.
-
   - [Bonfire.Files.Versions](Bonfire.Files.Versions.md)
   - [Bonfire.Files.VideoUploader](Bonfire.Files.VideoUploader.md)
   - [Bonfire.Mailer](Bonfire.Mailer.md): 

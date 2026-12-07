@@ -20,6 +20,10 @@
 Definition for any type of document, allows most media types
 that support documents, archives, video and audio.
 
+# `preset_size`
+
+The `{width, height}` an upload is resized to exactly (a cover preset), or `nil` where it is only fitted within a box.
+
 # `remote_url`
 
 # `storage_dir`

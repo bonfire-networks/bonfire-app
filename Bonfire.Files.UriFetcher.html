@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-DA588DD8.js"></script>
+    <script defer src="dist/sidebar_items-57BE1FD9.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,11 +118,104 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>The <code class="inline">:entrepot, :uri_fetcher</code> of Bonfire: fetches the body of a <code class="inline">%URI{}</code> through <a href="Bonfire.Common.HTTP.html"><code class="inline">Bonfire.Common.HTTP</code></a>, which refuses a private or loopback host (unless allowlisted in <code class="inline">:ssrf_allow_hosts</code>) on every hop, caps the body size, and here follows a few redirects.</p>
+<p>The <code class="inline">:entrepot, :uri_fetcher</code> of Bonfire: fetches the body of a <code class="inline">%URI{}</code> through <a href="Bonfire.Common.HTTP.html"><code class="inline">Bonfire.Common.HTTP</code></a>, which refuses a private or loopback host (unless allowlisted in <code class="inline">:ssrf_allow_hosts</code>) on every hop, caps the body size, and here follows a few redirects.</p><p><a href="#fetch_to_file/3"><code class="inline">fetch_to_file/3</code></a> is the fetch of an upload: it streams the body to a file, and stops as soon as the response headers or the first bytes show the file would be refused.</p>
     </section>
 
 </div>
 
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#deadline/1" data-no-tooltip="" translate="no">deadline(max_size)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The time the whole download of a file of at most <code class="inline">max_size</code> bytes may take, in milliseconds: a base (<code class="inline">:remote_fetch_deadline_base</code>) plus the time <code class="inline">max_size</code> takes at the minimum rate (<code class="inline">:remote_fetch_min_rate</code>, bytes per second). A server that sends a chunk just often enough not to time out cannot hold a fetch longer than this.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#fetch_to_file/3" data-no-tooltip="" translate="no">fetch_to_file(uri, path, definition)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Downloads <code class="inline">uri</code> to the file at <code class="inline">path</code>, as far as its checks allow, and returns <code class="inline">{:ok, path}</code>, or <code class="inline">{:error, reason}</code> with no file left.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="deadline/1">
+
+  <div class="detail-header">
+    <a href="#deadline/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">deadline(max_size)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/uri_fetcher.ex#L28" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The time the whole download of a file of at most <code class="inline">max_size</code> bytes may take, in milliseconds: a base (<code class="inline">:remote_fetch_deadline_base</code>) plus the time <code class="inline">max_size</code> takes at the minimum rate (<code class="inline">:remote_fetch_min_rate</code>, bytes per second). A server that sends a chunk just often enough not to time out cannot hold a fetch longer than this.</p>
+  </section>
+</section>
+<section class="detail" id="fetch_to_file/3">
+
+  <div class="detail-header">
+    <a href="#fetch_to_file/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch_to_file(uri, path, definition)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/uri_fetcher.ex#L50" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Downloads <code class="inline">uri</code> to the file at <code class="inline">path</code>, as far as its checks allow, and returns <code class="inline">{:ok, path}</code>, or <code class="inline">{:error, reason}</code> with no file left.</p><p><code class="inline">definition</code> is the uploader the file is for (its allowed types and max size apply), or <code class="inline">nil</code> when it is chosen after the download from the type found in the bytes: the types and the largest size of all of them apply until the first bytes tell, and then the chosen one's.</p><p>The checks, in order:</p><ul><li>at the response headers (see <a href="Bonfire.Files.RemoteChecks.html#check_headers/3"><code class="inline">Bonfire.Files.RemoteChecks.check_headers/3</code></a>): the status, the Content-Type and the declared size. A refusal closes the connection before any of the body is read, and no file is created.</li><li>once the first bytes are written (the <code class="inline">:remote_sniff_bytes</code> config), or the body has ended if it is shorter (see <a href="Bonfire.Files.RemoteChecks.html#sniff/2"><code class="inline">Bonfire.Files.RemoteChecks.sniff/2</code></a>): the type found in the bytes, and the pixels an image declares.</li><li>all along: the size so far, against the definition's max size and the global limit of <a href="Bonfire.Common.HTTP.html#max_body_bytes/0"><code class="inline">Bonfire.Common.HTTP.max_body_bytes/0</code></a>, and the total time (see <a href="#deadline/1"><code class="inline">deadline/1</code></a>).</li></ul><p>A connection that drops or goes quiet before the headers is retried the same way. A body that ends incomplete (the connection closed or went quiet before it was whole) is never taken for a whole one: the file is removed and the whole fetch is tried once more, in the time that is left of the deadline (it is not reset), and a second failure is the error. A refusal (of the headers, of the first bytes, of the size) and the deadline itself are not retried.</p><p>These checks save bandwidth and time and do not replace those on the whole file once it is downloaded, as a server can say anything in its headers.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
 
     <footer class="footer">
 

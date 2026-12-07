@@ -152,6 +152,10 @@ To use the uploader:
 - `media` (`Ecto.Schema.belongs_to(Media.t()) | nil`)
 - `media_id` (`Needle.UID.t() | nil`)
 
+# `all_allowed_media_types`
+
+The types that `definition_module/2` gives the document definition (those that the image and video definitions do not take), from the `:all_allowed_media_types` config.
+
 # `ap_image_object`
 
 Wrap a cover image URL as an AS2 `Image`, so a receiver has something to render without fetching the origin.
@@ -200,6 +204,10 @@ How many objects `media` is attached to (one indexed count), eg. to say how many
 
 # `cached_entrepot_url`
 
+# `check_pixel_cap`
+
+Refuses an image that declares more pixels than `:max_image_megapixels` allows: it can declare far more than its file size suggests, and the thumbnailers allocate for all of them.
+
 # `data_url`
 
 # `default_storage_name`
@@ -219,6 +227,14 @@ Deletes the files of a media (or media id). Only the media's creator or an insta
 # `file_extension`
 
 # `file_extension_only`
+
+# `file_too_large`
+
+The refusal of a file over the maximum size of its definition.
+
+# `file_type_not_allowed`
+
+The refusal of a file of a type its definition does not allow.
 
 # `full_url`
 
