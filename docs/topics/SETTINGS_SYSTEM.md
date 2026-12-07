@@ -129,13 +129,14 @@ Config.declare_and_get(
 Settings.declare_key([Bonfire.UI.Social.HomeLive, :include, :*], type: :boolean, scopes: [:user, :instance])
 
 # a category, in the module body
-Settings.declare_settings_category(:branding, name: l("Branding"))
+Settings.declare_settings_category(:identity, name: l("Identity"))
 ```
 
-The module must `use Bonfire.Common.Settings` (or `Config`), or the declaration is a compile error. The declaration is metadata (`name:`, `description:`, `category:`, `group:`, `keywords:`) and two rules every write of the key goes through (`put/3`, `put_raw/3`, `set/2`, the settings forms):
+The module must `use Bonfire.Common.Settings` (or `Config`), or the declaration is a compile error. The declaration is metadata (`name:`, `description:`, `category:`, `group:`, `keywords:`) and three rules every write of the key goes through (`put/3`, `put_raw/3`, `set/2`, the settings forms):
 
-- `type:` - the value is cast to it and checked: `:boolean`, `:integer`, `:string`, `:text`, `{:enum, values}`, `:atom`, `{:list, type}`, `:link`, `:map`, with `min:` and `max:` where they apply (see `Bonfire.Common.Settings.ValueType`). An enum value is stored as declared. A list replaces what is stored rather than merging into it, so `put(replace: true)` isn't needed for it.
+- `type:` - the value is cast to it and checked: `:boolean`, `:integer`, `:string`, `:text`, `:markdown`, `{:enum, values}`, `{:enum_from, keys}`, `:atom`, `{:list, type}`, `:link`, `:image`, `:map`, with `min:` and `max:` where they apply (see `Bonfire.Common.Settings.ValueType`). An enum value is stored as declared. A list replaces what is stored rather than merging into it, so `put(replace: true)` isn't needed for it.
 - `scopes:` - the scopes the key may be stored at; a write at another one is refused (`:user` also allows the account).
+- `access:` - at instance scope, the `edit:` verbs a write needs (`:configure` when it names none) and the `read:` verbs that may see it.
 
 A write with a value its declaration refuses is refused whole, before anything is stored, with an `{:error, message}` naming each key.
 
@@ -143,7 +144,7 @@ A read site can say a key is not a setting with `declare: false` in its options 
 
 ### The registry
 
-`Bonfire.Common.ConfigSettingsRegistry` puts every read site and declaration together, one entry per key normalised with `Config.keys_tree/1` (otp_app first). It is built on first use. `declared/0`, `undeclared/0`, `locate/1`, `categories/0` and `warnings/0` read it; declaration strings are translated when read.
+`Bonfire.Common.ConfigSettingsRegistry` puts every read site and declaration together, one entry per key normalised with `Config.keys_tree/1` (otp_app first). It is built at boot (a child of `Bonfire.Application`), or on first use when it isn't (mix tasks, a failed boot build), and kept in a `:persistent_term`. `declared/0`, `undeclared/0`, `locate/1`, `categories/0` and `warnings/0` read it; declaration strings are translated when read.
 
 ```bash
 just mix bonfire.settings.gaps          # counts of declared, opted-out and undeclared keys, and warnings
