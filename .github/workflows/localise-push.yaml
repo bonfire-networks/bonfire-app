@@ -67,7 +67,15 @@ jobs:
       - name: Push source strings to Transifex
         env:
           TX_TOKEN: ${{ secrets.TX_TOKEN }}
-        run: tx push
+        # only the resources whose source this flavour has: a domain kept by an extension the flavour doesn't depend on is never synced in, so its source isn't here
+        run: |
+          resources=""
+          while read -r header source; do
+            id=$(echo "$header" | sed -E 's/^\[o:([^:]+):p:([^:]+):r:([^]]+)\]$/\2.\3/')
+            if [ -f "$source" ]; then resources="$resources $id"; else echo "::notice::Skipping $id: $source is not in this flavour"; fi
+          done < <(awk '/^\[o:/ {header=$1} /^source_file/ {print header, $3}' .tx/config)
+          [ -n "$resources" ] || { echo "::error::No resource in .tx/config has its source here"; exit 1; }
+          tx push $resources
       # TODO: remove: the annotations live on Transifex only, and the sources are no longer committed in the app
       # - name: Create Pull Request for source strings
       #   uses: peter-evans/create-pull-request@v8
