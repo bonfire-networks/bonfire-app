@@ -336,6 +336,23 @@ config :bonfire, Bonfire.Common.Repo,
   [...]
 ```
 
+### `just dev` stops after `Application rustler_precompiled started` with `terminated ... by signal 4` and `exit code 132`
+
+Example:
+
+```
+[info] Application rustler_precompiled started at :"localenv@127.0.0.1"
+error: recipe `dev-run` was terminated on line 299 by signal 4
+error: recipe `dev` failed on line 289 with exit code 132
+```
+
+Signal 4 means illegal instruction (SIGILL). Some dependencies ship precompiled Rust NIFs, built for modern CPUs, and a virtual machine with a generic emulated CPU (for example the default QEMU CPU type in Proxmox) may not support the instructions they use.
+
+There are two possible fixes:
+
+- Make the VM expose your real CPU. In Proxmox, set the VM's CPU type to `host` (Hardware, Processors, Type), then restart the VM. Other hypervisors have a similar "host CPU" or "CPU passthrough" option.
+- Build the NIFs from source instead of using the precompiled ones: run `RUSTLER_BUILD_ALL=true just dev`. This needs a Rust toolchain (`rustc` and `cargo`, for example from [rustup](https://rustup.rs)) and makes the first compile slower.
+
 ### Compilation errors like `(ArgumentError) could not load module Needle.ULID due to reason :unavailable` or `(ArgumentError) could not load module Poison.Encoder due to reason :unavailable`
 
 This seems to be an issue with the order of compilation, you can usually work around it by cleaning the deps it complains about, eg: `just deps-clean needle_ulid` or `just deps-clean poison` or `just deps-clean jason`
