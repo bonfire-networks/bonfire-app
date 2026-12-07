@@ -284,6 +284,11 @@ config :activity_pub,
       # Whether replies are allowed, said alongside `interactionPolicy` because different software reads different ones: our captures have this from Pixelfed, PieFed, PeerTube and Mobilizon. PeerTube's namespace, per `https://join-lemmy.org/context.json`
       "pt" => "https://joinpeertube.org/ns#",
       "commentsEnabled" => "pt:commentsEnabled",
+      # the size in bytes of an attachment's file, as PeerTube sends it
+      "size" => %{
+        "@id" => "pt:size",
+        "@type" => "http://schema.org/Number"
+      },
       # MLS-over-ActivityPub: KeyPackage object type and endorsement fields
       "KeyPackage" => "https://purl.archive.org/socialweb/mls#KeyPackage",
       "mlsSignature" => "https://purl.archive.org/socialweb/mls#Signature",

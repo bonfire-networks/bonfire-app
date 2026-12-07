@@ -133,6 +133,22 @@ config :bonfire_files, Bonfire.Files.EmojiUploader, max_size: 128
 # the longest each tool that looks for a location in an upload (`exiftool`, `ffprobe`...) may run before it is stopped and the next step of the chain takes over
 config :bonfire_files, Bonfire.Files.LocationMetadata, tool_timeout: to_timeout(second: 10)
 
+# Content-Types that a misconfigured server sends for any file (`nil` stands for no Content-Type header): a remote file of one of them is not refused at the headers, its first bytes decide
+config :bonfire_files, :remote_fallback_content_types, [
+  nil,
+  "application/octet-stream",
+  "binary/octet-stream",
+  "application/unknown",
+  "text/plain"
+]
+
+# how many bytes of a remote file are written before its first bytes are checked (the type, and the size in pixels of an image)
+config :bonfire_files, :remote_sniff_bytes, 64 * 1024
+
+# the whole download of a remote file may take this long, plus the time the largest size that applies takes at the minimum rate (bytes per second)
+config :bonfire_files, :remote_fetch_deadline_base, to_timeout(minute: 2)
+config :bonfire_files, :remote_fetch_min_rate, 100 * 1024
+
 # the library's `%URI{}` uploads are fetched through `Bonfire.Common.HTTP` (private and loopback hosts refused on every hop, body size capped) instead of its default `:httpc` fetch
 config :entrepot, :uri_fetcher, Bonfire.Files.UriFetcher
 
