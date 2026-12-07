@@ -152,6 +152,19 @@ Compared as plain text: the summary, without its trailing hashtags and its last 
     iex> Bonfire.Social.PostContents.unless_repeating("Content warning: spoilers", "A long title for a thread", "<p>Its body</p>")
     "Content warning: spoilers"
 
+# `unless_repeating_title`
+
+An incoming reply's `name`, unless it only repeats the title of what it replies to. NodeBB puts the topic's title as `name` on every reply, so shown under the reply it says the thread's title again. A leading "Re: " and surrounding whitespace are ignored when comparing.
+
+    iex> Bonfire.Social.PostContents.unless_repeating_title("Cant edit posts", "Cant edit posts")
+    nil
+    iex> Bonfire.Social.PostContents.unless_repeating_title("Re: Cant edit posts ", "Cant edit posts")
+    nil
+    iex> Bonfire.Social.PostContents.unless_repeating_title("Another title", "Cant edit posts")
+    "Another title"
+    iex> Bonfire.Social.PostContents.unless_repeating_title("Cant edit posts", nil)
+    "Cant edit posts"
+
 # `versioning_enabled?`
 
 ---

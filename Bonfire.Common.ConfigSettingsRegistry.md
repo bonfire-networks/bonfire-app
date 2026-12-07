@@ -58,6 +58,10 @@ The declared keys (settings and config), each with its entry, the declaration tr
 
 # `evaluate_ast`
 
+# `find_registered_keys`
+
+Every entry the modules registered at compile time (read sites and declarations), as raw ASTs with each one's env. Also read by `mix bonfire.localise.extract`.
+
 # `format_registry`
 
 Format the registry for display/documentation

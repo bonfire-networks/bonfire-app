@@ -1,7 +1,7 @@
 # `mix bonfire.localise.merge_annotations`
 [🔗](https://github.com/bonfire-networks/bonfire_common/blob/main/lib/localise/merge_annotations.ex#L1)
 
-Merges the annotated copies of each `.po` file from several directories into one directory:
+Merges the annotated copies of each source (`.pot`, or `.po`) from several directories into one directory:
 
     mix bonfire.localise.merge_annotations --into priv/localisation annotated-1 annotated-2
 

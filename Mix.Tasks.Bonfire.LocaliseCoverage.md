@@ -5,7 +5,7 @@ Counts, per locale and domain, how many of the source strings a locale translate
 
     mix bonfire.localise_coverage [--dir priv/localisation] [--source-locale en]
 
-`--dir` holds the source catalogues (`<domain>.po`) and one folder per locale (`<locale>/LC_MESSAGES/<domain>.po`). `--source-locale` is the language the msgids are written in.
+`--dir` holds the source catalogues (`<domain>.pot`, or `<domain>.po` for a domain with no `.pot`) and one folder per locale (`<locale>/LC_MESSAGES/<domain>.po`). `--source-locale` is the language the msgids are written in.
 
 The total of a domain is the live entries of its source catalogue (not the obsolete `#~` ones). A string is translated when its `msgstr` is non-empty (every `msgstr[n]` for a plural) and it is not `fuzzy`, which Gettext ignores too. Keys the source no longer has are not counted, so a lagging locale file cannot push a share over 100%.
 

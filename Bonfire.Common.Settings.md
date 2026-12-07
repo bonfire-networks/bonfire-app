@@ -59,7 +59,7 @@ Declares a setting that has no static read site (keys built at runtime), with th
 # `declare_settings_category`
 *macro* 
 
-Declares a settings category, the placement that declarations name with `category:`: `declare_settings_category(:branding, name: l("Branding"), description: l("..."))`. Call it in the module body. `parent:` names the category it sits under (`declare_settings_category(:thread_sorting, name: l("Sorting"), parent: :discussions)`), which makes the categories a tree (`Bonfire.Common.ConfigSettingsRegistry.category_tree/0`); a category with no `parent:` is a root. A category that declarations name but nobody declares gets a label made from its name (see `Bonfire.Common.ConfigSettingsRegistry.category/1`).
+Declares a settings category, the placement that declarations name with `category:`: `declare_settings_category(:identity, name: l("Identity"), description: l("..."))`. Call it in the module body. `parent:` names the category it sits under (`declare_settings_category(:thread_sorting, name: l("Sorting"), parent: :discussions)`), which makes the categories a tree (`Bonfire.Common.ConfigSettingsRegistry.category_tree/0`); a category with no `parent:` is a root. A category that declarations name but nobody declares gets a label made from its name (see `Bonfire.Common.ConfigSettingsRegistry.category/1`).
 
 # `delete`
 
