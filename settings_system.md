@@ -120,7 +120,7 @@ Settings.declare_and_get(
 
 # a setting read from the app config (eg. shown to guests)
 Config.declare_and_get(
-  [category: :branding, name: l("Header layout"), scopes: [:instance],
+  [category: :identity, name: l("Header layout"), scopes: [:instance],
    type: {:enum, ~w(minimal logo_left masthead)}],
   [:ui, :theme, :guest_header], "minimal"
 )
@@ -480,7 +480,7 @@ Choose appropriate scopes:
 
 ### Security
 
-- Instance settings require admin permissions
+- Changing an instance setting needs the `edit:` verb of its key's `access:` on the instance, and `:configure` (which admins hold) for a key that declares none. Who may open an instance settings tab comes from declarations too: a category page from its keys' `access:`, any other tab from `Settings.declare_instance_tab/2` on its module, and `[edit: :configure]` for a tab nobody declared (`Bonfire.UI.Me.InstanceSettings`)
 - A secret (an API key) is read with `type: :secret` (`Settings.get(keys, nil, type: :secret)` returns a `Bonfire.Common.Secret`): every write of the key is then encrypted with `Bonfire.Common.Vault`. Never store one as a plain setting
 - Validate and sanitize user input
 - Consider privacy implications of settings data
@@ -533,7 +533,7 @@ end
    - Verify context includes current_user/current_account
 
 3. **Permission errors:**
-   - Instance settings require admin permissions
+   - Instance settings need the `edit:` verb of the key's `access:` on the instance (`:configure` when it declares none)
    - Check `skip_boundary_check: true` for testing
    - Verify user is properly authenticated
 
