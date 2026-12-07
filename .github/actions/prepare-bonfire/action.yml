@@ -120,6 +120,8 @@ runs:
           lib
           priv/repo
           priv/static
+          # the catalogues `localise-sync` gathers from the extensions (gitignored, so not in the checkout): tests read them, and the annotator writes to the `.pot` sources
+          priv/localisation
           mix.lock
         # exact key only: a partial (restore-keys) hit would be another run's workspace
         key: ${{ runner.os }}-otp${{ inputs.otp }}-elixir${{ inputs.elixir }}-${{ inputs.flavour }}-workspace-${{ github.run_id }}-${{ github.run_attempt }}
@@ -155,5 +157,7 @@ runs:
           lib
           priv/repo
           priv/static
+          # the catalogues `localise-sync` gathers from the extensions (gitignored, so not in the checkout): tests read them, and the annotator writes to the `.pot` sources
+          priv/localisation
           mix.lock
         key: ${{ runner.os }}-otp${{ inputs.otp }}-elixir${{ inputs.elixir }}-${{ inputs.flavour }}-workspace-${{ github.run_id }}-${{ github.run_attempt }}

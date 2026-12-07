@@ -146,6 +146,8 @@ jobs:
         name: localisation-annotated-${{ matrix.suite.partition }}
         # the sources `localise-sync` gathered from every extension, which the annotator writes to
         path: priv/localisation/*.pot
+        # fail here rather than in `localise_push`, which would only report a missing artifact
+        if-no-files-found: error
     - name: Check database down migrations
       if: matrix.suite.suite == 'db-down-migrations'
       # create + migrate first: the test DB is normally brought into being by the app booting during `mix test`, but this job runs no tests, so without ecto.create `ecto.rollback` finds no database
@@ -195,8 +197,9 @@ jobs:
       with:
         name: localisation-annotated
         path: priv/localisation/*.pot
+        if-no-files-found: error
 
-  # Pushes the source strings the `ui` suite annotated to Transifex and opens a PR with them.
+  # Pushes the source strings the `ui` suite annotated to Transifex.
   localise_push:
     needs: [check_file_changed, localise_merge]
     if: ${{ always() && needs.localise_merge.result == 'success' }}
