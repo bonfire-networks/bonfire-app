@@ -392,7 +392,9 @@ config :bonfire, Oban,
     # batched Meilisearch indexing flush (Bonfire.Search.Workers.IndexWorker);
     search_index: String.to_integer(System.get_env("QUEUE_SIZE_SEARCH_INDEX", "1")),
     # generic one-off future tasks any extension can schedule
-    scheduled: String.to_integer(System.get_env("QUEUE_SIZE_SCHEDULED", "1"))
+    scheduled: String.to_integer(System.get_env("QUEUE_SIZE_SCHEDULED", "1")),
+    # stores the file of a remote attachment on its row (Bonfire.Files.RemoteMediaWorker)
+    remote_media: String.to_integer(System.get_env("QUEUE_SIZE_REMOTE_MEDIA", "1"))
   ],
   plugins: [
     # delete job history after `OBAN_PRUNE_AFTER_HOURS` (in seconds here)

@@ -149,6 +149,9 @@ config :bonfire_files, :remote_sniff_bytes, 64 * 1024
 config :bonfire_files, :remote_fetch_deadline_base, to_timeout(minute: 2)
 config :bonfire_files, :remote_fetch_min_rate, 100 * 1024
 
+# the slowest rate (bytes per second) at which the job that stores a remote attachment's file is allowed to store a file of the definition's max size, in the job's timeout
+config :bonfire_files, :remote_media_min_store_rate, 100 * 1024
+
 # the library's `%URI{}` uploads are fetched through `Bonfire.Common.HTTP` (private and loopback hosts refused on every hop, body size capped) instead of its default `:httpc` fetch
 config :entrepot, :uri_fetcher, Bonfire.Files.UriFetcher
 
