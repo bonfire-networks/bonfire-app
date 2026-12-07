@@ -786,6 +786,154 @@ if not Code.ensure_loaded?(Bonfire.Mixer) do
       |> String.trim()
     end
 
+    @localisation_manifest ".synced"
+
+    @doc """
+    Gathers extensions' catalogues into `target` (the app's `priv/localisation`), where the one Gettext backend compiles them, beside the catalogues the app commits there itself.
+
+    Copies each source's `<locale>/LC_MESSAGES/*.po` and `<domain>.pot` in order, so a later source wins over an earlier one at the same path. A file already in `target` that the previous sync didn't write is the app's own, and wins over every source, which is how the app overrides an extension's catalogue. Files the previous sync wrote are removed first, so a catalogue no source has any more goes away.
+
+    Also copies each source the app commits as `<domain>.po` to `<domain>.pot` beside it, as extraction merges into `.pot` files only.
+
+    Skips catalogues under `opts[:blocked_locales]` and catalogues with no translated string, as ex_cldr can't compile a locale it has no definition for.
+
+    Runs before anything compiles, so it uses only `File` (no Expo).
+    """
+    def sync_localisation(sources, target, opts \\ []) do
+      blocked = opts[:blocked_locales] || []
+      manifest_path = Path.join(target, @localisation_manifest)
+
+      case File.read(manifest_path) do
+        {:ok, previous} ->
+          previous
+          |> String.split("\n", trim: true)
+          |> Enum.each(&File.rm(Path.join(target, &1)))
+
+        _ ->
+          nil
+      end
+
+      written =
+        sources
+        # `bonfire_common`'s `priv/localisation` is a symlink to the app's, so it comes up as a source, and copying the target's files onto themselves would empty them
+        |> Enum.reject(&localisation_same_dir?(&1, target))
+        |> Enum.reduce(MapSet.new(), fn source, written ->
+          (Path.wildcard(Path.join(source, "*/LC_MESSAGES/*.po")) ++
+             Path.wildcard(Path.join(source, "*.pot")))
+          |> Enum.reduce(written, fn file, written ->
+            rel = Path.relative_to(file, source)
+            dest = Path.join(target, rel)
+
+            cond do
+              localisation_locale(rel) in blocked -> written
+              Path.extname(rel) == ".po" and not localisation_translated?(file) -> written
+              File.exists?(dest) and not MapSet.member?(written, rel) -> written
+              true -> localisation_copy(file, dest, rel, written)
+            end
+          end)
+        end)
+
+      written =
+        Path.join(target, "*.po")
+        |> Path.wildcard()
+        |> Enum.reduce(written, fn file, written ->
+          rel = Path.basename(file, ".po") <> ".pot"
+          localisation_copy(file, Path.join(target, rel), rel, written)
+        end)
+
+      File.mkdir_p!(target)
+      File.write!(manifest_path, written |> Enum.sort() |> Enum.join("\n"))
+      written
+    end
+
+    @doc """
+    Runs `sync_localisation/3` for the `mix bonfire.localise.sync` alias, from every dep that ships catalogues into the backend's `:localisation_path`. Blocked locales come from `LOCALISE_BLOCKED_LOCALES` (space-separated), which `just localise-sync` sets.
+    """
+    def sync_localisation_task(_args) do
+      target = Application.get_env(:bonfire_common, :localisation_path, "priv/localisation")
+      blocked = System.get_env("LOCALISE_BLOCKED_LOCALES", "") |> String.split()
+
+      written = sync_localisation(localisation_sources(), target, blocked_locales: blocked)
+      Mix.shell().info("Synced #{MapSet.size(written)} localisation files into #{target}")
+    end
+
+    @doc """
+    The `priv/localisation` dirs of the deps that ship one (path, git or Hex deps alike), sorted by app name so the order, and so which one wins at a shared path, is stable.
+    """
+    def localisation_sources(deps_paths \\ Mix.Project.deps_paths()) do
+      deps_paths
+      |> Enum.sort()
+      |> Enum.map(fn {_app, path} -> Path.join(path, "priv/localisation") end)
+      |> Enum.filter(&File.dir?/1)
+    end
+
+    # `File.stat` follows symlinks, so the same inode means the same dir
+    defp localisation_same_dir?(a, b) do
+      with {:ok, %{inode: inode, major_device: device}} <- File.stat(a),
+           {:ok, %{inode: ^inode, major_device: ^device}} <- File.stat(b) do
+        true
+      else
+        _ -> false
+      end
+    end
+
+    defp localisation_copy(file, dest, rel, written) do
+      File.mkdir_p!(Path.dirname(dest))
+      File.cp!(file, dest)
+      MapSet.put(written, rel)
+    end
+
+    # the locale dir of a `<locale>/LC_MESSAGES/<domain>.po` path, nil for a top-level source
+    defp localisation_locale(rel) do
+      case Path.split(rel) do
+        [locale, "LC_MESSAGES", _] -> locale
+        _ -> nil
+      end
+    end
+
+    # whether a catalogue translates at least one message, leaving out the header (the entry whose msgid is empty)
+    defp localisation_translated?(file) do
+      file
+      |> File.read!()
+      |> String.split(~r/\R\s*\R/)
+      |> Enum.any?(fn entry ->
+        {msgid, msgstr} = localisation_entry_strings(entry)
+        msgid != "" and msgstr != ""
+      end)
+    end
+
+    # concatenates the quoted parts of an entry's msgid and of its msgstr (or msgstr[n]) lines, including continuation lines
+    defp localisation_entry_strings(entry) do
+      entry
+      |> String.split(~r/\R/)
+      |> Enum.reduce({nil, "", ""}, fn line, {field, msgid, msgstr} ->
+        cond do
+          String.starts_with?(line, "msgid ") ->
+            {:msgid, msgid <> localisation_quoted(line), msgstr}
+
+          String.starts_with?(line, "msgstr") ->
+            {:msgstr, msgid, msgstr <> localisation_quoted(line)}
+
+          String.starts_with?(line, "\"") and field == :msgid ->
+            {field, msgid <> localisation_quoted(line), msgstr}
+
+          String.starts_with?(line, "\"") and field == :msgstr ->
+            {field, msgid, msgstr <> localisation_quoted(line)}
+
+          true ->
+            {nil, msgid, msgstr}
+        end
+      end)
+      |> then(fn {_, msgid, msgstr} -> {msgid, msgstr} end)
+    end
+
+    defp localisation_quoted(line) do
+      case Regex.run(~r/"(.*)"\s*$/, line) do
+        [_, quoted] -> quoted
+        _ -> ""
+      end
+    end
+
     @doc """
     Unwraps an `{:ok, val}` tuple, returning the value, or returns a fallback value (nil by default) if the tuple is `{:error, _}` or `:error`.
     """

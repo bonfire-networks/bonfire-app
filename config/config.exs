@@ -64,7 +64,8 @@ config :bonfire,
   encryption_salt: "this-will-be-overriden-by-a-secure-string-in-runtime.exs"
 
 config :bonfire_common,
-  localisation_path: "priv/localisation"
+  # absolute, as the Gettext backend compiles from bonfire_common's own dir, which holds bonfire_common's own catalogues
+  localisation_path: Path.expand("../priv/localisation", __DIR__)
 
 endpoint_live_view = [
   # the time of inactivity allowed in the LiveView before compressing its own memory and state (LV's own default is 15000ms).

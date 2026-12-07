@@ -52,7 +52,7 @@ jobs:
       TEST_LOG_TRUNCATE: 340
       POOL_SIZE: 30
       TEST_LOG_LEVEL: notice
-      # turns on the localisation annotator, which adds the pages each string renders on to the source .po files as `#. URLs:` comments for translators. Read when each extension compiles, so it must match the test jobs' env.
+      # turns on the localisation annotator, which adds the pages each string renders on to the `.pot` sources as `#. URLs:` comments for translators. Read when each extension compiles, so it must match the test jobs' env.
       BONFIRE_POT_URL_BASE: https://campground.bonfire.cafe
       SECRET_KEY_BASE: "kSNSvYkWk14onNdbYzhEqFyG5TzpOO9+FFlk5sIrhTk0RV6+FeL/nM8DWQffDah4woepgQdrP6J8cjWGyehcWcRWvIIWXsghp0yY9/fEjgfUekD15P9LGRCmu6exIQ6g"
       SIGNING_SALT: "NPkqpeTx/q9xGQRWwRpqBWI7bCxeHMAF4L2PHntfjVtd8GZD2BQKe9KLnkIR5WbLVdZt24FWuR+Hy5WoXaZM4APydGvC2+w2enJmskOckX5VY1Bpvm7JGKu+QymgIgK/"
@@ -144,7 +144,8 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: localisation-annotated-${{ matrix.suite.partition }}
-        path: priv/localisation/*.po
+        # the sources `localise-sync` gathered from every extension, which the annotator writes to
+        path: priv/localisation/*.pot
     - name: Check database down migrations
       if: matrix.suite.suite == 'db-down-migrations'
       # create + migrate first: the test DB is normally brought into being by the app booting during `mix test`, but this job runs no tests, so without ecto.create `ecto.rollback` finds no database
@@ -193,7 +194,7 @@ jobs:
     - uses: actions/upload-artifact@v7
       with:
         name: localisation-annotated
-        path: priv/localisation/*.po
+        path: priv/localisation/*.pot
 
   # Pushes the source strings the `ui` suite annotated to Transifex and opens a PR with them.
   localise_push:

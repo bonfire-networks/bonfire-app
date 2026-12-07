@@ -745,6 +745,8 @@ defmodule Bonfire.Umbrella.MixProject do
         "deps.clean " <> Mixer.deps_to_clean(config(), :api) <> " --build"
       ],
       "bonfire.deps.compile": [&Bonfire.Mixer.deps_compile_task/1],
+      # a function, so it runs before anything compiles: the Gettext backend compiles what this gathers
+      "bonfire.localise.sync": [&Bonfire.Mixer.sync_localisation_task/1],
       "ecto.seeds": [
         "run priv/repo/seeds.exs"
       ],

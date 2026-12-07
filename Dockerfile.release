@@ -157,6 +157,9 @@ RUN MIX_ENV=prod mix deps.compile --include-children needle_uid needle_ulid 
 
 COPY --parents --link priv/extras ./
 
+# gather the translations each extension ships (in its own `priv/localisation`) into the app's, which the Gettext backend compiles from
+RUN MIX_ENV=prod mix bonfire.localise.sync
+
 # compile app (needs to be before building assets so it includes Surface hooks & component CSS)
 RUN MIX_ENV=prod mix compile
 

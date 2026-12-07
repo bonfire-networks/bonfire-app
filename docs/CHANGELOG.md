@@ -13,10 +13,21 @@ SPDX-License-Identifier: CC0-1.0
 
 - ✨ ActivityPub actors now list the keys that can sign their HTTP requests (Ed25519 and post-quantum ML-DSA) under `authentication`, as the W3C Controlled Identifiers spec asks, next to `assertionMethod` for object proofs. Bonfire also reads it from other servers: a key listed there can sign a delivery, and tells Bonfire which algorithms that server checks, so it can sign to it with Ed25519 or ML-DSA instead of RSA. Keys that `authentication` or `assertionMethod` names by id, listed elsewhere in the JSON document, are found too (thanks @mayel)
 - ✨ Admins can choose which HTTP signature algorithms this instance prioritises when signing, and which it refuses, eg. to de-prioritise or drop one that a security advisory discourages without waiting for a new Bonfire release. The instance settings list them in order, to move up or down and turn on or off, in place of the post-quantum signature level select. (thanks @mayel)
+- ✨ Images, videos and other files attached to direct messages from other servers are now stored on this instance, so the sender's server can no longer known when each recipient opens them or log their IP address. A file that can't be downloaded stays a link to the sender's server. Admins set how many files get downloaded at once in the background with `QUEUE_SIZE_REMOTE_MEDIA` (1 by default) (thanks @mayel)
+- ✨ Attachments sent to other servers give their width, height and size in bytes, so apps can lay them out before loading them, and servers can refuse one that is too big without downloading it (thanks @mayel)
+- ✨ A file uploaded again with the same content and for the same use (eg. a post image) reuses the copy already stored instead of storing a duplicate one. Deleting one of them keeps the file while others are still using it [#829](https://github.com/bonfire-networks/bonfire-app/issues/829) (thanks @mayel)
+- ✨ Admins can move uploaded files to another storage, eg. from the server's disk to S3, with `Bonfire.Files.move_all_to_storage/2` in the console (though needs more testing). Links to the files keep working [#902](https://github.com/bonfire-networks/bonfire-app/issues/902) (thanks @mayel)
+- ✨ Extensions now ship their own translations. Each one keeps its English strings and translations in the `priv/localisation` folder in the extension's own repo, and `just localise-sync` gathers them into the app (it runs automatically when extensions are installed or updated). A third-party extension only needs to include that folder in its package [#2646](https://github.com/bonfire-networks/bonfire-app/issues/2646) (thanks @cranioisthinking and @mayel)
 
 ### Changed
 
 - 🔒 This instance no longer signs requests with Ed25519 by default, as the NSA's December 2026 advisory expects 256-bit elliptic curves to fall first. Servers that check post-quantum (ML-DSA) signatures get those, and the rest get RSA. Ed25519 signatures from other servers are still accepted, and `prefer: ["ed25519"]` signs with it again (thanks @mayel)
+- 🔒 Files downloaded from other servers are checked before and while they download: the type and size the server declares, the type of the first bytes, a size limit for each kind of file, and a time limit for the whole download. A download that breaks off is tried once more. Files are streamed to disk, so a large one no longer has to fit in memory (thanks @mayel)
+- 🚀 Uploads are stored through Bonfire's Entrepot library, and Bonfire no longer uses the Waffle library. An upgrade step converts the records of files uploaded with earlier versions (thanks @mayel)
+
+### Fixed
+
+- 🐛 Deleting a video or document no longer leaves its thumbnail in storage (thanks @mayel)
 
 ## Bonfire [1.1.2 (2026-12-03)]
 

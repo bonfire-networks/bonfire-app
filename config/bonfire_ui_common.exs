@@ -1,7 +1,8 @@
 import Config
 
 config :bonfire_common,
-  localisation_path: "priv/localisation"
+  # absolute, as the Gettext backend compiles from bonfire_common's own dir, which holds bonfire_common's own catalogues
+  localisation_path: Path.expand("../priv/localisation", __DIR__)
 
 config :bonfire_ui_common,
   otp_app: :bonfire_ui_common,

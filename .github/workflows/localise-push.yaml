@@ -6,11 +6,12 @@ on:
         description: Take the annotated sources uploaded earlier in the calling run
         type: boolean
         default: false
-  workflow_dispatch:
+  # TODO: re-enable with a way to tell whether an older upload is stale: the sources are no longer committed in the app to compare it with, and pushing a stale one would undo a newer extraction on Transifex
+  # workflow_dispatch:
   # schedule:
   #   - cron: '0 4 * * 1' # Mondays, 04:00 UTC, an hour after localise-pull.yaml, so the translations are pulled before new sources go to Transifex
 
-# Strings are extracted locally (`just localise-extract`) and committed. The `ui` suite in test.yaml runs with the annotator on, which adds the pages each string rendered on as `#. URLs:` comments, and uploads the source .po files from runs on main. test.yaml then calls this, which pushes them to Transifex and opens a PR with the comments. A manual run takes the newest upload instead. It compiles nothing.
+# Strings are extracted locally (`just localise-extract`) into the repo that keeps each domain, and `localise-sync` gathers every extension's into the app's `priv/localisation` as `<domain>.pot`. The `ui` suite in test.yaml runs with the annotator on, which adds the pages each string rendered on to those as `#. URLs:` comments, and uploads them from runs on main. test.yaml then calls this, which pushes them to Transifex (where `.tx/config`'s `source_file` points). The annotations live on Transifex only. It compiles nothing.
 
 permissions:
   contents: write
@@ -19,7 +20,7 @@ permissions:
 
 jobs:
   push:
-    name: Push annotated sources and open a PR
+    name: Push annotated sources
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -29,47 +30,52 @@ jobs:
         with:
           name: localisation-annotated
           path: ${{ runner.temp }}/annotated
-      - name: Download the newest annotated sources from test runs on main
-        if: ${{ !inputs.from_current_run }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          run_id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=localisation-annotated&per_page=30" \
-            --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "main")][0].workflow_run.id // empty')
-          [ -n "$run_id" ] || { echo "::error::No localisation-annotated upload from a test run on main. test.yaml only runs when mix.lock changes, so dispatch it on main first."; exit 1; }
-          echo "Using the upload from test run $run_id"
-          gh run download "$run_id" -n localisation-annotated -D "$RUNNER_TEMP/annotated"
-      # the upload comes from an older commit: if the sources were extracted again since then, copying it would undo that extraction
-      - name: Check the upload has the same strings as main
-        run: |
-          stale=0
-          for f in "$RUNNER_TEMP"/annotated/*.po; do
-            name=$(basename "$f")
-            [ -f "priv/localisation/$name" ] || { echo "::error::$name is not on main"; stale=1; continue; }
-            if ! diff -q <(grep -v '^#\. URLs:' "$f") <(grep -v '^#\. URLs:' "priv/localisation/$name") > /dev/null; then
-              echo "::error::$name differs from main beyond the URL comments"
-              stale=1
-            fi
-          done
-          [ "$stale" = 0 ] || { echo "::error::The sources changed since that test run. Run test.yaml on main, then this again."; exit 1; }
-          cp "$RUNNER_TEMP"/annotated/*.po priv/localisation/
+      # TODO: remove with the manual trigger above, or bring back with a stale check that doesn't need the sources committed in the app
+      # - name: Download the newest annotated sources from test runs on main
+      #   if: ${{ !inputs.from_current_run }}
+      #   env:
+      #     GH_TOKEN: ${{ github.token }}
+      #   run: |
+      #     run_id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=localisation-annotated&per_page=30" \
+      #       --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "main")][0].workflow_run.id // empty')
+      #     [ -n "$run_id" ] || { echo "::error::No localisation-annotated upload from a test run on main. test.yaml only runs when mix.lock changes, so dispatch it on main first."; exit 1; }
+      #     echo "Using the upload from test run $run_id"
+      #     gh run download "$run_id" -n localisation-annotated -D "$RUNNER_TEMP/annotated"
+      # # the upload comes from an older commit: if the sources were extracted again since then, copying it would undo that extraction
+      # - name: Check the upload has the same strings as main
+      #   run: |
+      #     stale=0
+      #     for f in "$RUNNER_TEMP"/annotated/*.po; do
+      #       name=$(basename "$f")
+      #       [ -f "priv/localisation/$name" ] || { echo "::error::$name is not on main"; stale=1; continue; }
+      #       if ! diff -q <(grep -v '^#\. URLs:' "$f") <(grep -v '^#\. URLs:' "priv/localisation/$name") > /dev/null; then
+      #         echo "::error::$name differs from main beyond the URL comments"
+      #         stale=1
+      #       fi
+      #     done
+      #     [ "$stale" = 0 ] || { echo "::error::The sources changed since that test run. Run test.yaml on main, then this again."; exit 1; }
+      #     cp "$RUNNER_TEMP"/annotated/*.po priv/localisation/
+      # the upload is from this same run, so the same commit: nothing to check it against
+      - name: Put the annotated sources where .tx/config points
+        run: cp "$RUNNER_TEMP"/annotated/*.pot priv/localisation/
       - name: Check that strings were annotated
         run: |
-          annotated=$(grep -l '^#\. URLs:' priv/localisation/*.po | wc -l)
-          echo "$annotated source .po files have page URLs"
+          annotated=$(grep -l '^#\. URLs:' priv/localisation/*.pot | wc -l)
+          echo "$annotated sources have page URLs"
           [ "$annotated" -gt 0 ] || { echo "::error::No string was annotated with the pages it rendered on, see the POAnnotator notes in the ui test log"; exit 1; }
       - uses: ./.github/actions/install-tx
       - name: Push source strings to Transifex
         env:
           TX_TOKEN: ${{ secrets.TX_TOKEN }}
         run: tx push
-      - name: Create Pull Request for source strings
-        uses: peter-evans/create-pull-request@v8
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "localisation sources [skip ci]"
-          branch: localisation/push-${{ github.run_id }}
-          title: "Automated update of strings to translate"
-          body: "This PR was created automatically by the localise-push workflow, from the annotated sources of a test run on main."
-          base: main
-          add-paths: priv/localisation/*.po
+      # TODO: remove: the annotations live on Transifex only, and the sources are no longer committed in the app
+      # - name: Create Pull Request for source strings
+      #   uses: peter-evans/create-pull-request@v8
+      #   with:
+      #     token: ${{ secrets.GITHUB_TOKEN }}
+      #     commit-message: "localisation sources [skip ci]"
+      #     branch: localisation/push-${{ github.run_id }}
+      #     title: "Automated update of strings to translate"
+      #     body: "This PR was created automatically by the localise-push workflow, from the annotated sources of a test run on main."
+      #     base: main
+      #     add-paths: priv/localisation/*.po

@@ -246,7 +246,8 @@ setup-dev: pre-setup-dev
 	just _flavour_install {{FLAVOUR}}
 	just _deps-post-get
 
-extension-post-install:  
+extension-post-install:
+	just localise-sync
 	just _ext-migrations-copy
 
 _clone_flavour_apps:
@@ -1925,48 +1926,71 @@ bill-of-materials:
 	just mix sbom.cyclonedx --only prod -f -o docs/bill-of-materials/{{FLAVOUR}}/server-deps.cdx.json
 	cd extensions/bonfire_ui_common/assets 2>/dev/null || cd deps/bonfire_ui_common/assets && yarn dlx -q @cyclonedx/yarn-plugin-cyclonedx --prod -o ../../../docs/bill-of-materials/{{FLAVOUR}}/browser-deps.cdx.json
 
-# Extract strings to-be-localised from the app and installed extensions
+# Extract strings to-be-localised from the app and the path deps (extensions and forks in deps.path), writing each domain back where it is kept: the app's committed `priv/localisation/<domain>.po`, else the extension's own `priv/localisation/<domain>.pot`
 localise-extract:
 	#!/usr/bin/env bash
 	set -euo pipefail
-	shopt -s nullglob
-	AS_UMBRELLA=1 just mix deps.get
-	dir="priv/localisation"
-	build="_build/${MIX_ENV:-dev}/lib"
-	backup=$(mktemp -d)
-	msgs() { grep -c '^msgid ' "$1" || true; }
-	# gettext empties any .pot it finds no messages for, so only hand over domains in this build, and restore anything emptied regardless (`_build` can hold stale dirs from a previously built flavour)
-	cp "$dir"/*.po "$backup/"
-	for f in "$dir"/*.po; do
-		if [ -d "$build/$(basename "$f" .po)" ]; then mv -- "$f" "${f%.po}.pot"; fi
-	done
-	AS_UMBRELLA=1 MIX_OS_DEPS_COMPILE_PARTITION_COUNT=1 just mix gettext.extract
-	for f in "$dir"/*.pot; do mv -- "$f" "${f%.pot}.po"; done
-	# an umbrella root compiles no lib/ of its own, so the app's own strings need a second, non-umbrella pass, with only its own catalogue handed over
-	mv -- "$dir/bonfire.po" "$dir/bonfire.pot"
-	just mix bonfire.localise.extract_app
-	mv -- "$dir/bonfire.pot" "$dir/bonfire.po"
-	for f in "$dir"/*.po; do
-		b="$backup/$(basename "$f")"
-		if [ -f "$b" ] && [ "$(msgs "$f")" -le 1 ] && [ "$(msgs "$b")" -gt 1 ]; then
-			echo "Restoring $(basename "$f") (emptied: not in this flavour)"
-			cp "$b" "$f"
-		fi
-	done
-	rm -rf "$backup"
+	# the sync puts every source in priv/localisation as a <domain>.pot, for gettext to merge into
+	just localise-sync
+	MIX_OS_DEPS_COMPILE_PARTITION_COUNT=1 just mix bonfire.localise.extract
 	rm -rf extensions/bonfire_*/config/current_flavour/assets
-# just mix "bonfire.localise.extract"
+
+# TODO: remove once `localise-extract` above has run for a while: the old umbrella-mode extract, which wrote every domain into the app's priv/localisation
+# localise-extract-umbrella:
+# 	#!/usr/bin/env bash
+# 	set -euo pipefail
+# 	shopt -s nullglob
+# 	AS_UMBRELLA=1 just mix deps.get
+# 	dir="priv/localisation"
+# 	build="_build/${MIX_ENV:-dev}/lib"
+# 	backup=$(mktemp -d)
+# 	msgs() { grep -c '^msgid ' "$1" || true; }
+# 	# gettext empties any .pot it finds no messages for, so only hand over domains in this build, and restore anything emptied regardless (`_build` can hold stale dirs from a previously built flavour)
+# 	cp "$dir"/*.po "$backup/"
+# 	for f in "$dir"/*.po; do
+# 		if [ -d "$build/$(basename "$f" .po)" ]; then mv -- "$f" "${f%.po}.pot"; fi
+# 	done
+# 	AS_UMBRELLA=1 MIX_OS_DEPS_COMPILE_PARTITION_COUNT=1 just mix gettext.extract
+# 	for f in "$dir"/*.pot; do mv -- "$f" "${f%.pot}.po"; done
+# 	# an umbrella root compiles no lib/ of its own, so the app's own strings need a second, non-umbrella pass, with only its own catalogue handed over
+# 	mv -- "$dir/bonfire.po" "$dir/bonfire.pot"
+# 	just mix bonfire.localise.extract_app
+# 	mv -- "$dir/bonfire.pot" "$dir/bonfire.po"
+# 	for f in "$dir"/*.po; do
+# 		b="$backup/$(basename "$f")"
+# 		if [ -f "$b" ] && [ "$(msgs "$f")" -le 1 ] && [ "$(msgs "$b")" -gt 1 ]; then
+# 			echo "Restoring $(basename "$f") (emptied: not in this flavour)"
+# 			cp "$b" "$f"
+# 		fi
+# 	done
+# 	rm -rf "$backup"
+# 	rm -rf extensions/bonfire_*/config/current_flavour/assets
 
 # Ensure transifex client is setup and configured, also updates the config with any new extensions
 @localise-tx-setup:
 	pip uninstall transifex-client || echo "skip cleanup"
 	which tx || brew install transifex-cli || exit "You need to install transifex cli, you can for example use `mise install` or `brew install transifex-cli`"
-	for po_file in priv/localisation/*.po; do resource=$(basename "$po_file" .po); tx add --organization bonfire --project bonfire --resource "$resource" --file-filter "priv/localisation/<lang>/LC_MESSAGES/$resource.po" --type PO "$po_file" || true; done
+	# TODO: remove, extension sources are now only in the app as the `.pot` the sync gathers, see the loop below
+	# for po_file in priv/localisation/*.po; do resource=$(basename "$po_file" .po); tx add --organization bonfire --project bonfire --resource "$resource" --file-filter "priv/localisation/<lang>/LC_MESSAGES/$resource.po" --type PO "$po_file" || true; done
+	just localise-sync
+	# a resource for each domain with strings that has none yet: an existing section is never touched, as another header for the same domain would be a duplicate resource on Transifex
+	for pot_file in priv/localisation/*.pot; do resource=$(basename "$pot_file" .pot); grep -q "^\[o:bonfire:p:bonfire:r:$resource\]" .tx/config && continue; grep -q '^msgid "[^"]' "$pot_file" || continue; tx add --organization bonfire --project bonfire --resource "$resource" --file-filter "priv/localisation/<lang>/LC_MESSAGES/$resource.po" --type PO "$pot_file" || true; done
+	# point the resources of extension domains at the extensions, so a pull writes into each one's own repo
+	just mix bonfire.localise.tx_config
 
+# Pull translations from Transifex into the repo that keeps each domain: the app's own into `priv/localisation`, each path dep's into its own `priv/localisation` (as `.tx/config` says, see `mix bonfire.localise.tx_config`)
 @localise-tx-pull lang='-a':
 	tx pull --minimum-perc 5 -f {{lang}}
-	just localise-prune
+	# TODO: remove, as `localise-sync` now skips blocked locales and those with no translation
+	# just localise-prune
+	just localise-sync
+	# after the sync, so the shares cover what the backend compiles
+	just escript_common localise_coverage
 	just mix deps.compile bonfire_common --force
+
+# Gather the translations that extensions ship (in their `priv/localisation`) into the app's `priv/localisation`, where the Gettext backend compiles them, beside the app's own. Run it after a `.po` changes in an extension (eg. after a `git pull` there), as nothing else notices
+localise-sync:
+	LOCALISE_BLOCKED_LOCALES="{{localise_blocked_locales}}" just mix bonfire.localise.sync
 
 # Locales that ex_cldr/CLDR cannot compile even when translated (no CLDR definition, or known ex_cldr bugs). Keep this list SMALL: only for locales that DO have translations but still break the build. Empty/untranslated locales are handled automatically below and do NOT need to be listed here. TODO: re-enable once fixed in ex_cldr or workaround found: (KeyError) Key :tg not found
 localise_blocked_locales := "co kha kmr la lmo mi nv oc qu sm tg he"
