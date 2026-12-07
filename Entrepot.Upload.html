@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-57BE1FD9.js"></script>
+    <script defer src="dist/sidebar_items-86A1A94A.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -181,6 +181,16 @@ Bonfire
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#stream/2" data-no-tooltip="" translate="no">stream(upload, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Hands out the contents as a stream, for a storage that can write chunk by chunk.</p></div>
+
+    </div>
+
 </div>
 
   </section>
@@ -318,6 +328,34 @@ Bonfire
       </div>
 
 <p>Retrieves the path of the upload, if available.</p><h2 id="path/1-returns" class="section-heading"><a href="#path/1-returns" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Returns</span></h2><ul><li><code class="inline">String.t()</code>: The path of the upload.</li><li><code class="inline">nil</code>: If no path is available.</li></ul>
+  </section>
+</section>
+<section class="detail" id="stream/2">
+
+  <div class="detail-header">
+    <a href="#stream/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">stream(upload, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/upload.ex#L56" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> stream(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">struct</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: {:ok, <a href="https://elixir.hexdocs.pm/Enumerable.html#t:t/0">Enumerable.t</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()} | nil</pre>
+
+      </div>
+
+<p>Hands out the contents as a stream, for a storage that can write chunk by chunk.</p><p><code class="inline">opts[:fetch_opts]</code> goes to the fetcher of a <a href="https://elixir.hexdocs.pm/URI.html"><code class="inline">URI</code></a>.</p><p>The stream may raise while it is read (a body that ends incomplete, a refusal partway). A caller must not take a halted stream for a whole body.</p><h2 id="stream/2-returns" class="section-heading"><a href="#stream/2-returns" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Returns</span></h2><ul><li><code class="inline">{:ok, Enumerable.t()}</code>: the contents, to be read once.</li><li><code class="inline">{:error, term()}</code>: the stream could not be opened. The caller must not fall back to <a href="#contents/1"><code class="inline">contents/1</code></a>.</li><li><code class="inline">nil</code>: this upload has no stream (it has a path, or its fetcher cannot stream), so use <a href="#path/1"><code class="inline">path/1</code></a> or <a href="#contents/1"><code class="inline">contents/1</code></a>.</li></ul>
   </section>
 </section>
 

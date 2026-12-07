@@ -53,6 +53,24 @@ Retrieves the path of the upload, if available.
 - `String.t()`: The path of the upload.
 - `nil`: If no path is available.
 
+# `stream`
+
+```elixir
+@spec stream(struct(), keyword()) :: {:ok, Enumerable.t()} | {:error, term()} | nil
+```
+
+Hands out the contents as a stream, for a storage that can write chunk by chunk.
+
+`opts[:fetch_opts]` goes to the fetcher of a `URI`.
+
+The stream may raise while it is read (a body that ends incomplete, a refusal partway). A caller must not take a halted stream for a whole body.
+
+## Returns
+
+- `{:ok, Enumerable.t()}`: the contents, to be read once.
+- `{:error, term()}`: the stream could not be opened. The caller must not fall back to `contents/1`.
+- `nil`: this upload has no stream (it has a path, or its fetcher cannot stream), so use `path/1` or `contents/1`.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

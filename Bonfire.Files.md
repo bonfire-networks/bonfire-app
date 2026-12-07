@@ -285,6 +285,34 @@ The page's own Open Graph or oEmbed type stays in the metadata.
 
 # `maybe_update_media_assoc`
 
+# `move_all_to_storage`
+
+Moves every media whose file is not on `dest_storage` yet (see `move_to_storage/3`), by id, a batch at a time. It can be stopped and run again: a media already moved is no longer selected, and one that failed is tried again by the next run.
+
+Gives `{:ok, %{moved: count, failed: [{media_id, reason}]}}`. A failure is logged and does not stop the run.
+
+Options (all of `move_to_storage/3`'s, and):
+- `batch_size:` media per batch, 100 by default.
+- `throttle_ms:` pause between batches, 200 by default (as the data migrations).
+- `limit:` the most media to go through, to try on a few first.
+- `creator_id:` only this creator's media.
+
+From iex, eg. `Bonfire.Files.move_all_to_storage(Entrepot.Storages.S3, limit: 5)`.
+
+# `move_to_storage`
+
+Moves a media's files (the default one and each of its versions) to another storage: copies them with `Entrepot.copy/3`, checks the copies, then points the media's locator at `dest_storage`. Its id, `path` and the ids of its versions stay, so everything that links it keeps working. Reads pick the storage from the locator, so media on two storages can be read at once.
+
+A media already on `dest_storage` is returned as it is, so this can run again over the same ones. A media with no file (a remote or link one) gives `{:error, :no_file}`.
+
+Options:
+- `delete_source: true`: after the row is updated, delete the source files (never before, and never when a copy failed).
+- `copy_opts:` options for `Entrepot.copy/3`, eg. `source: [...]` for a source S3 with other credentials than the destination's.
+
+Check of the copies: each must exist in the destination, and where the source and the destination both have a local path their sizes must be equal. A copy that fails the check is removed from the destination and the media is left as it was. For a destination without a local path (S3) only the existence is checked.
+
+For an instance: switch `config :bonfire_files, :storage` first, so no new file lands on the old storage, then move, then delete the sources in a second pass. Moving first leaves a window of uploads on the old storage, which a second move run also finds.
+
 # `normalise_size`
 
 # `permanent_url`

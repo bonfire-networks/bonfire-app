@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-57BE1FD9.js"></script>
+    <script defer src="dist/sidebar_items-86A1A94A.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,9 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Who may open each tab of the instance settings (<code class="inline">/settings/instance/&lt;tab&gt;</code>), and whether they may change it or only look.</p><p>Each extension declares the tabs it renders in its own <code class="inline">RuntimeConfig</code>, as a keyword list under <code class="inline">config :bonfire_ui_me, Bonfire.UI.Me.InstanceSettings, tabs: [...]</code>, so the lists from every extension merge into one:</p><pre><code class="makeup elixir" translate="no"><span class="ss">tabs</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="w">
-  </span><span class="ss">blocks_import</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="ss">access</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="ss">edit</span><span class="p">:</span><span class="w"> </span><span class="ss">:block</span><span class="p">,</span><span class="w"> </span><span class="ss">read</span><span class="p">:</span><span class="w"> </span><span class="ss">:mediate</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-2">]</span><span class="w">
-</span><span class="p" data-group-id="group-1">]</span></code></pre><p>A verb is anything <a href="Bonfire.Boundaries.html#can?/3"><code class="inline">Bonfire.Boundaries.can?/3</code></a> takes: a verb, a list (all of them) or <code class="inline">{:any, verbs}</code>. <code class="inline">false</code> grants nothing, so a flavour can switch off a read-only view (<code class="inline">tabs: [blocks_import: [access: [read: false]]]</code>). A tab that is a declared settings category (a generated page) opens by its keys' own <code class="inline">access:</code>, aggregated when the registry is built (<a href="Bonfire.Common.ConfigSettingsRegistry.html#category_access/1"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.category_access/1</code></a>); a tab declared with <a href="Bonfire.Common.Settings.html#declare_instance_tab/2"><code class="inline">Bonfire.Common.Settings.declare_instance_tab/2</code></a> on its own module opens by that declaration, before any row. Any other tab nobody declared falls back to <code class="inline">default_access:</code>, and to <code class="inline">[edit: :configure]</code> when that isn't set either.</p><p>The page, both navs and the user menu read this. The writes check their own verbs too: <a href="Bonfire.Common.Settings.html"><code class="inline">Bonfire.Common.Settings</code></a> each key's <code class="inline">access: edit:</code> verb (<code class="inline">:configure</code> for a key without one), and each component's handler its own.</p><p>See <code class="inline">team-docs/plans/instance-settings-access.md</code>.</p>
+<p>Who may open each tab of the instance settings (<code class="inline">/settings/instance/&lt;tab&gt;</code>), and whether they may change it or only look.</p><p>Access comes from declarations, not config. A tab that is a declared settings category (a generated page) opens by its keys' own <code class="inline">access:</code>, aggregated when the registry is built (<a href="Bonfire.Common.ConfigSettingsRegistry.html#category_access/1"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.category_access/1</code></a>). Any other tab declares it on the module that renders it, in the extension that owns it:</p><pre><code class="makeup elixir" translate="no"><span class="nc">Settings</span><span class="o">.</span><span class="n">declare_instance_tab</span><span class="p" data-group-id="group-1">(</span><span class="ss">:blocks_import</span><span class="p">,</span><span class="w"> </span><span class="ss">access</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="ss">edit</span><span class="p">:</span><span class="w"> </span><span class="ss">:block</span><span class="p">,</span><span class="w"> </span><span class="ss">read</span><span class="p">:</span><span class="w"> </span><span class="ss">:mediate</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span></code></pre><p>A verb is anything <a href="Bonfire.Boundaries.html#can?/3"><code class="inline">Bonfire.Boundaries.can?/3</code></a> takes: a verb, a list (all of them) or <code class="inline">{:any, verbs}</code>. A tab nobody declared opens with <code class="inline">[edit: :configure]</code>.</p><p>The page, both navs and the user menu read this. The writes check their own verbs too: <a href="Bonfire.Common.Settings.html"><code class="inline">Bonfire.Common.Settings</code></a> each key's <code class="inline">access: edit:</code> verb (<code class="inline">:configure</code> for a key without one), and each component's handler its own.</p><p>See <code class="inline">team-docs/plans/instance-settings-access.md</code>.</p>
     </section>
 
 </div>
@@ -149,11 +147,11 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#any_access?/2" data-no-tooltip="" translate="no">any_access?(context, tabs \\ nil)</a>
+        <a href="#any_access?/1" data-no-tooltip="" translate="no">any_access?(context)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Whether <code class="inline">context</code> may open any instance settings tab (<code class="inline">tabs</code> limits it to those), for the links that lead to them.</p></div>
+        <div class="summary-synopsis"><p>Whether <code class="inline">context</code> may open any instance settings tab, for the links that lead to them.</p></div>
 
     </div>
 
@@ -191,7 +189,7 @@ Bonfire
       <h1 class="signature" translate="no">access(context, tab)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_me/blob/main/lib/instance_settings.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_me/blob/main/lib/instance_settings.ex#L24" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -200,22 +198,20 @@ Bonfire
 
   <section class="docstring">
 
-<p><code class="inline">:edit</code> when <code class="inline">context</code> (a socket, assigns or a user) may change the instance settings tab <code class="inline">tab</code>, <code class="inline">:read</code> when it may only look at it, <code class="inline">nil</code> when it may not open it.</p><p><code class="inline">tab</code> is the segment after <code class="inline">/settings/instance/</code> (after <code class="inline">boundaries/</code>, e.g. <code class="inline">&quot;roles&quot;</code>), a string or an atom. A string that is not an existing atom is a tab nobody declared, and gets <code class="inline">default_access:</code>.</p>
+<p><code class="inline">:edit</code> when <code class="inline">context</code> (a socket, assigns or a user) may change the instance settings tab <code class="inline">tab</code>, <code class="inline">:read</code> when it may only look at it, <code class="inline">nil</code> when it may not open it.</p><p><code class="inline">tab</code> is the segment after <code class="inline">/settings/instance/</code> (after <code class="inline">boundaries/</code>, e.g. <code class="inline">&quot;roles&quot;</code>), a string or an atom. A string that is not an existing atom is a tab nobody declared, and gets <code class="inline">[edit: :configure]</code>.</p>
   </section>
 </section>
-<section class="detail" id="any_access?/2">
-
-    <span id="any_access?/1"></span>
+<section class="detail" id="any_access?/1">
 
   <div class="detail-header">
-    <a href="#any_access?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#any_access?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">any_access?(context, tabs \\ nil)</h1>
+      <h1 class="signature" translate="no">any_access?(context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_me/blob/main/lib/instance_settings.ex#L39" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_me/blob/main/lib/instance_settings.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -224,7 +220,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Whether <code class="inline">context</code> may open any instance settings tab (<code class="inline">tabs</code> limits it to those), for the links that lead to them.</p>
+<p>Whether <code class="inline">context</code> may open any instance settings tab, for the links that lead to them.</p>
   </section>
 </section>
 <section class="detail" id="default_access/1">
@@ -237,7 +233,7 @@ Bonfire
       <h1 class="signature" translate="no">default_access(context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_me/blob/main/lib/instance_settings.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_me/blob/main/lib/instance_settings.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

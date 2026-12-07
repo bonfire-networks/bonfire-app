@@ -362,21 +362,25 @@ Copies a file from one storage to another.
 
 - `locator`: A `Locator` struct representing the file to be copied.
 - `dest_storage`: The destination storage module.
-- `opts`: Optional keyword list of options to be passed to the storage modules.
+- `opts`: Optional keyword list of options to be passed to the storage modules. They go to both the source and the destination. `source:` is a keyword list merged over them for the source side only (eg. another bucket or other credentials for an S3 source).
+
+The file is stored under the same id (`prefix:` and `name:` are set from it). The source's metadata is kept, plus `copied_from`.
+
+Between two S3 locations with the same endpoint and credentials (`Entrepot.Storages.S3.clonable?/2`) the copy is made by S3 itself (`S3.clone/3`), with no download. Otherwise the file is streamed through this server, one chunk at a time.
 
 ## Returns
 
 - `{:ok, Locator.t()}`: A new `Locator` struct for the copied file.
-- `{:error, term()}`: An error tuple if the copy operation fails.
+- `{:error, term()}`: An error tuple if the copy operation fails, including `{:error, :not_found}` for a missing source.
 
 ## Raises
 
-- Raises an error if attempting to copy a file to the same storage.
+- Raises an error if attempting to copy a file to the same storage (other than S3, which can copy between buckets).
 
 ## Examples
 
     Entrepot.copy(%Locator{id: "file.txt", storage: Disk}, S3)
-    #=> {:ok,%Locator{id: "new_id", storage: S3, metadata: %{copied_from: Disk}}}
+    #=> {:ok,%Locator{id: "file.txt", storage: S3, metadata: %{copied_from: Disk}}}
 
 # `storage!`
 

@@ -113,6 +113,10 @@ The content type of a link to a file (not a web page), from the metadata fetched
 
 # `get`
 
+# `get_by_original_hash`
+
+The live Media with a stored file whose original upload had this hash (see `Bonfire.Files.OriginalHash`) and was made by this definition module, as `{:ok, media}`, else `{:error, :not_found}`. Rows from before hashes were recorded are not found.
+
 # `get_by_path`
 
 # `get_by_url`
@@ -229,6 +233,10 @@ Some sites publish their favicon as `og:image`; keeping the distinction lets lin
 ```
 
 Delete an upload, removing it from indexing, but the files remain available.
+
+# `stored_file_shared?`
+
+Whether another live Media (not soft-deleted) holds the same stored file as `media`: the same storage and locator id, which the `bonfire_files_media_file_index` covers. Deleting the file of one of them would break the other.
 
 # `unfurl`
 

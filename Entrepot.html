@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-57BE1FD9.js"></script>
+    <script defer src="dist/sidebar_items-86A1A94A.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -258,7 +258,7 @@ Bonfire
       <h1 class="signature" translate="no">add_metadata(locator, data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/entrepot.ex#L83" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/entrepot.ex#L128" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -280,7 +280,7 @@ Bonfire
       <h1 class="signature" translate="no">add_metadata(locator, key, val)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/entrepot.ex#L80" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/entrepot.ex#L125" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -308,7 +308,7 @@ Bonfire
       <h1 class="signature" translate="no">copy(locator, dest_storage, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/entrepot.ex#L32" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/entrepot.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -317,8 +317,8 @@ Bonfire
 
   <section class="docstring">
 
-<p>Copies a file from one storage to another.</p><h2 id="copy/3-parameters" class="section-heading"><a href="#copy/3-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">locator</code>: A <code class="inline">Locator</code> struct representing the file to be copied.</li><li><code class="inline">dest_storage</code>: The destination storage module.</li><li><code class="inline">opts</code>: Optional keyword list of options to be passed to the storage modules.</li></ul><h2 id="copy/3-returns" class="section-heading"><a href="#copy/3-returns" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Returns</span></h2><ul><li><code class="inline">{:ok, Locator.t()}</code>: A new <code class="inline">Locator</code> struct for the copied file.</li><li><code class="inline">{:error, term()}</code>: An error tuple if the copy operation fails.</li></ul><h2 id="copy/3-raises" class="section-heading"><a href="#copy/3-raises" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Raises</span></h2><ul><li>Raises an error if attempting to copy a file to the same storage.</li></ul><h2 id="copy/3-examples" class="section-heading"><a href="#copy/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="nc">Entrepot</span><span class="o">.</span><span class="n">copy</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Locator</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;file.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">storage</span><span class="p">:</span><span class="w"> </span><span class="nc">Disk</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="nc">S3</span><span class="p" data-group-id="group-1">)</span><span class="w">
-</span><span class="c1">#=&gt; {:ok,%Locator{id: &quot;new_id&quot;, storage: S3, metadata: %{copied_from: Disk}}}</span></code></pre>
+<p>Copies a file from one storage to another.</p><h2 id="copy/3-parameters" class="section-heading"><a href="#copy/3-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">locator</code>: A <code class="inline">Locator</code> struct representing the file to be copied.</li><li><code class="inline">dest_storage</code>: The destination storage module.</li><li><code class="inline">opts</code>: Optional keyword list of options to be passed to the storage modules. They go to both the source and the destination. <code class="inline">source:</code> is a keyword list merged over them for the source side only (eg. another bucket or other credentials for an S3 source).</li></ul><p>The file is stored under the same id (<code class="inline">prefix:</code> and <code class="inline">name:</code> are set from it). The source's metadata is kept, plus <code class="inline">copied_from</code>.</p><p>Between two S3 locations with the same endpoint and credentials (<a href="Entrepot.Storages.S3.html#clonable?/2"><code class="inline">Entrepot.Storages.S3.clonable?/2</code></a>) the copy is made by S3 itself (<code class="inline">S3.clone/3</code>), with no download. Otherwise the file is streamed through this server, one chunk at a time.</p><h2 id="copy/3-returns" class="section-heading"><a href="#copy/3-returns" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Returns</span></h2><ul><li><code class="inline">{:ok, Locator.t()}</code>: A new <code class="inline">Locator</code> struct for the copied file.</li><li><code class="inline">{:error, term()}</code>: An error tuple if the copy operation fails, including <code class="inline">{:error, :not_found}</code> for a missing source.</li></ul><h2 id="copy/3-raises" class="section-heading"><a href="#copy/3-raises" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Raises</span></h2><ul><li>Raises an error if attempting to copy a file to the same storage (other than S3, which can copy between buckets).</li></ul><h2 id="copy/3-examples" class="section-heading"><a href="#copy/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="nc">Entrepot</span><span class="o">.</span><span class="n">copy</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Locator</span><span class="p" data-group-id="group-2">{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;file.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">storage</span><span class="p">:</span><span class="w"> </span><span class="nc">Disk</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="nc">S3</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="c1">#=&gt; {:ok,%Locator{id: &quot;file.txt&quot;, storage: S3, metadata: %{copied_from: Disk}}}</span></code></pre>
   </section>
 </section>
 <section class="detail" id="storage!/1">
@@ -331,7 +331,7 @@ Bonfire
       <h1 class="signature" translate="no">storage!(locator)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/entrepot.ex#L114" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/entrepot.ex#L159" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

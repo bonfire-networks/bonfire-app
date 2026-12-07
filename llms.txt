@@ -246,7 +246,6 @@ Created by `Bonfire.Data.Social.Follow.Migration.migrate_follow_total_view/0`.
   - [Bonfire.UI.Boundaries.IfCan](Bonfire.UI.Boundaries.IfCan.md): Shows its content only if the viewer may do `check_object_boundary`'s verbs on `object`, checked in one batch for every `IfCan` on the page (`Bonfire.Boundaries.LiveHandler.maybe_check_boundaries/2`). Otherwise it shows `if_not` or `if_not_say`, or with neither renders an empty `hidden` root.
 ## Properties
   - [Bonfire.UI.Boundaries.Routes](Bonfire.UI.Boundaries.Routes.md)
-  - [Bonfire.UI.Boundaries.RuntimeConfig](Bonfire.UI.Boundaries.RuntimeConfig.md)
   - [Bonfire.UI.Boundaries.YesMaybeFalseLive.Examples](Bonfire.UI.Boundaries.YesMaybeFalseLive.Examples.md): Examples of `Bonfire.UI.Boundaries.YesMaybeFalseLive` with fake data and no database, to show the real component in help pages and in the dev component catalogue (`/storybook`).
   - [Bonfire.UI.Common](Bonfire.UI.Common.md): 
 A library of common utils and helpers used across Bonfire extensions
@@ -399,7 +398,6 @@ person's name, bio and picture instead of the generic instance defaults.
   - [Bonfire.UI.Me.Sudo](Bonfire.UI.Me.Sudo.md): Conn-side sudo proof: read and stamp the session's factors map, and check an action's requirement against it. The domain logic lives in `Bonfire.Me.SensitiveActions`.
   - [Bonfire.UI.Messages.Routes](Bonfire.UI.Messages.Routes.md)
   - [Bonfire.UI.Messages.RuntimeConfig](Bonfire.UI.Messages.RuntimeConfig.md)
-  - [Bonfire.UI.Moderation.RuntimeConfig](Bonfire.UI.Moderation.RuntimeConfig.md)
   - [Bonfire.UI.Posts.Benchmark](Bonfire.UI.Posts.Benchmark.md): Benchmarks for the different ways a post page and its comments can be served.
   - [Bonfire.UI.Posts.Routes](Bonfire.UI.Posts.Routes.md)
   - [Bonfire.UI.Posts.RuntimeConfig](Bonfire.UI.Posts.RuntimeConfig.md)
@@ -907,6 +905,7 @@ File management extension for Bonfire.
   - [Bonfire.Files.CapsuleIntegration.Attacher](Bonfire.Files.CapsuleIntegration.Attacher.md)
   - [Bonfire.Files.DOI](Bonfire.Files.DOI.md)
   - [Bonfire.Files.DataMigrations.BareLinkPreviews](Bonfire.Files.DataMigrations.BareLinkPreviews.md): Removes the link previews saved with nothing to show before 24 November, with their attachment rows, so the next post of each link fetches it again
+  - [Bonfire.Files.DataMigrations.HashStoredFiles](Bonfire.Files.DataMigrations.HashStoredFiles.md): Records the `original_hash` of the Media uploaded before hashes were recorded, so a new upload of the same bytes reuses their file (see `Bonfire.Files.OriginalHash`).
   - [Bonfire.Files.DataMigrations.MigrateWaffleEraFiles](Bonfire.Files.DataMigrations.MigrateWaffleEraFiles.md): Gives each media Waffle stored (a `path` that isn't a URL, no `file`) the `%Entrepot.Locator{}` of its file, as `Bonfire.Files.LegacyWaffleHelpers.legacy_locator/3` builds it, so its URL, local path and deletion go through its `file` like a new upload's. No file is copied or moved, and `path` stays as it is.
   - [Bonfire.Files.DataMigrations.RetypeLinkAndEmbedPreviews](Bonfire.Files.DataMigrations.RetypeLinkAndEmbedPreviews.md): Types again each link preview saved as `link`, `video/embed` or `audio/embed`, as a new one is typed now (`Bonfire.Files.link_type/2`):
 - a news article's oEmbed card (a `rich` iframe of the article) was taken for a player, so it showed in the video feeds and as a player, and becomes a `link`; real players get the same type again;
@@ -932,6 +931,7 @@ File management extension for Bonfire.
   - [Bonfire.Files.Media.Queries](Bonfire.Files.Media.Queries.md)
   - [Bonfire.Files.MediaEdit](Bonfire.Files.MediaEdit.md)
   - [Bonfire.Files.MimeTypes](Bonfire.Files.MimeTypes.md)
+  - [Bonfire.Files.OriginalHash](Bonfire.Files.OriginalHash.md): The hash of the bytes of an uploaded file, as it arrived and before any transformation, recorded in the Media's `metadata["original_hash"]` so a later upload of the same bytes can reuse the file already stored.
   - [Bonfire.Files.Prepare](Bonfire.Files.Prepare.md)
   - [Bonfire.Files.Queues.VideoTranscode](Bonfire.Files.Queues.VideoTranscode.md): WIP https://github.com/bonfire-networks/bonfire-app/issues/920
 
@@ -1128,7 +1128,6 @@ An extension for [Bonfire](https://bonfire.cafe/) to generate invite links
   - [Bonfire.Invite.Links.Fake](Bonfire.Invite.Links.Fake.md)
   - [Bonfire.Invite.Links.Integration](Bonfire.Invite.Links.Integration.md)
   - [Bonfire.Invite.Links.LiveHandler](Bonfire.Invite.Links.LiveHandler.md)
-  - [Bonfire.Invite.Links.RuntimeConfig](Bonfire.Invite.Links.RuntimeConfig.md)
   - [Bonfire.Invite.Links.Web.Routes](Bonfire.Invite.Links.Web.Routes.md)
   - [Bonfire.InviteLink](Bonfire.InviteLink.md)
   - [Bonfire.Label](Bonfire.Label.md): 
@@ -1617,6 +1616,7 @@ Ecto integration for [Entrepôt](https://github.com/bonfire-networks/entrepot)
   - [Entrepot.Fetchers.Httpc](Entrepot.Fetchers.Httpc.md): The default `Entrepot.Fetcher`. It fetches the URI with `:httpc`, which does not restrict the target host, the redirects or the size of the body. It gives up after 15 seconds.
   - [Entrepot.LocalFile](Entrepot.LocalFile.md): A file on the local disk that a `Entrepot.Transform` reads, and may replace with a new one. It is an optional building block: nothing here runs unless you call it.
   - [Entrepot.Locator](Entrepot.Locator.md): A struct representing a stored file's location and metadata.
+  - [Entrepot.Rechunk](Entrepot.Rechunk.md): Re-chunks a stream of binaries into chunks of at least `size` bytes (the last one may be shorter).
   - [Entrepot.Runner](Entrepot.Runner.md): Runs a command for `Entrepot.Transform`, and gives what it printed.
   - [Entrepot.Runners.SystemCmd](Entrepot.Runners.SystemCmd.md): The default `Entrepot.Runner`. It runs the command with `System.cmd/3`, with standard error merged into standard output.
   - [Entrepot.Storage](Entrepot.Storage.md): A behaviour module defining the interface for storage backends.

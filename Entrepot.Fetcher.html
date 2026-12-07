@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-57BE1FD9.js"></script>
+    <script defer src="dist/sidebar_items-86A1A94A.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Fetches the body of a <a href="https://elixir.hexdocs.pm/URI.html"><code class="inline">URI</code></a> for the <a href="Entrepot.Upload.html"><code class="inline">Entrepot.Upload</code></a> implementation of <a href="https://elixir.hexdocs.pm/URI.html"><code class="inline">URI</code></a>.</p><p>A fetcher is a module that implements this behaviour. <a href="Entrepot.Fetchers.Httpc.html"><code class="inline">Entrepot.Fetchers.Httpc</code></a> is the default. A fetcher decides how the request is made, and so which hosts, redirects and body sizes it accepts.</p><p>Set the fetcher for all calls:</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:entrepot</span><span class="p">,</span><span class="w"> </span><span class="ss">:uri_fetcher</span><span class="p">,</span><span class="w"> </span><span class="nc">MyApp.MyFetcher</span></code></pre><p>The older <code class="inline">{module, function}</code> pair still works: <code class="inline">config :entrepot, :uri_fetcher, {MyApp.Fetch, :body}</code> calls <code class="inline">MyApp.Fetch.body(uri)</code> with the <code class="inline">%URI{}</code> only.</p><h2 id="module-the-callback" class="section-heading"><a href="#module-the-callback" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">The callback</span></h2><p><code class="inline">fetch(uri, opts)</code> gets the <code class="inline">%URI{}</code> and a keyword list of options, and gives one of these.</p><ul><li><code class="inline">{:ok, body}</code>: the body of the response, as a binary.</li><li><code class="inline">{:error, reason}</code>: the fetch failed.</li></ul><p><a href="Entrepot.Upload.html#contents/1"><code class="inline">Entrepot.Upload.contents/1</code></a> passes an empty <code class="inline">opts</code>.</p>
+<p>Fetches the body of a <a href="https://elixir.hexdocs.pm/URI.html"><code class="inline">URI</code></a> for the <a href="Entrepot.Upload.html"><code class="inline">Entrepot.Upload</code></a> implementation of <a href="https://elixir.hexdocs.pm/URI.html"><code class="inline">URI</code></a>.</p><p>A fetcher is a module that implements this behaviour. <a href="Entrepot.Fetchers.Httpc.html"><code class="inline">Entrepot.Fetchers.Httpc</code></a> is the default. A fetcher decides how the request is made, and so which hosts, redirects and body sizes it accepts.</p><p>Set the fetcher for all calls:</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:entrepot</span><span class="p">,</span><span class="w"> </span><span class="ss">:uri_fetcher</span><span class="p">,</span><span class="w"> </span><span class="nc">MyApp.MyFetcher</span></code></pre><p>The older <code class="inline">{module, function}</code> pair still works: <code class="inline">config :entrepot, :uri_fetcher, {MyApp.Fetch, :body}</code> calls <code class="inline">MyApp.Fetch.body(uri)</code> with the <code class="inline">%URI{}</code> only.</p><h2 id="module-the-callback" class="section-heading"><a href="#module-the-callback" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">The callback</span></h2><p><code class="inline">fetch(uri, opts)</code> gets the <code class="inline">%URI{}</code> and a keyword list of options, and gives one of these.</p><ul><li><code class="inline">{:ok, body}</code>: the body of the response, as a binary.</li><li><code class="inline">{:error, reason}</code>: the fetch failed.</li></ul><p><a href="Entrepot.Upload.html#contents/1"><code class="inline">Entrepot.Upload.contents/1</code></a> passes an empty <code class="inline">opts</code>.</p><h2 id="module-the-optional-stream-callback" class="section-heading"><a href="#module-the-optional-stream-callback" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">The optional stream callback</span></h2><p><code class="inline">fetch_stream(uri, opts)</code> gives <code class="inline">{:ok, stream}</code> or <code class="inline">{:error, reason}</code>. <a href="Entrepot.Upload.html#stream/2"><code class="inline">Entrepot.Upload.stream/2</code></a> calls it, passing <code class="inline">opts[:fetch_opts]</code> as <code class="inline">opts</code>, so a storage can write the body chunk by chunk without holding it whole.</p><p>The stream may raise while it is read (a body that ends incomplete, a size cap, a refusal partway). A caller must not take a halted stream for a whole body. A fetcher without this callback is fetched whole with <code class="inline">fetch/2</code>.</p>
     </section>
 
 </div>
@@ -138,6 +138,14 @@ Bonfire
     <div class="summary-row">
       <div class="summary-signature">
         <a href="#c:fetch/2" data-no-tooltip="" translate="no">fetch(t, keyword)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:fetch_stream/2" data-no-tooltip="" translate="no">fetch_stream(t, keyword)</a>
 
       </div>
 
@@ -167,7 +175,7 @@ Bonfire
       <h1 class="signature" translate="no">fetch(t, keyword)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/fetcher.ex#L23" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/fetcher.ex#L29" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -179,6 +187,36 @@ Bonfire
       <div class="specs">
 
           <pre translate="no"><span class="attribute">@callback</span> fetch(<a href="https://elixir.hexdocs.pm/URI.html#t:t/0">URI.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()}</pre>
+
+      </div>
+
+
+  </section>
+</section>
+<section class="detail" id="c:fetch_stream/2">
+
+  <div class="detail-header">
+    <a href="#c:fetch_stream/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch_stream(t, keyword)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/entrepot/blob/main/lib/fetcher.ex#L30" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> fetch_stream(<a href="https://elixir.hexdocs.pm/URI.html#t:t/0">URI.t</a>(), <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">keyword</a>()) :: {:ok, <a href="https://elixir.hexdocs.pm/Enumerable.html#t:t/0">Enumerable.t</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>()}</pre>
 
       </div>
 
