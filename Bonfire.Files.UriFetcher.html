@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.2">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.3">
 
 
-    <title>Bonfire.Files.UriFetcher — Bonfire v1.1.3-community-alpha.2</title>
+    <title>Bonfire.Files.UriFetcher — Bonfire v1.1.3-community-alpha.3</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-86A1A94A.js"></script>
+    <script defer src="dist/sidebar_items-23E643BB.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.2
+          v1.1.3-community-alpha.3
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Files.<wbr />UriFetcher</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.2)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.3)</small>
 
     </h1>
 
@@ -137,6 +137,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#cap/1" data-no-tooltip="" translate="no">cap(definition)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The most bytes a fetch for this definition reads: its max file size (the largest of all definitions for <code class="inline">nil</code>), within the global body limit.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#deadline/1" data-no-tooltip="" translate="no">deadline(max_size)</a>
 
       </div>
@@ -155,6 +165,16 @@ Bonfire
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#longest_deadline/0" data-no-tooltip="" translate="no">longest_deadline()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The most any fetch can take, in milliseconds: <a href="#deadline/1"><code class="inline">deadline/1</code></a> for the largest file of any definition.</p></div>
+
+    </div>
+
 </div>
 
   </section>
@@ -169,6 +189,28 @@ Bonfire
     </h2>
 
     <div class="functions-list">
+<section class="detail" id="cap/1">
+
+  <div class="detail-header">
+    <a href="#cap/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cap(definition)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/uri_fetcher.ex#L41" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The most bytes a fetch for this definition reads: its max file size (the largest of all definitions for <code class="inline">nil</code>), within the global body limit.</p>
+  </section>
+</section>
 <section class="detail" id="deadline/1">
 
   <div class="detail-header">
@@ -201,7 +243,7 @@ Bonfire
       <h1 class="signature" translate="no">fetch_to_file(uri, path, definition)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/uri_fetcher.ex#L50" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/uri_fetcher.ex#L58" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -211,6 +253,28 @@ Bonfire
   <section class="docstring">
 
 <p>Downloads <code class="inline">uri</code> to the file at <code class="inline">path</code>, as far as its checks allow, and returns <code class="inline">{:ok, path}</code>, or <code class="inline">{:error, reason}</code> with no file left.</p><p><code class="inline">definition</code> is the uploader the file is for (its allowed types and max size apply), or <code class="inline">nil</code> when it is chosen after the download from the type found in the bytes: the types and the largest size of all of them apply until the first bytes tell, and then the chosen one's.</p><p>The checks, in order:</p><ul><li>at the response headers (see <a href="Bonfire.Files.RemoteChecks.html#check_headers/3"><code class="inline">Bonfire.Files.RemoteChecks.check_headers/3</code></a>): the status, the Content-Type and the declared size. A refusal closes the connection before any of the body is read, and no file is created.</li><li>once the first bytes are written (the <code class="inline">:remote_sniff_bytes</code> config), or the body has ended if it is shorter (see <a href="Bonfire.Files.RemoteChecks.html#sniff/2"><code class="inline">Bonfire.Files.RemoteChecks.sniff/2</code></a>): the type found in the bytes, and the pixels an image declares.</li><li>all along: the size so far, against the definition's max size and the global limit of <a href="Bonfire.Common.HTTP.html#max_body_bytes/0"><code class="inline">Bonfire.Common.HTTP.max_body_bytes/0</code></a>, and the total time (see <a href="#deadline/1"><code class="inline">deadline/1</code></a>).</li></ul><p>A connection that drops or goes quiet before the headers is retried the same way. A body that ends incomplete (the connection closed or went quiet before it was whole) is never taken for a whole one: the file is removed and the whole fetch is tried once more, in the time that is left of the deadline (it is not reset), and a second failure is the error. A refusal (of the headers, of the first bytes, of the size) and the deadline itself are not retried.</p><p>These checks save bandwidth and time and do not replace those on the whole file once it is downloaded, as a server can say anything in its headers.</p>
+  </section>
+</section>
+<section class="detail" id="longest_deadline/0">
+
+  <div class="detail-header">
+    <a href="#longest_deadline/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">longest_deadline()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/uri_fetcher.ex#L36" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The most any fetch can take, in milliseconds: <a href="#deadline/1"><code class="inline">deadline/1</code></a> for the largest file of any definition.</p>
   </section>
 </section>
 

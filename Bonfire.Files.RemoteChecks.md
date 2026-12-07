@@ -17,7 +17,7 @@ The media types a fetch for this definition accepts: its own, or those of all th
 
 # `check_declared_size`
 
-Refuses a response whose `content-length` header is over `max` bytes (a number, or `:all` for no limit). A length that is missing or is not a number passes: the size counted as the body arrives is the real limit.
+Refuses a size declared over `max` bytes (a number, or `:all` for no limit): a number, as an attachment declares its size, or the response headers' `content-length`. A length that is missing or is not a number passes: the size counted as the body arrives is the real limit.
 
 # `check_headers`
 

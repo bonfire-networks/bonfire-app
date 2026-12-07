@@ -200,6 +200,12 @@ Attach a Media to an object.
 
 How many objects `media` is attached to (one indexed count), eg. to say how many posts an alt text change also affects.
 
+# `cache_remote`
+
+Stores the file of a remote attachment on its own row: a row made as a link to its origin (`path` is the `http` URL, nothing stored) gets the downloaded and processed file, and keeps its id, so everything that points at the row shows the stored copy.
+
+The definition is the one the declared `media_type` gives, as when the row was made. A size the attachment declared (`metadata["size"]`) over that definition's limit is refused before any request, and the location of the file is not checked. Returns `{:ok, media}`, or `{:error, reason}` with the row as it was.
+
 # `cached_entrepot_storage_url`
 
 # `cached_entrepot_url`

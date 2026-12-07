@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.2">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.3">
 
 
-    <title>Bonfire.Files.Media — Bonfire v1.1.3-community-alpha.2</title>
+    <title>Bonfire.Files.Media — Bonfire v1.1.3-community-alpha.3</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-86A1A94A.js"></script>
+    <script defer src="dist/sidebar_items-23E643BB.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.2
+          v1.1.3-community-alpha.3
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Files.<wbr />Media</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.2)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.3)</small>
 
     </h1>
 
@@ -295,7 +295,7 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#get_by_url/1" data-no-tooltip="" translate="no">get_by_url(url)</a>
+        <a href="#get_by_url/2" data-no-tooltip="" translate="no">get_by_url(url, module \\ nil)</a>
 
       </div>
 
@@ -544,6 +544,16 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#reusable?/2" data-no-tooltip="" translate="no">reusable?(media, module)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether <code class="inline">media</code> can stand for a file that the definition <code class="inline">module</code> would store: nothing is stored on it (a link to the origin, whose file a job may still store), or what is stored was made by that definition (<code class="inline">metadata[&quot;module&quot;]</code>, which <a href="#get_by_original_hash/2"><code class="inline">get_by_original_hash/2</code></a> matches too). With no definition (<code class="inline">nil</code>: it is chosen after the download, from the bytes) any row can.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#soft_delete/1" data-no-tooltip="" translate="no">soft_delete(media)</a>
 
       </div>
@@ -595,6 +605,16 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
         <a href="#update_by/2" data-no-tooltip="" translate="no">update_by(filters, updates)</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#update_file/5" data-no-tooltip="" translate="no">update_file(creator, media, map, file_info, attrs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Puts a stored file on a row that has none (a link to a remote file), as <a href="#insert/4"><code class="inline">insert/4</code></a> does for a new row: <code class="inline">attrs[:file]</code> is what was stored (or the locator of a file already stored), <code class="inline">file_info</code> is what is known of it. The row keeps its id and its metadata (the file's is merged over it, so a width the attachment declared does not sit beside the measured one), its <code class="inline">media_type</code> and <code class="inline">size</code> become those of what was stored, and its <code class="inline">path</code> the storage locator.</p></div>
 
     </div>
 
@@ -705,7 +725,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">ap_aware_fetch(url, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1698" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1764" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -727,7 +747,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">ap_publish_activity(subject, verb, media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L632" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L672" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -751,7 +771,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">ap_receive_activity(creator, activity, object, extra_opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L692" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L732" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -773,7 +793,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">article_page?(metadata)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L486" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L526" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -797,7 +817,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">attached_elsewhere?(media, except_object \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L229" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L269" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -819,7 +839,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">create_and_publish(creator, media_url, media_type, size, metadata, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L944" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L984" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -863,7 +883,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">description(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L400" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L440" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -885,7 +905,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">embed_iframe?(metadata)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L469" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L509" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -907,7 +927,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">embed_type?(media_type)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L459" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L499" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -929,7 +949,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">extract_ap_icon_url(icons)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L603" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L643" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -973,7 +993,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">file_content_type(meta)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1294" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1334" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1019,7 +1039,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">get_by_original_hash(hash, module)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1553" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1619" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1041,7 +1061,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">get_by_path(url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L157" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L197" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1053,17 +1073,19 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
 
   </section>
 </section>
-<section class="detail" id="get_by_url/1">
+<section class="detail" id="get_by_url/2">
+
+    <span id="get_by_url/1"></span>
 
   <div class="detail-header">
-    <a href="#get_by_url/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#get_by_url/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">get_by_url(url)</h1>
+      <h1 class="signature" translate="no">get_by_url(url, module \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1504" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1544" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1093,7 +1115,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">get_or_add_media_by_uri(current_user, uri, to_boundary \\ nil, to_circles \\ [], opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1621" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1687" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1119,7 +1141,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">hard_delete(module \\ nil, media, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L268" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L308" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1147,7 +1169,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">insert(creator, file, file_info, attrs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L109" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L149" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1169,7 +1191,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">json_ld_type?(json_ld, types)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L496" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L536" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1195,7 +1217,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">many(filters \\ [], opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L155" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L195" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1217,7 +1239,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">many_by_urls(urls)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1601" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1667" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1241,7 +1263,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">may_modify?(user, media, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L176" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L216" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1263,7 +1285,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">maybe_add_boundary(opts, boundary)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1687" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1753" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1287,7 +1309,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">maybe_fetch_and_save(current_user, url, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1157" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1197" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1311,7 +1333,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">maybe_save(current_user, url, meta, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1347" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1387" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1335,7 +1357,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">media_alt(media, greedy? \\ true)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L337" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L377" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1357,7 +1379,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">media_caption(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L359" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L399" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1379,7 +1401,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">media_label(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L305" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L345" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1401,7 +1423,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">media_label_and_alt(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L344" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L384" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1423,7 +1445,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">metadata(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L367" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L407" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1445,7 +1467,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">metadata_image_url(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L558" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L598" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1467,7 +1489,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">og_video_player?(metadata)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L517" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L557" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1489,7 +1511,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">og_video_url(metadata)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L527" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L567" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1513,7 +1535,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">one(filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L153" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L193" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1535,7 +1557,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">player_type(metadata)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L429" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L469" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1557,7 +1579,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">preview_image_url(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L547" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L587" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1579,7 +1601,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">preview_worth_saving?(meta)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1277" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1317" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1601,7 +1623,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">publish(creator, media, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L983" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1023" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1647,7 +1669,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">referenced_elsewhere?(media, except_object \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L242" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L282" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1669,7 +1691,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">reject_site_icon(preview, media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L587" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L627" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1679,6 +1701,28 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
   <section class="docstring">
 
 <p>Discard a candidate cover image that is really the site's favicon.</p><p>Some sites publish their favicon as <code class="inline">og:image</code>; keeping the distinction lets link cards use the compact favicon layout rather than stretching an icon into a cover.</p>
+  </section>
+</section>
+<section class="detail" id="reusable?/2">
+
+  <div class="detail-header">
+    <a href="#reusable?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reusable?(media, module)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1569" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether <code class="inline">media</code> can stand for a file that the definition <code class="inline">module</code> would store: nothing is stored on it (a link to the origin, whose file a job may still store), or what is stored was made by that definition (<code class="inline">metadata[&quot;module&quot;]</code>, which <a href="#get_by_original_hash/2"><code class="inline">get_by_original_hash/2</code></a> matches too). With no definition (<code class="inline">nil</code>: it is chosen after the download, from the bytes) any row can.</p>
   </section>
 </section>
 <section class="detail" id="soft_delete/1">
@@ -1691,7 +1735,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">soft_delete(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L224" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L264" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1719,7 +1763,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">stored_file_shared?(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1576" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1642" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1743,7 +1787,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">unfurl(url, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1185" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1225" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1765,7 +1809,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">unwrap(list)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L622" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L662" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1789,7 +1833,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">update(user, media, updates, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L166" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L206" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1811,7 +1855,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">update_by(filters, updates)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L214" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L254" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1821,6 +1865,28 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="update_file/5">
+
+  <div class="detail-header">
+    <a href="#update_file/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">update_file(creator, media, map, file_info, attrs)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L112" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Puts a stored file on a row that has none (a link to a remote file), as <a href="#insert/4"><code class="inline">insert/4</code></a> does for a new row: <code class="inline">attrs[:file]</code> is what was stored (or the locator of a file already stored), <code class="inline">file_info</code> is what is known of it. The row keeps its id and its metadata (the file's is merged over it, so a width the attachment declared does not sit beside the measured one), its <code class="inline">media_type</code> and <code class="inline">size</code> become those of what was stored, and its <code class="inline">path</code> the storage locator.</p>
   </section>
 </section>
 <section class="detail" id="visible?/2">
@@ -1833,7 +1899,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">visible?(media, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L188" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L228" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

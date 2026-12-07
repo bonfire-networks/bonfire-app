@@ -1,4 +1,4 @@
-# Bonfire v1.1.3-community-alpha.2 - API Reference
+# Bonfire v1.1.3-community-alpha.3 - API Reference
 
 ## Modules
 
@@ -777,6 +777,9 @@ File management extension for Bonfire.
   - [Bonfire.Files.Queues.VideoTranscode](Bonfire.Files.Queues.VideoTranscode.md): WIP https://github.com/bonfire-networks/bonfire-app/issues/920
 
   - [Bonfire.Files.RemoteChecks](Bonfire.Files.RemoteChecks.md): Checks on a file fetched from a URL that run before the whole file is downloaded, so a refused file costs a few headers or one chunk of bandwidth instead of the whole body.
+  - [Bonfire.Files.RemoteMedia](Bonfire.Files.RemoteMedia.md): The local cache of remote media: the files of remote attachments are stored here instead of being linked to at their origin.
+  - [Bonfire.Files.RemoteMediaWorker](Bonfire.Files.RemoteMediaWorker.md): Stores the file of one remote attachment on its row (see `Bonfire.Files.cache_remote/2`). One job per row, in a queue of its own, so a slow origin holds no other work. A failed fetch is not tried again: the row stays a link to its origin.
+
   - [Bonfire.Files.ResponsiveImage](Bonfire.Files.ResponsiveImage.md): Resizes images at compile time (when possible) or runtime
   - [Bonfire.Files.Routes](Bonfire.Files.Routes.md)
   - [Bonfire.Files.RuntimeConfig](Bonfire.Files.RuntimeConfig.md)

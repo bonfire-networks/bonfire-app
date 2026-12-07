@@ -226,6 +226,10 @@ Discard a candidate cover image that is really the site's favicon.
 
 Some sites publish their favicon as `og:image`; keeping the distinction lets link cards use the compact favicon layout rather than stretching an icon into a cover.
 
+# `reusable?`
+
+Whether `media` can stand for a file that the definition `module` would store: nothing is stored on it (a link to the origin, whose file a job may still store), or what is stored was made by that definition (`metadata["module"]`, which `get_by_original_hash/2` matches too). With no definition (`nil`: it is chosen after the download, from the bytes) any row can.
+
 # `soft_delete`
 
 ```elixir
@@ -249,6 +253,10 @@ Fetches a URL's preview metadata (OpenGraph, oEmbed, or the AP object it serves)
 Updates a media. Only its creator or an instance admin can, unless `skip_boundary_check: true`.
 
 # `update_by`
+
+# `update_file`
+
+Puts a stored file on a row that has none (a link to a remote file), as `insert/4` does for a new row: `attrs[:file]` is what was stored (or the locator of a file already stored), `file_info` is what is known of it. The row keeps its id and its metadata (the file's is merged over it, so a width the attachment declared does not sit beside the measured one), its `media_type` and `size` become those of what was stored, and its `path` the storage locator.
 
 # `visible?`
 
