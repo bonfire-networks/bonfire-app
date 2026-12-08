@@ -71,9 +71,6 @@ Settings.get([:ui, :theme], "light", current_user: user)
 
 # With specific scope
 Settings.get([:ui, :theme], "light", scope: :instance)
-
-# Required setting (raises if not found)
-Settings.get!([:required, :setting])
 ```
 
 ### Writing Settings
