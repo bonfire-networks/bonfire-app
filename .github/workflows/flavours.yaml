@@ -1,7 +1,16 @@
 name: Flavours to release
 on:
   workflow_call:
+    inputs:
+      select:
+        description: 'Flavours to test: one, several comma-separated, or "all" for every flavour listed below. Empty means community.'
+        required: false
+        type: string
+        default: ''
     outputs:
+      test:
+        description: 'JSON array of flavours to run the test suites for, from the `select` input'
+        value: ${{ jobs.flavours.outputs.test }}
       build:
         description: 'JSON array of flavours to build docker images for (per-arch), and to combine into multi-arch manifests'
         value: ${{ jobs.flavours.outputs.build }}
@@ -12,19 +21,36 @@ on:
         description: 'JSON object of each flavour to the highest release stage (alpha, beta, rc or stable) whose latest-* tags it gets'
         value: ${{ jobs.flavours.outputs.flavour_release_stage }}
 
-# Single source of truth for the flavour lists used across release.yaml and release-promote.yaml.
+# Single source of truth for the flavour lists used across release.yaml, release-promote.yaml and test.yaml.
 jobs:
   flavours:
     runs-on: ubuntu-latest
     outputs:
+      test: ${{ steps.set.outputs.test }}
       build: ${{ steps.set.outputs.build }}
       otp: ${{ steps.set.outputs.otp }}
       flavour_release_stage: ${{ steps.set.outputs.flavour_release_stage }}
     steps:
       - id: set
+        env:
+          SELECT: ${{ inputs.select }}
         run: |
           # Add a flavour here to build it. Its stage caps the latest-* tags it gets: an alpha-stage flavour gets only latest-alpha, even when the version is a beta, rc or stable one.
           FLAVOUR_RELEASE_STAGE='{"social": "stable", "community": "stable", "bovenjan": "stable", "jacobin": "stable", "open_science": "alpha", "coordination": "alpha"}'
           echo "flavour_release_stage=$(echo "$FLAVOUR_RELEASE_STAGE" | jq -c .)" >> $GITHUB_OUTPUT
           echo "build=$(echo "$FLAVOUR_RELEASE_STAGE" | jq -c keys_unsorted)" >> $GITHUB_OUTPUT
           echo 'otp=["community", "open_science"]' >> $GITHUB_OUTPUT
+          # A push or PR passes no selection and tests community only. A name not in the list above fails here, rather than as a matrix job that can't install it.
+          case "$SELECT" in
+            "") TEST='["community"]' ;;
+            all) TEST=$(echo "$FLAVOUR_RELEASE_STAGE" | jq -c keys_unsorted) ;;
+            *)
+              TEST=$(jq -cn --arg s "$SELECT" '$s | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != "")) | unique')
+              UNKNOWN=$(echo "$FLAVOUR_RELEASE_STAGE" | jq -r --argjson t "$TEST" '$t - keys | join(", ")')
+              if [ -n "$UNKNOWN" ] || [ "$TEST" = "[]" ]; then
+                echo "::error::Unknown flavour(s): '${UNKNOWN:-$SELECT}'. Pick one or several of: $(echo "$FLAVOUR_RELEASE_STAGE" | jq -r 'keys_unsorted | join(", ")'), or all"
+                exit 1
+              fi
+              ;;
+          esac
+          echo "test=$TEST" >> $GITHUB_OUTPUT

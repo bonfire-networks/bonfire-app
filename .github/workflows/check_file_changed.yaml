@@ -25,7 +25,11 @@ jobs:
           FILE_PATH="${{ inputs.file || 'mix.lock' }}"
           echo "Checking for changes in $FILE_PATH"
 
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            # a manual run asks for the work, whatever the last commit changed
+            echo "Manual run: treating $FILE_PATH as changed"
+            echo "changed=true" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
             # For pull requests
             git fetch origin ${{ github.base_ref }} --depth=1
             if git diff --name-only origin/${{ github.base_ref }} HEAD | grep -q "$FILE_PATH"; then

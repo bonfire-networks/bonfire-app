@@ -363,6 +363,21 @@ oban_testing =
     _ -> []
   end
 
+# which queues each tab of the Federation Status page lists, and which the throughput settings group as federation: a new queue joins a group here, next to its own line below
+config :bonfire_common, Bonfire.Common.ObanPresets,
+  queue_type_groups: [
+    federation: [
+      :federator_incoming_mentions,
+      :federator_incoming,
+      :federator_incoming_follows,
+      :federator_incoming_unverified,
+      :federator_outgoing,
+      :remote_fetcher,
+      :remote_media
+    ],
+    import: [:import, :deletion, :video_transcode, :fetch_open_science]
+  ]
+
 config :bonfire, Oban,
   notifier: oban_notifier,
   repo: Bonfire.Common.Repo,

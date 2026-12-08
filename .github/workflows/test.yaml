@@ -2,10 +2,10 @@ name: Maybe test
 on:
   workflow_dispatch:
     inputs:
-      trigger_file:
-        description: 'File path to check for changes'
+      flavours:
+        description: 'Flavours to test: one, several comma-separated, or "all" (the list is in flavours.yaml)'
         required: true
-        default: 'mix.lock'
+        default: 'community'
   push:
     branches: 
       - main
@@ -28,17 +28,23 @@ jobs:
   check_version_changed:
     uses: ./.github/workflows/check_version_changed.yaml
 
+  # The flavours `prepare` and `test` run for: community on a push or PR, the `flavours` input on a manual run
+  flavours:
+    uses: ./.github/workflows/flavours.yaml
+    with:
+      select: ${{ inputs.flavours }}
+
   # Compile + install the flavour ONCE, populating the cache the test matrix and the docs job restore, so they don't each pay for (and log) the same full build. Uses the same composite action they do.
   # The tests need a mix.lock change. The docs job also runs on main for a docs/ or version change, which needs this build but no tests.
   prepare:
-    needs: [check_file_changed, check_docs_changed, check_version_changed]
+    needs: [check_file_changed, check_docs_changed, check_version_changed, flavours]
     if: ${{ needs.check_file_changed.outputs.changed == 'true' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.check_docs_changed.outputs.changed == 'true' || needs.check_version_changed.outputs.version_changed == 'true')) }}
     runs-on: ubuntu-latest
     name: prepare flavour:${{matrix.flavour}} OTP ${{matrix.otp}} Elixir ${{matrix.elixir}}
     strategy:
       fail-fast: false
       matrix:
-        flavour: ['community'] # 'social', 'coordination'
+        flavour: ${{ fromJSON(needs.flavours.outputs.test) }}
         otp: ['29.1.3'] # keep in sync with .tool-versions, and with the cache key in localise-pull.yaml
         elixir: ['1.20.5'] # keep in sync with .tool-versions, and with the cache key in localise-pull.yaml
         with_docker: ['easy']
@@ -88,7 +94,7 @@ jobs:
         echo "list=$list" >> "$GITHUB_OUTPUT"
 
   test:
-    needs: [check_file_changed, prepare, suites]
+    needs: [check_file_changed, flavours, prepare, suites]
     if: ${{ needs.check_file_changed.outputs.changed == 'true' }}
     runs-on: ubuntu-latest
     # not shared via an anchor: `github.job` isn't set yet when a job's name is evaluated
@@ -96,7 +102,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        flavour: &flavours ['community'] # 'social', 'coordination'
+        flavour: ${{ fromJSON(needs.flavours.outputs.test) }}
         suite: ${{ fromJSON(needs.suites.outputs.list) }}
         otp: &otps ['29.1.3'] # keep in sync with .tool-versions, and with the cache key in localise-pull.yaml
         elixir: &elixirs ['1.20.5'] # keep in sync with .tool-versions, and with the cache key in localise-pull.yaml
@@ -140,7 +146,8 @@ jobs:
       run: just test-${{ matrix.suite.suite }}
     # failing tests still annotate the pages they reached, so this runs whatever the suite's result. The `localise_merge` job below combines the partitions' copies for `localise_push` to send to Transifex.
     - name: Upload the annotated source strings
-      if: ${{ !cancelled() && matrix.suite.suite == 'ui' && github.ref == 'refs/heads/main' }}
+      # community only: the strings come from its build, and other flavours' partitions would upload under the same names
+      if: ${{ !cancelled() && matrix.suite.suite == 'ui' && matrix.flavour == 'community' && github.ref == 'refs/heads/main' }}
       uses: actions/upload-artifact@v7
       with:
         name: localisation-annotated-${{ matrix.suite.partition }}
@@ -159,19 +166,19 @@ jobs:
     - uses: actions/upload-artifact@v7
       if: github.job == 'test'
       with:
-        name: postgres-passed-${{matrix.suite.suite}}-${{matrix.suite.partition}}
+        name: postgres-passed-${{matrix.flavour}}-${{matrix.suite.suite}}-${{matrix.suite.partition}}
         path: postgres-passed
         retention-days: 1
 
   # Each `ui` partition annotated only the strings its own tests rendered: merge their copies into the one `localisation-annotated` upload that `localise_push` reads. always(): failing tests still annotate the pages they reached.
   localise_merge:
-    needs: [check_file_changed, test]
-    # only when the tests ran (passed or failed): if `prepare` failed they were skipped and uploaded nothing
-    if: ${{ always() && needs.check_file_changed.outputs.changed == 'true' && github.ref == 'refs/heads/main' && contains(fromJSON('["success","failure"]'), needs.test.result) }}
+    needs: [check_file_changed, flavours, test]
+    # only when the tests ran (passed or failed): if `prepare` failed they were skipped and uploaded nothing. Only community's `ui` partitions upload annotations, so a manual run without community has none to merge.
+    if: ${{ always() && needs.check_file_changed.outputs.changed == 'true' && github.ref == 'refs/heads/main' && contains(fromJSON('["success","failure"]'), needs.test.result) && contains(fromJSON(needs.flavours.outputs.test), 'community') }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        flavour: *flavours
+        flavour: ['community']
         otp: *otps
         elixir: *elixirs
         with_docker: *with_dockers
@@ -223,7 +230,8 @@ jobs:
       pull-requests: write
     strategy:
       matrix:
-        flavour: *flavours
+        # push only, so always the community build
+        flavour: ['community']
         otp: *otps
         elixir: *elixirs
         with_docker: *with_dockers
@@ -297,7 +305,8 @@ jobs:
   #   strategy:
   #     fail-fast: false
   #     matrix:
-  #       flavour: *flavours
+  #       # TODO: the `postgres-passed` list now holds `<flavour>-<suite>-<partition>` names, so split those into flavour + suite instead of using a flavour list here
+  #       flavour: ${{ fromJSON(needs.flavours.outputs.test) }}
   #       test_only: ${{ fromJSON(needs.postgres-passed.outputs.suites) }}
   #       otp: *otps
   #       elixir: *elixirs

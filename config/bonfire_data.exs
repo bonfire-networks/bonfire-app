@@ -1557,6 +1557,39 @@ config :bonfire_valueflows, ValueFlows.Proposal,
        unquote_splicing(common.([:direct_replies]))
      end)
 
+config :bonfire_valueflows, ValueFlows.Agreement,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.ProposalList,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.AgreementBundle,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
 if Map.has_key?(Mix.Project.deps_paths(), :bonfire_valueflows_observe) do
   config :bonfire_valueflows_observe, ValueFlows.Observe.Observation,
     code:
