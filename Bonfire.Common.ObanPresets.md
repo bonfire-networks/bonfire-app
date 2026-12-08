@@ -45,7 +45,7 @@ Effective per-queue limits: the preset base, then any **prioritised groups** bum
 # `federation_queues`
 
 The federation subset of the managed queues — used only to group the quick overrides in the UI.
-Overridable via config `:federation_queues`, else derived from queue names (`federator_*` + `remote_fetcher`).
+Read from the `:federation` group of config `:queue_type_groups` (see `queue_group/1`), else derived from queue names (`federator_*`, `remote_fetcher`, `remote_media`).
 
 # `group_queues`
 
@@ -90,6 +90,10 @@ The available preset names, in UI order (config `:preset_names`).
 # `prioritised_queues`
 
 All queues in the currently-prioritised groups.
+
+# `queue_group`
+
+The queues of a named group (`:federation`, `:import`, as a name or a string) from config `:queue_type_groups`, set next to the Oban `queues:` list, or nil for a group that is not configured. The throughput UI and the Federation Status tabs both group queues by it.
 
 # `queue_groups`
 

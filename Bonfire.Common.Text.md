@@ -317,6 +317,16 @@ Lists unchecked boxes from the text.
 
 # `make_local_links_live`
 
+# `map_label`
+
+Picks a display label out of a remote metadata value, eg. a JSON-LD or ActivityStreams object where a string was expected: the string itself, or the first of `"name"`, `"@value"`, `"title"`, `"preferredUsername"`, `"summary"` or `"content"` that holds one, looking into nested objects. Returns nil when there is none, blank strings included.
+
+    iex> map_label(%{"@type" => "Organization", "name" => "Nature"})
+    "Nature"
+
+    iex> map_label(%{"@type" => "Organization", "name" => nil})
+    nil
+
 # `mark_mention_links`
 
 Marks the links to mentioned actors in `html` the way Mastodon and other microformats readers recognise a mention: `<span class="h-card"><a class="u-url mention" href="URL">`, with `URL` being the actor's `url` (its profile page). Mastodon builds a link preview from the first link it can't tell is a mention, and its web UI shows a link as a mention only when the `href` is that `url`.

@@ -9,6 +9,8 @@ An incoming attachment first becomes a row that links to its origin (as always);
 
 Queues a job for each Media row in `uploaded_media` (a row, or a list of them, possibly nested and holding `nil`) that is a link to a remote file with nothing stored, and whose media type has a definition (a link preview has none). Returns the results of the inserts.
 
+  With the `:user_id` option, each job carries it as `user_id` in its args: the local user the file is for, so the job shows on that user's own status page. The worker ignores it.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*
