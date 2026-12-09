@@ -32,7 +32,8 @@ config :bonfire_common, Bonfire.Common.AntiSpam, service: Bonfire.Common.AntiSpa
 config :bonfire_common, Bonfire.Common.Settings.IdCutoffs,
   recorded: [
     ulid_actor_ids_since: "00000000000000000000000000",
-    media_stored_size_since: "00000000000000000000000000"
+    media_stored_size_since: "00000000000000000000000000",
+    remote_media_presets_since: "00000000000000000000000000"
   ]
 
 # use DB based search in tests by default

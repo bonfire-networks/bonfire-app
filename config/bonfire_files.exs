@@ -157,3 +157,7 @@ config :entrepot, :uri_fetcher, Bonfire.Files.UriFetcher
 
 # commands (`ffmpeg`, `vips`...) run through `ExCmd`, which kills the operating system process of one that runs past its timeout (the default runner leaves it running)
 config :entrepot, :runner, Bonfire.Files.ExCmdRunner
+
+# where the media of other servers is kept, as presets over a knob per scope and kind (see `Bonfire.Files.RemoteMediaPresets`): `:default` keeps private media here and loads public media from its origin (or a FASP that supports it), `:origin` loads everything from where it was posted, `:private` keeps private media here whatever a FASP offers, `:all` keeps a copy of everything, `:custom` is the stored values only
+config :bonfire_files, Bonfire.Files.RemoteMediaPresets,
+  preset_names: [:default, :origin, :private, :all, :custom]

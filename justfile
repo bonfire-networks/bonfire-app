@@ -1295,6 +1295,16 @@ test-sonix *args='':
 # Run the paginator fork's own suite (cursor pagination SQL and pages), in its own `paginator_test` database on the db service's Postgres.
 test-paginator *args='': (test-fork "paginator" args)
 
+# Generate the spec GraphQL from the vf-linkml clone (needs uvx; VF_LINKML_PATH overrides the clone path), then compare Bonfire and vf-graphql with it
+test-vf-alignment:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	vf_linkml="${VF_LINKML_PATH:-../../vf-linkml}"
+	mkdir -p _build/vf-alignment
+	uvx --from linkml gen-graphql "$vf_linkml/schema/valueflows.yaml" > _build/vf-alignment/valueflows.graphql
+	export VF_SPEC_GRAPHQL_PATH="$PWD/_build/vf-alignment/valueflows.graphql"
+	just test extensions/bonfire_valueflows/test/vf_graphql_schema_alignment_test.exs
+
 test_default_excludes:
 	@echo "--exclude live_federation --exclude live_fasp --exclude test_instance --exclude masto_api --exclude masto_api_coverage --exclude integration `just test_minimum_excludes`"
 
