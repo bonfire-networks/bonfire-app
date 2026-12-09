@@ -198,6 +198,8 @@ A local `creator` (eg. the poster of the first event to name it) is its creator,
 
 `attrs[:parent_category]` may be a function, called only if the topic is made, so a parent that is itself made on demand is made only then.
 
+`opts` go to `create/3`: `skip_parent_create_check: true` is for a parent the calling code supplies itself, which the creator needs no `:create` on.
+
 A topic reserved with `reserve_topics/2` is brought back rather than made, with its parent if that was reserved too, and keeps the creator it had (none).
 
 # `get_visible`
