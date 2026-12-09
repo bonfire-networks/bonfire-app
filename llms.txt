@@ -936,7 +936,8 @@ File management extension for Bonfire.
   - [Bonfire.Files.Queues.VideoTranscode](Bonfire.Files.Queues.VideoTranscode.md): WIP https://github.com/bonfire-networks/bonfire-app/issues/920
 
   - [Bonfire.Files.RemoteChecks](Bonfire.Files.RemoteChecks.md): Checks on a file fetched from a URL that run before the whole file is downloaded, so a refused file costs a few headers or one chunk of bandwidth instead of the whole body.
-  - [Bonfire.Files.RemoteMedia](Bonfire.Files.RemoteMedia.md): The local cache of remote media: the files of remote attachments are stored here instead of being linked to at their origin.
+  - [Bonfire.Files.RemoteMedia](Bonfire.Files.RemoteMedia.md): The local cache of remote media: the files of remote attachments are stored here instead of being linked to at their origin, where `Bonfire.Files.RemoteMediaPresets` says so.
+  - [Bonfire.Files.RemoteMediaPresets](Bonfire.Files.RemoteMediaPresets.md): Where the media of other servers is kept, as a consumer of `Bonfire.Common.Settings.Calm` (as `Bonfire.Common.ObanPresets` is).
   - [Bonfire.Files.RemoteMediaWorker](Bonfire.Files.RemoteMediaWorker.md): Stores the file of one remote attachment on its row (see `Bonfire.Files.cache_remote/2`). One job per row, in a queue of its own, so a slow origin holds no other work. A failed fetch is not tried again: the row stays a link to its origin.
 
   - [Bonfire.Files.ResponsiveImage](Bonfire.Files.ResponsiveImage.md): Resizes images at compile time (when possible) or runtime
@@ -1385,6 +1386,7 @@ An extension for [Bonfire](https://bonfire.cafe/) that handles
 
   - [Bonfire.Social.Graph.Follows.LiveHandler](Bonfire.Social.Graph.Follows.LiveHandler.md)
   - [Bonfire.Social.Graph.Integration](Bonfire.Social.Graph.Integration.md)
+  - [Bonfire.Social.Graph.RuntimeConfig](Bonfire.Social.Graph.RuntimeConfig.md)
   - [Bonfire.Social.ImportOps](Bonfire.Social.ImportOps.md): The import ops for what `bonfire_social` owns: follows, likes, boosts and bookmarks, in the op role of `Bonfire.Common.ImportModule`. `Bonfire.Common.Import`'s worker hands each queued job to `perform_import/3`.
 
   - [Bonfire.Social.Likes](Bonfire.Social.Likes.md): Mutate, query, and federate likes (indicating appreciation for an activity or object).
@@ -1407,6 +1409,7 @@ and the Mastodon-compatible markers API (`/api/v1/markers`).
   - [Bonfire.Social.Quotes](Bonfire.Social.Quotes.md): Handles quote post requests and approvals following FEP-044f.
   - [Bonfire.Social.Requests](Bonfire.Social.Requests.md): Handles social requests (e.g. follows requests), including creating, accepting, ignoring, and managing requests.
 
+  - [Bonfire.Social.Requests.LiveHandler](Bonfire.Social.Requests.LiveHandler.md)
   - [Bonfire.Social.RestrictedContent](Bonfire.Social.RestrictedContent.md): What someone who may find an object but not read it (the `discover` role: `:see` without `:read`) is shown of it, wherever it is shown: its name and summary, and of its media only the one flagged as its primary image (a cover), never its body or other media, whatever its type; and why the rest isn't shown. The web's card (`Bonfire.UI.Social.RestrictedContentLive`) and the API's statuses (`Bonfire.API.MastoCompat.Mappers.Status`) both take it from here, so neither shows more than the other.
   - [Bonfire.Social.RuntimeConfig](Bonfire.Social.RuntimeConfig.md)
   - [Bonfire.Social.Seen](Bonfire.Social.Seen.md): Track seen/unseen status of things (usually `Activities`).
@@ -1689,6 +1692,9 @@ or
   - [mix bonfire.localise.extract](Mix.Tasks.Bonfire.Localise.Extract.md): Extracts the `l()` strings of the app's own `lib/` and of every Mix dep that uses a `path` (the extensions and forks in `config/deps.path`), and writes each domain's template back where it is kept
   - [mix bonfire.localise.merge_annotations](Mix.Tasks.Bonfire.Localise.MergeAnnotations.md): Merges the annotated copies of each source (`.pot`, or `.po`) from several directories into one directory
   - [mix bonfire.localise.tx_config](Mix.Tasks.Bonfire.Localise.TxConfig.md): Points each resource in the committed `.tx/config` whose domain a path dep keeps (the extensions and forks in `config/deps.path`) at that dep
+  - [mix bonfire.localise.untranslated](Mix.Tasks.Bonfire.Localise.Untranslated.md): Scans the per-locale gettext catalogs and reports every message that is
+*correctly wrapped* for localisation (so it exists in a `.po` catalog) but
+has an empty translation for a given locale.
   - [mix bonfire.localise_coverage](Mix.Tasks.Bonfire.LocaliseCoverage.md): Counts, per locale and domain, how many of the source strings a locale translates, and writes the counts to `<dir>/coverage.json`, for the language picker to turn into a share.
   - [mix bonfire.release](Mix.Tasks.Bonfire.Release.md)
   - [mix bonfire.secrets](Mix.Tasks.Bonfire.Secrets.md): Generates secrets and prints to the terminal.

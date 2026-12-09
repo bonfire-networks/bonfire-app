@@ -163,6 +163,10 @@ License along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # `cast_ulid`
 
+# `connection_nodes`
+
+The nodes of a Relay connection result (a map with `:edges`, as returned by a client query), or an empty list for nil or anything else.
+
 # `current_account`
 
 # `current_user`

@@ -7,7 +7,7 @@ Module for handling follow relationships in the Bonfire social graph.
 
 Accepts a follow request, publishes to feeds and federates.
 
-Callers that list asks without telling them apart (a notification's Accept button) send every kind here, so a join or quote request is handed on to what accepts it, and any other kind is refused while still pending. Accepted as a follow, a join request would make a follower and no member.
+Only for a follow request: any other kind is refused while still pending, as accepted as a follow a join request would make a follower and no member. `Bonfire.Social.Requests.accept/2` sends each kind to what decides it.
 
 ## Parameters
 
@@ -16,7 +16,7 @@ Callers that list asks without telling them apart (a notification's Accept butto
 
 ## Returns
 
-`{:ok, follow}` on success (or whatever the handed-on accept answers), `{:error, reason}` on failure.
+`{:ok, follow}` on success, `{:error, reason}` on failure.
 
 ## Examples
 
@@ -330,7 +330,7 @@ The GraphQL mutation for `action` (`:follow` or `:unfollow`), taking the followe
 
 Ignores a follow request.
 
-As with `accept/2`, a join request is handed on to the group, which checks the decider may mediate it.
+As with `accept/2`, only for a follow request, and only the one asked (or a moderator of a group asked to be followed) may.
 
 ## Parameters
 

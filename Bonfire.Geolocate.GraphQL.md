@@ -3,6 +3,8 @@
 
 # `all_geolocations`
 
+# `alt_edge`
+
 # `create_geolocation`
 
 # `delete_geolocation`
@@ -26,6 +28,10 @@
 # `geolocations`
 
 # `last_activity_edge`
+
+# `lat_edge`
+
+# `long_edge`
 
 # `page`
 

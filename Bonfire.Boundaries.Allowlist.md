@@ -9,7 +9,7 @@ Does NOT handle AP-specific types (`Peered`, `ActivityPub.Actor`) — callers in
 
 # `allow`
 
-Add a subject to an allowlist: the acting `current_user`'s own, or with `scope: :instance_wide` the instance's, which takes `:configure` on the instance. A caller with nobody acting is refused unless it names a system path with `skip_boundary_check: true`. A user struct given instead of `opts` acts for themselves.
+Add a subject to an allowlist: the acting `current_user`'s own, or with `scope: :instance_wide` the instance's, which takes `:block` on the instance, as its settings tab declares (`Bonfire.UI.Boundaries.AllowlistLive`) and as instance-wide blocks do. A caller with nobody acting is refused unless it names a system path with `skip_boundary_check: true`. A user struct given instead of `opts` acts for themselves.
 
 # `allowlisted_by_users_subset`
 

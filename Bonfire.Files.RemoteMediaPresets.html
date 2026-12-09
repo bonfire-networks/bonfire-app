@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.5">
+
+
+    <title>Bonfire.Files.RemoteMediaPresets — Bonfire v1.1.3-community-alpha.5</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-3375DC98.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.5
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Files.<wbr />RemoteMediaPresets</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.5)</small>
+
+    </h1>
+
+<a href="Bonfire.Files.RemoteMediaPresets.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Where the media of other servers is kept, as a consumer of <a href="Bonfire.Common.Settings.Calm.html"><code class="inline">Bonfire.Common.Settings.Calm</code></a> (as <a href="Bonfire.Common.ObanPresets.html"><code class="inline">Bonfire.Common.ObanPresets</code></a> is).</p><p>The one stored choice is the preset (<code class="inline">:default</code>, <code class="inline">:origin</code>, <code class="inline">:private</code>, <code class="inline">:all</code>, <code class="inline">:custom</code>). Under it, a knob for each scope and kind, <code class="inline">&lt;scope&gt;_&lt;kind&gt;</code>:</p><ul><li>scopes: <code class="inline">direct</code> (a message), <code class="inline">non_public</code> (a post that is not public), <code class="inline">public</code></li><li>kinds: <code class="inline">image</code>, <code class="inline">video</code>, <code class="inline">audio</code>, <code class="inline">document</code></li><li>values: <code class="inline">:origin</code> (loaded from where it was posted), <code class="inline">:local_cache</code> (stored on this instance), <code class="inline">:fasp_cache</code> (stored by a FASP, which a knob does not name: it is chosen per item from those that support it)</li></ul><p>An item to be cached (<code class="inline">:local_cache</code> or <code class="inline">:fasp_cache</code>) shows as a link to its origin until it is stored (see <a href="Bonfire.Files.RemoteMedia.html#pending?/1"><code class="inline">Bonfire.Files.RemoteMedia.pending?/1</code></a>).</p><p>The baseline is worked out when it is read: private media (<code class="inline">direct_*</code>, <code class="inline">non_public_*</code>) is kept here, and public media is stored by a FASP if one supports that kind, else loaded from its origin.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_overrides/0" data-no-tooltip="" translate="no">current_overrides()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The sparse knob values currently stored (from the instance setting / Config).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#current_preset/0" data-no-tooltip="" translate="no">current_preset()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The currently-configured preset (from the instance setting / Config), default <code class="inline">:default</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#decision/2" data-no-tooltip="" translate="no">decision(scope, media)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Where the file of a Media row, in a scope (<code class="inline">:direct</code>, <code class="inline">:non_public</code> or <code class="inline">:public</code>), is kept: <code class="inline">:origin</code>, <code class="inline">:local_cache</code> or <code class="inline">:fasp_cache</code>. A row with no kind (a link preview) and an unknown scope are loaded from the origin.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#effective/0" data-no-tooltip="" translate="no">effective()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Effective value of every knob: the preset, then the stored values.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#effective/1" data-no-tooltip="" translate="no">effective(knob)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Effective value of one knob.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#kind/1" data-no-tooltip="" translate="no">kind(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The kind of a Media row, from its media type: <code class="inline">:image</code>, <code class="inline">:video</code>, <code class="inline">:audio</code>, or <code class="inline">:document</code> for any other type that has a definition. Nil for a link preview (<code class="inline">link</code>, <code class="inline">video/embed</code>...) and for no type.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#kinds/0" data-no-tooltip="" translate="no">kinds()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The kinds of media a knob is for.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#scope/2" data-no-tooltip="" translate="no">scope(object_boundary, object_type)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The scope of an object's media, from what its card already holds: a Message is <code class="inline">:direct</code>; otherwise <code class="inline">:public</code> when its loaded boundary names the public preset, else <code class="inline">:non_public</code>. With no boundary loaded (nil, or <code class="inline">:skip_boundary_preload</code>) or none with a preset, <code class="inline">:public</code>: the media loads from its origin as before.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#scopes/0" data-no-tooltip="" translate="no">scopes()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The scopes a knob is for.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="current_overrides/0">
+
+  <div class="detail-header">
+    <a href="#current_overrides/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_overrides()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L117" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The sparse knob values currently stored (from the instance setting / Config).</p>
+  </section>
+</section>
+<section class="detail" id="current_preset/0">
+
+  <div class="detail-header">
+    <a href="#current_preset/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">current_preset()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L114" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The currently-configured preset (from the instance setting / Config), default <code class="inline">:default</code>.</p>
+  </section>
+</section>
+<section class="detail" id="decision/2">
+
+  <div class="detail-header">
+    <a href="#decision/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">decision(scope, media)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L144" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Where the file of a Media row, in a scope (<code class="inline">:direct</code>, <code class="inline">:non_public</code> or <code class="inline">:public</code>), is kept: <code class="inline">:origin</code>, <code class="inline">:local_cache</code> or <code class="inline">:fasp_cache</code>. A row with no kind (a link preview) and an unknown scope are loaded from the origin.</p>
+  </section>
+</section>
+<section class="detail" id="effective/0">
+
+  <div class="detail-header">
+    <a href="#effective/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">effective()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L120" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Effective value of every knob: the preset, then the stored values.</p>
+  </section>
+</section>
+<section class="detail" id="effective/1">
+
+  <div class="detail-header">
+    <a href="#effective/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">effective(knob)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L123" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Effective value of one knob.</p>
+  </section>
+</section>
+<section class="detail" id="kind/1">
+
+  <div class="detail-header">
+    <a href="#kind/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">kind(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L128" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The kind of a Media row, from its media type: <code class="inline">:image</code>, <code class="inline">:video</code>, <code class="inline">:audio</code>, or <code class="inline">:document</code> for any other type that has a definition. Nil for a link preview (<code class="inline">link</code>, <code class="inline">video/embed</code>...) and for no type.</p>
+  </section>
+</section>
+<section class="detail" id="kinds/0">
+
+  <div class="detail-header">
+    <a href="#kinds/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">kinds()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L67" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The kinds of media a knob is for.</p>
+  </section>
+</section>
+<section class="detail" id="scope/2">
+
+  <div class="detail-header">
+    <a href="#scope/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">scope(object_boundary, object_type)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L156" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The scope of an object's media, from what its card already holds: a Message is <code class="inline">:direct</code>; otherwise <code class="inline">:public</code> when its loaded boundary names the public preset, else <code class="inline">:non_public</code>. With no boundary loaded (nil, or <code class="inline">:skip_boundary_preload</code>) or none with a preset, <code class="inline">:public</code>: the media loads from its origin as before.</p>
+  </section>
+</section>
+<section class="detail" id="scopes/0">
+
+  <div class="detail-header">
+    <a href="#scopes/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">scopes()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L64" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The scopes a knob is for.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

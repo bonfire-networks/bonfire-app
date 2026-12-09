@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-6989122E.js"></script>
+    <script defer src="dist/sidebar_items-3375DC98.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>The local cache of remote media: the files of remote attachments are stored here instead of being linked to at their origin.</p><p>An incoming attachment first becomes a row that links to its origin (as always); <a href="#queue/1"><code class="inline">queue/1</code></a> then queues one job for each such row, which stores the file on that same row (see <a href="Bonfire.Files.RemoteMediaWorker.html"><code class="inline">Bonfire.Files.RemoteMediaWorker</code></a>). For now it is used for the attachments of incoming direct messages only.</p>
+<p>The local cache of remote media: the files of remote attachments are stored here instead of being linked to at their origin, where <a href="Bonfire.Files.RemoteMediaPresets.html"><code class="inline">Bonfire.Files.RemoteMediaPresets</code></a> says so.</p><p>An incoming attachment first becomes a row that links to its origin (as always); <a href="#queue/2"><code class="inline">queue/2</code></a> then queues one job for each such row that the presets keep here, which stores the file on that same row (see <a href="Bonfire.Files.RemoteMediaWorker.html"><code class="inline">Bonfire.Files.RemoteMediaWorker</code></a>). Until it is stored, such a row is pending (see <a href="#mark_pending/2"><code class="inline">mark_pending/2</code></a>): a page shows a link to its origin instead of loading it.</p>
     </section>
 
 </div>
@@ -137,11 +137,41 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#mark_pending/2" data-no-tooltip="" translate="no">mark_pending(media, scope)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Marks, in memory only, each row (or each of a list of them) that is to be stored here and is not yet, so that a page shows it as a link to its origin (see <a href="#pending?/1"><code class="inline">pending?/1</code></a>): it needs a file, was made after this instance recorded its cutoff, and the presets keep it here in the <code class="inline">scope</code> of the object it is shown with. A nil or unknown scope marks nothing.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#needs_file?/1" data-no-tooltip="" translate="no">needs_file?(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a row is a link to a remote file with nothing stored, and a media type that has a definition: a row that needs a file. A row found by URL that holds a stored file (of the same definition, see <code class="inline">Media.reusable?/2</code>) needs none.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#pending?/1" data-no-tooltip="" translate="no">pending?(media)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a row was marked by <a href="#mark_pending/2"><code class="inline">mark_pending/2</code></a> and still has no file.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#queue/2" data-no-tooltip="" translate="no">queue(uploaded_media, opts \\ [])</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Queues a job for each Media row in <code class="inline">uploaded_media</code> (a row, or a list of them, possibly nested and holding <code class="inline">nil</code>) that is a link to a remote file with nothing stored, and whose media type has a definition (a link preview has none). Returns the results of the inserts.</p></div>
+        <div class="summary-synopsis"><p>Queues a job for each Media row in <code class="inline">uploaded_media</code> (a row, or a list of them, possibly nested and holding <code class="inline">nil</code>) that is a link to a remote file with nothing stored, whose media type has a definition (a link preview has none), and that the presets keep here in the given <code class="inline">:scope</code> (<code class="inline">:direct</code>, <code class="inline">:non_public</code> or <code class="inline">:public</code>; without one, or with an unknown one, nothing is queued).</p></div>
 
     </div>
 
@@ -159,6 +189,72 @@ Bonfire
     </h2>
 
     <div class="functions-list">
+<section class="detail" id="mark_pending/2">
+
+  <div class="detail-header">
+    <a href="#mark_pending/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_pending(media, scope)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L57" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Marks, in memory only, each row (or each of a list of them) that is to be stored here and is not yet, so that a page shows it as a link to its origin (see <a href="#pending?/1"><code class="inline">pending?/1</code></a>): it needs a file, was made after this instance recorded its cutoff, and the presets keep it here in the <code class="inline">scope</code> of the object it is shown with. A nil or unknown scope marks nothing.</p>
+  </section>
+</section>
+<section class="detail" id="needs_file?/1">
+
+  <div class="detail-header">
+    <a href="#needs_file?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">needs_file?(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L45" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a row is a link to a remote file with nothing stored, and a media type that has a definition: a row that needs a file. A row found by URL that holds a stored file (of the same definition, see <code class="inline">Media.reusable?/2</code>) needs none.</p>
+  </section>
+</section>
+<section class="detail" id="pending?/1">
+
+  <div class="detail-header">
+    <a href="#pending?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">pending?(media)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L76" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a row was marked by <a href="#mark_pending/2"><code class="inline">mark_pending/2</code></a> and still has no file.</p>
+  </section>
+</section>
 <section class="detail" id="queue/2">
 
     <span id="queue/1"></span>
@@ -171,7 +267,7 @@ Bonfire
       <h1 class="signature" translate="no">queue(uploaded_media, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L14" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L21" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -180,7 +276,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Queues a job for each Media row in <code class="inline">uploaded_media</code> (a row, or a list of them, possibly nested and holding <code class="inline">nil</code>) that is a link to a remote file with nothing stored, and whose media type has a definition (a link preview has none). Returns the results of the inserts.</p><p>  With the <code class="inline">:user_id</code> option, each job carries it as <code class="inline">user_id</code> in its args: the local user the file is for, so the job shows on that user's own status page. The worker ignores it.</p>
+<p>Queues a job for each Media row in <code class="inline">uploaded_media</code> (a row, or a list of them, possibly nested and holding <code class="inline">nil</code>) that is a link to a remote file with nothing stored, whose media type has a definition (a link preview has none), and that the presets keep here in the given <code class="inline">:scope</code> (<code class="inline">:direct</code>, <code class="inline">:non_public</code> or <code class="inline">:public</code>; without one, or with an unknown one, nothing is queued).</p><p>  With the <code class="inline">:user_id</code> option, each job carries it as <code class="inline">user_id</code> in its args: the local user the file is for, so the job shows on that user's own status page. The worker ignores it.</p>
   </section>
 </section>
 

@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-6989122E.js"></script>
+    <script defer src="dist/sidebar_items-3375DC98.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -141,7 +141,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Accepts a request.</p></div>
+        <div class="summary-synopsis"><p>Accepts a request, as the extension that decides what it asked for does. A kind of request no enabled extension decides is refused, and stays pending.</p></div>
 
     </div>
 
@@ -295,7 +295,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Ignores a request.</p></div>
+        <div class="summary-synopsis"><p>Declines a request, as the extension that decides what it asked for does (declared as in <a href="#accept/2"><code class="inline">accept/2</code></a>). A kind of request no extension declares is only marked ignored (<a href="#mark_ignored/2"><code class="inline">mark_ignored/2</code></a>), which tells the requester nothing.</p></div>
 
     </div>
 
@@ -354,6 +354,26 @@ Bonfire
         <a href="#many/2" data-no-tooltip="" translate="no">many(query, opts)</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mark_accepted/2" data-no-tooltip="" translate="no">mark_accepted(request, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Marks a request accepted, which is all it does: what accepting it means (a follow, a membership) is for the extension that decides it, through <a href="#accept/2"><code class="inline">accept/2</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#mark_ignored/2" data-no-tooltip="" translate="no">mark_ignored(request, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Marks a request ignored, which is all it does: see <a href="#mark_accepted/2"><code class="inline">mark_accepted/2</code></a>.</p></div>
 
     </div>
 
@@ -461,7 +481,7 @@ Bonfire
       <h1 class="signature" translate="no">accept(request, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L110" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L120" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -470,8 +490,8 @@ Bonfire
 
   <section class="docstring">
 
-<p>Accepts a request.</p><h2 id="accept/2-examples" class="section-heading"><a href="#accept/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">accept</span><span class="p" data-group-id="group-1">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-1">)</span><span class="w">
-</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p" data-group-id="group-2">}</span></code></pre>
+<p>Accepts a request, as the extension that decides what it asked for does. A kind of request no enabled extension decides is refused, and stays pending.</p><p>What a request asked for is its edge's <code class="inline">table_id</code>, matched against the deciders that extensions declare under <code class="inline"><a href="Bonfire.Social.Requests.html">Bonfire.Social.Requests</a> deciders</code> in their runtime config, each a keyword list named after the extension:</p><ul><li><code class="inline">types</code>: what the edge's <code class="inline">table_id</code> is when it asks for what the extension decides, as a schema (a follow request's edge is the <code class="inline">Follow</code> table) or a verb slug (a join or quote request's edge is that verb)</li><li><code class="inline">module</code>, <code class="inline">accept</code>, <code class="inline">decline</code>: the functions that decide, called <code class="inline">fun(request, opts)</code>, or <code class="inline">fun(decider, request, opts)</code> with <code class="inline">decider_first: true</code>. Without <code class="inline">decline</code> the request is only marked ignored</li><li><code class="inline">hands_on</code>: what the functions answer when the request is not one they decide, so the next one is asked (a join request is for an event or for a group)</li><li><code class="inline">priority</code>: the order of deciders of the same type, lowest first, 0 by default</li></ul><p>Costs one config read, and a verb lookup per declared type, for each decision, which a person makes by hand.</p><h2 id="accept/2-examples" class="section-heading"><a href="#accept/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">accept</span><span class="p" data-group-id="group-1">(</span><span class="n">request_or_id</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">accepted</span><span class="p" data-group-id="group-2">}</span></code></pre>
   </section>
 </section>
 <section class="detail" id="accept_and_delete/3">
@@ -484,7 +504,7 @@ Bonfire
       <h1 class="signature" translate="no">accept_and_delete(request, type_module, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L81" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L83" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -508,7 +528,7 @@ Bonfire
       <h1 class="signature" translate="no">all_by_object(user, type, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L284" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L373" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -533,7 +553,7 @@ Bonfire
       <h1 class="signature" translate="no">all_by_subject(user, type, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L255" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L344" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -558,7 +578,7 @@ Bonfire
       <h1 class="signature" translate="no">all_objects_by_subject(user, type, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L271" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L360" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -583,7 +603,7 @@ Bonfire
       <h1 class="signature" translate="no">all_requested_outboxes(user, type, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L313" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L402" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -608,7 +628,7 @@ Bonfire
       <h1 class="signature" translate="no">all_subjects_by_object(user, type, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L300" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L389" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -631,7 +651,7 @@ Bonfire
       <h1 class="signature" translate="no">answered_topic(requester, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L47" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L49" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -653,7 +673,7 @@ Bonfire
       <h1 class="signature" translate="no">ap_publish_activity(subject, verb, request)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L563" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L652" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -677,7 +697,7 @@ Bonfire
       <h1 class="signature" translate="no">broadcast_answered(requester, object, component, assigns, messages \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L52" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -699,7 +719,7 @@ Bonfire
       <h1 class="signature" translate="no">edge(request_or_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L234" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L323" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -724,7 +744,7 @@ Bonfire
       <h1 class="signature" translate="no">exists?(subject, type, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L195" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L284" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -749,7 +769,7 @@ Bonfire
       <h1 class="signature" translate="no">get(filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L169" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L258" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -774,7 +794,7 @@ Bonfire
       <h1 class="signature" translate="no">get(subject, type, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L141" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L230" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -799,7 +819,7 @@ Bonfire
       <h1 class="signature" translate="no">get!(subject, type, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L144" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L233" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -823,7 +843,7 @@ Bonfire
       <h1 class="signature" translate="no">get_pending!(subject, type, objects, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L155" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L244" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -846,7 +866,7 @@ Bonfire
       <h1 class="signature" translate="no">ignore(request, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L125" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L130" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -855,7 +875,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Ignores a request.</p><h2 id="ignore/2-examples" class="section-heading"><a href="#ignore/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">ignore</span><span class="p" data-group-id="group-1">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-1">)</span><span class="w">
+<p>Declines a request, as the extension that decides what it asked for does (declared as in <a href="#accept/2"><code class="inline">accept/2</code></a>). A kind of request no extension declares is only marked ignored (<a href="#mark_ignored/2"><code class="inline">mark_ignored/2</code></a>), which tells the requester nothing.</p><h2 id="ignore/2-examples" class="section-heading"><a href="#ignore/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">ignore</span><span class="p" data-group-id="group-1">(</span><span class="n">request_or_id</span><span class="p">,</span><span class="w"> </span><span class="ss">current_user</span><span class="p">:</span><span class="w"> </span><span class="n">me</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p" data-group-id="group-2">}</span></code></pre>
   </section>
 </section>
@@ -871,7 +891,7 @@ Bonfire
       <h1 class="signature" translate="no">list_by_ids(ids, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L172" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L261" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -893,7 +913,7 @@ Bonfire
       <h1 class="signature" translate="no">list_my_requested(opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L376" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L465" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -916,7 +936,7 @@ Bonfire
       <h1 class="signature" translate="no">list_my_requesters(opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L408" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L497" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -941,7 +961,7 @@ Bonfire
       <h1 class="signature" translate="no">list_requested(user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L387" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L476" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -966,7 +986,7 @@ Bonfire
       <h1 class="signature" translate="no">list_requesters(user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L419" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L508" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -989,7 +1009,7 @@ Bonfire
       <h1 class="signature" translate="no">many(query, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L432" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L521" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -999,6 +1019,52 @@ Bonfire
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="mark_accepted/2">
+
+  <div class="detail-header">
+    <a href="#mark_accepted/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_accepted(request, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L199" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Marks a request accepted, which is all it does: what accepting it means (a follow, a membership) is for the extension that decides it, through <a href="#accept/2"><code class="inline">accept/2</code></a>.</p><h2 id="mark_accepted/2-examples" class="section-heading"><a href="#mark_accepted/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">mark_accepted</span><span class="p" data-group-id="group-1">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="mark_ignored/2">
+
+  <div class="detail-header">
+    <a href="#mark_ignored/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_ignored(request, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L214" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Marks a request ignored, which is all it does: see <a href="#mark_accepted/2"><code class="inline">mark_accepted/2</code></a>.</p><h2 id="mark_ignored/2-examples" class="section-heading"><a href="#mark_ignored/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">mark_ignored</span><span class="p" data-group-id="group-1">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p" data-group-id="group-2">}</span></code></pre>
   </section>
 </section>
 <section class="detail" id="query/3">
@@ -1013,7 +1079,7 @@ Bonfire
       <h1 class="signature" translate="no">query(filters, type \\ nil, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L354" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L443" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1036,7 +1102,7 @@ Bonfire
       <h1 class="signature" translate="no">query_module()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L28" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L30" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1060,7 +1126,7 @@ Bonfire
       <h1 class="signature" translate="no">request(user, type, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L71" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L73" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1085,7 +1151,7 @@ Bonfire
       <h1 class="signature" translate="no">requested(request, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L212" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L301" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1108,7 +1174,7 @@ Bonfire
       <h1 class="signature" translate="no">requested?(subject, type, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L41" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1131,7 +1197,7 @@ Bonfire
       <h1 class="signature" translate="no">review_status(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L182" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L271" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1153,7 +1219,7 @@ Bonfire
       <h1 class="signature" translate="no">schema_module()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L27" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L29" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1175,7 +1241,7 @@ Bonfire
       <h1 class="signature" translate="no">unrequest(requester, type, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L530" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/requests.ex#L619" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

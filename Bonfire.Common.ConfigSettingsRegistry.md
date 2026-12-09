@@ -15,6 +15,10 @@ Get all keys (both config and settings)
 
 Whether any key is declared, so a write can skip looking for declared keys when none is.
 
+# `apps`
+
+The apps that declare at least one setting that may be stored at `scope` and that the viewer may see (`in_app/3`'s rows), for a nav to link to their settings pages. Same options as `in_category/3`. One pass over the settings, without translating or working out defaults.
+
 # `cached_data`
 
 Access the cached data, or re-populate if not available
@@ -70,9 +74,13 @@ Format the registry for display/documentation
 
 The keys a read site opts out with `declare: false` (internal, not a setting).
 
+# `in_app`
+
+The declared settings of an extension (the app whose modules declare them) that may be stored at `scope`, for its settings page: the rows of `in_category/3` for every key the app declares, with a category or without one. Same options, and the same `{keys, declaration, access}` rows.
+
 # `in_category`
 
-The declared settings of a category that may be stored at `scope` (`:user`, `:account` or `:instance`, as `Bonfire.Common.Settings.scope_allowed?/2` decides), for a settings page to render: `{keys, declaration, access}`, the declaration translated, sorted by `name:` (the code-fallback order, until a stored order exists). Keys with a `:*` segment are left out: they have no single value to show.
+The declared settings of a category that may be stored at `scope` (`:user`, `:account` or `:instance`, as `Bonfire.Common.Settings.scope_allowed?/2` decides), for a settings page to render: `{keys, declaration, access}`, the declaration translated and holding the read site's default as `default:` (`nil` when read sites disagree or give none), sorted by `name:` (the code-fallback order, until a stored order exists). Keys with a `:*` segment are left out: they have no single value to show.
 
 `access` is what the viewer may do with the row: `:edit`, or `:read` to show it without a control. At `:instance` scope a row is `:edit` when the viewer holds one of its key's `access:` `edit:` verbs (`:configure` when it names none), `:read` when they hold its `read:` verb, and left out otherwise; at the other scopes every row is `:edit`, since `access:` applies at instance scope only. Options, as for `search/3`:
 

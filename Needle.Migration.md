@@ -124,7 +124,7 @@ Creates a random table - one with a UUID v4 primary key.
 
 # `drop_columns_sql`
 
-SQL dropping `columns` from `table` in one statement.
+SQL dropping `columns` from `table` in one statement, skipping any it no longer has.
 
 # `drop_mixin_table`
 
@@ -167,6 +167,12 @@ Drops a random table.
 # `drop_virtual`
 
 # `drop_virtual`
+
+# `ensure_mixin_view`
+
+Makes the writable view of `table` right again, whatever state an earlier run left it in: for a migration that changes the table's columns and then needs the view made again, in place of `drop_mixin_view/1`, `flush/0` and `create_mixin_view/4`.
+
+Any of the mixins' columns still on `table` (a data move that only part ran, or ran for fewer columns) are copied into the mixin (`mixin_copy_sql/2`) and dropped from the table, then the view is dropped if it exists and made again from the table's columns. Where nothing is left to move this is just that drop and create. `mixins` as in `create_mixin_view/4`.
 
 # `init_pointers`
 

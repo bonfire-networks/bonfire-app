@@ -5,6 +5,10 @@
 
 # `handle_event`
 
+# `refresh_lists`
+
+Reloads the counts and the organiser's lists on an event's RSVP block, after a request to attend is approved.
+
 # `sigil_p`
 *macro* 
 

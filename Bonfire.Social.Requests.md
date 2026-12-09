@@ -5,12 +5,20 @@ Handles social requests (e.g. follows requests), including creating, accepting, 
 
 # `accept`
 
-Accepts a request.
+Accepts a request, as the extension that decides what it asked for does. A kind of request no enabled extension decides is refused, and stays pending.
+
+What a request asked for is its edge's `table_id`, matched against the deciders that extensions declare under `Bonfire.Social.Requests` `deciders` in their runtime config, each a keyword list named after the extension:
+- `types`: what the edge's `table_id` is when it asks for what the extension decides, as a schema (a follow request's edge is the `Follow` table) or a verb slug (a join or quote request's edge is that verb)
+- `module`, `accept`, `decline`: the functions that decide, called `fun(request, opts)`, or `fun(decider, request, opts)` with `decider_first: true`. Without `decline` the request is only marked ignored
+- `hands_on`: what the functions answer when the request is not one they decide, so the next one is asked (a join request is for an event or for a group)
+- `priority`: the order of deciders of the same type, lowest first, 0 by default
+
+Costs one config read, and a verb lookup per declared type, for each decision, which a person makes by hand.
 
 ## Examples
 
-    iex> accept(request, opts)
-    {:ok, request}
+    iex> accept(request_or_id, current_user: me)
+    {:ok, accepted}
 
 # `accept_and_delete`
 
@@ -118,11 +126,11 @@ Like `get!/4` with a list of objects, but excluding ignored requests (as `reques
 
 # `ignore`
 
-Ignores a request.
+Declines a request, as the extension that decides what it asked for does (declared as in `accept/2`). A kind of request no extension declares is only marked ignored (`mark_ignored/2`), which tells the requester nothing.
 
 ## Examples
 
-    iex> ignore(request, opts)
+    iex> ignore(request_or_id, current_user: me)
     {:ok, request}
 
 # `list_by_ids`
@@ -166,6 +174,24 @@ Lists all requesters for the given user.
     [{:ok, requester}]
 
 # `many`
+
+# `mark_accepted`
+
+Marks a request accepted, which is all it does: what accepting it means (a follow, a membership) is for the extension that decides it, through `accept/2`.
+
+## Examples
+
+    iex> mark_accepted(request, opts)
+    {:ok, request}
+
+# `mark_ignored`
+
+Marks a request ignored, which is all it does: see `mark_accepted/2`.
+
+## Examples
+
+    iex> mark_ignored(request, opts)
+    {:ok, request}
 
 # `query`
 

@@ -146,19 +146,6 @@ As explained above, this function checks settings in the following order:
   * `:track_overrides` - `true` makes `Bonfire.Common.Settings.Baseline` record that the instance overrides the key even when no config file or environment variable set it below (`Baseline.overridden?/2` is then exact for the key; `type: :secret` implies it). Cost: one entry in the baseline store for each such key the instance has stored.
   * `:type` - `:secret` marks the key as a secret, wherever it is read or written: `set/2` and `put/3` encrypt its value with `Bonfire.Common.Vault` (the read-site registry knows the key, see `Bonfire.Common.ConfigSettingsRegistry.secrets/0`), a read of it without `type: :secret` gets the stored ciphertext, and a read with `type: :secret` returns a `Bonfire.Common.Secret` (opened with `Secret.reveal/1` where it is used) holding the most specific value, with where it came from in `Secret.source/1`: the current user's own (`:user`), the instance's stored one (`:instance`), or the layers below: the plain value in the app config, from the config files or the runtime config (`{:default_from_env, var}` when the read names the variable, else `:config`), then the variable itself (`{:default_from_env, var}`). The instance's stored value overwrites the config key in the app config (as ciphertext), and removing it puts the layer below back (see `Bonfire.Common.Settings.Baseline`).
 
-# `get!`
-*macro* 
-
-Retrieves the setting value for a given config key like in `get/3`, but raises an exception if the key is not found, ensuring that the setting must be present.
-
-## Examples
-
-    iex> get!(:test_key)
-    "test_value"
-
-    iex> get!(:non_existing_key)
-    ** (RuntimeError) Missing setting or configuration value: :non_existing_key
-
 # `get_for_process`
 
 # `instance_granted?`
@@ -199,28 +186,6 @@ Note: `"__data_type__"` is reserved by `JsonSerde`, so a map key with that name 
 # `put_raw`
 
 ...
-
-# `reset_all`
-
-Resets all settings.
-
-This function deletes all settings from the database, including instance-specific settings and user-specific settings for all users. Please be careful!
-
-## Examples
-
-    > reset_all()
-    {:ok, %{}}
-
-# `reset_instance`
-
-Resets settings for the instance scope.
-
-This function deletes the settings associated with the whole instance and returns the result.
-
-## Examples
-
-    > reset_instance()
-    {:ok, %Bonfire.Data.Identity.Settings{id: "some_id"}}
 
 # `reset_process_overrides`
 

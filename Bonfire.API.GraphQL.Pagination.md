@@ -3,6 +3,18 @@
 
 # `connection_paginate`
 
+# `connection_paginate_with_count`
+
+Resolves a Relay connection from an Ecto query: orders it by the id of its root schema, pages it (one query per page, cursors are offsets), and adds `pageInfo.totalCount` when the client selected it.
+
+`query` should already carry the user's boundaries, so only what the user may see is listed and counted.
+
+# `maybe_add_total_count`
+
+Adds `total_count` to the `page_info` of a connection, but only when the client selected `pageInfo.totalCount`.
+
+`query` should be the same boundaried query that was paged, so only what the user may see is counted. Costs one `COUNT` query (ordering dropped), run only when `totalCount` was requested.
+
 # `page`
 
 # `page_all`

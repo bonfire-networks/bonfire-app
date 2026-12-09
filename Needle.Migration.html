@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-6989122E.js"></script>
+    <script defer src="dist/sidebar_items-3375DC98.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -303,7 +303,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>SQL dropping <code class="inline">columns</code> from <code class="inline">table</code> in one statement.</p></div>
+        <div class="summary-synopsis"><p>SQL dropping <code class="inline">columns</code> from <code class="inline">table</code> in one statement, skipping any it no longer has.</p></div>
 
     </div>
 
@@ -384,6 +384,16 @@ Bonfire
         <a href="#drop_virtual/2" data-no-tooltip="" translate="no">drop_virtual(name, id)</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ensure_mixin_view/3" data-no-tooltip="" translate="no">ensure_mixin_view(table, view, mixins)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Makes the writable view of <code class="inline">table</code> right again, whatever state an earlier run left it in: for a migration that changes the table's columns and then needs the view made again, in place of <a href="#drop_mixin_view/1"><code class="inline">drop_mixin_view/1</code></a>, <code class="inline">flush/0</code> and <a href="#create_mixin_view/4"><code class="inline">create_mixin_view/4</code></a>.</p></div>
 
     </div>
 
@@ -611,7 +621,7 @@ be set null when the thing it's pointing to is deleted.</p></div>
       <h1 class="signature" translate="no">add_columns_sql(table, columns)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L706" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L737" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1032,7 +1042,7 @@ Prefer <a href="#alter_add_pointer_if_not_exists/4"><code class="inline">alter_a
       <h1 class="signature" translate="no">drop_columns_sql(table, columns)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L702" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L733" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1041,7 +1051,7 @@ Prefer <a href="#alter_add_pointer_if_not_exists/4"><code class="inline">alter_a
 
   <section class="docstring">
 
-<p>SQL dropping <code class="inline">columns</code> from <code class="inline">table</code> in one statement.</p>
+<p>SQL dropping <code class="inline">columns</code> from <code class="inline">table</code> in one statement, skipping any it no longer has.</p>
   </section>
 </section>
 <section class="detail" id="drop_mixin_table/1">
@@ -1210,7 +1220,7 @@ Prefer <a href="#alter_add_pointer_if_not_exists/4"><code class="inline">alter_a
       <h1 class="signature" translate="no">drop_table(name)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L890" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L921" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1264,6 +1274,28 @@ Prefer <a href="#alter_add_pointer_if_not_exists/4"><code class="inline">alter_a
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="ensure_mixin_view/3">
+
+  <div class="detail-header">
+    <a href="#ensure_mixin_view/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ensure_mixin_view(table, view, mixins)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L663" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Makes the writable view of <code class="inline">table</code> right again, whatever state an earlier run left it in: for a migration that changes the table's columns and then needs the view made again, in place of <a href="#drop_mixin_view/1"><code class="inline">drop_mixin_view/1</code></a>, <code class="inline">flush/0</code> and <a href="#create_mixin_view/4"><code class="inline">create_mixin_view/4</code></a>.</p><p>Any of the mixins' columns still on <code class="inline">table</code> (a data move that only part ran, or ran for fewer columns) are copied into the mixin (<a href="#mixin_copy_sql/2"><code class="inline">mixin_copy_sql/2</code></a>) and dropped from the table, then the view is dropped if it exists and made again from the table's columns. Where nothing is left to move this is just that drop and create. <code class="inline">mixins</code> as in <a href="#create_mixin_view/4"><code class="inline">create_mixin_view/4</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="init_pointers/0">
@@ -1422,7 +1454,7 @@ Given <code class="inline">:down</code>: deinitialises the pointers database.</p
       <h1 class="signature" translate="no">mixin_copy_back_sql(table, mixin)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L694" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L725" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1444,7 +1476,7 @@ Given <code class="inline">:down</code>: deinitialises the pointers database.</p
       <h1 class="signature" translate="no">mixin_copy_sql(table, mixin)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L675" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L706" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1466,7 +1498,7 @@ Given <code class="inline">:down</code>: deinitialises the pointers database.</p
       <h1 class="signature" translate="no">mixin_view_sql(table, view, mixins)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L730" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L761" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1488,7 +1520,7 @@ Given <code class="inline">:down</code>: deinitialises the pointers database.</p
       <h1 class="signature" translate="no">mixin_view_trigger_sql(table, view, base_columns, mixins)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L753" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L784" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1510,7 +1542,7 @@ Given <code class="inline">:down</code>: deinitialises the pointers database.</p
       <h1 class="signature" translate="no">move_columns_from_mixins(table, view, mixins)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L659" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/needle/blob/main/lib/migration/migration.ex#L690" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
