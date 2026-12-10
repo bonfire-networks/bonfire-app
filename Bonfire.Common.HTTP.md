@@ -31,9 +31,11 @@ Returns `{:ok, body}` only for a 200 answer with a binary body, `{:error, {:unex
 
 # `get_cached`
 
+Like `get/3`, cached by URL for 12 hours unless `expire:` or `expire_hr:` says otherwise. `request_options:` are passed on to the request (see `request/5`), e.g. `[ssrf_check: false]` for a service the admin configured.
+
 # `get_cached_body`
 
-Like `get_body/3`, cached, but returns the body or `nil` (a failed fetch is cached for a short time only, as an error tuple).
+Like `get_body/3`, cached, but returns the body or `nil` (a failed fetch is cached for a short time only, as an error tuple). `request_options:` are passed on to the request, as in `get_cached/2`.
 
 # `get_stream`
 

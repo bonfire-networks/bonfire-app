@@ -26,8 +26,6 @@ Whether `context` (a socket, assigns, opts, a user or an account) may configure 
 
 Preloads the account's admin flag first: the current-user query doesn't load it, and an unloaded flag reads as "not an admin" (see `Bonfire.UI.Me.Plugs.AdminRequired`).
 
-# `check_scope`
-
 # `declare_and_get`
 *macro* 
 
@@ -145,8 +143,6 @@ As explained above, this function checks settings in the following order:
   * `:default_from_env` - The name of an environment variable (`VAR_FILE` works too) that is the baseline: used when nothing is stored or configured for the key, in place of the `default`. It comes back as the string it is (no casting yet, see the TODO at `env_default/2`).
   * `:track_overrides` - `true` makes `Bonfire.Common.Settings.Baseline` record that the instance overrides the key even when no config file or environment variable set it below (`Baseline.overridden?/2` is then exact for the key; `type: :secret` implies it). Cost: one entry in the baseline store for each such key the instance has stored.
   * `:type` - `:secret` marks the key as a secret, wherever it is read or written: `set/2` and `put/3` encrypt its value with `Bonfire.Common.Vault` (the read-site registry knows the key, see `Bonfire.Common.ConfigSettingsRegistry.secrets/0`), a read of it without `type: :secret` gets the stored ciphertext, and a read with `type: :secret` returns a `Bonfire.Common.Secret` (opened with `Secret.reveal/1` where it is used) holding the most specific value, with where it came from in `Secret.source/1`: the current user's own (`:user`), the instance's stored one (`:instance`), or the layers below: the plain value in the app config, from the config files or the runtime config (`{:default_from_env, var}` when the read names the variable, else `:config`), then the variable itself (`{:default_from_env, var}`). The instance's stored value overwrites the config key in the app config (as ciphertext), and removing it puts the layer below back (see `Bonfire.Common.Settings.Baseline`).
-
-# `get_for_process`
 
 # `instance_granted?`
 

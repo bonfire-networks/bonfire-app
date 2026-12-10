@@ -275,6 +275,10 @@ Makes a user an instance moderator: adds them to the mod circle. Their admin pow
 
 Whether `viewer` may see who moderates the instance. See `list_visible_moderators/1`.
 
+# `own_by_account`
+
+The profiles the account owns, without ones shared with it (`Bonfire.Me.SharedUsers`), eg. for an account-wide `undiscoverable` setting.
+
 # `put_privacy_settings`
 
 Saves a user's discoverability and search-indexing choices as settings, and returns the updated user.

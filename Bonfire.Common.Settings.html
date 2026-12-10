@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.7">
 
 
-    <title>Bonfire.Common.Settings — Bonfire v1.1.3-community-alpha.5</title>
+    <title>Bonfire.Common.Settings — Bonfire v1.1.3-community-alpha.7</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-85CD0439.js"></script>
+    <script defer src="dist/sidebar_items-46EBA2E7.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.5
+          v1.1.3-community-alpha.7
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Common.<wbr />Settings</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.5)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.7)</small>
 
     </h1>
 
@@ -147,14 +147,6 @@ If no settings are found in the previous steps, the provided <code class="inline
       </div>
 
         <div class="summary-synopsis"><p>Whether <code class="inline">context</code> (a socket, assigns, opts, a user or an account) may configure the instance: its account is an instance admin, or its user holds <code class="inline">:configure</code> on the instance permission list, as a custom instance role can (<code class="inline">can?(_, :configure, :instance)</code>). It is the check for pages and actions that change the whole instance, and the one instance-scope writes use for keys that declare no <code class="inline">access:</code> of their own (<code class="inline">check_declared/2</code>). An account alone, with no user, can only pass as an admin.</p></div>
-
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-signature">
-        <a href="#check_scope/2" data-no-tooltip="" translate="no">check_scope(scope \\ nil, opts)</a>
-
-      </div>
 
     </div>
 
@@ -231,14 +223,6 @@ These two calls have the same result (i.e. specifying a module as the first key 
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#get_for_process/2" data-no-tooltip="" translate="no">get_for_process(keys, default \\ nil)</a>
-
-      </div>
-
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-signature">
         <a href="#instance_granted?/2" data-no-tooltip="" translate="no">instance_granted?(context, verbs)</a>
 
       </div>
@@ -302,7 +286,7 @@ processes inherit as an ancestor).</p></div>
 
       </div>
 
-        <div class="summary-synopsis"><p>Whether a declaration's <code class="inline">scopes:</code> let the key be stored at the kind of scope <code class="inline">kind</code> (<code class="inline">:user</code>, <code class="inline">:account</code>, <code class="inline">:instance</code>), the rule writes are checked with and settings pages list keys by (<a href="Bonfire.Common.ConfigSettingsRegistry.html#in_category/3"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.in_category/3</code></a>). An account is the owner of its users, so a setting declared for <code class="inline">:user</code> may be set for the account too. <code class="inline">nil</code> (a write with no scope to decide, no user nor account) is allowed: <a href="#check_scope/2"><code class="inline">check_scope/2</code></a> refuses it anyway.</p></div>
+        <div class="summary-synopsis"><p>Whether a declaration's <code class="inline">scopes:</code> let the key be stored at the kind of scope <code class="inline">kind</code> (<code class="inline">:user</code>, <code class="inline">:account</code>, <code class="inline">:instance</code>), the rule writes are checked with and settings pages list keys by (<a href="Bonfire.Common.ConfigSettingsRegistry.html#in_category/3"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.in_category/3</code></a>). An account is the owner of its users, so a setting declared for <code class="inline">:user</code> may be set for the account too. <code class="inline">nil</code> (a write with no scope to decide, no user nor account) is allowed: <code class="inline">check_scope/2</code> refuses it anyway.</p></div>
 
     </div>
 
@@ -340,7 +324,7 @@ processes inherit as an ancestor).</p></div>
       <h1 class="signature" translate="no">can_configure_instance?(context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1467" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1492" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -350,30 +334,6 @@ processes inherit as an ancestor).</p></div>
   <section class="docstring">
 
 <p>Whether <code class="inline">context</code> (a socket, assigns, opts, a user or an account) may configure the instance: its account is an instance admin, or its user holds <code class="inline">:configure</code> on the instance permission list, as a custom instance role can (<code class="inline">can?(_, :configure, :instance)</code>). It is the check for pages and actions that change the whole instance, and the one instance-scope writes use for keys that declare no <code class="inline">access:</code> of their own (<code class="inline">check_declared/2</code>). An account alone, with no user, can only pass as an admin.</p><p>Preloads the account's admin flag first: the current-user query doesn't load it, and an unloaded flag reads as &quot;not an admin&quot; (see <a href="Bonfire.UI.Me.Plugs.AdminRequired.html"><code class="inline">Bonfire.UI.Me.Plugs.AdminRequired</code></a>).</p>
-  </section>
-</section>
-<section class="detail" id="check_scope/2">
-
-    <span id="check_scope/1"></span>
-
-  <div class="detail-header">
-    <a href="#check_scope/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
-      <i class="ri-link-m" aria-hidden="true"></i>
-    </a>
-    <div class="heading-with-actions">
-      <h1 class="signature" translate="no">check_scope(scope \\ nil, opts)</h1>
-
-
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1478" class="icon-action" rel="help nofollow" aria-label="View Source">
-          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
-        </a>
-
-    </div>
-  </div>
-
-  <section class="docstring">
-
-
   </section>
 </section>
 <section class="detail" id="declare_and_get/4">
@@ -492,7 +452,7 @@ processes inherit as an ancestor).</p></div>
       <h1 class="signature" translate="no">delete(key_tree, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L890" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L894" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -597,30 +557,6 @@ These two calls have the same result (i.e. specifying a module as the first key 
 </span><span class="nc">Bonfire.Common.Localise.Gettext</span></code></pre><h2 id="get/3-options" class="section-heading"><a href="#get/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:otp_app</code> - Optionally specifies the OTP application for which to fetch settings. If none is specified, it will look at the (first) key and check if it references a known OTP application (i.e. an extension) or a module, in which case it will fetch settings from that application. Otherwise it will look in the configured top-level OTP app (see <code class="inline">Config.top_level_otp_app/0</code>).</li><li><code class="inline">:scope</code> - Optionally defines the scope for settings retrieval (e.g., <code class="inline">:user</code>, <code class="inline">:account</code>, or <code class="inline">:instance</code>).</li><li><code class="inline">:default_from_env</code> - The name of an environment variable (<code class="inline">VAR_FILE</code> works too) that is the baseline: used when nothing is stored or configured for the key, in place of the <code class="inline">default</code>. It comes back as the string it is (no casting yet, see the TODO at <code class="inline">env_default/2</code>).</li><li><code class="inline">:track_overrides</code> - <code class="inline">true</code> makes <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a> record that the instance overrides the key even when no config file or environment variable set it below (<code class="inline">Baseline.overridden?/2</code> is then exact for the key; <code class="inline">type: :secret</code> implies it). Cost: one entry in the baseline store for each such key the instance has stored.</li><li><code class="inline">:type</code> - <code class="inline">:secret</code> marks the key as a secret, wherever it is read or written: <a href="#set/2"><code class="inline">set/2</code></a> and <a href="#put/3"><code class="inline">put/3</code></a> encrypt its value with <a href="Bonfire.Common.Vault.html"><code class="inline">Bonfire.Common.Vault</code></a> (the read-site registry knows the key, see <a href="Bonfire.Common.ConfigSettingsRegistry.html#secrets/0"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.secrets/0</code></a>), a read of it without <code class="inline">type: :secret</code> gets the stored ciphertext, and a read with <code class="inline">type: :secret</code> returns a <a href="Bonfire.Common.Secret.html"><code class="inline">Bonfire.Common.Secret</code></a> (opened with <code class="inline">Secret.reveal/1</code> where it is used) holding the most specific value, with where it came from in <code class="inline">Secret.source/1</code>: the current user's own (<code class="inline">:user</code>), the instance's stored one (<code class="inline">:instance</code>), or the layers below: the plain value in the app config, from the config files or the runtime config (<code class="inline">{:default_from_env, var}</code> when the read names the variable, else <code class="inline">:config</code>), then the variable itself (<code class="inline">{:default_from_env, var}</code>). The instance's stored value overwrites the config key in the app config (as ciphertext), and removing it puts the layer below back (see <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a>).</li></ul>
   </section>
 </section>
-<section class="detail" id="get_for_process/2">
-
-    <span id="get_for_process/1"></span>
-
-  <div class="detail-header">
-    <a href="#get_for_process/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
-      <i class="ri-link-m" aria-hidden="true"></i>
-    </a>
-    <div class="heading-with-actions">
-      <h1 class="signature" translate="no">get_for_process(keys, default \\ nil)</h1>
-
-
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L308" class="icon-action" rel="help nofollow" aria-label="View Source">
-          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
-        </a>
-
-    </div>
-  </div>
-
-  <section class="docstring">
-
-
-  </section>
-</section>
 <section class="detail" id="instance_granted?/2">
 
   <div class="detail-header">
@@ -631,7 +567,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">instance_granted?(context, verbs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1202" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1207" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -653,7 +589,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">instance_scope()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1793" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1818" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -675,7 +611,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">load_instance_settings()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L669" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L673" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -699,7 +635,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">put(keys, value, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L791" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L795" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -733,7 +669,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">put_raw(keys, value, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L855" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L859" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -784,7 +720,7 @@ keys untouched. Pass a custom <code class="inline">namespaces</code> list to ext
       <h1 class="signature" translate="no">scope_allowed?(scopes, kind)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1247" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1252" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -793,7 +729,7 @@ keys untouched. Pass a custom <code class="inline">namespaces</code> list to ext
 
   <section class="docstring">
 
-<p>Whether a declaration's <code class="inline">scopes:</code> let the key be stored at the kind of scope <code class="inline">kind</code> (<code class="inline">:user</code>, <code class="inline">:account</code>, <code class="inline">:instance</code>), the rule writes are checked with and settings pages list keys by (<a href="Bonfire.Common.ConfigSettingsRegistry.html#in_category/3"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.in_category/3</code></a>). An account is the owner of its users, so a setting declared for <code class="inline">:user</code> may be set for the account too. <code class="inline">nil</code> (a write with no scope to decide, no user nor account) is allowed: <a href="#check_scope/2"><code class="inline">check_scope/2</code></a> refuses it anyway.</p>
+<p>Whether a declaration's <code class="inline">scopes:</code> let the key be stored at the kind of scope <code class="inline">kind</code> (<code class="inline">:user</code>, <code class="inline">:account</code>, <code class="inline">:instance</code>), the rule writes are checked with and settings pages list keys by (<a href="Bonfire.Common.ConfigSettingsRegistry.html#in_category/3"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.in_category/3</code></a>). An account is the owner of its users, so a setting declared for <code class="inline">:user</code> may be set for the account too. <code class="inline">nil</code> (a write with no scope to decide, no user nor account) is allowed: <code class="inline">check_scope/2</code> refuses it anyway.</p>
   </section>
 </section>
 <section class="detail" id="set/2">
@@ -808,7 +744,7 @@ keys untouched. Pass a custom <code class="inline">namespaces</code> list to ext
       <h1 class="signature" translate="no">set(attrs, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L929" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L933" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

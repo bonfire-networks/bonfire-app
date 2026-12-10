@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.7">
 
 
-    <title>Bonfire.UI.Common.MaybeStaticGeneratorPlug — Bonfire v1.1.3-community-alpha.5</title>
+    <title>Bonfire.UI.Common.MaybeStaticGeneratorPlug — Bonfire v1.1.3-community-alpha.7</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-85CD0439.js"></script>
+    <script defer src="dist/sidebar_items-46EBA2E7.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.5
+          v1.1.3-community-alpha.7
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />UI.<wbr />Common.<wbr />MaybeStaticGeneratorPlug</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.5)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.7)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Plug that serves cacheable public pages from a oneor two tier cache for unauthenticated guests, before the request reaches Phoenix routing:</p><ol><li><strong>Memory cache</strong> (Cachex) — fastest path. Only active when <code class="inline">memory_cache_threshold</code> is configured (default: disabled). Pages are promoted from disk to memory after reaching the threshold hit count.</li><li><strong>Disk cache</strong> (<a href="https://plug.hexdocs.pm/1.20.4/Plug.Static.html"><code class="inline">Plug.Static</code></a>) — serves pre-generated HTML files from <code class="inline">priv/static/public/&lt;path&gt;/index.html</code>. Always active for unauthenticated requests.</li></ol><p>If both tiers miss (or are bypassed for authenticated users / non-empty query strings), the plug passes through to the normal Phoenix/LiveView pipeline unchanged.</p><p>Static files must be pre-generated via <a href="Bonfire.UI.Common.StaticGenerator.html#generate/2"><code class="inline">Bonfire.UI.Common.StaticGenerator.generate/2</code></a> (or the Oban batch job) for the disk tier to serve anything. Optionally, when <code class="inline">purgeable: true</code> is set on the pipeline/route definition, a <code class="inline">before_send</code> hook also writes fresh unauthenticated responses to disk automatically, keeping the cache warm on cache misses.</p><h2 id="module-configuration" class="section-heading"><a href="#module-configuration" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Configuration</span></h2><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:bonfire_ui_common</span><span class="p">,</span><span class="w"> </span><span class="nc">Bonfire.UI.Common.MaybeStaticGeneratorPlug</span><span class="p">,</span><span class="w">
+<p>Plug that serves cacheable public pages from a oneor two tier cache for unauthenticated guests, before the request reaches Phoenix routing:</p><ol><li><strong>Memory cache</strong> (Cachex) — fastest path. Only active when <code class="inline">memory_cache_threshold</code> is configured (default: disabled). Pages are promoted from disk to memory after reaching the threshold hit count.</li><li><strong>Disk cache</strong> (<a href="https://plug.hexdocs.pm/1.20.5/Plug.Static.html"><code class="inline">Plug.Static</code></a>) — serves pre-generated HTML files from <code class="inline">priv/static/public/&lt;path&gt;/index.html</code>. Always active for unauthenticated requests.</li></ol><p>If both tiers miss (or are bypassed for authenticated users / non-empty query strings), the plug passes through to the normal Phoenix/LiveView pipeline unchanged.</p><p>Static files must be pre-generated via <a href="Bonfire.UI.Common.StaticGenerator.html#generate/2"><code class="inline">Bonfire.UI.Common.StaticGenerator.generate/2</code></a> (or the Oban batch job) for the disk tier to serve anything. Optionally, when <code class="inline">purgeable: true</code> is set on the pipeline/route definition, a <code class="inline">before_send</code> hook also writes fresh unauthenticated responses to disk automatically, keeping the cache warm on cache misses.</p><h2 id="module-configuration" class="section-heading"><a href="#module-configuration" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Configuration</span></h2><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:bonfire_ui_common</span><span class="p">,</span><span class="w"> </span><span class="nc">Bonfire.UI.Common.MaybeStaticGeneratorPlug</span><span class="p">,</span><span class="w">
   </span><span class="c1"># Number of disk-cache hits before a page is promoted to the in-memory cache.</span><span class="w">
   </span><span class="c1"># Set to nil or 0 (default) to disable the memory cache tier entirely.</span><span class="w">
   </span><span class="ss">memory_cache_threshold</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
@@ -148,7 +148,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Callback implementation for <a href="https://plug.hexdocs.pm/1.20.4/Plug.html#c:call/2"><code class="inline">Plug.call/2</code></a>.</p></div>
+        <div class="summary-synopsis"><p>Callback implementation for <a href="https://plug.hexdocs.pm/1.20.5/Plug.html#c:call/2"><code class="inline">Plug.call/2</code></a>.</p></div>
 
     </div>
 
@@ -158,7 +158,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Callback implementation for <a href="https://plug.hexdocs.pm/1.20.4/Plug.html#c:init/1"><code class="inline">Plug.init/1</code></a>.</p></div>
+        <div class="summary-synopsis"><p>Callback implementation for <a href="https://plug.hexdocs.pm/1.20.5/Plug.html#c:init/1"><code class="inline">Plug.init/1</code></a>.</p></div>
 
     </div>
 
@@ -221,7 +221,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Callback implementation for <a href="https://plug.hexdocs.pm/1.20.4/Plug.html#c:call/2"><code class="inline">Plug.call/2</code></a>.</p>
+<p>Callback implementation for <a href="https://plug.hexdocs.pm/1.20.5/Plug.html#c:call/2"><code class="inline">Plug.call/2</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="init/1">
@@ -243,7 +243,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Callback implementation for <a href="https://plug.hexdocs.pm/1.20.4/Plug.html#c:init/1"><code class="inline">Plug.init/1</code></a>.</p>
+<p>Callback implementation for <a href="https://plug.hexdocs.pm/1.20.5/Plug.html#c:init/1"><code class="inline">Plug.init/1</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="maybe_make_request_path_static/2">

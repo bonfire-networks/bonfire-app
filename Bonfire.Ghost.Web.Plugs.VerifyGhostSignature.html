@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.7">
 
 
-    <title>Bonfire.Ghost.Web.Plugs.VerifyGhostSignature — Bonfire v1.1.3-community-alpha.5</title>
+    <title>Bonfire.Ghost.Web.Plugs.VerifyGhostSignature — Bonfire v1.1.3-community-alpha.7</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-85CD0439.js"></script>
+    <script defer src="dist/sidebar_items-46EBA2E7.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.5
+          v1.1.3-community-alpha.7
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Ghost.<wbr />Web.<wbr />Plugs.<wbr />VerifyGhostSignature</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.5)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.7)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Verifies the <code class="inline">X-Ghost-Signature</code> header on incoming Ghost webhook requests.</p><p>Ghost signs each webhook with HMAC-SHA256 of <code class="inline">body &lt;&gt; unix_millis_timestamp</code> using the shared secret configured on the Ghost integration. The header format is:</p><pre><code class="makeup elixir" translate="no"><span class="nc">X</span><span class="o">-</span><span class="nc">Ghost</span><span class="o">-</span><span class="ss">Signature</span><span class="p">:</span><span class="w"> </span><span class="n">sha256</span><span class="o">=</span><span class="o">&lt;</span><span class="n">hex</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="o">=</span><span class="o">&lt;</span><span class="n">unix</span><span class="o">-</span><span class="n">ms</span><span class="o">&gt;</span></code></pre><p>This plug:</p><ol><li>Reads the raw body stashed by <code class="inline">Bonfire.Ghost.BodyReader</code> at <code class="inline">conn.private[:bonfire_raw_body]</code> (because <a href="https://plug.hexdocs.pm/1.20.4/Plug.Parsers.html"><code class="inline">Plug.Parsers</code></a> has already consumed and JSON-decoded the stream by the time routes run).</li><li>Rejects the request with 401 if the header is missing/malformed or the HMAC doesn't match.</li><li>Rejects with 401 if <code class="inline">t</code> is outside a 5-minute window (replay guard).</li><li>Rejects with 503 if no secret is configured — we fail closed rather than accept unsigned traffic.</li></ol><p>Constant-time comparison via <a href="https://plug-crypto.hexdocs.pm/2.2.1/Plug.Crypto.html#secure_compare/2"><code class="inline">Plug.Crypto.secure_compare/2</code></a>.</p>
+<p>Verifies the <code class="inline">X-Ghost-Signature</code> header on incoming Ghost webhook requests.</p><p>Ghost signs each webhook with HMAC-SHA256 of <code class="inline">body &lt;&gt; unix_millis_timestamp</code> using the shared secret configured on the Ghost integration. The header format is:</p><pre><code class="makeup elixir" translate="no"><span class="nc">X</span><span class="o">-</span><span class="nc">Ghost</span><span class="o">-</span><span class="ss">Signature</span><span class="p">:</span><span class="w"> </span><span class="n">sha256</span><span class="o">=</span><span class="o">&lt;</span><span class="n">hex</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="o">=</span><span class="o">&lt;</span><span class="n">unix</span><span class="o">-</span><span class="n">ms</span><span class="o">&gt;</span></code></pre><p>This plug:</p><ol><li>Reads the raw body stashed by <code class="inline">Bonfire.Ghost.BodyReader</code> at <code class="inline">conn.private[:bonfire_raw_body]</code> (because <a href="https://plug.hexdocs.pm/1.20.5/Plug.Parsers.html"><code class="inline">Plug.Parsers</code></a> has already consumed and JSON-decoded the stream by the time routes run).</li><li>Rejects the request with 401 if the header is missing/malformed or the HMAC doesn't match.</li><li>Rejects with 401 if <code class="inline">t</code> is outside a 5-minute window (replay guard).</li><li>Rejects with 503 if no secret is configured — we fail closed rather than accept unsigned traffic.</li></ol><p>Constant-time comparison via <a href="https://plug-crypto.hexdocs.pm/2.2.1/Plug.Crypto.html#secure_compare/2"><code class="inline">Plug.Crypto.secure_compare/2</code></a>.</p>
     </section>
 
 </div>

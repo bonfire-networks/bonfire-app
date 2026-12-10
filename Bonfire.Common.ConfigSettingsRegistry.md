@@ -7,10 +7,6 @@ Keys are normalised with `Bonfire.Common.Config.keys_tree/1` (otp_app first), as
 
 Built at boot (a child in `Bonfire.Application`), or on first use when it isn't (mix tasks, a failed boot build, see `cached_data/0`), and kept in a `:persistent_term`. Declaration strings (`l("...")`) are kept untranslated, and translated when read (`declared/0`, `locate/1`, `categories/0`, `format_registry/0`), so they come back in the reader's language rather than in that of whoever built the registry.
 
-# `all`
-
-Get all keys (both config and settings)
-
 # `any_declared?`
 
 Whether any key is declared, so a write can skip looking for declared keys when none is.
@@ -38,6 +34,18 @@ Who may open a category's instance settings page, worked out from the `access:` 
     category_access(:discussions)
     #=> [edit: [:configure, :mediate], read: [:configure, :mediate]]
 
+# `category_has_rows?`
+
+Whether a category has at least one declared setting storable at `scope` (`:user`, `:account` or `:instance`), so a scope switcher links only to pages with rows and a page knows it is empty. Checks the scope only, not what the viewer may do with the rows (`in_category/3` does), as it is about whether the page exists. Skips translating and defaults, like `apps/2`. `entries:` replaces the registry's settings, as in `in_category/3`.
+
+    iex> entries = [{[:my_app, :limit], %{declared: [category: :posting, scopes: [:instance]]}}]
+    iex> Bonfire.Common.ConfigSettingsRegistry.category_has_rows?(:posting, :instance, entries: entries)
+    true
+    iex> Bonfire.Common.ConfigSettingsRegistry.category_has_rows?(:posting, :user, entries: entries)
+    false
+    iex> Bonfire.Common.ConfigSettingsRegistry.category_has_rows?(:registration, :instance, entries: entries)
+    false
+
 # `category_tree`
 
 The categories as a tree, by slug: each a map with its `parent:`, its `path:` (the slugs from the root down to itself, or `nil` when it has no way up to a root) and its `children:`. Built with the registry.
@@ -59,8 +67,6 @@ The declaration of a key (with the otp_app first, as `Bonfire.Common.Config.keys
 # `declared`
 
 The declared keys (settings and config), each with its entry, the declaration translated.
-
-# `evaluate_ast`
 
 # `find_registered_keys`
 

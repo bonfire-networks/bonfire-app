@@ -501,6 +501,10 @@ The ids of a circle's members who are `:remote` (their character has a `Peered` 
 
 One query, with no member loaded.
 
+# `purge_members_embeds`
+
+Removes the saved copies of the embeds that depend on who a circle shows (its members, and their events), every circle's, as each widget's copies share one tag. Called when membership, someone's discoverability or a circle's boundary changes, so the list of those widgets lives here only.
+
 # `query`
 
 Generates a query for circles 
@@ -621,6 +625,15 @@ Converts a list of circles to circle IDs, including adding default circles (such
 
     iex> Bonfire.Boundaries.Circles.to_circle_ids([:guest, :custom])
     ["guest_circle_id", "custom_circle_id", "local_circle_id", "activity_pub_circle_id"]
+
+# `visible_member_ids`
+
+The ids of all of a circle's members that `current_user` may `:see` (a guest without one), as `list_members/2` checks them, in one query, not paginated. For filtering by who is in a circle (eg. the events of its members) without leaving out anyone past a page.
+
+## Examples
+
+    iex> Bonfire.Boundaries.Circles.visible_member_ids(circle, current_user: nil)
+    ["01J...", ...]
 
 ---
 

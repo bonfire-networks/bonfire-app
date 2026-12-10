@@ -63,6 +63,12 @@ Lists the events the viewer may see that have not ended yet (happening now inclu
 
 The time span is inner-joined (every event has one), so the order can use the index on `has_beginning`.
 
+# `list_upcoming_by_circle`
+
+Up to `limit` upcoming events created by the members of `circle` that the viewer (`current_user`) may `:see`, or with no circle every upcoming event whose poster they may `:see`, so someone undiscoverable is left out either way (as `Bonfire.Boundaries.Circles.list_members/2` leaves them out). `preload:` is what to load on them.
+
+Returns `{:ok, circle, events}` (circle nil without one), or `{:error, :not_found}` when the circle can't be read, has no one to show, or there are no events: a circle the viewer can't read isn't told apart from one that doesn't exist.
+
 # `offset_timezone`
 
 The `Etc/GMT±N` zone of a time's whole-hour offset (its sign is inverted, as in IANA: `+02:00` is `Etc/GMT-2`), else nil: for `Z`, `+00:00`, `-00:00`, an offset with minutes, or no offset.

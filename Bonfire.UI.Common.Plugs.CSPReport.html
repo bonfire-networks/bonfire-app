@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.7">
 
 
-    <title>Bonfire.UI.Common.Plugs.CSPReport — Bonfire v1.1.3-community-alpha.5</title>
+    <title>Bonfire.UI.Common.Plugs.CSPReport — Bonfire v1.1.3-community-alpha.7</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-85CD0439.js"></script>
+    <script defer src="dist/sidebar_items-46EBA2E7.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.5
+          v1.1.3-community-alpha.7
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />UI.<wbr />Common.<wbr />Plugs.<wbr />CSPReport</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.5)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.7)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Receives the Content-Security-Policy violation reports that browsers POST to <a href="#path/0"><code class="inline">path/0</code></a>, so the report-only script policy shows what enforcing it would break.</p><p>Both report formats are accepted: the older <code class="inline">report-uri</code> one (<code class="inline">application/csp-report</code>, a single <code class="inline">{&quot;csp-report&quot;: {...}}</code> with kebab-case keys) and the Reporting API one (<code class="inline">application/reports+json</code>, an array of <code class="inline">{&quot;type&quot;: &quot;csp-violation&quot;, &quot;body&quot;: {...}}</code>). Both are normalised to one shape (directive, blocked URL, source file, line, disposition, sample, document URL).</p><p>Everything in a report is attacker-controlled: any client can post anything. Strings are cut short and only ever logged (escaped), never rendered or stored.</p><p>The reports from browser extensions (<code class="inline">chrome-extension:</code>, <code class="inline">moz-extension:</code>, ...) and <code class="inline">about:</code> pages are dropped, as they say nothing about our pages. <code class="inline">inline</code> and <code class="inline">eval</code> are kept: those are the reports that matter. Each new combination of directive, blocked URL and source file is logged once (at warning level) until the dedupe entry expires, so a broken page seen by many visitors does not flood the logs.</p><p>The answer is always <code class="inline">204</code>, except <code class="inline">413</code> for a body over the cap, which is not processed. A request over the per-IP rate limit is answered <code class="inline">204</code> and dropped without being read.</p><p>This plug is in the endpoint, ahead of <a href="https://plug.hexdocs.pm/1.20.4/Plug.Parsers.html"><code class="inline">Plug.Parsers</code></a> (which would otherwise read and decode a body of up to its own much larger limit before the router runs), and so also ahead of the session, CSRF and auth: a report carries no cookie or token. It reads and decodes the body itself, so the content type does not matter.</p><p>Config:</p><ul><li><code class="inline">config :bonfire_ui_common, :csp_report_max_bytes, 16_384</code> the body cap</li><li><code class="inline">config :bonfire_ui_common, :csp_report_dedupe_ms, :timer.hours(1)</code> how long a logged combination is not logged again</li><li><code class="inline">config :bonfire, :rate_limit, csp_report: [scale_ms: 60_000, limit: 60]</code> the per-IP rate limit (as for the other limited routes)</li></ul><p>Cost: a request to other paths pays one path comparison. A report pays one rate-limit counter hit, a read of at most the cap, one JSON decode, and one cache lookup per report in it (plus one cache write and one log line when new).</p>
+<p>Receives the Content-Security-Policy violation reports that browsers POST to <a href="#path/0"><code class="inline">path/0</code></a>, so the report-only script policy shows what enforcing it would break.</p><p>Both report formats are accepted: the older <code class="inline">report-uri</code> one (<code class="inline">application/csp-report</code>, a single <code class="inline">{&quot;csp-report&quot;: {...}}</code> with kebab-case keys) and the Reporting API one (<code class="inline">application/reports+json</code>, an array of <code class="inline">{&quot;type&quot;: &quot;csp-violation&quot;, &quot;body&quot;: {...}}</code>). Both are normalised to one shape (directive, blocked URL, source file, line, disposition, sample, document URL).</p><p>Everything in a report is attacker-controlled: any client can post anything. Strings are cut short and only ever logged (escaped), never rendered or stored.</p><p>The reports from browser extensions (<code class="inline">chrome-extension:</code>, <code class="inline">moz-extension:</code>, ...) and <code class="inline">about:</code> pages are dropped, as they say nothing about our pages. <code class="inline">inline</code> and <code class="inline">eval</code> are kept: those are the reports that matter. Each new combination of directive, blocked URL and source file is logged once (at warning level) until the dedupe entry expires, so a broken page seen by many visitors does not flood the logs.</p><p>The answer is always <code class="inline">204</code>, except <code class="inline">413</code> for a body over the cap, which is not processed. A request over the per-IP rate limit is answered <code class="inline">204</code> and dropped without being read.</p><p>This plug is in the endpoint, ahead of <a href="https://plug.hexdocs.pm/1.20.5/Plug.Parsers.html"><code class="inline">Plug.Parsers</code></a> (which would otherwise read and decode a body of up to its own much larger limit before the router runs), and so also ahead of the session, CSRF and auth: a report carries no cookie or token. It reads and decodes the body itself, so the content type does not matter.</p><p>Config:</p><ul><li><code class="inline">config :bonfire_ui_common, :csp_report_max_bytes, 16_384</code> the body cap</li><li><code class="inline">config :bonfire_ui_common, :csp_report_dedupe_ms, :timer.hours(1)</code> how long a logged combination is not logged again</li><li><code class="inline">config :bonfire, :rate_limit, csp_report: [scale_ms: 60_000, limit: 60]</code> the per-IP rate limit (as for the other limited routes)</li></ul><p>Cost: a request to other paths pays one path comparison. A report pays one rate-limit counter hit, a read of at most the cap, one JSON decode, and one cache lookup per report in it (plus one cache write and one log line when new).</p>
     </section>
 
 </div>

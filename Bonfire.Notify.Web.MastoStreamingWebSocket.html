@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.7">
 
 
-    <title>Bonfire.Notify.Web.MastoStreamingWebSocket — Bonfire v1.1.3-community-alpha.5</title>
+    <title>Bonfire.Notify.Web.MastoStreamingWebSocket — Bonfire v1.1.3-community-alpha.7</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-85CD0439.js"></script>
+    <script defer src="dist/sidebar_items-46EBA2E7.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.5
+          v1.1.3-community-alpha.7
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Notify.<wbr />Web.<wbr />MastoStreamingWebSocket</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.5)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.7)</small>
 
     </h1>
 
@@ -119,7 +119,7 @@ Bonfire
 
     <section id="moduledoc">
 <p>Raw WebSocket transport implementing Mastodon's streaming API at <code class="inline">/api/v1/streaming</code>.</p><p>Unlike Phoenix Channels, Mastodon clients send/receive plain JSON frames:</p><pre><code class="makeup elixir" translate="no"><span class="nc">Client</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="ss">Server</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-1">{</span><span class="s">&quot;type&quot;</span><span class="ss">:&quot;subscribe&quot;</span><span class="p">,</span><span class="s">&quot;stream&quot;</span><span class="ss">:&quot;user&quot;</span><span class="p" data-group-id="group-1">}</span><span class="w">
-</span><span class="nc">Server</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="ss">Client</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">{</span><span class="s">&quot;stream&quot;</span><span class="p">:</span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;user&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="s">&quot;event&quot;</span><span class="ss">:&quot;update&quot;</span><span class="p">,</span><span class="s">&quot;payload&quot;</span><span class="ss">:&quot;{...}&quot;</span><span class="p" data-group-id="group-2">}</span></code></pre><p>This module implements <a href="https://phoenix.hexdocs.pm/1.8.17/Phoenix.Socket.Transport.html"><code class="inline">Phoenix.Socket.Transport</code></a> directly, handling OAuth
+</span><span class="nc">Server</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="ss">Client</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">{</span><span class="s">&quot;stream&quot;</span><span class="p">:</span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;user&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="s">&quot;event&quot;</span><span class="ss">:&quot;update&quot;</span><span class="p">,</span><span class="s">&quot;payload&quot;</span><span class="ss">:&quot;{...}&quot;</span><span class="p" data-group-id="group-2">}</span></code></pre><p>This module implements <a href="https://phoenix.hexdocs.pm/1.8.18/Phoenix.Socket.Transport.html"><code class="inline">Phoenix.Socket.Transport</code></a> directly, handling OAuth
 token validation on connect, PubSub subscription management, and event
 formatting via <a href="Bonfire.Notify.MastoStreaming.EventFormatter.html"><code class="inline">Bonfire.Notify.MastoStreaming.EventFormatter</code></a>.</p><h2 id="module-auth-methods-in-priority-order" class="section-heading"><a href="#module-auth-methods-in-priority-order" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Auth methods (in priority order)</span></h2><ol><li><code class="inline">access_token</code> query param (legacy)</li><li><code class="inline">Sec-WebSocket-Protocol</code> header (Ice Cubes and other clients send the raw token as the subprotocol)</li></ol><h2 id="module-supported-stream-types" class="section-heading"><a href="#module-supported-stream-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Supported stream types</span></h2><ul><li><code class="inline">&quot;user&quot;</code> — home timeline + notifications for the authenticated user</li><li><code class="inline">&quot;user:notification&quot;</code> — notifications only</li><li><code class="inline">&quot;public&quot;</code> — public/guest feed (all federated public posts)</li><li><code class="inline">&quot;public:local&quot;</code> — local instance feed</li><li><code class="inline">&quot;public:media&quot;</code> / <code class="inline">&quot;public:local:media&quot;</code> — media variants (same topics for now)</li><li><code class="inline">&quot;public:remote&quot;</code> / <code class="inline">&quot;public:remote:media&quot;</code> — remote/federated feed</li><li><code class="inline">&quot;direct&quot;</code> — DMs (inbox feed)</li><li><code class="inline">&quot;hashtag&quot;</code> — per-hashtag stream (requires <code class="inline">tag</code> param, stub)</li><li><code class="inline">&quot;hashtag:local&quot;</code> — local hashtag variant (stub)</li><li><code class="inline">&quot;list&quot;</code> — per-list stream (requires <code class="inline">list</code> param, stub)</li></ul>
     </section>

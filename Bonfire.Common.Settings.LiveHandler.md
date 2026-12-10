@@ -47,6 +47,19 @@ Saves a widget list's order as `%{key => position}` under `[:ui, setting, parent
 
 # `scoped`
 
+# `show_inherited_value`
+
+For controls with no placeholder to hint at an inherited value (select, radios, toggle): with no value of this scope's own, show the parent scope's `:inherited_value` (from `maybe_assign_input_value_from_keys/1`) as chosen, rather than the first option or the off state.
+
+    iex> show_inherited_value(%{current_value: nil, inherited_value: true})
+    %{current_value: true, inherited_value: true}
+
+    iex> show_inherited_value(%{current_value: false, inherited_value: true})
+    %{current_value: false, inherited_value: true}
+
+    iex> show_inherited_value(%{current_value: nil})
+    %{current_value: nil}
+
 # `sigil_p`
 *macro* 
 

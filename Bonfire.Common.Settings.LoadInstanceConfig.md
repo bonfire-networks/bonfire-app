@@ -11,6 +11,19 @@ Returns a specification to start this module under a supervisor.
 
 See `Supervisor`.
 
+# `drop_empty_maps`
+
+Removes empty maps, at any depth, from stored settings: an empty map is a module or group with nothing saved, and put into Config it would replace that key's whole config, defaults included. Other empty values (`""`, `[]`) are kept, as someone may have saved them.
+
+    iex> drop_empty_maps(%{bonfire_common: %{Some.Module => %{}, other: %{a: ""}}})
+    %{bonfire_common: %{other: %{a: ""}}}
+
+    iex> drop_empty_maps(%{app: %{list: []}})
+    %{app: %{list: []}}
+
+    iex> drop_empty_maps([bonfire_common: %{Some.Module => %{}}, other_app: [key: 1]])
+    [other_app: [key: 1]]
+
 # `load_config`
 
 # `start_link`

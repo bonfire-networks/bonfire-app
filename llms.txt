@@ -1,4 +1,4 @@
-# Bonfire v1.1.3-community-alpha.5 - Table of Contents
+# Bonfire v1.1.3-community-alpha.7 - Table of Contents
 
 ## Pages
 
@@ -289,7 +289,7 @@ These handle common patterns like Phoenix LiveView attribute conversion.
   - [Bonfire.UI.Common.LogStreamManager](Bonfire.UI.Common.LogStreamManager.md): Owns the lifecycle of `Bonfire.UI.Common.LogStreamHandler` and the live (shared) filter for
 the admin log-streaming LiveDashboard page.
   - [Bonfire.UI.Common.LogStreamPage](Bonfire.UI.Common.LogStreamPage.md): LiveDashboard page that streams `Logger` output in real time.
-  - [Bonfire.UI.Common.MaybePlausibleProxyPlug](Bonfire.UI.Common.MaybePlausibleProxyPlug.md): Proxies the Plausible analytics script and `/api/event` endpoint when enabled via the `:bonfire_ui_common, :plausible_proxy` config (see `Bonfire.UI.Common.RuntimeConfig`).
+  - [Bonfire.UI.Common.MaybePlausibleProxyPlug](Bonfire.UI.Common.MaybePlausibleProxyPlug.md): Proxies the Plausible analytics script and `/api/event` endpoint when enabled via the `:bonfire_ui_common, :plausible_proxy` config (see `Bonfire.UI.Common.RuntimeConfig`). The script is cached for an hour.
   - [Bonfire.UI.Common.MaybeStaticGeneratorPlug](Bonfire.UI.Common.MaybeStaticGeneratorPlug.md): Plug that serves cacheable public pages from a oneor two tier cache for unauthenticated guests, before the request reaches Phoenix routing
   - [Bonfire.UI.Common.Modularity.DeclareHelpers](Bonfire.UI.Common.Modularity.DeclareHelpers.md)
   - [Bonfire.UI.Common.MultiTenancyPlug](Bonfire.UI.Common.MultiTenancyPlug.md)
@@ -1082,6 +1082,8 @@ Context for `Bonfire.Data.ActivityPub.Peered`
   - [Bonfire.Gatherings.RuntimeConfig](Bonfire.Gatherings.RuntimeConfig.md)
   - [Bonfire.Gatherings.Web.Routes](Bonfire.Gatherings.Web.Routes.md)
   - [Bonfire.Gatherings.WhoCanInvite](Bonfire.Gatherings.WhoCanInvite.md): Who may invite people to an event that only invited people may attend (membership `invite_only`), as the choice made when it was created. It is kept in the `info` map of the event's `extra_info` (`"who_can_invite"`), with the links, since it is one value that belongs to that event alone and is read only when someone invites.
+  - [Bonfire.Gatherings.Workers.BustUpcomingEmbed](Bonfire.Gatherings.Workers.BustUpcomingEmbed.md): Drops the saved copies of the upcoming events embed (`Bonfire.Gatherings.Web.WidgetUpcomingEventsLive`), so events that have ended since leave it. Run daily by `Oban.Plugins.Cron`: an event passing changes nothing that would bust them, unlike creating or editing one (`Bonfire.Gatherings.Events`), and a saved copy on disk has no expiry of its own.
+
   - [Bonfire.Gatherings.Workers.UnindexEnded](Bonfire.Gatherings.Workers.UnindexEnded.md): Takes out of the search index the events that ended longer ago than `[Bonfire.Gatherings.Events, :unindex_ended_after]` (a duration, 30 days by default), so the index holds upcoming and recent events. Run daily by `Oban.Plugins.Cron`.
   - [Bonfire.Geolocate](Bonfire.Geolocate.md): 
 An extension for [Bonfire](https://bonfire.cafe/) that handles

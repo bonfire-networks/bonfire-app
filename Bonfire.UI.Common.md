@@ -153,7 +153,7 @@ Generates a deterministic DOM ID based on component type, object ID, context, an
 - parent_id: The ID of the parent component (optional)
 
 ## Returns
-A string with format: component_type_context_object_id_parent_id
+A string with format: component_type_parent_id_context_object_id
 
 ## Examples
 
@@ -161,7 +161,7 @@ A string with format: component_type_context_object_id_parent_id
     "dropdown_user789"
 
     iex> deterministic_dom_id("modal", "post123", "feed", "container456")
-    "modal_feed_post123_container456"
+    "modal_container456_feed_post123"
 
 # `dynamic_component`
 
