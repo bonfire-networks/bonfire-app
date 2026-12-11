@@ -175,6 +175,7 @@ Enable via `PAGE_PROFILER_ENABLED=true`, then visit `/admin/system/page_profiler
   - [Bonfire.UI.Common.ServerTimingTelemetry](Bonfire.UI.Common.ServerTimingTelemetry.md): Telemetry handlers for Server-Timing metrics collection.
   - [Bonfire.UI.Common.SettingsModule](Bonfire.UI.Common.SettingsModule.md): Settings nav & components
 
+  - [Bonfire.UI.Common.SidebarChildLinks](Bonfire.UI.Common.SidebarChildLinks.md): A sidebar row's link with the links under it, folded away in a `<details>`: the groups sidebar shows a group's topics so, the settings sidebar a page's sub-pages.
   - [Bonfire.UI.Common.SmartInput.LiveHandler](Bonfire.UI.Common.SmartInput.LiveHandler.md)
   - [Bonfire.UI.Common.SmartInputModule](Bonfire.UI.Common.SmartInputModule.md): Find a smart input module via the object type(s) it can create, or vice versa. Backed by a global cache of known smart input modules.
   - [Bonfire.UI.Common.StaticGeneratedPlug](Bonfire.UI.Common.StaticGeneratedPlug.md)
@@ -236,6 +237,7 @@ profile pages, so that sharing a profile to X, Mastodon, Slack, etc. shows the
 person's name, bio and picture instead of the generic instance defaults.
   - [Bonfire.UI.Me.Routes](Bonfire.UI.Me.Routes.md)
   - [Bonfire.UI.Me.RuntimeConfig](Bonfire.UI.Me.RuntimeConfig.md)
+  - [Bonfire.UI.Me.SettingsSearch.LiveHandler](Bonfire.UI.Me.SettingsSearch.LiveHandler.md): Searching settings as you type: the sidebar's search form sends `Bonfire.UI.Me.SettingsSearch:search` on change, and the settings page it is on patches to the results for the term.
   - [Bonfire.UI.Me.Sudo](Bonfire.UI.Me.Sudo.md): Conn-side sudo proof: read and stamp the session's factors map, and check an action's requirement against it. The domain logic lives in `Bonfire.Me.SensitiveActions`.
   - [Bonfire.UI.Messages.Routes](Bonfire.UI.Messages.Routes.md)
   - [Bonfire.UI.Messages.RuntimeConfig](Bonfire.UI.Messages.RuntimeConfig.md)

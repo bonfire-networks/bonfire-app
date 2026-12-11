@@ -68,6 +68,10 @@ The declaration of a key (with the otp_app first, as `Bonfire.Common.Config.keys
 
 The declared keys (settings and config), each with its entry, the declaration translated.
 
+# `env_defaults`
+
+The declared keys (with the otp_app first) that a read site gives an environment variable with `default_from_env:`, as `{keys, var}`. Secrets and patterns with a `:*` segment are left out: a secret is read from the variable where it is used, and a pattern has no single value to give.
+
 # `find_registered_keys`
 
 Every entry the modules registered at compile time (read sites and declarations), as raw ASTs with each one's env. Also read by `mix bonfire.localise.extract`.
@@ -95,6 +99,12 @@ The declared settings of a category that may be stored at `scope` (`:user`, `:ac
   * `skip_boundary_check: true` - every row `:edit`, for a caller that has checked already.
   * `entries:` - the settings to list instead of the registry's (`prepare_data_for_cache/1`'s `settings`, for tests).
 
+# `in_page`
+
+A settings page: the category's own rows and, under it, the categories below it as sections, nested as deep as the tree goes. Each is `%{slug, name, description, rows, sections}`, `rows` as `in_category/3` gives them (access included), `name` and `description` translated, in the order of the tree.
+
+A category declared with `page: true` has a page of its own, so its section is only `%{slug, name, description, page: true}`, to link to that page, with no rows. A section with no rows at the scope (or none the viewer may read) is left out, unless a section under it has some. Same options as `in_category/3`; `data:` is the registry's data (`prepare_data_for_cache/1`) to read the tree, categories and settings from instead of the cached one.
+
 # `init`
 
 # `instance_tab_access`
@@ -115,6 +125,10 @@ Translates a declaration's display strings (`name:`, `description:`, `keywords:`
 # `locate`
 
 The entry of a key (normalised with `Bonfire.Common.Config.keys_tree/1`): where it is declared and read, with its declaration translated, or `nil`.
+
+# `nav_categories`
+
+The categories a settings nav links to at `scope`, in three levels: a root with no keys of its own is a heading, `%{slug, name, kind: :heading, pages: [...]}` over its children; a page is `%{slug, name, kind: :page, sub_pages: [...]}` (a child of a heading, or a category under the last heading, "Other", `%{slug: :other, kind: :heading, ...}`, which holds a parentless category with keys of its own, a category whose `parent:` nobody declares and a category that only keys name); a category below a page declared with `page: true` is a sub-page link under it, `%{slug, name, kind: :sub, page: true}`. Each level is sorted by translated name. A page with no rows at the scope in its subtree is left out, and a heading with no pages left. Checks the scope only, as `category_has_rows?/3` does; the page itself leaves out the rows a viewer may not read. Same options as `in_page/3`.
 
 # `populate`
 
@@ -174,7 +188,11 @@ The keys nobody declares, other than those a read site opts out with `declare: f
 
 # `warnings`
 
-What the registry found wrong when it was built: each a map with `kind:` (`:duplicate_declaration`, `:declared_and_hidden`, `:invalid_declaration`, `:unknown_type`, `:wildcard_first_segment`, `:duplicate_category`, `:category_cycle`, `:unknown_parent`, `:default_drift`), the `keys:` and where (`at:`). Stored with the registry and counted, not logged.
+What the registry found wrong when it was built: each a map with `kind:` (`:duplicate_declaration`, `:declared_and_hidden`, `:invalid_declaration`, `:unknown_type`, `:wildcard_first_segment`, `:duplicate_category`, `:category_cycle`, `:unknown_parent`, `:uncategorised_key`, `:secret_read_without_type`, `:default_drift`), the `keys:` and where (`at:`). Stored with the registry and counted, not logged.
+
+# `within_category`
+
+The results of `search/3` narrowed to one category: those whose `category_path` holds `slug` (a page, or a nav section above it; a category's own result holds itself). `nil` keeps them all. A pure filter, so a page can narrow the results it already has without searching again.
 
 ---
 

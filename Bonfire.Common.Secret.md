@@ -37,6 +37,10 @@ A secret from what `encrypt/1` made, with the `source` it was read from. `{:erro
 
 Encrypts a text (or a secret) with `Bonfire.Common.Vault` for a setting stored in JSON: the encrypted bytes as base64. `{:error, :could_not_encrypt}` when the vault has no key.
 
+# `get_instance`
+
+A secret setting's value at the instance's layers, for `Bonfire.Common.Settings.get/3` (after the user's own layer) and `Bonfire.Common.Config.get/3`, which read it with `type: :secret`: the most specific value set, as a `Secret` that says where it came from, or the `default` when none is. The layers, most specific first: the instance's stored value (`:instance`), then the layers the app config holds below it, which are read from the config key itself (the config files, then the environment as `config/runtime.exs` fills it: `{:default_from_env, var}` when the read names the variable, else `:config`), then `default_from_env:` itself (the variable, whose `_FILE` variant is read too), as secrets are not put in the app config from the environment at boot. A stored value is the vault's ciphertext (see `Bonfire.Common.Settings.encrypt_secrets/1`); one that cannot be decrypted (the vault's key changed) is logged and skipped, so the layer below applies.
+
 # `new`
 
 ```elixir

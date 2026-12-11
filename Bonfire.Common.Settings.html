@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-46EBA2E7.js"></script>
+    <script defer src="dist/sidebar_items-6207A7B4.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -324,7 +324,7 @@ processes inherit as an ancestor).</p></div>
       <h1 class="signature" translate="no">can_configure_instance?(context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1492" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1426" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -452,7 +452,7 @@ processes inherit as an ancestor).</p></div>
       <h1 class="signature" translate="no">delete(key_tree, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L894" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L826" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -474,7 +474,7 @@ processes inherit as an ancestor).</p></div>
       <h1 class="signature" translate="no">do_get_in(result, keys_tree, default)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L394" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L325" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -554,7 +554,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
 </span><span class="nc">Bonfire.Common.Localise.Gettext</span><span class="w">
 
 </span><span class="o">&gt;</span><span class="w"> </span><span class="n">get</span><span class="p" data-group-id="group-10">(</span><span class="p" data-group-id="group-11">[</span><span class="ss">:bonfire_common</span><span class="p">,</span><span class="w"> </span><span class="nc">Bonfire.Common.Localise.Cldr</span><span class="p">,</span><span class="w"> </span><span class="ss">:gettext</span><span class="p" data-group-id="group-11">]</span><span class="p" data-group-id="group-10">)</span><span class="w">
-</span><span class="nc">Bonfire.Common.Localise.Gettext</span></code></pre><h2 id="get/3-options" class="section-heading"><a href="#get/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:otp_app</code> - Optionally specifies the OTP application for which to fetch settings. If none is specified, it will look at the (first) key and check if it references a known OTP application (i.e. an extension) or a module, in which case it will fetch settings from that application. Otherwise it will look in the configured top-level OTP app (see <code class="inline">Config.top_level_otp_app/0</code>).</li><li><code class="inline">:scope</code> - Optionally defines the scope for settings retrieval (e.g., <code class="inline">:user</code>, <code class="inline">:account</code>, or <code class="inline">:instance</code>).</li><li><code class="inline">:default_from_env</code> - The name of an environment variable (<code class="inline">VAR_FILE</code> works too) that is the baseline: used when nothing is stored or configured for the key, in place of the <code class="inline">default</code>. It comes back as the string it is (no casting yet, see the TODO at <code class="inline">env_default/2</code>).</li><li><code class="inline">:track_overrides</code> - <code class="inline">true</code> makes <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a> record that the instance overrides the key even when no config file or environment variable set it below (<code class="inline">Baseline.overridden?/2</code> is then exact for the key; <code class="inline">type: :secret</code> implies it). Cost: one entry in the baseline store for each such key the instance has stored.</li><li><code class="inline">:type</code> - <code class="inline">:secret</code> marks the key as a secret, wherever it is read or written: <a href="#set/2"><code class="inline">set/2</code></a> and <a href="#put/3"><code class="inline">put/3</code></a> encrypt its value with <a href="Bonfire.Common.Vault.html"><code class="inline">Bonfire.Common.Vault</code></a> (the read-site registry knows the key, see <a href="Bonfire.Common.ConfigSettingsRegistry.html#secrets/0"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.secrets/0</code></a>), a read of it without <code class="inline">type: :secret</code> gets the stored ciphertext, and a read with <code class="inline">type: :secret</code> returns a <a href="Bonfire.Common.Secret.html"><code class="inline">Bonfire.Common.Secret</code></a> (opened with <code class="inline">Secret.reveal/1</code> where it is used) holding the most specific value, with where it came from in <code class="inline">Secret.source/1</code>: the current user's own (<code class="inline">:user</code>), the instance's stored one (<code class="inline">:instance</code>), or the layers below: the plain value in the app config, from the config files or the runtime config (<code class="inline">{:default_from_env, var}</code> when the read names the variable, else <code class="inline">:config</code>), then the variable itself (<code class="inline">{:default_from_env, var}</code>). The instance's stored value overwrites the config key in the app config (as ciphertext), and removing it puts the layer below back (see <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a>).</li></ul>
+</span><span class="nc">Bonfire.Common.Localise.Gettext</span></code></pre><h2 id="get/3-options" class="section-heading"><a href="#get/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:otp_app</code> - Optionally specifies the OTP application for which to fetch settings. If none is specified, it will look at the (first) key and check if it references a known OTP application (i.e. an extension) or a module, in which case it will fetch settings from that application. Otherwise it will look in the configured top-level OTP app (see <code class="inline">Config.top_level_otp_app/0</code>).</li><li><code class="inline">:scope</code> - Optionally defines the scope for settings retrieval (e.g., <code class="inline">:user</code>, <code class="inline">:account</code>, or <code class="inline">:instance</code>).</li><li><code class="inline">:default_from_env</code> - The name of an environment variable (<code class="inline">VAR_FILE</code> works too) that is the baseline of a declared key: at boot <a href="Bonfire.Common.Settings.LoadInstanceConfig.html"><code class="inline">Bonfire.Common.Settings.LoadInstanceConfig</code></a> puts it in the app config, cast to the <code class="inline">type:</code> the key is declared with, where the config files set nothing, so it is the layer below the instance's stored value. The read itself does not look at the variable, so name it at the read site that declares the key. For a key read with <code class="inline">type: :secret</code> the variable is read at the read (see <a href="Bonfire.Common.Secret.html#get_instance/4"><code class="inline">Bonfire.Common.Secret.get_instance/4</code></a>).</li><li><code class="inline">:track_overrides</code> - <code class="inline">true</code> makes <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a> record that the instance overrides the key even when no config file or environment variable set it below (<code class="inline">Baseline.overridden?/2</code> is then exact for the key; <code class="inline">type: :secret</code> implies it). Cost: one entry in the baseline store for each such key the instance has stored.</li><li><code class="inline">:type</code> - <code class="inline">:secret</code> marks the key as a secret, wherever it is read or written: <a href="#set/2"><code class="inline">set/2</code></a> and <a href="#put/3"><code class="inline">put/3</code></a> encrypt its value with <a href="Bonfire.Common.Vault.html"><code class="inline">Bonfire.Common.Vault</code></a> (the read-site registry knows the key, see <a href="Bonfire.Common.ConfigSettingsRegistry.html#secrets/0"><code class="inline">Bonfire.Common.ConfigSettingsRegistry.secrets/0</code></a>), a read of it without <code class="inline">type: :secret</code> gets the stored ciphertext, and a read with <code class="inline">type: :secret</code> returns a <a href="Bonfire.Common.Secret.html"><code class="inline">Bonfire.Common.Secret</code></a> (opened with <code class="inline">Secret.reveal/1</code> where it is used) holding the most specific value, with where it came from in <code class="inline">Secret.source/1</code>: the current user's own (<code class="inline">:user</code>), the instance's stored one (<code class="inline">:instance</code>), or the layers below: the plain value in the app config, from the config files or the runtime config (<code class="inline">{:default_from_env, var}</code> when the read names the variable, else <code class="inline">:config</code>), then the variable itself (<code class="inline">{:default_from_env, var}</code>). The instance's stored value overwrites the config key in the app config (as ciphertext), and removing it puts the layer below back (see <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a>).</li></ul>
   </section>
 </section>
 <section class="detail" id="instance_granted?/2">
@@ -567,7 +567,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">instance_granted?(context, verbs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1207" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1139" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -589,7 +589,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">instance_scope()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1818" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1752" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -611,7 +611,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">load_instance_settings()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L673" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L605" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -635,7 +635,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">put(keys, value, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L795" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L727" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -669,7 +669,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">put_raw(keys, value, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L859" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L791" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -693,7 +693,7 @@ These two calls have the same result (i.e. specifying a module as the first key 
       <h1 class="signature" translate="no">reset_process_overrides(namespaces \\ [:bonfire_common, :bonfire, :activity_pub, :bonfire_federate_activitypub, :bonfire_social])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L328" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L259" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -720,7 +720,7 @@ keys untouched. Pass a custom <code class="inline">namespaces</code> list to ext
       <h1 class="signature" translate="no">scope_allowed?(scopes, kind)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1252" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L1184" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -744,7 +744,7 @@ keys untouched. Pass a custom <code class="inline">namespaces</code> list to ext
       <h1 class="signature" translate="no">set(attrs, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L933" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/settings.ex#L865" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

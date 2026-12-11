@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-46EBA2E7.js"></script>
+    <script defer src="dist/sidebar_items-6207A7B4.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -257,6 +257,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#env_defaults/0" data-no-tooltip="" translate="no">env_defaults()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The declared keys (with the otp_app first) that a read site gives an environment variable with <code class="inline">default_from_env:</code>, as <code class="inline">{keys, var}</code>. Secrets and patterns with a <code class="inline">:*</code> segment are left out: a secret is read from the variable where it is used, and a pattern has no single value to give.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#find_registered_keys/1" data-no-tooltip="" translate="no">find_registered_keys(modules \\ nil)</a>
 
       </div>
@@ -307,6 +317,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#in_page/3" data-no-tooltip="" translate="no">in_page(slug, scope, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A settings page: the category's own rows and, under it, the categories below it as sections, nested as deep as the tree goes. Each is <code class="inline">%{slug, name, description, rows, sections}</code>, <code class="inline">rows</code> as <a href="#in_category/3"><code class="inline">in_category/3</code></a> gives them (access included), <code class="inline">name</code> and <code class="inline">description</code> translated, in the order of the tree.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#init/1" data-no-tooltip="" translate="no">init(_)</a>
 
       </div>
@@ -352,6 +372,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>The entry of a key (normalised with <a href="Bonfire.Common.Config.html#keys_tree/1"><code class="inline">Bonfire.Common.Config.keys_tree/1</code></a>): where it is declared and read, with its declaration translated, or <code class="inline">nil</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#nav_categories/2" data-no-tooltip="" translate="no">nav_categories(scope, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The categories a settings nav links to at <code class="inline">scope</code>, in three levels: a root with no keys of its own is a heading, <code class="inline">%{slug, name, kind: :heading, pages: [...]}</code> over its children; a page is <code class="inline">%{slug, name, kind: :page, sub_pages: [...]}</code> (a child of a heading, or a category under the last heading, &quot;Other&quot;, <code class="inline">%{slug: :other, kind: :heading, ...}</code>, which holds a parentless category with keys of its own, a category whose <code class="inline">parent:</code> nobody declares and a category that only keys name); a category below a page declared with <code class="inline">page: true</code> is a sub-page link under it, <code class="inline">%{slug, name, kind: :sub, page: true}</code>. Each level is sorted by translated name. A page with no rows at the scope in its subtree is left out, and a heading with no pages left. Checks the scope only, as <a href="#category_has_rows?/3"><code class="inline">category_has_rows?/3</code></a> does; the page itself leaves out the rows a viewer may not read. Same options as <a href="#in_page/3"><code class="inline">in_page/3</code></a>.</p></div>
 
     </div>
 
@@ -459,7 +489,17 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>What the registry found wrong when it was built: each a map with <code class="inline">kind:</code> (<code class="inline">:duplicate_declaration</code>, <code class="inline">:declared_and_hidden</code>, <code class="inline">:invalid_declaration</code>, <code class="inline">:unknown_type</code>, <code class="inline">:wildcard_first_segment</code>, <code class="inline">:duplicate_category</code>, <code class="inline">:category_cycle</code>, <code class="inline">:unknown_parent</code>, <code class="inline">:default_drift</code>), the <code class="inline">keys:</code> and where (<code class="inline">at:</code>). Stored with the registry and counted, not logged.</p></div>
+        <div class="summary-synopsis"><p>What the registry found wrong when it was built: each a map with <code class="inline">kind:</code> (<code class="inline">:duplicate_declaration</code>, <code class="inline">:declared_and_hidden</code>, <code class="inline">:invalid_declaration</code>, <code class="inline">:unknown_type</code>, <code class="inline">:wildcard_first_segment</code>, <code class="inline">:duplicate_category</code>, <code class="inline">:category_cycle</code>, <code class="inline">:unknown_parent</code>, <code class="inline">:uncategorised_key</code>, <code class="inline">:secret_read_without_type</code>, <code class="inline">:default_drift</code>), the <code class="inline">keys:</code> and where (<code class="inline">at:</code>). Stored with the registry and counted, not logged.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#within_category/2" data-no-tooltip="" translate="no">within_category(results, slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The results of <a href="#search/3"><code class="inline">search/3</code></a> narrowed to one category: those whose <code class="inline">category_path</code> holds <code class="inline">slug</code> (a page, or a nav section above it; a category's own result holds itself). <code class="inline">nil</code> keeps them all. A pure filter, so a page can narrow the results it already has without searching again.</p></div>
 
     </div>
 
@@ -487,7 +527,7 @@ Bonfire
       <h1 class="signature" translate="no">any_declared?()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L572" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L614" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -511,7 +551,7 @@ Bonfire
       <h1 class="signature" translate="no">apps(scope, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L723" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L902" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -533,7 +573,7 @@ Bonfire
       <h1 class="signature" translate="no">cached_data()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L516" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L539" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -555,7 +595,7 @@ Bonfire
       <h1 class="signature" translate="no">categories()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L622" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L667" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -577,7 +617,7 @@ Bonfire
       <h1 class="signature" translate="no">category(slug)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L629" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L674" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -599,7 +639,7 @@ Bonfire
       <h1 class="signature" translate="no">category_access(slug)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L642" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L687" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -624,7 +664,7 @@ Bonfire
       <h1 class="signature" translate="no">category_has_rows?(slug, scope, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L741" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L920" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -652,7 +692,7 @@ Bonfire
       <h1 class="signature" translate="no">category_tree()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L634" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L679" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -696,7 +736,7 @@ Bonfire
       <h1 class="signature" translate="no">config()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L532" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L555" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -718,7 +758,7 @@ Bonfire
       <h1 class="signature" translate="no">declaration(keys)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L560" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L602" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -740,7 +780,7 @@ Bonfire
       <h1 class="signature" translate="no">declared()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L585" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L627" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -750,6 +790,28 @@ Bonfire
   <section class="docstring">
 
 <p>The declared keys (settings and config), each with its entry, the declaration translated.</p>
+  </section>
+</section>
+<section class="detail" id="env_defaults/0">
+
+  <div class="detail-header">
+    <a href="#env_defaults/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">env_defaults()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L574" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The declared keys (with the otp_app first) that a read site gives an environment variable with <code class="inline">default_from_env:</code>, as <code class="inline">{keys, var}</code>. Secrets and patterns with a <code class="inline">:*</code> segment are left out: a secret is read from the variable where it is used, and a pattern has no single value to give.</p>
   </section>
 </section>
 <section class="detail" id="find_registered_keys/1">
@@ -764,7 +826,7 @@ Bonfire
       <h1 class="signature" translate="no">find_registered_keys(modules \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L474" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L497" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -786,7 +848,7 @@ Bonfire
       <h1 class="signature" translate="no">format_registry()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L957" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L1162" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -808,7 +870,7 @@ Bonfire
       <h1 class="signature" translate="no">hidden()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L599" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L641" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -832,7 +894,7 @@ Bonfire
       <h1 class="signature" translate="no">in_app(app, scope, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L714" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L893" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -856,7 +918,7 @@ Bonfire
       <h1 class="signature" translate="no">in_category(slug, scope, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L705" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L750" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -866,6 +928,30 @@ Bonfire
   <section class="docstring">
 
 <p>The declared settings of a category that may be stored at <code class="inline">scope</code> (<code class="inline">:user</code>, <code class="inline">:account</code> or <code class="inline">:instance</code>, as <a href="Bonfire.Common.Settings.html#scope_allowed?/2"><code class="inline">Bonfire.Common.Settings.scope_allowed?/2</code></a> decides), for a settings page to render: <code class="inline">{keys, declaration, access}</code>, the declaration translated and holding the read site's default as <code class="inline">default:</code> (<code class="inline">nil</code> when read sites disagree or give none), sorted by <code class="inline">name:</code> (the code-fallback order, until a stored order exists). Keys with a <code class="inline">:*</code> segment are left out: they have no single value to show.</p><p><code class="inline">access</code> is what the viewer may do with the row: <code class="inline">:edit</code>, or <code class="inline">:read</code> to show it without a control. At <code class="inline">:instance</code> scope a row is <code class="inline">:edit</code> when the viewer holds one of its key's <code class="inline">access: edit:</code> verbs (<code class="inline">:configure</code> when it names none), <code class="inline">:read</code> when they hold its <code class="inline">read:</code> verb, and left out otherwise; at the other scopes every row is <code class="inline">:edit</code>, since <code class="inline">access:</code> applies at instance scope only. Options, as for <a href="#search/3"><code class="inline">search/3</code></a>:</p><ul><li><code class="inline">current_user:</code> and <code class="inline">current_account:</code>, or <code class="inline">socket:</code> - the viewer, asked with <a href="Bonfire.Common.Settings.html#instance_granted?/2"><code class="inline">Bonfire.Common.Settings.instance_granted?/2</code></a>. With no viewer, an instance page has no rows.</li><li><code class="inline">granted:</code> - a function of the verbs that answers for the viewer instead.</li><li><code class="inline">skip_boundary_check: true</code> - every row <code class="inline">:edit</code>, for a caller that has checked already.</li><li><code class="inline">entries:</code> - the settings to list instead of the registry's (<a href="#prepare_data_for_cache/1"><code class="inline">prepare_data_for_cache/1</code></a>'s <code class="inline">settings</code>, for tests).</li></ul>
+  </section>
+</section>
+<section class="detail" id="in_page/3">
+
+    <span id="in_page/2"></span>
+
+  <div class="detail-header">
+    <a href="#in_page/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">in_page(slug, scope, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L761" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A settings page: the category's own rows and, under it, the categories below it as sections, nested as deep as the tree goes. Each is <code class="inline">%{slug, name, description, rows, sections}</code>, <code class="inline">rows</code> as <a href="#in_category/3"><code class="inline">in_category/3</code></a> gives them (access included), <code class="inline">name</code> and <code class="inline">description</code> translated, in the order of the tree.</p><p>A category declared with <code class="inline">page: true</code> has a page of its own, so its section is only <code class="inline">%{slug, name, description, page: true}</code>, to link to that page, with no rows. A section with no rows at the scope (or none the viewer may read) is left out, unless a section under it has some. Same options as <a href="#in_category/3"><code class="inline">in_category/3</code></a>; <code class="inline">data:</code> is the registry's data (<a href="#prepare_data_for_cache/1"><code class="inline">prepare_data_for_cache/1</code></a>) to read the tree, categories and settings from instead of the cached one.</p>
   </section>
 </section>
 <section class="detail" id="init/1">
@@ -878,7 +964,7 @@ Bonfire
       <h1 class="signature" translate="no">init(_)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L505" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L528" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -900,7 +986,7 @@ Bonfire
       <h1 class="signature" translate="no">instance_tab_access(slug)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L651" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L696" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -923,7 +1009,7 @@ Bonfire
       <h1 class="signature" translate="no">instance_tabs()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L655" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L700" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -945,7 +1031,7 @@ Bonfire
       <h1 class="signature" translate="no">localise(declaration)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L660" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L705" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -967,7 +1053,7 @@ Bonfire
       <h1 class="signature" translate="no">locate(keys)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L606" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L648" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -977,6 +1063,30 @@ Bonfire
   <section class="docstring">
 
 <p>The entry of a key (normalised with <a href="Bonfire.Common.Config.html#keys_tree/1"><code class="inline">Bonfire.Common.Config.keys_tree/1</code></a>): where it is declared and read, with its declaration translated, or <code class="inline">nil</code>.</p>
+  </section>
+</section>
+<section class="detail" id="nav_categories/2">
+
+    <span id="nav_categories/1"></span>
+
+  <div class="detail-header">
+    <a href="#nav_categories/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">nav_categories(scope, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L820" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The categories a settings nav links to at <code class="inline">scope</code>, in three levels: a root with no keys of its own is a heading, <code class="inline">%{slug, name, kind: :heading, pages: [...]}</code> over its children; a page is <code class="inline">%{slug, name, kind: :page, sub_pages: [...]}</code> (a child of a heading, or a category under the last heading, &quot;Other&quot;, <code class="inline">%{slug: :other, kind: :heading, ...}</code>, which holds a parentless category with keys of its own, a category whose <code class="inline">parent:</code> nobody declares and a category that only keys name); a category below a page declared with <code class="inline">page: true</code> is a sub-page link under it, <code class="inline">%{slug, name, kind: :sub, page: true}</code>. Each level is sorted by translated name. A page with no rows at the scope in its subtree is left out, and a heading with no pages left. Checks the scope only, as <a href="#category_has_rows?/3"><code class="inline">category_has_rows?/3</code></a> does; the page itself leaves out the rows a viewer may not read. Same options as <a href="#in_page/3"><code class="inline">in_page/3</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="populate/1">
@@ -991,7 +1101,7 @@ Bonfire
       <h1 class="signature" translate="no">populate(modules_to_scan \\ ModuleAnalyzer.app_modules_to_scan())</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L525" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L548" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1015,7 +1125,7 @@ Bonfire
       <h1 class="signature" translate="no">prepare_data_for_cache(modules_to_scan \\ ModuleAnalyzer.app_modules_to_scan())</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L39" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1039,7 +1149,7 @@ Bonfire
       <h1 class="signature" translate="no">search(term, scope, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L830" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L1023" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1062,7 +1172,7 @@ Bonfire
       <h1 class="signature" translate="no">secret?(keys)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L549" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L591" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1084,7 +1194,7 @@ Bonfire
       <h1 class="signature" translate="no">secrets()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L544" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L567" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1106,7 +1216,7 @@ Bonfire
       <h1 class="signature" translate="no">settings()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L537" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L560" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1128,7 +1238,7 @@ Bonfire
       <h1 class="signature" translate="no">start_link(_)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L503" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L526" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1156,7 +1266,7 @@ Bonfire
       <h1 class="signature" translate="no">strict_warnings()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L619" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L664" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1178,7 +1288,7 @@ Bonfire
       <h1 class="signature" translate="no">tracked?(keys)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L554" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L596" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1200,7 +1310,7 @@ Bonfire
       <h1 class="signature" translate="no">undeclared()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L592" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L634" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1222,7 +1332,7 @@ Bonfire
       <h1 class="signature" translate="no">warnings()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L616" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L661" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1231,7 +1341,29 @@ Bonfire
 
   <section class="docstring">
 
-<p>What the registry found wrong when it was built: each a map with <code class="inline">kind:</code> (<code class="inline">:duplicate_declaration</code>, <code class="inline">:declared_and_hidden</code>, <code class="inline">:invalid_declaration</code>, <code class="inline">:unknown_type</code>, <code class="inline">:wildcard_first_segment</code>, <code class="inline">:duplicate_category</code>, <code class="inline">:category_cycle</code>, <code class="inline">:unknown_parent</code>, <code class="inline">:default_drift</code>), the <code class="inline">keys:</code> and where (<code class="inline">at:</code>). Stored with the registry and counted, not logged.</p>
+<p>What the registry found wrong when it was built: each a map with <code class="inline">kind:</code> (<code class="inline">:duplicate_declaration</code>, <code class="inline">:declared_and_hidden</code>, <code class="inline">:invalid_declaration</code>, <code class="inline">:unknown_type</code>, <code class="inline">:wildcard_first_segment</code>, <code class="inline">:duplicate_category</code>, <code class="inline">:category_cycle</code>, <code class="inline">:unknown_parent</code>, <code class="inline">:uncategorised_key</code>, <code class="inline">:secret_read_without_type</code>, <code class="inline">:default_drift</code>), the <code class="inline">keys:</code> and where (<code class="inline">at:</code>). Stored with the registry and counted, not logged.</p>
+  </section>
+</section>
+<section class="detail" id="within_category/2">
+
+  <div class="detail-header">
+    <a href="#within_category/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">within_category(results, slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/config_settings/registry.ex#L1042" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The results of <a href="#search/3"><code class="inline">search/3</code></a> narrowed to one category: those whose <code class="inline">category_path</code> holds <code class="inline">slug</code> (a page, or a nav section above it; a category's own result holds itself). <code class="inline">nil</code> keeps them all. A pure filter, so a page can narrow the results it already has without searching again.</p>
   </section>
 </section>
 
