@@ -13,6 +13,16 @@ config :bonfire_gatherings, Bonfire.Gatherings.Events,
   # how wide the map's view can be, in degrees of longitude, before it takes the soonest events that have a place instead of those in the box
   map_wide_longitude: 180
 
+# how an event's boundary is read and named (`Bonfire.Boundaries.Presets.object_type_config/1`): its `dimensions` loaded with a card's boundary, for what its block shows (an event's membership: who may join or ask to); named by its `presets`, whose visibility is a post boundary preset. A keyword list, so the extensions that declare a type merge
+config :bonfire_boundaries, :object_types, [
+  {Bonfire.Gatherings.Event,
+   [
+     dimensions: [:membership],
+     presets: {:bonfire_gatherings, :event_presets},
+     visibility: :post
+   ]}
+]
+
 # The grouping (`parent:`) and the labels (`label: true`) of the FEP-8a8e values are now set on each category, in the `categories` list of `Bonfire.Gatherings.RuntimeConfig`, with its name and icon: these two keys are no longer read.
 # categories_nesting: %{
 #   "ARTS" => [

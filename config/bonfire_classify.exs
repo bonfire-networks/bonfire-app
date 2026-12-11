@@ -3,6 +3,9 @@ import Config
 config :bonfire_classify,
   templates_path: "lib"
 
+# Commented out: `Bonfire.Classify.RuntimeConfig` sets `remote_members_sync_max` (from the GROUP_REMOTE_MEMBERS_SYNC_MAX env var)
+# config :bonfire_classify, Bonfire.Classify.Categories, remote_members_sync_max: 2_000
+
 # config :bonfire_classify, Bonfire.Classify.Category,
 #   has_one: [actor: {Bonfire.Data.ActivityPub.Actor, foreign_key: :id}],
 #   has_one: [character: {Bonfire.Data.Identity.Character, foreign_key: :id}],
@@ -15,3 +18,8 @@ config :bonfire_social, Bonfire.Social.FeedFilters,
     # was `{Ecto.Enum, values: [:all, :joined]}`, which took no origin
     in_groups: Bonfire.Social.FeedFilters.AtomOrStringList
   ]
+
+# how a group's boundary is named (`Bonfire.Boundaries.Presets.object_type_config/1`): by its `presets`, matched on the dimensions of its ACLs
+config :bonfire_boundaries, :object_types, [
+  {Bonfire.Classify.Category, [presets: {:bonfire_classify, :group_presets}]}
+]

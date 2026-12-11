@@ -551,6 +551,7 @@ config :needle, Pointer,
        has_one(:message, unquote(Message), foreign_key: :id)
        has_one(:category, unquote(Category), foreign_key: :id)
        has_one(:geolocation, unquote(Geolocation), foreign_key: :id)
+
        # when things happen (eg. events), so a feed sorted by it loads the start date with the object, for its pagination cursor
        has_one(:time_span, Bonfire.Data.Time.TimeSpan, foreign_key: :id)
 
@@ -1486,7 +1487,7 @@ config :bonfire_valueflows, ValueFlows.EconomicResource,
        # mixins
        unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
        # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes, :media]))
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
@@ -1497,7 +1498,7 @@ config :bonfire_valueflows, ValueFlows.Knowledge.ResourceSpecification,
        # mixins
        unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
        # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes, :media]))
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
@@ -1530,7 +1531,7 @@ config :bonfire_valueflows, ValueFlows.Planning.Intent,
        # mixins
        unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
        # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes, :media]))
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
@@ -1580,6 +1581,61 @@ config :bonfire_valueflows, ValueFlows.ProposalList,
      end)
 
 config :bonfire_valueflows, ValueFlows.AgreementBundle,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.Plan,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.Recipe,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.RecipeProcess,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.RecipeFlow,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.RecipeExchange,
   code:
     (quote do
        # mixins
@@ -1676,12 +1732,12 @@ config :bonfire_poll, Bonfire.Poll.Vote,
 config :bonfire_payments, Bonfire.Payments.GatewayCustomer,
   code:
     (quote do
-       unquote_splicing(common.([:caretaker]))
+       (unquote_splicing(common.([:caretaker])))
      end)
 
 # the owner of a seller's account on a payment gateway is its caretaker
 config :bonfire_payments, Bonfire.Payments.GatewayAccount,
   code:
     (quote do
-       unquote_splicing(common.([:caretaker]))
+       (unquote_splicing(common.([:caretaker])))
      end)
