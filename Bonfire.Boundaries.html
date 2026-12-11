@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-6207A7B4.js"></script>
+    <script defer src="dist/sidebar_items-7BBF4C5B.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -163,15 +163,7 @@ Boundaries are important because they help you protect yourself, maintain your a
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#boundaries_on_objects/2" data-no-tooltip="" translate="no">boundaries_on_objects(list_of_ids, current_user)</a>
-
-      </div>
-
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-signature">
-        <a href="#boundaries_on_objects/3" data-no-tooltip="" translate="no">boundaries_on_objects(list_of_ids, presets, current_user)</a>
+        <a href="#boundaries_on_objects/3" data-no-tooltip="" translate="no">boundaries_on_objects(list_of_ids, current_user, opts \\ [])</a>
 
       </div>
 
@@ -498,39 +490,19 @@ render before <code class="inline">object_boundary</code> has been preloaded by 
     </h2>
 
     <div class="functions-list">
-<section class="detail" id="boundaries_on_objects/2">
-
-  <div class="detail-header">
-    <a href="#boundaries_on_objects/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
-      <i class="ri-link-m" aria-hidden="true"></i>
-    </a>
-    <div class="heading-with-actions">
-      <h1 class="signature" translate="no">boundaries_on_objects(list_of_ids, current_user)</h1>
-
-
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L130" class="icon-action" rel="help nofollow" aria-label="View Source">
-          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
-        </a>
-
-    </div>
-  </div>
-
-  <section class="docstring">
-
-
-  </section>
-</section>
 <section class="detail" id="boundaries_on_objects/3">
+
+    <span id="boundaries_on_objects/2"></span>
 
   <div class="detail-header">
     <a href="#boundaries_on_objects/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">boundaries_on_objects(list_of_ids, presets, current_user)</h1>
+      <h1 class="signature" translate="no">boundaries_on_objects(list_of_ids, current_user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L146" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L142" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -539,7 +511,7 @@ render before <code class="inline">object_boundary</code> has been preloaded by 
 
   <section class="docstring">
 
-<p>The boundary each of these objects has for the viewer, as a map of object id to <code class="inline">%{id: object_id, object_id: object_id, verbs: verbs, preset: preset}</code>, so templates can ask <a href="#can?/3"><code class="inline">can?/3</code></a> without a query each.</p><ul><li><code class="inline">verbs</code>: what the viewer may do (<code class="inline">Queries.granted_verbs_on/2</code>, a guest's included), so <a href="#can?/3"><code class="inline">can?/3</code></a> answers in memory. A boundary built elsewhere with <code class="inline">verbs: nil</code> is asked about as the object it names, by its <code class="inline">id</code></li><li><code class="inline">preset</code>: the object's preset ACL, which names its boundary (&quot;Public&quot;, &quot;Local&quot;…, <code class="inline">Presets.preset_boundary_tuple_from_acl/3</code>)</li></ul><p>Kept apart rather than merged: a merge made the preset ACL's id the boundary's id, so a boundary with no verbs had <a href="#can?/3"><code class="inline">can?/3</code></a> ask about the ACL instead of the object. <code class="inline">nil</code> for an object with neither.</p>
+<p>The boundary each of these objects has for the viewer, as a map of object id to <code class="inline">%{id: object_id, object_id: object_id, verbs: verbs, preset: preset}</code>, so templates can ask <a href="#can?/3"><code class="inline">can?/3</code></a> without a query each.</p><ul><li><code class="inline">verbs</code>: what the viewer may do (<code class="inline">Queries.granted_verbs_on/2</code>, a guest's included), so <a href="#can?/3"><code class="inline">can?/3</code></a> answers in memory. A boundary built elsewhere with <code class="inline">verbs: nil</code> is asked about as the object it names, by its <code class="inline">id</code></li><li><code class="inline">preset</code>: the object's preset ACL, which names its boundary (&quot;Public&quot;, &quot;Local&quot;…, <code class="inline">Presets.preset_boundary_tuple_from_acl/3</code>)</li></ul><p>Kept apart rather than merged: a merge made the preset ACL's id the boundary's id, so a boundary with no verbs had <a href="#can?/3"><code class="inline">can?/3</code></a> ask about the ACL instead of the object. <code class="inline">nil</code> for an object with neither.</p><p>Options:</p><ul><li><code class="inline">presets</code>: a map of object id to preset ACL already loaded, instead of loading them</li><li><code class="inline">membership_object_ids</code>: the objects (among those listed) whose membership ACL ids are also loaded, in the query that loads the presets, and kept in their boundary as <code class="inline">membership_acl_ids</code> (a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a>, empty for none), for <code class="inline">Presets.membership_slug_from_acl_ids/1</code>. The other boundaries have no such key. Not used with <code class="inline">presets</code></li></ul>
   </section>
 </section>
 <section class="detail" id="boundary_guest_discoverable?/1">
@@ -589,7 +561,7 @@ render before <code class="inline">object_boundary</code> has been preloaded by 
       <h1 class="signature" translate="no">boundary_on_object(id, current_user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L176" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L192" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -611,7 +583,7 @@ render before <code class="inline">object_boundary</code> has been preloaded by 
       <h1 class="signature" translate="no">boundary_on_object(id, preset, current_user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L181" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L197" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -635,7 +607,7 @@ render before <code class="inline">object_boundary</code> has been preloaded by 
       <h1 class="signature" translate="no">can!(subject, verbs, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L676" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L692" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -659,7 +631,7 @@ render before <code class="inline">object_boundary</code> has been preloaded by 
       <h1 class="signature" translate="no">can?(subject, verbs, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L535" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L551" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -687,7 +659,7 @@ render before <code class="inline">object_boundary</code> has been preloaded by 
       <h1 class="signature" translate="no">can_interact?(subject, verb, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L483" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L499" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -716,7 +688,7 @@ when the federate extension is disabled.</p>
       <h1 class="signature" translate="no">can_interact_or_unloaded?(subject, verb, object_boundary, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L489" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L505" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -738,7 +710,7 @@ when the federate extension is disabled.</p>
       <h1 class="signature" translate="no">can_or_unloaded?(context, verb, object_boundary)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L469" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L485" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -766,7 +738,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">combine_users_grants_on(entries)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L195" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L211" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -788,7 +760,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">do_set_boundaries(creator, object, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L342" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L358" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -812,7 +784,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">filter_circles_who_can(circles, verbs, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L858" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L874" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -836,7 +808,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">find_caretaker_stereotype(caretaker, stereotype, from \\ Pointer)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L818" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L834" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -860,7 +832,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">find_caretaker_stereotypes(caretaker, stereotypes, from \\ Pointer)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L809" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L825" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -885,7 +857,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">interaction_refusal(subject, verb, object_boundary, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L495" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L511" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -907,7 +879,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">list_grants_on(things)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L219" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L235" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -929,7 +901,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">list_grants_on(things, verbs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L233" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L249" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1003,7 +975,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">list_user_circles_who_can(user, verbs, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L852" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L868" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1029,7 +1001,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">load_pointer(item, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L727" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L743" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1052,7 +1024,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">load_pointers(items, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L754" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L770" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1075,7 +1047,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">load_pointers!(items, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L772" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L788" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1163,7 +1135,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">permitted_users(users, verbs, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L247" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L263" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1186,7 +1158,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">pointer_permitted?(item, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L703" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L719" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1209,7 +1181,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">set_boundaries(creator, object, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L329" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L345" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1233,7 +1205,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">take_care_of!(things, user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L415" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L431" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1256,7 +1228,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">user_default_boundaries(local?)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L442" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L458" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1278,7 +1250,7 @@ permission queries when the surrounding preload chain didn't finish.</p>
       <h1 class="signature" translate="no">users_grants_on(users, things)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L271" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/boundaries.ex#L287" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

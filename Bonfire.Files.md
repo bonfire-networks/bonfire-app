@@ -368,7 +368,7 @@ A `Media` already stored is returned as it is, so this can run again over the sa
 
 # `update_object_media`
 
-Makes `object`'s media the ones at `urls`, eg. when the site a post was imported from changed its featured image: when the URLs differ from those of its media now, `make_media` (a function with no arguments) is called for the new media, which replace all of its files. Media are compared by URL, so the same ones are kept rather than made again, and nothing is called or written when they match. Returns `{:ok, object}`.
+Makes `object`'s media the ones at `urls`, eg. when the site a post was imported from changed its featured image: when the URLs differ from those of its media now, `make_media` (a function with no arguments) is called for the new media, which replace all of its files. Media are compared by URL, so the same ones are kept rather than made again, and nothing is called or written when they match. `make_media` may return `:keep` to leave the object's media as they are, eg. when none of the new media could be made: nothing is written then. Returns `{:ok, object}`.
 
 # `upload`
 

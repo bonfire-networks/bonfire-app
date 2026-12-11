@@ -121,6 +121,10 @@ Used by:
 
 # `query_module`
 
+# `resolve_tag`
+
+Turns a tag (a struct, ULID, username, or URL) into a pointer to use as a tag, loading, fetching or making what it names if needed, or nil.
+
 # `search_hashtag`
 
 # `search_hashtag_query`

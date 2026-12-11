@@ -158,14 +158,16 @@ This Source Code Form is subject to the terms of the Mozilla Public License, v. 
 
 # `boundaries_on_objects`
 
-# `boundaries_on_objects`
-
 The boundary each of these objects has for the viewer, as a map of object id to `%{id: object_id, object_id: object_id, verbs: verbs, preset: preset}`, so templates can ask `can?/3` without a query each.
 
 - `verbs`: what the viewer may do (`Queries.granted_verbs_on/2`, a guest's included), so `can?/3` answers in memory. A boundary built elsewhere with `verbs: nil` is asked about as the object it names, by its `id`
 - `preset`: the object's preset ACL, which names its boundary ("Public", "Local"…, `Presets.preset_boundary_tuple_from_acl/3`)
 
 Kept apart rather than merged: a merge made the preset ACL's id the boundary's id, so a boundary with no verbs had `can?/3` ask about the ACL instead of the object. `nil` for an object with neither.
+
+Options:
+- `presets`: a map of object id to preset ACL already loaded, instead of loading them
+- `membership_object_ids`: the objects (among those listed) whose membership ACL ids are also loaded, in the query that loads the presets, and kept in their boundary as `membership_acl_ids` (a `MapSet`, empty for none), for `Presets.membership_slug_from_acl_ids/1`. The other boundaries have no such key. Not used with `presets`
 
 # `boundary_guest_discoverable?`
 

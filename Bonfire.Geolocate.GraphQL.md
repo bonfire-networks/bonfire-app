@@ -27,6 +27,8 @@
 
 # `geolocations`
 
+# `has_detailed_geometry_edge`
+
 # `last_activity_edge`
 
 # `lat_edge`

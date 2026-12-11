@@ -103,6 +103,10 @@ For reading the non-display keys (`role:`, `join_mode:`) without paying to re-lo
 
 Ordered slug list for a single dimension (identifiers only — no display strings to localise).
 
+# `expected_dimension_acl_ids`
+
+Per dimension, the ordered `{slug, MapSet of ACL ids}` signatures, as `dim_acls/0` gives them, with the ACLs as ids.
+
 # `for_preset`
 
 Looks up metadata for a preset value.
@@ -163,6 +167,18 @@ Detects the membership dimension slug for a group by scanning all its ACLs.
 Uses `Controlleds.list_acls_on_object/1` so it finds global preset ACLs
 (not just per-object stereotype ACLs). Falls back to the most restrictive slug.
 
+# `membership_slug_from_acl_ids`
+
+The membership dimension slug for a set of ACL ids (a `MapSet`) already loaded for the object, as `membership_slug/1` reads it after fetching them. Falls back to the most restrictive slug.
+
+# `object_type_config`
+
+The settings of an object type in `:bonfire_boundaries, :object_types` config, where the extension that owns the type declares what it is named by:
+- `presets`: `{app, key}` of its presets, a map of slug to `membership`, `visibility` and optionally `participation` dimensions, with a `label`, `icon` and `description`
+- `visibility: :post`: the presets' visibility is a post boundary preset (`public`, `local`…), which is how the object's boundary is read, instead of a visibility dimension
+- `dimensions`: the dimensions loaded with the object's boundary on a card
+An empty list for a type with none.
+
 # `preset_boundary_from_acl`
 
 Converts an ACL to a preset boundary name based on the object type.
@@ -190,6 +206,10 @@ Converts an ACL to a preset boundary tuple based on the object type.
 Full `:bonfire_boundaries, :preset_dimensions` config (dimension → options/slug_order), with
 the `l/1` display strings re-localised per-request for the current locale.
 
+# `preset_meta`
+
+Preset metadata (label, icon, description…) for a preset slug of an object type, from the type's `presets` (see `object_type_config/1`). Returns `nil` when slug is `nil` or has no entry.
+
 # `preset_name`
 
 Returns the name of a preset boundary given a list of boundaries or other boundary representation.
@@ -205,6 +225,10 @@ Returns the name of a preset boundary given a list of boundaries or other bounda
 # `preset_order`
 
 The general preset slugs offered when choosing who can see a post, in display order.
+
+# `preset_slug_for_dims`
+
+Infers the slug of the preset of an object type (e.g. `"ask_to_attend"` for an event) from a dimension-slug map, by matching against the type's `presets` (see `object_type_config/1`). Returns `nil` when no preset matches.
 
 # `preset_slug_from_dims`
 
