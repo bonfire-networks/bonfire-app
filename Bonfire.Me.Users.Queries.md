@@ -150,6 +150,10 @@ Searches for users based on a text string.
 
     iex> Bonfire.Me.Users.Queries.search("userna")
 
+# `shared`
+
+Narrows a users query to the shared users (the ones that organisations and teams are) when `shared?` is `true`, or to the users that are not shared when it is `false`.
+
 # `user_proloads`
 
 ---

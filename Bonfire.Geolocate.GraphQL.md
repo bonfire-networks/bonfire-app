@@ -1,8 +1,6 @@
 # `Bonfire.Geolocate.GraphQL`
 [🔗](https://github.com/bonfire-networks/bonfire_geolocate/blob/main/lib/api/graphql_api.ex#L4)
 
-# `all_geolocations`
-
 # `alt_edge`
 
 # `create_geolocation`
@@ -17,15 +15,15 @@
 
 # `fetch_geolocation_edge`
 
-# `fetch_geolocations`
-
 # `fields`
 
 # `geolocation`
 
 # `geolocation_edge`
 
-# `geolocations`
+# `geolocations_connection`
+
+Resolves the `spatialThings` Relay connection: one query per page, plus a count only when `pageInfo.totalCount` is requested. Only the spatial things the user may see are listed and counted.
 
 # `has_detailed_geometry_edge`
 
@@ -34,20 +32,6 @@
 # `lat_edge`
 
 # `long_edge`
-
-# `page`
-
-Retrieves an Page of geolocations according to various filters
-
-Used by:
-* GraphQL resolver single-parent resolution
-
-# `pages`
-
-Retrieves an Pages of geolocations according to various filters
-
-Used by:
-* GraphQL resolver bulk resolution
 
 # `update_geolocation`
 

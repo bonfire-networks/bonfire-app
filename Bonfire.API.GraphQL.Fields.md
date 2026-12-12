@@ -25,6 +25,14 @@ Returns the result corresponding to the given key, or the given default (or nil)
 Returns a post-batch callback function which calls get with the
 provided key and optional default value (or nil).
 
+# `merge`
+
+```elixir
+@spec merge([t()]) :: t()
+```
+
+Merges several Fields into one: the lists under the same key are joined in order
+
 # `new`
 
 ```elixir
@@ -42,6 +50,14 @@ Creates a new Fields from the data and a grouping function
   map_fn :: (term() -&gt; term())
 ) :: t()
 ```
+
+# `new_grouped`
+
+```elixir
+@spec new_grouped(data :: [term()], group_fn :: (term() -&gt; term())) :: t()
+```
+
+Creates a new Fields where each key holds the list of all its items, for a parent with many children. `new/2` instead requires one item per key
 
 ---
 
