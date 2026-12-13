@@ -466,6 +466,12 @@ Checks if the socket is connected.
     iex> socket_connected?(%Phoenix.LiveView.Socket{transport_pid: nil})
     false
 
+# `stateful_component?`
+
+Whether a component module is a live (stateful) one, rendered with an id: a `Surface.LiveComponent` or a `Phoenix.LiveComponent`, as `component_type/1` classifies it.
+
+Limits: a module that isn't loaded is loaded first, and one that can't be (it doesn't exist) is not stateful, as is `nil`. A module that is no component at all is not stateful either, since `component_type/1` takes it for a `Phoenix.Component`.
+
 # `templated`
 
 # `templated_or_remote_markdown`

@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-05EECA3B.js"></script>
+    <script defer src="dist/sidebar_items-4CC3E9D5.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -143,6 +143,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#input_id/1" data-no-tooltip="" translate="no">input_id(assigns)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A text control's DOM id: its <code class="inline">id</code> if given, else one made from its scope and input name, so the setting's name can be its <code class="inline">&lt;label&gt;</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#input_name/1" data-no-tooltip="" translate="no">input_name(keys)</a>
 
       </div>
@@ -172,6 +182,16 @@ Bonfire
         <a href="#scoped/2" data-no-tooltip="" translate="no">scoped(scope, context)</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#set_image_setting/5" data-no-tooltip="" translate="no">set_image_setting(kind, scope, uploaded_media, settings_key, socket)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Stores an uploaded image's address at <code class="inline">settings_key</code> for <code class="inline">scope</code>: the <code class="inline">set_fn</code> of the upload components (<code class="inline">Bonfire.Files.Web.UploadIconLive</code> and its siblings), which pass <code class="inline">:icon</code> or <code class="inline">:banner</code> for the version whose address to keep.</p></div>
 
     </div>
 
@@ -226,7 +246,29 @@ Bonfire
 
   <section class="docstring">
 
-<p>Handles the settings events, told apart by the first argument.</p><h2 id="handle_event/3-delete" class="section-heading"><a href="#handle_event/3-delete" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;delete&quot;</span></h2><p>Removes a setting, so whatever it defaults to applies again: the counterpart of <code class="inline">put</code>, with <code class="inline">keys</code> the same <code class="inline">&quot;a:b:c&quot;</code> string.</p><p>What a &quot;Default&quot; choice sends (<code class="inline">SettingsToggleThroupleLive</code>'s middle segment), since storing a blank would be a value of its own rather than no choice. Keys are read as existing atoms, since that is what a setting is stored under.</p><h2 id="handle_event/3-calm_reset" class="section-heading"><a href="#handle_event/3-calm_reset" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;calm_reset&quot;</span></h2><p>Put a calm-settings consumer (see <a href="Bonfire.Common.Settings.Calm.html"><code class="inline">Bonfire.Common.Settings.Calm</code></a>) back to its defaults: drop the admin's saved preset/toggles/knobs and undo whatever those had projected onto the running system.</p><p>The module arrives as a form param, so it is resolved to an EXISTING module and then required to implement the Calm behaviour and expose <code class="inline">reset_to_defaults/0</code>, as a param can never name something arbitrary to call. Instance settings are admin-only, so it checks that too rather than relying on the page's admin gate alone.</p><h2 id="handle_event/3-reset_theme" class="section-heading"><a href="#handle_event/3-reset_theme" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;reset_theme&quot;</span></h2><p>Reverts the scope's own theme choices (mode + light/dark theme names) so the instance defaults cascade through again (&quot;Follow instance theme&quot;, the default for new users).</p><p>Keeps the scope's saved custom-theme overrides: they only apply when the <code class="inline">:custom</code> mode is explicitly chosen again, and this way it isn't lost by trying out the instance theme.</p><h2 id="handle_event/3-put_custom_theme_token" class="section-heading"><a href="#handle_event/3-put_custom_theme_token" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;put_custom_theme_token&quot;</span></h2><p>Saves one allow-listed custom-theme token, applies the updated theme immediately, and optionally closes the shared colour-picker modal.</p><h2 id="handle_event/3-reset_custom_theme_token" class="section-heading"><a href="#handle_event/3-reset_custom_theme_token" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;reset_custom_theme_token&quot;</span></h2><p>Removes one stored custom-theme token so it inherits from the configured base theme again.</p><h2 id="handle_event/3-reset_custom_theme" class="section-heading"><a href="#handle_event/3-reset_custom_theme" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;reset_custom_theme&quot;</span></h2><p>Resets the whole custom theme by removing every stored override.</p><p>Configured instance defaults may return when configuration is reloaded.</p>
+<p>Handles the settings events, told apart by the first argument.</p><h2 id="handle_event/3-delete" class="section-heading"><a href="#handle_event/3-delete" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;delete&quot;</span></h2><p>Removes a setting, so whatever it defaults to applies again: the counterpart of <code class="inline">put</code>, with <code class="inline">keys</code> the same <code class="inline">&quot;a:b:c&quot;</code> string.</p><p>What a &quot;Default&quot; choice sends (<code class="inline">SettingsToggleThroupleLive</code>'s middle segment), since storing a blank would be a value of its own rather than no choice. Keys are read as existing atoms, since that is what a setting is stored under.</p><h2 id="handle_event/3-calm_reset" class="section-heading"><a href="#handle_event/3-calm_reset" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;calm_reset&quot;</span></h2><p>Put a calm-settings consumer (see <a href="Bonfire.Common.Settings.Calm.html"><code class="inline">Bonfire.Common.Settings.Calm</code></a>) back to its defaults: drop the admin's saved preset/toggles/knobs and undo whatever those had projected onto the running system.</p><p>The module arrives as a form param, so it is resolved to an EXISTING module and then required to implement the Calm behaviour and expose <code class="inline">reset_to_defaults/0</code>, as a param can never name something arbitrary to call. The reset skips the boundary check, so it checks here, rather than relying on the page's gate, that the user may configure the instance (<a href="Bonfire.Common.Settings.html#can_configure_instance?/1"><code class="inline">Bonfire.Common.Settings.can_configure_instance?/1</code></a>: the admin flag or <code class="inline">:configure</code>, as for the saves on the same page).</p><h2 id="handle_event/3-reset_theme" class="section-heading"><a href="#handle_event/3-reset_theme" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;reset_theme&quot;</span></h2><p>Reverts the scope's own theme choices (mode + light/dark theme names) so the instance defaults cascade through again (&quot;Follow instance theme&quot;, the default for new users).</p><p>Keeps the scope's saved custom-theme overrides: they only apply when the <code class="inline">:custom</code> mode is explicitly chosen again, and this way it isn't lost by trying out the instance theme.</p><h2 id="handle_event/3-put_custom_theme_token" class="section-heading"><a href="#handle_event/3-put_custom_theme_token" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;put_custom_theme_token&quot;</span></h2><p>Saves one allow-listed custom-theme token, applies the updated theme immediately, and optionally closes the shared colour-picker modal.</p><h2 id="handle_event/3-reset_custom_theme_token" class="section-heading"><a href="#handle_event/3-reset_custom_theme_token" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;reset_custom_theme_token&quot;</span></h2><p>Removes one stored custom-theme token so it inherits from the configured base theme again.</p><h2 id="handle_event/3-reset_custom_theme" class="section-heading"><a href="#handle_event/3-reset_custom_theme" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">&quot;reset_custom_theme&quot;</span></h2><p>Resets the whole custom theme by removing every stored override.</p><p>Configured instance defaults may return when configuration is reloaded.</p>
+  </section>
+</section>
+<section class="detail" id="input_id/1">
+
+  <div class="detail-header">
+    <a href="#input_id/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">input_id(assigns)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L721" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A text control's DOM id: its <code class="inline">id</code> if given, else one made from its scope and input name, so the setting's name can be its <code class="inline">&lt;label&gt;</code>.</p>
   </section>
 </section>
 <section class="detail" id="input_name/1">
@@ -239,7 +281,7 @@ Bonfire
       <h1 class="signature" translate="no">input_name(keys)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L694" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L747" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -261,7 +303,7 @@ Bonfire
       <h1 class="signature" translate="no">maybe_assign_input_value_from_keys(assigns)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L602" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L628" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -285,7 +327,7 @@ Bonfire
       <h1 class="signature" translate="no">save_widget_order(parent_item, target_order, opts, setting \\ :widget_order)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L506" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L532" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -307,7 +349,7 @@ Bonfire
       <h1 class="signature" translate="no">scoped(scope, context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L681" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L707" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -317,6 +359,28 @@ Bonfire
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="set_image_setting/5">
+
+  <div class="detail-header">
+    <a href="#set_image_setting/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">set_image_setting(kind, scope, uploaded_media, settings_key, socket)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L341" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Stores an uploaded image's address at <code class="inline">settings_key</code> for <code class="inline">scope</code>: the <code class="inline">set_fn</code> of the upload components (<code class="inline">Bonfire.Files.Web.UploadIconLive</code> and its siblings), which pass <code class="inline">:icon</code> or <code class="inline">:banner</code> for the version whose address to keep.</p>
   </section>
 </section>
 <section class="detail" id="show_inherited_value/1">
@@ -329,7 +393,7 @@ Bonfire
       <h1 class="signature" translate="no">show_inherited_value(assigns)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L622" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/settings/settings_live_handler.ex#L648" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

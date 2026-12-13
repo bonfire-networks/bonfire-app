@@ -15,7 +15,7 @@ What a "Default" choice sends (`SettingsToggleThroupleLive`'s middle segment), s
 
 Put a calm-settings consumer (see `Bonfire.Common.Settings.Calm`) back to its defaults: drop the admin's saved preset/toggles/knobs and undo whatever those had projected onto the running system.
 
-The module arrives as a form param, so it is resolved to an EXISTING module and then required to implement the Calm behaviour and expose `reset_to_defaults/0`, as a param can never name something arbitrary to call. Instance settings are admin-only, so it checks that too rather than relying on the page's admin gate alone.
+The module arrives as a form param, so it is resolved to an EXISTING module and then required to implement the Calm behaviour and expose `reset_to_defaults/0`, as a param can never name something arbitrary to call. The reset skips the boundary check, so it checks here, rather than relying on the page's gate, that the user may configure the instance (`Bonfire.Common.Settings.can_configure_instance?/1`: the admin flag or `:configure`, as for the saves on the same page).
 
 ## "reset_theme"
 
@@ -37,6 +37,10 @@ Resets the whole custom theme by removing every stored override.
 
 Configured instance defaults may return when configuration is reloaded.
 
+# `input_id`
+
+A text control's DOM id: its `id` if given, else one made from its scope and input name, so the setting's name can be its `<label>`.
+
 # `input_name`
 
 # `maybe_assign_input_value_from_keys`
@@ -46,6 +50,10 @@ Configured instance defaults may return when configuration is reloaded.
 Saves a widget list's order as `%{key => position}` under `[:ui, setting, parent_item]`, as read by `Bonfire.UI.Common.WidgetsLive.sort_by_saved_order/3`.
 
 # `scoped`
+
+# `set_image_setting`
+
+Stores an uploaded image's address at `settings_key` for `scope`: the `set_fn` of the upload components (`Bonfire.Files.Web.UploadIconLive` and its siblings), which pass `:icon` or `:banner` for the version whose address to keep.
 
 # `show_inherited_value`
 

@@ -37,7 +37,7 @@ Declares a setting where it is read: the first argument is the declaration, then
       [:ui, :theme, :accent], nil, context
     )
 
-One read site per key declares it; the other reads stay `get/3`. The declaration is metadata (`name:`, `description:`, `category:`, `group:`, `keywords:`) plus two rules that `set/2`, `put/3` and `put_raw/3` apply to every write of the key:
+One read site per key declares it; the other reads stay `get/3`. The declaration is metadata (`name:`, `description:`, `category:`, `keywords:`, `placeholder:` for a text, `upload:` for an image, see `Bonfire.UI.Common.DeclaredSettingLive.upload/1`) plus two rules that `set/2`, `put/3` and `put_raw/3` apply to every write of the key:
 
   * `type:` - the value type, which a write is cast to and checked against (see `Bonfire.Common.Settings.ValueType`), with `min:` and `max:` where the type takes them. A literal type that isn't one is a compile error. Not to be confused with the read option `type: :secret`, which stays an option of the read.
   * `scopes:` - the scopes the key may be stored at (eg. `[:instance]`, or `[:user, :instance]` for a member setting whose instance value is the default); a write at another scope is refused. `:user` also allows the account scope.

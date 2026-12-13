@@ -12,6 +12,10 @@ config/1 with SEO domain atom will return that domain's config
 
 Build a safe, string-only SEO item (title/description/image) from any Bonfire object.
 
+# `instance_description`
+
+The instance's description, if it set one.
+
 # `maybe_assign_seo`
 
 # `open_graph_config`
