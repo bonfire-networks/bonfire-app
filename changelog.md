@@ -24,6 +24,7 @@ SPDX-License-Identifier: CC0-1.0
 - 🔒 This instance no longer signs requests with Ed25519 by default, as the NSA's December 2026 advisory expects 256-bit elliptic curves to fall first. Servers that check post-quantum (ML-DSA) signatures get those, and the rest get RSA. Ed25519 signatures from other servers are still accepted, and `prefer: ["ed25519"]` signs with it again (thanks @mayel)
 - 🔒 Files downloaded from other servers are checked before and while they download: the type and size the server declares, the type of the first bytes, a size limit for each kind of file, and a time limit for the whole download. A download that breaks off is tried once more. Files are streamed to disk, so a large one no longer has to fit in memory (thanks @mayel)
 - 🚀 Uploads are stored through Bonfire's Entrepot library, and Bonfire no longer uses the Waffle library. An upgrade step converts the records of files uploaded with earlier versions (thanks @mayel)
+- 🚀 The default upload limit for images (avatars, banners and post images) rose from 5 to 10 MB. Admins now set the largest image file the instance serves as it is (0.5 MB by default) and how many times that size members can upload (20 by default), instead of one upload limit, and `UPLOAD_LIMIT_IMAGES` still sets the limit. A small image is kept as it was uploaded, with its metadata removed and its pixels untouched, where `exiftool` or `jpegtran` is installed (thanks @mayel)
 
 ### Fixed
 
