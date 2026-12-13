@@ -8,8 +8,6 @@ Translation adapter for DeepL.
     config :bonfire_translation, Bonfire.Translation.DeepL,
       api_key: "your-api-key"
 
-# `declared_component`
-
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

@@ -5,8 +5,7 @@
 
 Ensure an image path/URL is absolute, as required by social crawlers/unfurlers.
 
-Note `generate_path/6` returns a bare relative path (no leading `/`), and can
-return `nil`/`false`, so `Bonfire.Common.URIs.based_url/2` is not a substitute.
+Note `generate_path/6` returns a bare relative path (no leading `/`), and can return `nil`/`false`, so `Bonfire.Common.URIs.based_url/2` is not a substitute.
 
 # `custom_instance_icon?`
 
@@ -30,10 +29,7 @@ A maskable variant of an icon `social_icon_url/2` rendered: the icon inside the 
 
 Returns an absolute social-preview icon URL for the given icon path/URL.
 
-An SVG source, or a raster too small to be accepted as an `og:image`, is rendered once to a
-square transparent PNG under `/data/uploads/instance/seo` and served from there; anything
-else is returned as a plain absolute URL. Any failure falls back to the original URL rather
-than emitting nothing.
+An SVG source, or a raster too small to be accepted as an `og:image`, is rendered once to a square transparent PNG under `/data/uploads/instance/seo` and served from there; anything else is returned as a plain absolute URL. Any failure falls back to the original URL rather than emitting nothing.
 
 Results are memoised, so this stays cheap on the render path — see `@resolve_cache_ttl`.
 

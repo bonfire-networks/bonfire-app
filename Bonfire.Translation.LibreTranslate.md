@@ -9,8 +9,6 @@ Translation adapter for LibreTranslate.
       base_url: "https://libretranslate.example.com",
       api_key: "your-api-key"
 
-# `declared_component`
-
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

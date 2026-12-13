@@ -7,8 +7,6 @@ Sets runtime configuration for the extension (typically by reading ENV variables
 
 # `config_module`
 
-# `declared_component`
-
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

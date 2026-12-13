@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-4CC3E9D5.js"></script>
+    <script defer src="dist/sidebar_items-5F3102AC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -225,6 +225,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>Returns the pixel dimensions of an image (given as path, binary, or stream) as <code class="inline">{width, height}</code>, or <code class="inline">nil</code> if they can't be read.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#dimensions_of_bytes/1" data-no-tooltip="" translate="no">dimensions_of_bytes(bytes)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the pixel dimensions of an image held in memory (eg. a fetched icon) as <code class="inline">{width, height}</code>, or <code class="inline">nil</code> if they can't be read.</p></div>
 
     </div>
 
@@ -594,7 +604,7 @@ Bonfire
       <h1 class="signature" translate="no">blur(path, final_path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1250" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1262" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -661,7 +671,7 @@ Bonfire
       <h1 class="signature" translate="no">declared_pixels(path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1230" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1242" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -692,7 +702,29 @@ Bonfire
 
   <section class="docstring">
 
-<p>Returns the pixel dimensions of an image (given as path, binary, or stream) as <code class="inline">{width, height}</code>, or <code class="inline">nil</code> if they can't be read.</p><p>Only the header is read, the image is not decoded. The tools are tried in this order, each only if <a href="#choose_executable/2"><code class="inline">choose_executable/2</code></a> finds it, and the first answer is used:</p><ol><li><p>the <code class="inline">Image</code> library (in-process, no cost beyond opening the image). It reads a path, a binary or a stream.</p></li><li><p><code class="inline">vipsheader</code> (two processes per call, one for the width and one for the height)</p></li><li><p>ImageMagick's <code class="inline">identify</code> (one process per call; of an animated image, the size of its first frame)</p></li><li><p>the header bytes of the file (<a href="Bonfire.Files.ImageHeader.html#size/1"><code class="inline">Bonfire.Files.ImageHeader.size/1</code></a>, needing no tool), for a PNG, JPEG, WebP or GIF. It trusts the size the file declares, and a decoder can still refuse the file. It is always tried, as it needs no tool, so it can't be turned off.</p></li></ol><p>The two command line tools and the header reader read a path only: for a binary or a stream, which would need a temp file, they are not tried and the result is <code class="inline">nil</code> when <code class="inline">Image</code> is not available. Each process is run through the configured runner, so it is killed at the version timeout.</p><p>Returns <code class="inline">nil</code> when no tool is installed and the header is not one of those four types (or is cut short), or none can read the file. Callers that need a size to decide (eg. whether two files are the same size) must treat <code class="inline">nil</code> as &quot;unknown&quot;.</p>
+<p>Returns the pixel dimensions of an image (given as path, binary, or stream) as <code class="inline">{width, height}</code>, or <code class="inline">nil</code> if they can't be read.</p><p>Only the header is read, the image is not decoded. The tools are tried in this order, each only if <a href="#choose_executable/2"><code class="inline">choose_executable/2</code></a> finds it, and the first answer is used:</p><ol><li><p>the <code class="inline">Image</code> library (in-process, no cost beyond opening the image). It reads a path, a binary or a stream.</p></li><li><p><code class="inline">vipsheader</code> (two processes per call, one for the width and one for the height)</p></li><li><p>ImageMagick's <code class="inline">identify</code> (one process per call; of an animated image, the size of its first frame)</p></li><li><p>the header bytes of the file (<a href="Bonfire.Files.ImageHeader.html#size/1"><code class="inline">Bonfire.Files.ImageHeader.size/1</code></a>, needing no tool), for a PNG, JPEG, WebP or GIF. It trusts the size the file declares, and a decoder can still refuse the file. It is always tried, as it needs no tool, so it can't be turned off.</p></li></ol><p>The two command line tools and the header reader read a path only. For the bytes of an image, use <a href="#dimensions_of_bytes/1"><code class="inline">dimensions_of_bytes/1</code></a>, which reads the header from memory when <code class="inline">Image</code> is not available. Bytes given here anyway give <code class="inline">nil</code> (and an error log) when <code class="inline">Image</code> is not available. A stream is read by <code class="inline">Image</code> only. Each process is run through the configured runner, so it is killed at the version timeout.</p><p>Returns <code class="inline">nil</code> when no tool is installed and the header is not one of those four types (or is cut short), or none can read the file. Callers that need a size to decide (eg. whether two files are the same size) must treat <code class="inline">nil</code> as &quot;unknown&quot;.</p>
+  </section>
+</section>
+<section class="detail" id="dimensions_of_bytes/1">
+
+  <div class="detail-header">
+    <a href="#dimensions_of_bytes/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dimensions_of_bytes(bytes)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1207" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the pixel dimensions of an image held in memory (eg. a fetched icon) as <code class="inline">{width, height}</code>, or <code class="inline">nil</code> if they can't be read.</p><p>Uses the <code class="inline">Image</code> library when <a href="#choose_executable/2"><code class="inline">choose_executable/2</code></a> finds it, else the header bytes (<a href="Bonfire.Files.ImageHeader.html#size_of_bytes/1"><code class="inline">Bonfire.Files.ImageHeader.size_of_bytes/1</code></a>, a PNG, JPEG, WebP or GIF only). The command line tools are not tried, as they take a path: without <code class="inline">Image</code>, the size of another type (AVIF, HEIC, TIFF, SVG) is <code class="inline">nil</code>. For an image on disk, use <a href="#dimensions/1"><code class="inline">dimensions/1</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="dominant_color/3">

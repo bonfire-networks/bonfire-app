@@ -17,6 +17,12 @@ The `{width, height}` the file at `path` declares, or `nil` when it isn't a PNG,
 
 Reads a few bytes at a time from the start of the file (a JPEG with large `APPn` segments is walked segment by segment, without reading them). Takes a path only: not a binary of image bytes, a stream, or a file of another type (TIFF, HEIC, AVIF and SVG are not read: for those, use `Bonfire.Files.MediaEdit.dimensions/1` with a tool installed). A size of 0 in either side is `nil`.
 
+# `size_of_bytes`
+
+The `{width, height}` that the bytes of an image declare (eg. a fetched icon held in memory), read as `size/1` reads a file, with the same types and limits. `nil` when they aren't a PNG, JPEG, WebP or GIF, or the header is cut short.
+
+The bytes are read in memory, with no temp file. For an image on disk, use `size/1`, which reads only the first bytes of the file rather than the whole file.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*
