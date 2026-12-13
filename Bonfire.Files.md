@@ -210,6 +210,12 @@ The definition is the one the declared `media_type` gives, as when the row was m
 
 # `cached_entrepot_url`
 
+The URL of `locator` (for `version`), kept in the cache by the locator's path and version, for as long as `[:bonfire_files, :url_cache_ttl]` says.
+
+A locator in a `:lookup` `/files/redir` storage (see `redir_url/2`) is not cached, neither read from nor written to the cache: its URL is our own `/files/redir/<storage>/<path>` path, which costs nothing to build, and the cache is by path alone, so a stored copy would still be handed back for that path once the storage is an alias (the redirect would lead to itself).
+
+Limits: whether a storage is a lookup is read from the config at each call. Alternative: `maybe_cached_entrepot_url/3` skips the cache for a permanent URL or with `cache: false`, and goes through this otherwise.
+
 # `check_pixel_cap`
 
 Refuses an image that declares more pixels than `:max_image_megapixels` allows: it can declare far more than its file size suggests, and the thumbnailers allocate for all of them.
