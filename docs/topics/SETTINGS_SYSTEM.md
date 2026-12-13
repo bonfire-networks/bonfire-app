@@ -129,7 +129,7 @@ Settings.declare_key([Bonfire.UI.Social.HomeLive, :include, :*], type: :boolean,
 Settings.declare_settings_category(:identity, name: l("Identity"))
 ```
 
-The module must `use Bonfire.Common.Settings` (or `Config`), or the declaration is a compile error. The declaration is metadata (`name:`, `description:`, `category:`, `group:`, `keywords:`) and three rules every write of the key goes through (`put/3`, `put_raw/3`, `set/2`, the settings forms):
+The module must `use Bonfire.Common.Settings` (or `Config`), or the declaration is a compile error. The declaration is metadata (`name:`, `description:`, `category:`, `keywords:`) and three rules every write of the key goes through (`put/3`, `put_raw/3`, `set/2`, the settings forms):
 
 - `type:` - the value is cast to it and checked: `:boolean`, `:integer`, `:string`, `:text`, `:markdown`, `{:enum, values}`, `{:enum_from, keys}`, `:atom`, `{:list, type}`, `:link`, `:image`, `:map`, with `min:` and `max:` where they apply (see `Bonfire.Common.Settings.ValueType`). An enum value is stored as declared. A list replaces what is stored rather than merging into it, so `put(replace: true)` isn't needed for it.
 - `scopes:` - the scopes the key may be stored at; a write at another one is refused (`:user` also allows the account).
