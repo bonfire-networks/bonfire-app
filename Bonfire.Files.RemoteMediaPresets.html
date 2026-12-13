@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-97B88634.js"></script>
+    <script defer src="dist/sidebar_items-13EF778F.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -187,6 +187,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#fallback/1" data-no-tooltip="" translate="no">fallback(media)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Where a row goes when the provider that was to store it can't: the <code class="inline">fallback_&lt;kind&gt;</code> knob of its kind, <code class="inline">:local_cache</code> or <code class="inline">:origin</code>. A row with no kind (a link preview) is <code class="inline">:origin</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#kind/1" data-no-tooltip="" translate="no">kind(arg1)</a>
 
       </div>
@@ -249,7 +259,7 @@ Bonfire
       <h1 class="signature" translate="no">current_overrides()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L120" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L159" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -271,7 +281,7 @@ Bonfire
       <h1 class="signature" translate="no">current_preset()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L117" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L156" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -293,7 +303,7 @@ Bonfire
       <h1 class="signature" translate="no">decision(scope, media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L147" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L192" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -302,7 +312,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Where the file of a Media row, in a scope (<code class="inline">:direct</code>, <code class="inline">:non_public</code> or <code class="inline">:public</code>), is kept: <code class="inline">:origin</code>, <code class="inline">:local_cache</code> or <code class="inline">:fasp_cache</code>. A row with no kind (a link preview) and an unknown scope are loaded from the origin.</p>
+<p>Where the file of a Media row, in a scope (<code class="inline">:direct</code>, <code class="inline">:non_public</code> or <code class="inline">:public</code>), is kept: <code class="inline">:origin</code>, <code class="inline">:local_cache</code> or <code class="inline">:fasp_cache</code>. A row with no kind (a link preview) and an unknown scope are loaded from the origin.</p><p>Only <code class="inline">:public</code> media goes to a FASP: a FASP stores its copy under a public URL and refuses a non-public object. So for the <code class="inline">:direct</code> and <code class="inline">:non_public</code> scopes, a knob of <code class="inline">:fasp_cache</code> gives <code class="inline">:local_cache</code>, with or without a provider, and no provider is asked. There is no way to send non-public media to a FASP; keep it here, or load it from the origin with the <code class="inline">:origin</code> knob.</p><p>For the <code class="inline">:public</code> scope, when the knob gives <code class="inline">:fasp_cache</code>, the FASP for the row's exact content type is asked (<a href="Bonfire.Files.Fasp.html#provider_for/1"><code class="inline">Bonfire.Files.Fasp.provider_for/1</code></a>); if none takes it, the row goes where the <code class="inline">fallback_&lt;kind&gt;</code> knob says: <code class="inline">:local_cache</code> (the default) or <code class="inline">:origin</code>. This asks the FASPs' (cached) features, so it is not free on a cold cache. It only says whether some FASP takes the type, not which: use <a href="Bonfire.Files.Fasp.html#provider_for/1"><code class="inline">Bonfire.Files.Fasp.provider_for/1</code></a> for the FASP itself. The fallback is for the kind, whatever the type, and it is not used for the other scopes (they are kept here).</p><p>The <code class="inline">max_size_&lt;kind&gt;</code> knob (a whole number of megabytes, as the upload limits are, or <code class="inline">:none</code> for no limit, the default) loads from the origin any row of that kind that would be cached (<code class="inline">:local_cache</code> or <code class="inline">:fasp_cache</code>), in every scope, when its declared size (<code class="inline">metadata[&quot;size&quot;]</code>, in bytes) is above it (converted with <a href="Bonfire.Files.html#normalise_size/2"><code class="inline">Bonfire.Files.normalise_size/2</code></a>); no FASP is asked for it. Only a size the origin declared as a number counts: a row with no size, or one that is not a number, is not limited here (<a href="Bonfire.Files.html#cache_remote/2"><code class="inline">Bonfire.Files.cache_remote/2</code></a> still refuses a declared size above the limit of the file's definition). A row the knob already loads from the origin stays there.</p>
   </section>
 </section>
 <section class="detail" id="effective/0">
@@ -315,7 +325,7 @@ Bonfire
       <h1 class="signature" translate="no">effective()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L123" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L162" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -337,7 +347,7 @@ Bonfire
       <h1 class="signature" translate="no">effective(knob)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L126" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L165" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -347,6 +357,28 @@ Bonfire
   <section class="docstring">
 
 <p>Effective value of one knob.</p>
+  </section>
+</section>
+<section class="detail" id="fallback/1">
+
+  <div class="detail-header">
+    <a href="#fallback/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fallback(media)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L214" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Where a row goes when the provider that was to store it can't: the <code class="inline">fallback_&lt;kind&gt;</code> knob of its kind, <code class="inline">:local_cache</code> or <code class="inline">:origin</code>. A row with no kind (a link preview) is <code class="inline">:origin</code>.</p><p>This is the knob alone: it does not look at the scope or at the max size, which <a href="#decision/2"><code class="inline">decision/2</code></a> already applied when it chose the provider.</p>
   </section>
 </section>
 <section class="detail" id="kind/1">
@@ -359,7 +391,7 @@ Bonfire
       <h1 class="signature" translate="no">kind(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L131" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L170" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -381,7 +413,7 @@ Bonfire
       <h1 class="signature" translate="no">kinds()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L70" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L75" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -403,7 +435,7 @@ Bonfire
       <h1 class="signature" translate="no">scope(object_boundary, object_type)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L159" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L246" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -425,7 +457,7 @@ Bonfire
       <h1 class="signature" translate="no">scopes()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L67" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media_presets.ex#L72" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

@@ -321,7 +321,19 @@ For an instance: switch `config :bonfire_files, :storage` first, so no new file 
 
 # `normalise_size`
 
+# `origin_url_if_held`
+
+The URL of the origin a received `media` came from, when a media provider holds its file (its file is in `Bonfire.Files.FaspStorage`), else `nil`.
+
+What we show of such a row is the provider's URL (`remote_url/4`), but what we federate or place in a body keeps the origin's, so the provider's URL is not handed to other servers. Used by `ap_publish_activity/1`, `stored_versions_list/1`, `ap_publish_link/1` and `inline_url/1`.
+
+Limits: it looks at the row only (no query), so it needs `file` loaded; a row with no `http` path has no origin and gives `nil`. Alternative: `permanent_url/4` for the URL of a file that is ours.
+
 # `permanent_url`
+
+# `placeholder_retry_after`
+
+The seconds a client is told to wait before asking again for a media a provider is still preparing (the config `[:bonfire_files, :placeholder_retry_after]`, 30 by default).
 
 # `put`
 
@@ -341,6 +353,8 @@ The URL a `/files/redir/<storage>/<path>` request redirects to, or nil. Besides 
 - `{:alias, "local"}` (or `"s3"`): the same as that storage, no lookup (eg. once those files are stored here, at those paths).
 
 A path with a `..` segment gives nil.
+
+The `:lookup` answer for a link to a remote file that a media provider was asked to store is, besides a URL, `{:temporary, url}` (the URL is only for now: the provider has not got the media yet and the kind's `fallback_<kind>` knob says `:origin`, or the provider's URL can't be built) or `:preparing` (the knob says `:local_cache`, so there is no URL to give yet). The controller answers those with a short cache, and `:preparing` with a placeholder image.
 
 # `redirect_entrepot_url`
 
@@ -366,6 +380,12 @@ Stores the file at `source_path` (a local file) for `media`, whose locator names
 
 A `Media` already stored is returned as it is, so this can run again over the same ones.
 
+# `stored_versions_list`
+
+The stored sizes of an image, for a list of `url`s of an attachment (sending several sizes): `%{url, media_type, width, height, size}` of the row's own file, then of each version file listed in its locator (`max`, any extra size), largest first. A version that is the row's own file (a `max` of a small upload) is listed once, and the versions another definition added (`<definition>:<version>`) are listed when that definition is a fit one (a post image or emoji: the whole picture resized) and not when it is a crop one (an icon or banner cut). An entry with the same URL as another is listed once. Limits: a crop version is never listed, even where its size would suit a receiver; the row's own entry is the file of the definition the row was made for, so a banner used as a post image lists both its own file and the post image's file, while `ap_publish_activity/1` sends only the post image's; and an entry has no size where the row records none (media from before it did).
+
+The others are read from the locator, so nothing is queried.
+
 # `update_object_media`
 
 Makes `object`'s media the ones at `urls`, eg. when the site a post was imported from changed its featured image: when the URLs differ from those of its media now, `make_media` (a function with no arguments) is called for the new media, which replace all of its files. Media are compared by URL, so the same ones are kept rather than made again, and nothing is called or written when they match. `make_media` may return `:keep` to leave the object's media as they are, eg. when none of the new media could be made: nothing is written then. Returns `{:ok, object}`.
@@ -376,7 +396,15 @@ Attempt to store a file, returning an upload, for any parent item that
 participates in the meta abstraction, providing the user/context of
 the upload.
 
+# `url_cache_ttl_enqueued`
+
+How long, in milliseconds, a `/files/redir` answer that is only for now is kept (the config `[:bonfire_files, :url_cache_ttl_enqueued]`, 1 minute by default): the answer for a media whose provider has not got it yet, and the origin when the provider's URL can't be built. It is also the `max-age` a client may keep it (in seconds).
+
 # `validate`
+
+# `version_key`
+
+The key of the version of `module` in the locator: `<definition>:<version>` (eg. `"icon:default"`) when the row has had that definition's versions added, else the version as it was asked for (`nil` when none), so a row made by one definition answers as it always did.
 
 ---
 

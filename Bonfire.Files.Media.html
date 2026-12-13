@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-97B88634.js"></script>
+    <script defer src="dist/sidebar_items-13EF778F.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -175,6 +175,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#append_source_url/3" data-no-tooltip="" translate="no">append_source_url(current_user, media, url)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>On a dedup hit, adds this (slash-normalized) source url to the existing Media's <code class="inline">metadata[&quot;urls&quot;]</code>, where <a href="#get_by_url/2"><code class="inline">get_by_url/2</code></a> finds it. The url is recorded only because fetching it resolved to this Media (a lookup index, derived data), so any caller may add it: the write skips the boundary check.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#article_page?/1" data-no-tooltip="" translate="no">article_page?(metadata)</a>
 
       </div>
@@ -277,11 +287,11 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#get_by_original_hash/2" data-no-tooltip="" translate="no">get_by_original_hash(hash, module)</a>
+        <a href="#get_by_original_hash/1" data-no-tooltip="" translate="no">get_by_original_hash(hash)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>The live Media with a stored file whose original upload had this hash (see <a href="Bonfire.Files.OriginalHash.html"><code class="inline">Bonfire.Files.OriginalHash</code></a>) and was made by this definition module, as <code class="inline">{:ok, media}</code>, else <code class="inline">{:error, :not_found}</code>. Rows from before hashes were recorded are not found.</p></div>
+        <div class="summary-synopsis"><p>The live Media with a stored file whose original upload had this hash (see <a href="Bonfire.Files.OriginalHash.html"><code class="inline">Bonfire.Files.OriginalHash</code></a>) (whatever definition made it), as <code class="inline">{:ok, media}</code>, else <code class="inline">{:error, :not_found}</code>. Rows from before hashes were recorded are not found.</p></div>
 
     </div>
 
@@ -548,7 +558,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
 
       </div>
 
-        <div class="summary-synopsis"><p>Whether <code class="inline">media</code> can stand for a file that the definition <code class="inline">module</code> would store: nothing is stored on it (a link to the origin, whose file a job may still store), or what is stored was made by that definition (<code class="inline">metadata[&quot;module&quot;]</code>, which <a href="#get_by_original_hash/2"><code class="inline">get_by_original_hash/2</code></a> matches too). With no definition (<code class="inline">nil</code>: it is chosen after the download, from the bytes) any row can.</p></div>
+        <div class="summary-synopsis"><p>Whether <code class="inline">media</code> can stand for a file that the definition <code class="inline">module</code> would store: nothing is stored on it (a link to the origin, whose file a job may still store), what is stored was made by that definition (<code class="inline">metadata[&quot;module&quot;]</code>), the definition's versions were added to it, or it has a <code class="inline">max</code> file to make them from (<a href="Bonfire.Files.AddedVersions.html#add/2"><code class="inline">Bonfire.Files.AddedVersions.add/2</code></a> adds them when the row is used). With no definition (<code class="inline">nil</code>: it is chosen after the download, from the bytes) any row can.</p></div>
 
     </div>
 
@@ -675,6 +685,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
   creator_id: Needle.UID.t() | nil,
   deleted_at: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil,
   file: Entrepot.Ecto.Type.t() | nil,
+  holds: <a href="https://ecto.hexdocs.pm/3.15.0/Ecto.Schema.html#t:has_many/1">Ecto.Schema.has_many</a>(<a href="Bonfire.Files.Hold.html#t:t/0">Bonfire.Files.Hold.t</a>()),
   id: Needle.UID.t() | nil,
   like_count: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">integer</a>() | nil,
   media_type: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
@@ -697,7 +708,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
 
       </div>
 
-<h2 id="t:t/0-fields" class="section-heading"><a href="#t:t/0-fields" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Fields</span></h2><ul><li><p><code class="inline">id</code> (<code class="inline">Needle.UID.t() | nil</code>)</p></li><li><p><code class="inline">creator</code> (<code class="inline">Ecto.Schema.belongs_to(Needle.Pointer.t()) | nil</code>)</p></li><li><p><code class="inline">creator_id</code> (<code class="inline">Needle.UID.t() | nil</code>)</p></li><li><p><code class="inline">path</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">file</code> (<code class="inline">Entrepot.Ecto.Type.t() | nil</code>)</p></li><li><p><code class="inline">size</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">media_type</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">metadata</code> (<code class="inline">map() | nil</code>)</p></li><li><p><code class="inline">deleted_at</code> (<code class="inline">DateTime.t() | nil</code>)</p></li><li><p><code class="inline">url</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">object_count</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">reply_count</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">boost_count</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">like_count</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">popularity_score</code> (<code class="inline">float() | nil</code>)</p></li><li><p><code class="inline">activity_ids</code> (<code class="inline">list(String.t()) | nil</code>)</p></li><li><code class="inline">activities</code> (<code class="inline">Ecto.Schema.has_many(Bonfire.Data.Social.Activity.t())</code>)</li><li><p><code class="inline">newest_activity_id</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">newest_activity</code> (<code class="inline">Ecto.Schema.belongs_to(Bonfire.Data.Social.Activity.t()) | nil</code>)</p></li><li><code class="inline">controlled</code> (<code class="inline">Ecto.Schema.has_many(Bonfire.Data.AccessControl.Controlled.t())</code>)</li><li><p><code class="inline">activity</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Data.Social.Activity.t()) | nil</code>)</p></li><li><p><code class="inline">caretaker</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Data.Identity.Caretaker.t()) | nil</code>)</p></li><li><p><code class="inline">peered</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Data.ActivityPub.Peered.t()) | nil</code>)</p></li><li><p><code class="inline">replied</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Data.Social.Replied.t()) | nil</code>)</p></li><li><code class="inline">tagged</code> (<code class="inline">Ecto.Schema.has_many(Tagged.t())</code>)</li><li><code class="inline">tags</code> (<code class="inline">Ecto.Schema.many_to_many(Needle.Pointer.t())</code>)</li><li><p><code class="inline">tree</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Classify.Tree.t()) | nil</code>)</p></li></ul>
+<h2 id="t:t/0-fields" class="section-heading"><a href="#t:t/0-fields" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Fields</span></h2><ul><li><p><code class="inline">id</code> (<code class="inline">Needle.UID.t() | nil</code>)</p></li><li><p><code class="inline">creator</code> (<code class="inline">Ecto.Schema.belongs_to(Needle.Pointer.t()) | nil</code>)</p></li><li><p><code class="inline">creator_id</code> (<code class="inline">Needle.UID.t() | nil</code>)</p></li><li><p><code class="inline">path</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">file</code> (<code class="inline">Entrepot.Ecto.Type.t() | nil</code>)</p></li><li><p><code class="inline">size</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">media_type</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">metadata</code> (<code class="inline">map() | nil</code>)</p></li><li><p><code class="inline">deleted_at</code> (<code class="inline">DateTime.t() | nil</code>)</p></li><li><code class="inline">holds</code> (<code class="inline">Ecto.Schema.has_many(Bonfire.Files.Hold.t())</code>)</li><li><p><code class="inline">url</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">object_count</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">reply_count</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">boost_count</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">like_count</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">popularity_score</code> (<code class="inline">float() | nil</code>)</p></li><li><p><code class="inline">activity_ids</code> (<code class="inline">list(String.t()) | nil</code>)</p></li><li><code class="inline">activities</code> (<code class="inline">Ecto.Schema.has_many(Bonfire.Data.Social.Activity.t())</code>)</li><li><p><code class="inline">newest_activity_id</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">newest_activity</code> (<code class="inline">Ecto.Schema.belongs_to(Bonfire.Data.Social.Activity.t()) | nil</code>)</p></li><li><code class="inline">controlled</code> (<code class="inline">Ecto.Schema.has_many(Bonfire.Data.AccessControl.Controlled.t())</code>)</li><li><p><code class="inline">activity</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Data.Social.Activity.t()) | nil</code>)</p></li><li><p><code class="inline">caretaker</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Data.Identity.Caretaker.t()) | nil</code>)</p></li><li><p><code class="inline">peered</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Data.ActivityPub.Peered.t()) | nil</code>)</p></li><li><p><code class="inline">replied</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Data.Social.Replied.t()) | nil</code>)</p></li><li><code class="inline">tagged</code> (<code class="inline">Ecto.Schema.has_many(Tagged.t())</code>)</li><li><code class="inline">tags</code> (<code class="inline">Ecto.Schema.many_to_many(Needle.Pointer.t())</code>)</li><li><p><code class="inline">tree</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Classify.Tree.t()) | nil</code>)</p></li></ul>
   </section>
 </section>
 
@@ -725,7 +736,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">ap_aware_fetch(url, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1764" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1763" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -781,6 +792,28 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="append_source_url/3">
+
+  <div class="detail-header">
+    <a href="#append_source_url/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">append_source_url(current_user, media, url)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1512" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>On a dedup hit, adds this (slash-normalized) source url to the existing Media's <code class="inline">metadata[&quot;urls&quot;]</code>, where <a href="#get_by_url/2"><code class="inline">get_by_url/2</code></a> finds it. The url is recorded only because fetching it resolved to this Media (a lookup index, derived data), so any caller may add it: the write skips the boundary check.</p>
   </section>
 </section>
 <section class="detail" id="article_page?/1">
@@ -1029,17 +1062,17 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
 
   </section>
 </section>
-<section class="detail" id="get_by_original_hash/2">
+<section class="detail" id="get_by_original_hash/1">
 
   <div class="detail-header">
-    <a href="#get_by_original_hash/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#get_by_original_hash/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">get_by_original_hash(hash, module)</h1>
+      <h1 class="signature" translate="no">get_by_original_hash(hash)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1619" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1622" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1048,7 +1081,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
 
   <section class="docstring">
 
-<p>The live Media with a stored file whose original upload had this hash (see <a href="Bonfire.Files.OriginalHash.html"><code class="inline">Bonfire.Files.OriginalHash</code></a>) and was made by this definition module, as <code class="inline">{:ok, media}</code>, else <code class="inline">{:error, :not_found}</code>. Rows from before hashes were recorded are not found.</p>
+<p>The live Media with a stored file whose original upload had this hash (see <a href="Bonfire.Files.OriginalHash.html"><code class="inline">Bonfire.Files.OriginalHash</code></a>) (whatever definition made it), as <code class="inline">{:ok, media}</code>, else <code class="inline">{:error, :not_found}</code>. Rows from before hashes were recorded are not found.</p>
   </section>
 </section>
 <section class="detail" id="get_by_path/1">
@@ -1085,7 +1118,7 @@ in <code class="inline">metadata[&quot;urls&quot;]</code>. Tracking params are s
       <h1 class="signature" translate="no">get_by_url(url, module \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1544" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1543" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1115,7 +1148,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">get_or_add_media_by_uri(current_user, uri, to_boundary \\ nil, to_circles \\ [], opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1687" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1686" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1239,7 +1272,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">many_by_urls(urls)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1667" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1666" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1285,7 +1318,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">maybe_add_boundary(opts, boundary)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1753" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1752" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1713,7 +1746,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">reusable?(media, module)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1569" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1568" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1722,7 +1755,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
 
   <section class="docstring">
 
-<p>Whether <code class="inline">media</code> can stand for a file that the definition <code class="inline">module</code> would store: nothing is stored on it (a link to the origin, whose file a job may still store), or what is stored was made by that definition (<code class="inline">metadata[&quot;module&quot;]</code>, which <a href="#get_by_original_hash/2"><code class="inline">get_by_original_hash/2</code></a> matches too). With no definition (<code class="inline">nil</code>: it is chosen after the download, from the bytes) any row can.</p>
+<p>Whether <code class="inline">media</code> can stand for a file that the definition <code class="inline">module</code> would store: nothing is stored on it (a link to the origin, whose file a job may still store), what is stored was made by that definition (<code class="inline">metadata[&quot;module&quot;]</code>), the definition's versions were added to it, or it has a <code class="inline">max</code> file to make them from (<a href="Bonfire.Files.AddedVersions.html#add/2"><code class="inline">Bonfire.Files.AddedVersions.add/2</code></a> adds them when the row is used). With no definition (<code class="inline">nil</code>: it is chosen after the download, from the bytes) any row can.</p>
   </section>
 </section>
 <section class="detail" id="soft_delete/1">
@@ -1763,7 +1796,7 @@ slash fallback only fires when the exact form has no anchor of its own):</p><ol>
       <h1 class="signature" translate="no">stored_file_shared?(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1642" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media.ex#L1641" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

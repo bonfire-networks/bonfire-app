@@ -902,6 +902,7 @@ File management extension for Bonfire.
   - [Bonfire.Files.Acts.Delete](Bonfire.Files.Acts.Delete.md): An act that deletes media
 
   - [Bonfire.Files.Acts.URLPreviews](Bonfire.Files.Acts.URLPreviews.md): Fetch and save metadata of URLs
+  - [Bonfire.Files.AddedVersions](Bonfire.Files.AddedVersions.md): Adds the versions of another definition to a Media row that already has a stored file, so one source used as an icon and as a post image is one row.
   - [Bonfire.Files.BannerUploader](Bonfire.Files.BannerUploader.md): Uploader for larger images, for example, a profile page banner.
   - [Bonfire.Files.Blurred](Bonfire.Files.Blurred.md)
   - [Bonfire.Files.CapsuleIntegration.Attacher](Bonfire.Files.CapsuleIntegration.Attacher.md)
@@ -918,9 +919,13 @@ File management extension for Bonfire.
   - [Bonfire.Files.EmojiUploader](Bonfire.Files.EmojiUploader.md): Uploader for custom emoji. An image bigger than `max_size/0` is shrunk to fit it and stripped of its metadata (a GIF or WebP keeps its frames). One that fits is stripped of its metadata without being re-encoded where `gifsicle` (GIF) or `webpmux` (WebP) is available, else it is stored as it is. SVG is sanitised (see `Bonfire.Files.MediaEdit.sanitize_svg/0`).
 
   - [Bonfire.Files.ExCmdRunner](Bonfire.Files.ExCmdRunner.md): The `Entrepot.Runner` of Bonfire. It runs a command with `ExCmd`, in a task, with standard error merged into standard output.
+  - [Bonfire.Files.Fasp](Bonfire.Files.Fasp.md): Which FASP stores a media: the media side of the FASP glue. The FASP side (the peers, their order, the cache of calls to them) is `Bonfire.Fasp.Client` in bonfire_fasp, reached through `Bonfire.Common.Utils.maybe_apply/3`, so there is no provider when bonfire_fasp is off or absent.
+
+  - [Bonfire.Files.FaspStorage](Bonfire.Files.FaspStorage.md): The Entrepot storage of a file that a media provider (a FASP with `rms`) holds for us. A `Bonfire.Files.Media` row gets a locator for it (`id` is `<Peer id>/<request_id>` of the hold, see `Bonfire.Files.Fasp.locator_id/1`) when its hold turns `:ok` (see `Bonfire.Files.Fasp.check_hold/1`), so pages show it as a file and `/files/redir` resolves it as it does any locator.
   - [Bonfire.Files.FaviconStore](Bonfire.Files.FaviconStore.md)
   - [Bonfire.Files.FeedFilters](Bonfire.Files.FeedFilters.md): Narrows a feed by the media its activities carry: `media_types` keeps what has any of these types, `exclude_media_types` leaves it out, and `"*"` means any media at all.
   - [Bonfire.Files.GraphQL](Bonfire.Files.GraphQL.md)
+  - [Bonfire.Files.Hold](Bonfire.Files.Hold.md): A multimixin on `Bonfire.Files.Media`: one row for each peer that was asked to store a copy of a media file. The primary key is `id` (the media's id) and `peer_id`, so there is one hold for each (media, peer). `media.holds` lists them.
   - [Bonfire.Files.IconUploader](Bonfire.Files.IconUploader.md)
   - [Bonfire.Files.ImageUploader](Bonfire.Files.ImageUploader.md): Uploader for larger images, for example, a profile page banner.
   - [Bonfire.Files.InlineMedia](Bonfire.Files.InlineMedia.md): Media an author places in an object's body, rather than only attaching it.
@@ -929,11 +934,13 @@ File management extension for Bonfire.
 
   - [Bonfire.Files.LiveHandler](Bonfire.Files.LiveHandler.md)
   - [Bonfire.Files.LocationMetadata](Bonfire.Files.LocationMetadata.md): Finds out whether a file still carries the location of where it was made: GPS in EXIF, XMP, QuickTime/MP4 atoms and the like.
+  - [Bonfire.Files.MaxVersion](Bonfire.Files.MaxVersion.md): The `max` version of an uploaded image: the largest stored file of the row, from which the versions of any definition added later are made.
   - [Bonfire.Files.Media](Bonfire.Files.Media.md)
   - [Bonfire.Files.Media.Queries](Bonfire.Files.Media.Queries.md)
   - [Bonfire.Files.MediaEdit](Bonfire.Files.MediaEdit.md)
   - [Bonfire.Files.MimeTypes](Bonfire.Files.MimeTypes.md)
   - [Bonfire.Files.OriginalHash](Bonfire.Files.OriginalHash.md): The hash of the bytes of an uploaded file, as it arrived and before any transformation, recorded in the Media's `metadata["original_hash"]` so a later upload of the same bytes can reuse the file already stored.
+  - [Bonfire.Files.Placeholder](Bonfire.Files.Placeholder.md): The "being prepared" image that `/files/redir` answers while a media provider has not got a file yet (see `Bonfire.Files.Web.UploadRedirectController`): the generated SVG (`svg/0`, its description in the user's language), and a WebP rendered from it for clients that do not take SVG (`placeholder-preparing.webp` in bonfire_ui_common's static images, which the controller redirects to, `webp_url/0`).
   - [Bonfire.Files.Prepare](Bonfire.Files.Prepare.md)
   - [Bonfire.Files.Queues.VideoTranscode](Bonfire.Files.Queues.VideoTranscode.md): WIP https://github.com/bonfire-networks/bonfire-app/issues/920
 
@@ -947,7 +954,7 @@ File management extension for Bonfire.
   - [Bonfire.Files.RuntimeConfig](Bonfire.Files.RuntimeConfig.md)
   - [Bonfire.Files.Simulation](Bonfire.Files.Simulation.md)
   - [Bonfire.Files.UriFetcher](Bonfire.Files.UriFetcher.md): The `:entrepot, :uri_fetcher` of Bonfire: fetches the body of a `%URI{}` through `Bonfire.Common.HTTP`, which refuses a private or loopback host (unless allowlisted in `:ssrf_allow_hosts`) on every hop, caps the body size, and here follows a few redirects.
-  - [Bonfire.Files.Versions](Bonfire.Files.Versions.md)
+  - [Bonfire.Files.Versions](Bonfire.Files.Versions.md): The files made for one upload by its definition, as `%{version => %{path: path, filename: filename}}`. A version can have any name; `:default` is the file the row is stored under.
   - [Bonfire.Files.VideoUploader](Bonfire.Files.VideoUploader.md)
   - [Bonfire.Mailer](Bonfire.Mailer.md): 
 Email delivery is a crucial component of many web applications, including your Bonfire instance. It's used for various purposes such as

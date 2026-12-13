@@ -1,5 +1,5 @@
 # `Bonfire.Files.CapsuleIntegration.Attacher`
-[🔗](https://github.com/bonfire-networks/bonfire_files/blob/main/lib/capsule_integration/attacher.ex#L1)
+[🔗](https://github.com/bonfire-networks/bonfire_files/blob/main/lib/entrepot_integration/attacher.ex#L1)
 
 # `attach`
 

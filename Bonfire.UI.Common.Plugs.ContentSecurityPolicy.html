@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-97B88634.js"></script>
+    <script defer src="dist/sidebar_items-13EF778F.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Adds to the response's <code class="inline">content-security-policy</code> header the directives that cannot break a page, and sends the script policy as <code class="inline">content-security-policy-report-only</code>, so a browser logs what an enforced policy would block without blocking it.</p><p>Enforced: no plugins (<code class="inline">object-src 'none'</code>), no <code class="inline">&lt;base&gt;</code> hijack, forms only post to this instance, and images, media and frames only over https (remote avatars, media and oEmbed come from other servers). Report-only: scripts only from this instance and the CDNs the app loads from. It stays report-only until the inline scripts and handlers are gone, because an enforced policy that allows them would protect little.</p><p>Use after <code class="inline">put_secure_browser_headers</code>. Directives already in the header (Phoenix's <code class="inline">base-uri</code> and <code class="inline">frame-ancestors</code>, or a route's own policy) are kept, only missing ones are added. A plug that sets a directive of its own afterwards uses <a href="#put_directive/4"><code class="inline">put_directive/4</code></a>, so it does not replace the rest of the policy.</p><p>The script sources can be set in config: <code class="inline">config :bonfire_ui_common, :csp_script_sources, [&quot;'self'&quot;, &quot;https://example.local&quot;]</code>.</p>
+<p>Adds to the response's <code class="inline">content-security-policy</code> header the directives that cannot break a page, and sends the script policy as <code class="inline">content-security-policy-report-only</code>, so a browser logs what an enforced policy would block without blocking it.</p><p>Enforced: no plugins (<code class="inline">object-src 'none'</code>), no <code class="inline">&lt;base&gt;</code> hijack, forms only post to this instance, and images, media and frames only over https (remote avatars, media and oEmbed come from other servers). Report-only: scripts only from this instance and the CDNs the app loads from. It stays report-only until the inline scripts and handlers are gone, because an enforced policy that allows them would protect little.</p><p>Use after <code class="inline">put_secure_browser_headers</code>. Directives already in the header (Phoenix's <code class="inline">base-uri</code> and <code class="inline">frame-ancestors</code>, or a route's own policy) are kept, only missing ones are added. A plug that sets a directive of its own afterwards uses <a href="#put_directive/4"><code class="inline">put_directive/4</code></a>, so it does not replace the rest of the policy.</p><p>Extra sources for <code class="inline">img-src</code> and <code class="inline">media-src</code> can be set in config: <code class="inline">config :bonfire_ui_common, Bonfire.UI.Common.Plugs.ContentSecurityPolicy, extra_media_sources: [&quot;http://localhost:8080&quot;]</code> (a list of source strings, empty by default). It is for local services on plain http, such as a media provider's image proxy in development. Production needs none, because <code class="inline">https:</code> is already allowed. Like the other enforced directives, it does not replace an <code class="inline">img-src</code> or <code class="inline">media-src</code> that is already in the header.</p><p>The script sources can be set in config: <code class="inline">config :bonfire_ui_common, :csp_script_sources, [&quot;'self'&quot;, &quot;https://example.local&quot;]</code>.</p>
     </section>
 
 </div>
@@ -195,7 +195,7 @@ Bonfire
       <h1 class="signature" translate="no">call(conn, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/plugs/content_security_policy.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/plugs/content_security_policy.ex#L42" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -217,7 +217,7 @@ Bonfire
       <h1 class="signature" translate="no">init(opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/plugs/content_security_policy.ex#L38" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/plugs/content_security_policy.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -241,7 +241,7 @@ Bonfire
       <h1 class="signature" translate="no">put_directive(conn, header \\ &quot;content-security-policy&quot;, name, value)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/plugs/content_security_policy.ex#L68" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/plugs/content_security_policy.ex#L70" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -263,7 +263,7 @@ Bonfire
       <h1 class="signature" translate="no">reporting_endpoints(base_url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/plugs/content_security_policy.ex#L53" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/plugs/content_security_policy.ex#L55" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

@@ -1,5 +1,5 @@
 # `Bonfire.Files.Prepare`
-[🔗](https://github.com/bonfire-networks/bonfire_files/blob/main/lib/capsule_integration/prepare.ex#L1)
+[🔗](https://github.com/bonfire-networks/bonfire_files/blob/main/lib/entrepot_integration/prepare.ex#L1)
 
 # `prepare`
 

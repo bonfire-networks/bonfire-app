@@ -30,6 +30,10 @@ Warms the actor cache for remote mentions in parallel. Skips locals and already 
 
 # `url_handler`
 
+# `url_link_parts`
+
+Gives `{display_text, attrs}` for a bare URL, the same way links in posts are printed. A map of already merged Linkify options is used as is, a keyword list overrides the defaults.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

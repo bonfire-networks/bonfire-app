@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-97B88634.js"></script>
+    <script defer src="dist/sidebar_items-13EF778F.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -157,6 +157,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#caps_for_ram/2" data-no-tooltip="" translate="no">caps_for_ram(ram_mb, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Works out the entry cap of each Cachex store from the RAM of the instance, as a map of store name to cap.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#default_cache_backend/0" data-no-tooltip="" translate="no">default_cache_backend()</a>
 
       </div>
@@ -247,6 +257,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#remove_group/2" data-no-tooltip="" translate="no">remove_group(group, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Makes every result cached with <a href="#maybe_apply_cached/3"><code class="inline">maybe_apply_cached/3</code></a> and the option <code class="inline">group: group</code> unreachable, so the next call runs the function again. The entries are not deleted: the group's generation, which is part of their keys, is increased, so they are never read again.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#reset/3" data-no-tooltip="" translate="no">reset(fun, args, opts \\ [])</a>
 
       </div>
@@ -279,7 +299,7 @@ Bonfire
       <h1 class="signature" translate="no">args_to_string(args)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L492" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L585" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -317,7 +337,7 @@ Bonfire
       <h1 class="signature" translate="no">cached_preloads_for_objects(name, objects, fun, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L424" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L517" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -337,6 +357,31 @@ Bonfire
 </span><span class="c1"># On subsequent calls, data will be retrieved from cache</span></code></pre>
   </section>
 </section>
+<section class="detail" id="caps_for_ram/2">
+
+    <span id="caps_for_ram/1"></span>
+
+  <div class="detail-header">
+    <a href="#caps_for_ram/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">caps_for_ram(ram_mb, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L312" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Works out the entry cap of each Cachex store from the RAM of the instance, as a map of store name to cap.</p><p>Each cap is today's cap multiplied by <code class="inline">share</code> of the RAM in bytes, divided by the reference: the sum over the stores of today's cap times the store's average entry size in bytes. So at the reference size the caps are today's caps, and they grow in proportion to the RAM. A cap is at least 1. A store with no entry size in <code class="inline">:entry_bytes</code> keeps today's cap and is left out of the reference. With a RAM of <code class="inline">nil</code> (or not above 0) every store keeps today's cap.</p><p>Limitations and drawbacks:</p><ul><li>It is an estimate. The default <code class="inline">:entry_bytes</code> are averages of <a href="https://www.erlang.org/doc/apps/erts/erlang.html#external_size/1"><code class="inline">:erlang.external_size/1</code></a> over the first 200 entries of each store, measured once on one instance. Another instance, with other content or other traffic, can have much bigger or smaller entries, so the memory the caches really use can be well above or below <code class="inline">share</code>.</li><li><a href="https://www.erlang.org/doc/apps/erts/erlang.html#external_size/1"><code class="inline">:erlang.external_size/1</code></a> is the size of the term when serialised, which is not what the table holds in memory: <code class="inline">:ets.info(table, :memory)</code> (what <a href="https://cachex.hexdocs.pm/4.1.1/Cachex.html#inspect/2"><code class="inline">Cachex.inspect/2</code></a> reports as memory) is different, and leaves out binaries over 64 bytes, which are stored off the table. Values such as cached HTTP bodies are counted by the first and not by the second.</li><li>Cachex caps by the number of entries, not by memory, so a store full of unusually big entries can use more than its share. The result only applies at boot (the caps are given to the cache hooks as they start): changing the RAM or the config later does nothing until a restart.</li><li>The result does not count the caches of other libraries, nor the rest of the application.</li></ul><p>Alternatives when that matters: set the cap of a store by hand (<code class="inline">BONFIRE_CACHE_MAX_ENTRIES</code> for <code class="inline">:bonfire_cache</code>), re-measure the average entry sizes on your own instance and set <code class="inline">:entry_bytes</code> in the config, or use a cache backend that limits memory (with the drawbacks of its own: the Nebulex local adapter evicts a whole generation at a time and measures memory the same way as ETS).</p><p>To size the caches from a fixed number of bytes instead of a part of the RAM, pass the budget in MB as <code class="inline">ram_mb</code> and <code class="inline">share: 1</code>.</p><h2 id="caps_for_ram/2-options" class="section-heading"><a href="#caps_for_ram/2-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:share</code> - the part of the RAM (0 to 1) that the caches may use, from the config <code class="inline">:ram_share</code> of this module (default 0.05)</li><li><code class="inline">:caps</code> - a map of store name to today's cap, from the config <code class="inline">:caps</code> of this module</li><li><code class="inline">:entry_bytes</code> - a map of store name to the average size of an entry in bytes, from the config <code class="inline">:entry_bytes</code> of this module</li></ul><h2 id="caps_for_ram/2-examples" class="section-heading"><a href="#caps_for_ram/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Cache</span><span class="o">.</span><span class="n">caps_for_ram</span><span class="p" data-group-id="group-1">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="ss">caps</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="ss">entry_bytes</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">%{</span><span class="ss">a</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p" data-group-id="group-4">}</span></code></pre>
+  </section>
+</section>
 <section class="detail" id="default_cache_backend/0">
 
   <div class="detail-header">
@@ -347,7 +392,7 @@ Bonfire
       <h1 class="signature" translate="no">default_cache_backend()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L553" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L646" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -457,7 +502,7 @@ Bonfire
       <h1 class="signature" translate="no">key_for_call(fun, args)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L290" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L383" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -494,7 +539,7 @@ Bonfire
       <h1 class="signature" translate="no">maybe_apply_cached(fun, args \\ [], opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L200" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L201" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -503,7 +548,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Takes a function (or module and function names) and a set of arguments for that function,  and tries to fetch the previous result of running that function from the in-memory cache, and if it's not in the cache it executes the function, and caches and returns the result.</p><p>Uses the MFA (module name/function name/arguments used) to generate the cache key (see <a href="#key_for_call/2"><code class="inline">key_for_call/2</code></a> and <a href="#args_to_string/1"><code class="inline">args_to_string/1</code></a>).</p><h2 id="maybe_apply_cached/3-options" class="section-heading"><a href="#maybe_apply_cached/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:cache_store</code> - The cache store to use (defaults to :bonfire_cache)</li><li><code class="inline">:cache_key</code> - Custom cache key to use (defaults to auto-generated key based on function and args)</li><li><code class="inline">:expire</code> - Time in milliseconds until the cache entry expires (defaults to 21600000ms)</li><li><code class="inline">:check_env</code> - When set to false, bypasses error-retry logic in dev environment (defaults to true)</li></ul><h2 id="maybe_apply_cached/3-examples" class="section-heading"><a href="#maybe_apply_cached/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Cache</span><span class="o">.</span><span class="n">maybe_apply_cached</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">{</span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="ss">:upcase</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;hello&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+<p>Takes a function (or module and function names) and a set of arguments for that function,  and tries to fetch the previous result of running that function from the in-memory cache, and if it's not in the cache it executes the function, and caches and returns the result.</p><p>Uses the MFA (module name/function name/arguments used) to generate the cache key (see <a href="#key_for_call/2"><code class="inline">key_for_call/2</code></a> and <a href="#args_to_string/1"><code class="inline">args_to_string/1</code></a>).</p><h2 id="maybe_apply_cached/3-options" class="section-heading"><a href="#maybe_apply_cached/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:cache_store</code> - The cache store to use (defaults to :bonfire_cache)</li><li><code class="inline">:cache_key</code> - Custom cache key to use (defaults to auto-generated key based on function and args)</li><li><code class="inline">:expire</code> - Time in milliseconds until the cache entry expires (defaults to 21600000ms)</li><li><code class="inline">:check_env</code> - When set to false, bypasses error-retry logic in dev environment (defaults to true)</li><li><code class="inline">:group</code> - Any term naming a group of entries, which <a href="#remove_group/2"><code class="inline">remove_group/2</code></a> makes unreachable all at once. The entries of a removed group are not deleted: they stay in memory until their TTL or a prune and count toward the cache's size cap meanwhile, so for large values or long TTLs use a short <code class="inline">:expire</code>, or <a href="#remove/2"><code class="inline">remove/2</code></a> for keys you know (see <a href="#remove_group/2"><code class="inline">remove_group/2</code></a> for the details and other alternatives)</li></ul><h2 id="maybe_apply_cached/3-examples" class="section-heading"><a href="#maybe_apply_cached/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Cache</span><span class="o">.</span><span class="n">maybe_apply_cached</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">{</span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="ss">:upcase</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;hello&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="s">&quot;HELLO&quot;</span><span class="w">
 
 </span><span class="gp unselectable">iex&gt; </span><span class="c1"># Second call uses cached result</span><span class="w">
@@ -600,6 +645,30 @@ Bonfire
 </span><span class="no">nil</span></code></pre>
   </section>
 </section>
+<section class="detail" id="remove_group/2">
+
+    <span id="remove_group/1"></span>
+
+  <div class="detail-header">
+    <a href="#remove_group/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remove_group(group, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L277" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Makes every result cached with <a href="#maybe_apply_cached/3"><code class="inline">maybe_apply_cached/3</code></a> and the option <code class="inline">group: group</code> unreachable, so the next call runs the function again. The entries are not deleted: the group's generation, which is part of their keys, is increased, so they are never read again.</p><p>Limitations:</p><ul><li>The old entries stay in memory until their TTL (<code class="inline">expire:</code>, six hours by default) or until the cache is pruned, and until then they count toward the cache's size cap (<code class="inline">:bonfire_cache</code> holds at most 2,500 entries, and the pruning removes the least recently written first). Many groups removed often, or large values, or long TTLs, can crowd live entries out.</li><li>The generation is stored with no expiry (an expired one would go back to 0 and bring the old entries back), so each group that was ever removed keeps one small entry.</li><li>Two removals at once may count once, which still changes the generation.</li></ul><p>Alternatives when that matters: pass a short <code class="inline">expire:</code> to the cached calls, or delete the keys yourself with <a href="#remove/2"><code class="inline">remove/2</code></a> when you know them.</p><h2 id="remove_group/2-options" class="section-heading"><a href="#remove_group/2-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:cache_backend</code> and <code class="inline">:cache_store</code>, as for <a href="#put/3"><code class="inline">put/3</code></a></li></ul>
+  </section>
+</section>
 <section class="detail" id="reset/3">
 
     <span id="reset/2"></span>
@@ -612,7 +681,7 @@ Bonfire
       <h1 class="signature" translate="no">reset(fun, args, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L265" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/cache/cache.ex#L358" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

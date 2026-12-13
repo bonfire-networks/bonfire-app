@@ -5,7 +5,7 @@ Date/time helpers
 
 # `all_day?`
 
-Whether a span of `wall_time/2` maps is a whole day (or days): it starts at midnight, and has no end or ends at a midnight.
+Whether a span of `wall_time/2` maps is a whole day (or days): it starts at midnight, and has no end or ends at a midnight (23:59 counts as one). Decided in the event's own zone, if the maps carry it as `:own`.
 
 # `available_format_keys`
 
@@ -78,6 +78,10 @@ Takes an object (or string with an ULID) and converts the ULID ID to a `DateTime
 
 A `wall_time/2` map as a day heading in two parts, `{lead, date}` (locale-aware): the lead is Today, Tomorrow or Yesterday (`relative_day/2`), else the weekday; the date leaves out the year when it is this year's. `{"Thursday", "November 19"}`, `{"Today", "Wednesday, November 25"}`, `{"Friday", "September 20, 2030"}`. Nil without a date. A shorter sibling of `format_day/1`.
 
+# `end_words`
+
+The end of a span when it reads as words, whatever zone it is shown in (`"to midnight"`, `"until Wednesday, June 10 (all day)"`), else nil: its clock time is to be written in the zone shown.
+
 # `format`
 
 Formats a `DateTime` struct or date into a string using `Cldr.DateTime.to_string/2`.
@@ -115,15 +119,22 @@ The day a `wall_time/2` map falls on, as a heading for the things on that day (l
 
 A concise, human-readable date/time range, from `wall_time/2` maps (moved from the event card, `Bonfire.UI.Social.Activity.EventActivityStreamsLive`).
 
-Collapses redundancy: the date appears once when start and end share a day, and the offset is shown once at the end. Examples:
+Collapses redundancy: the date appears once when start and end share a day. The zone is not part of the text, show `zone_label/2` beside it. Examples:
 
-    "Mon, Jun 8, 2026 · 1:00 PM – 3:00 PM (GMT+2)"   # same day
-    "Mon, Jun 8, 2026 · 1:00 PM → Tue, Jun 9, 2026 · 9:00 AM (GMT+2)"  # multi-day
-    "Mon, Jun 8, 2026 · 1:00 PM (GMT+2)"             # no end time
+    "Mon, Jun 8, 2026 · 1:00 PM to 3:00 PM"                      # same day
+    "Mon, Jun 8, 2026 · 1:00 PM to midnight"                     # ends at 23:59, or at 00:00 the next day
+    "Mon, Jun 8, 2026 · 1:00 PM until Wednesday, June 10 (all day)"     # ends at the end of a later day
+    "Mon, Jun 8, 2026 · 1:00 PM until Tuesday, June 9 · 9:00 AM"      # any other multi-day end
+    "Mon, Jun 8, 2026 · 1:00 PM"                                 # no end time
+    "Mon, Jun 8, 2026 (all day)"                                 # a whole day
+
+Whether the span is a whole day, ends at midnight or at the end of a later day is decided in the event's own zone, and those words and that day are never converted: the maps may carry that zone's `wall_time/2` as `:own`, while their `:local` is the zone the clock times are written in (see `wall_time/2`).
+
+The clock times follow the locale's own short time format (12 or 24 hours), unless `opts` has `hour_cycle: :h12` or `hour_cycle: :h24` (see `time_only/2`).
 
 # `format_time_range`
 
-The times of a span of `wall_time/2` maps, without its day (for under a heading that gives it, see `format_day/1`): `"8:00 AM – 9:00 AM (GMT)"`, an end on a later day with its date (`"7:00 PM → Sat, Sep 21 · 2:00 AM (GMT)"`), or nil for a whole day (`all_day?/2`), which the caller says as it likes.
+The times of a span of `wall_time/2` maps, without its day (for under a heading that gives it, see `format_day/1`), worded as `format_range/2` does and with no zone (see `zone_label/2`): `"8:00 AM to 9:00 AM"`, `"7:00 PM to midnight"`, `"7:00 PM until Saturday, September 21 · 2:00 AM"`, `"7:00 PM until Sunday, September 22 (all day)"`, or nil for a whole day (`all_day?/2`), which the caller says as it likes.
 
 # `future?`
 
@@ -172,7 +183,7 @@ Returns the current UTC `DateTime`.
 
 # `offset_label`
 
-The offset from UTC of a `wall_time/2` map, as `format_range/2` shows it: `"GMT+2"`.
+The offset from UTC of a `wall_time/2` map: `"GMT+2"`.
 
 # `past`
 
@@ -216,6 +227,16 @@ Removes a specified amount of time from a `DateTime`.
 
     > remove(%Date{year: 2024, month: 7, day: 25}, 10, :day)
     %DateTime{year: 2024, month: 7, day: 15, ...}  # Example output
+
+# `short_day`
+
+A `wall_time/2` map's day said as briefly as it stays clear, in its offset: Today or Tomorrow (`relative_day/2`), the weekday within the next 6 days, else the full day (`format_day/1`).
+
+# `time_only`
+
+The clock time of a date/time, in the locale's own short time format by default: "6:00 PM" in en-US, "18:00" in en-GB and fr.
+
+Option `hour_cycle`: `:locale` (the default), `:h12` (as "6:00 PM") or `:h24` (as "18:00").
 
 # `to_date`
 
@@ -282,6 +303,10 @@ A moment as the clock reads where it happens: `%{iso: …, local: …, offset: �
 
     iex> wall_time(~U[2030-06-01 17:00:00Z], nil).offset
     0
+
+# `zone_label`
+
+The zone label to show beside the text of `format_range/2` or `format_time_range/2`: the offset of the clock times in it, nil for a whole day, which has none.
 
 ---
 

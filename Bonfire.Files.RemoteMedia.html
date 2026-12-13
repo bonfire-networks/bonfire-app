@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-97B88634.js"></script>
+    <script defer src="dist/sidebar_items-13EF778F.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -137,6 +137,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#held_by/2" data-no-tooltip="" translate="no">held_by(peer_id, media_ids)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The ids, among <code class="inline">media_ids</code>, of the media that already have a hold with the peer <code class="inline">peer_id</code> (a hold's <code class="inline">id</code> is its media's id), whatever its status.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#mark_pending/2" data-no-tooltip="" translate="no">mark_pending(media, scope)</a>
 
       </div>
@@ -167,11 +177,31 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#pending_link_url/1" data-no-tooltip="" translate="no">pending_link_url(media)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The URL a page links a pending row (<a href="#pending?/1"><code class="inline">pending?/1</code></a>) to: for a row a media provider is to store, our <code class="inline">/files/redir/remote/&lt;media id&gt;</code> URL (following it checks the provider on demand and lands on its copy, or on the origin or a placeholder as the kind's <code class="inline">fallback_&lt;kind&gt;</code> says, so the origin is contacted only on a click), else the row's origin.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#queue/2" data-no-tooltip="" translate="no">queue(uploaded_media, opts \\ [])</a>
 
       </div>
 
         <div class="summary-synopsis"><p>Queues a job for each Media row in <code class="inline">uploaded_media</code> (a row, or a list of them, possibly nested and holding <code class="inline">nil</code>) that is a link to a remote file with nothing stored, whose media type has a definition (a link preview has none), and that the presets keep here in the given <code class="inline">:scope</code> (<code class="inline">:direct</code>, <code class="inline">:non_public</code> or <code class="inline">:public</code>; without one, or with an unknown one, nothing is queued).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#queue_local/2" data-no-tooltip="" translate="no">queue_local(media, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Queues the local job (<a href="Bonfire.Files.RemoteMediaWorker.html"><code class="inline">Bonfire.Files.RemoteMediaWorker</code></a>) that stores the file of one row here, whatever the presets say, and returns the inserted job. For a row a provider did not keep (<a href="Bonfire.Files.Fasp.html#check_hold/1"><code class="inline">Bonfire.Files.Fasp.check_hold/1</code></a>, after a rejection): <a href="#queue/2"><code class="inline">queue/2</code></a> would send such a row back to the provider, since the presets still give it to one. It checks nothing: the row's fallback knob (<code class="inline">RemoteMediaPresets.fallback/1</code>) and whether it needs a file are for the caller; the worker stores nothing for a row that is not a link to a remote file. Alternative: <a href="#queue/2"><code class="inline">queue/2</code></a> for rows the presets keep here.</p></div>
 
     </div>
 
@@ -189,6 +219,28 @@ Bonfire
     </h2>
 
     <div class="functions-list">
+<section class="detail" id="held_by/2">
+
+  <div class="detail-header">
+    <a href="#held_by/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">held_by(peer_id, media_ids)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L75" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The ids, among <code class="inline">media_ids</code>, of the media that already have a hold with the peer <code class="inline">peer_id</code> (a hold's <code class="inline">id</code> is its media's id), whatever its status.</p>
+  </section>
+</section>
 <section class="detail" id="mark_pending/2">
 
   <div class="detail-header">
@@ -199,7 +251,7 @@ Bonfire
       <h1 class="signature" translate="no">mark_pending(media, scope)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L57" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L115" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -221,7 +273,7 @@ Bonfire
       <h1 class="signature" translate="no">needs_file?(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L45" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L103" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -243,7 +295,7 @@ Bonfire
       <h1 class="signature" translate="no">pending?(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L76" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L142" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -253,6 +305,28 @@ Bonfire
   <section class="docstring">
 
 <p>Whether a row was marked by <a href="#mark_pending/2"><code class="inline">mark_pending/2</code></a> and still has no file.</p>
+  </section>
+</section>
+<section class="detail" id="pending_link_url/1">
+
+  <div class="detail-header">
+    <a href="#pending_link_url/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">pending_link_url(media)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L150" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The URL a page links a pending row (<a href="#pending?/1"><code class="inline">pending?/1</code></a>) to: for a row a media provider is to store, our <code class="inline">/files/redir/remote/&lt;media id&gt;</code> URL (following it checks the provider on demand and lands on its copy, or on the origin or a placeholder as the kind's <code class="inline">fallback_&lt;kind&gt;</code> says, so the origin is contacted only on a click), else the row's origin.</p><p>Limits: it reads the mark that <a href="#mark_pending/2"><code class="inline">mark_pending/2</code></a> set in memory, so a row that was not marked gets its origin; the redir URL needs the <code class="inline">remote</code> lookup storage (see <a href="Bonfire.Files.html#redir_url/2"><code class="inline">Bonfire.Files.redir_url/2</code></a>, which has it without config unless config sets its own <code class="inline">remote</code>); the URL is a path, not absolute.</p>
   </section>
 </section>
 <section class="detail" id="queue/2">
@@ -267,7 +341,7 @@ Bonfire
       <h1 class="signature" translate="no">queue(uploaded_media, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L21" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L25" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -276,7 +350,31 @@ Bonfire
 
   <section class="docstring">
 
-<p>Queues a job for each Media row in <code class="inline">uploaded_media</code> (a row, or a list of them, possibly nested and holding <code class="inline">nil</code>) that is a link to a remote file with nothing stored, whose media type has a definition (a link preview has none), and that the presets keep here in the given <code class="inline">:scope</code> (<code class="inline">:direct</code>, <code class="inline">:non_public</code> or <code class="inline">:public</code>; without one, or with an unknown one, nothing is queued).</p><p>  With the <code class="inline">:user_id</code> option, each job carries it as <code class="inline">user_id</code> in its args: the local user the file is for, so the job shows on that user's own status page. The worker ignores it.</p>
+<p>Queues a job for each Media row in <code class="inline">uploaded_media</code> (a row, or a list of them, possibly nested and holding <code class="inline">nil</code>) that is a link to a remote file with nothing stored, whose media type has a definition (a link preview has none), and that the presets keep here in the given <code class="inline">:scope</code> (<code class="inline">:direct</code>, <code class="inline">:non_public</code> or <code class="inline">:public</code>; without one, or with an unknown one, nothing is queued).</p><p>  With the <code class="inline">:user_id</code> option, each job carries it as <code class="inline">user_id</code> in its args: the local user the file is for, so the job shows on that user's own status page. The worker ignores it.</p><p>  A row that the presets give to a media provider (<code class="inline">:fasp_cache</code>) gets no local job: no file is stored here for it. With the <code class="inline">:ap_id</code> option (the AP id of the post), one job per provider is queued instead, with args <code class="inline">peer_id</code> (the AP Peer's id of the provider, the <code class="inline">id</code> of its stored row), <code class="inline">ap_id</code> and <code class="inline">media_ids</code> (every row of this call that provider takes and does not hold yet). Limits: without <code class="inline">:ap_id</code> such rows get no job, and the provider's answer, and the fallback when it fails, are for the job to handle (<a href="Bonfire.Files.RemoteMediaWorker.html"><code class="inline">Bonfire.Files.RemoteMediaWorker</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="queue_local/2">
+
+    <span id="queue_local/1"></span>
+
+  <div class="detail-header">
+    <a href="#queue_local/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">queue_local(media, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/remote_media.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Queues the local job (<a href="Bonfire.Files.RemoteMediaWorker.html"><code class="inline">Bonfire.Files.RemoteMediaWorker</code></a>) that stores the file of one row here, whatever the presets say, and returns the inserted job. For a row a provider did not keep (<a href="Bonfire.Files.Fasp.html#check_hold/1"><code class="inline">Bonfire.Files.Fasp.check_hold/1</code></a>, after a rejection): <a href="#queue/2"><code class="inline">queue/2</code></a> would send such a row back to the provider, since the presets still give it to one. It checks nothing: the row's fallback knob (<code class="inline">RemoteMediaPresets.fallback/1</code>) and whether it needs a file are for the caller; the worker stores nothing for a row that is not a link to a remote file. Alternative: <a href="#queue/2"><code class="inline">queue/2</code></a> for rows the presets keep here.</p>
   </section>
 </section>
 

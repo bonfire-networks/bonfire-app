@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-97B88634.js"></script>
+    <script defer src="dist/sidebar_items-13EF778F.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -137,11 +137,11 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#all_day?/2" data-no-tooltip="" translate="no">all_day?(arg1, arg2)</a>
+        <a href="#all_day?/2" data-no-tooltip="" translate="no">all_day?(start_t, end_t)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Whether a span of <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps is a whole day (or days): it starts at midnight, and has no end or ends at a midnight.</p></div>
+        <div class="summary-synopsis"><p>Whether a span of <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps is a whole day (or days): it starts at midnight, and has no end or ends at a midnight (23:59 counts as one). Decided in the event's own zone, if the maps carry it as <code class="inline">:own</code>.</p></div>
 
     </div>
 
@@ -217,6 +217,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#end_words/2" data-no-tooltip="" translate="no">end_words(start_t, end_t)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The end of a span when it reads as words, whatever zone it is shown in (<code class="inline">&quot;to midnight&quot;</code>, <code class="inline">&quot;until Wednesday, June 10 (all day)&quot;</code>), else nil: its clock time is to be written in the zone shown.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#format/2" data-no-tooltip="" translate="no">format(date, opts \\ [])</a>
 
       </div>
@@ -255,7 +265,7 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#format_range/2" data-no-tooltip="" translate="no">format_range(start_t, end_t \\ nil)</a>
+        <a href="#format_range/3" data-no-tooltip="" translate="no">format_range(start_t, end_t \\ nil, opts \\ [])</a>
 
       </div>
 
@@ -269,7 +279,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The times of a span of <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps, without its day (for under a heading that gives it, see <a href="#format_day/1"><code class="inline">format_day/1</code></a>): <code class="inline">&quot;8:00 AM – 9:00 AM (GMT)&quot;</code>, an end on a later day with its date (<code class="inline">&quot;7:00 PM → Sat, Sep 21 · 2:00 AM (GMT)&quot;</code>), or nil for a whole day (<a href="#all_day?/2"><code class="inline">all_day?/2</code></a>), which the caller says as it likes.</p></div>
+        <div class="summary-synopsis"><p>The times of a span of <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps, without its day (for under a heading that gives it, see <a href="#format_day/1"><code class="inline">format_day/1</code></a>), worded as <a href="#format_range/2"><code class="inline">format_range/2</code></a> does and with no zone (see <a href="#zone_label/2"><code class="inline">zone_label/2</code></a>): <code class="inline">&quot;8:00 AM to 9:00 AM&quot;</code>, <code class="inline">&quot;7:00 PM to midnight&quot;</code>, <code class="inline">&quot;7:00 PM until Saturday, September 21 · 2:00 AM&quot;</code>, <code class="inline">&quot;7:00 PM until Sunday, September 22 (all day)&quot;</code>, or nil for a whole day (<a href="#all_day?/2"><code class="inline">all_day?/2</code></a>), which the caller says as it likes.</p></div>
 
     </div>
 
@@ -319,7 +329,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The offset from UTC of a <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> map, as <a href="#format_range/2"><code class="inline">format_range/2</code></a> shows it: <code class="inline">&quot;GMT+2&quot;</code>.</p></div>
+        <div class="summary-synopsis"><p>The offset from UTC of a <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> map: <code class="inline">&quot;GMT+2&quot;</code>.</p></div>
 
     </div>
 
@@ -375,6 +385,26 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#short_day/2" data-no-tooltip="" translate="no">short_day(wall_time, now \\ DateTime.utc_now())</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> map's day said as briefly as it stays clear, in its offset: Today or Tomorrow (<a href="#relative_day/2"><code class="inline">relative_day/2</code></a>), the weekday within the next 6 days, else the full day (<a href="#format_day/1"><code class="inline">format_day/1</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#time_only/2" data-no-tooltip="" translate="no">time_only(dt, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The clock time of a date/time, in the locale's own short time format by default: &quot;6:00 PM&quot; in en-US, &quot;18:00&quot; in en-GB and fr.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#to_date/1" data-no-tooltip="" translate="no">to_date(date)</a>
 
       </div>
@@ -415,6 +445,16 @@ Returns nil if conversion fails.</p></div>
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#zone_label/2" data-no-tooltip="" translate="no">zone_label(start_t, end_t \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The zone label to show beside the text of <a href="#format_range/2"><code class="inline">format_range/2</code></a> or <a href="#format_time_range/2"><code class="inline">format_time_range/2</code></a>: the offset of the clock times in it, nil for a whole day, which has none.</p></div>
+
+    </div>
+
 </div>
 
   </section>
@@ -436,10 +476,10 @@ Returns nil if conversion fails.</p></div>
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">all_day?(arg1, arg2)</h1>
+      <h1 class="signature" translate="no">all_day?(start_t, end_t)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L833" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L946" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -448,7 +488,7 @@ Returns nil if conversion fails.</p></div>
 
   <section class="docstring">
 
-<p>Whether a span of <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps is a whole day (or days): it starts at midnight, and has no end or ends at a midnight.</p>
+<p>Whether a span of <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps is a whole day (or days): it starts at midnight, and has no end or ends at a midnight (23:59 counts as one). Decided in the event's own zone, if the maps carry it as <code class="inline">:own</code>.</p>
   </section>
 </section>
 <section class="detail" id="available_format_keys/2">
@@ -515,7 +555,7 @@ Returns nil if conversion fails.</p></div>
       <h1 class="signature" translate="no">chip_parts(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L870" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L982" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -624,7 +664,7 @@ Returns nil if conversion fails.</p></div>
       <h1 class="signature" translate="no">day_heading(wall_time, now \\ DateTime.utc_now())</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L812" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L925" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -634,6 +674,28 @@ Returns nil if conversion fails.</p></div>
   <section class="docstring">
 
 <p>A <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> map as a day heading in two parts, <code class="inline">{lead, date}</code> (locale-aware): the lead is Today, Tomorrow or Yesterday (<a href="#relative_day/2"><code class="inline">relative_day/2</code></a>), else the weekday; the date leaves out the year when it is this year's. <code class="inline">{&quot;Thursday&quot;, &quot;November 19&quot;}</code>, <code class="inline">{&quot;Today&quot;, &quot;Wednesday, November 25&quot;}</code>, <code class="inline">{&quot;Friday&quot;, &quot;September 20, 2030&quot;}</code>. Nil without a date. A shorter sibling of <a href="#format_day/1"><code class="inline">format_day/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="end_words/2">
+
+  <div class="detail-header">
+    <a href="#end_words/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">end_words(start_t, end_t)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L825" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The end of a span when it reads as words, whatever zone it is shown in (<code class="inline">&quot;to midnight&quot;</code>, <code class="inline">&quot;until Wednesday, June 10 (all day)&quot;</code>), else nil: its clock time is to be written in the zone shown.</p>
   </section>
 </section>
 <section class="detail" id="format/2">
@@ -705,7 +767,7 @@ Returns nil if conversion fails.</p></div>
       <h1 class="signature" translate="no">format_day(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L790" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L887" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -739,19 +801,21 @@ Returns nil if conversion fails.</p></div>
 
   </section>
 </section>
-<section class="detail" id="format_range/2">
+<section class="detail" id="format_range/3">
 
     <span id="format_range/1"></span>
 
+    <span id="format_range/2"></span>
+
   <div class="detail-header">
-    <a href="#format_range/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#format_range/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">format_range(start_t, end_t \\ nil)</h1>
+      <h1 class="signature" translate="no">format_range(start_t, end_t \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L749" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L756" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -760,9 +824,12 @@ Returns nil if conversion fails.</p></div>
 
   <section class="docstring">
 
-<p>A concise, human-readable date/time range, from <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps (moved from the event card, <code class="inline">Bonfire.UI.Social.Activity.EventActivityStreamsLive</code>).</p><p>Collapses redundancy: the date appears once when start and end share a day, and the offset is shown once at the end. Examples:</p><pre><code class="makeup elixir" translate="no"><span class="s">&quot;Mon, Jun 8, 2026 · 1:00 PM – 3:00 PM (GMT+2)&quot;</span><span class="w">   </span><span class="c1"># same day</span><span class="w">
-</span><span class="s">&quot;Mon, Jun 8, 2026 · 1:00 PM → Tue, Jun 9, 2026 · 9:00 AM (GMT+2)&quot;</span><span class="w">  </span><span class="c1"># multi-day</span><span class="w">
-</span><span class="s">&quot;Mon, Jun 8, 2026 · 1:00 PM (GMT+2)&quot;</span><span class="w">             </span><span class="c1"># no end time</span></code></pre>
+<p>A concise, human-readable date/time range, from <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps (moved from the event card, <code class="inline">Bonfire.UI.Social.Activity.EventActivityStreamsLive</code>).</p><p>Collapses redundancy: the date appears once when start and end share a day. The zone is not part of the text, show <a href="#zone_label/2"><code class="inline">zone_label/2</code></a> beside it. Examples:</p><pre><code class="makeup elixir" translate="no"><span class="s">&quot;Mon, Jun 8, 2026 · 1:00 PM to 3:00 PM&quot;</span><span class="w">                      </span><span class="c1"># same day</span><span class="w">
+</span><span class="s">&quot;Mon, Jun 8, 2026 · 1:00 PM to midnight&quot;</span><span class="w">                     </span><span class="c1"># ends at 23:59, or at 00:00 the next day</span><span class="w">
+</span><span class="s">&quot;Mon, Jun 8, 2026 · 1:00 PM until Wednesday, June 10 (all day)&quot;</span><span class="w">     </span><span class="c1"># ends at the end of a later day</span><span class="w">
+</span><span class="s">&quot;Mon, Jun 8, 2026 · 1:00 PM until Tuesday, June 9 · 9:00 AM&quot;</span><span class="w">      </span><span class="c1"># any other multi-day end</span><span class="w">
+</span><span class="s">&quot;Mon, Jun 8, 2026 · 1:00 PM&quot;</span><span class="w">                                 </span><span class="c1"># no end time</span><span class="w">
+</span><span class="s">&quot;Mon, Jun 8, 2026 (all day)&quot;</span><span class="w">                                 </span><span class="c1"># a whole day</span></code></pre><p>Whether the span is a whole day, ends at midnight or at the end of a later day is decided in the event's own zone, and those words and that day are never converted: the maps may carry that zone's <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> as <code class="inline">:own</code>, while their <code class="inline">:local</code> is the zone the clock times are written in (see <a href="#wall_time/2"><code class="inline">wall_time/2</code></a>).</p><p>The clock times follow the locale's own short time format (12 or 24 hours), unless <code class="inline">opts</code> has <code class="inline">hour_cycle: :h12</code> or <code class="inline">hour_cycle: :h24</code> (see <a href="#time_only/2"><code class="inline">time_only/2</code></a>).</p>
   </section>
 </section>
 <section class="detail" id="format_time_range/3">
@@ -779,7 +846,7 @@ Returns nil if conversion fails.</p></div>
       <h1 class="signature" translate="no">format_time_range(start_t, end_t \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L843" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L960" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -788,7 +855,7 @@ Returns nil if conversion fails.</p></div>
 
   <section class="docstring">
 
-<p>The times of a span of <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps, without its day (for under a heading that gives it, see <a href="#format_day/1"><code class="inline">format_day/1</code></a>): <code class="inline">&quot;8:00 AM – 9:00 AM (GMT)&quot;</code>, an end on a later day with its date (<code class="inline">&quot;7:00 PM → Sat, Sep 21 · 2:00 AM (GMT)&quot;</code>), or nil for a whole day (<a href="#all_day?/2"><code class="inline">all_day?/2</code></a>), which the caller says as it likes.</p>
+<p>The times of a span of <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> maps, without its day (for under a heading that gives it, see <a href="#format_day/1"><code class="inline">format_day/1</code></a>), worded as <a href="#format_range/2"><code class="inline">format_range/2</code></a> does and with no zone (see <a href="#zone_label/2"><code class="inline">zone_label/2</code></a>): <code class="inline">&quot;8:00 AM to 9:00 AM&quot;</code>, <code class="inline">&quot;7:00 PM to midnight&quot;</code>, <code class="inline">&quot;7:00 PM until Saturday, September 21 · 2:00 AM&quot;</code>, <code class="inline">&quot;7:00 PM until Sunday, September 22 (all day)&quot;</code>, or nil for a whole day (<a href="#all_day?/2"><code class="inline">all_day?/2</code></a>), which the caller says as it likes.</p>
   </section>
 </section>
 <section class="detail" id="future?/1">
@@ -902,7 +969,7 @@ Returns nil if conversion fails.</p></div>
       <h1 class="signature" translate="no">offset_label(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L866" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L973" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -911,7 +978,7 @@ Returns nil if conversion fails.</p></div>
 
   <section class="docstring">
 
-<p>The offset from UTC of a <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> map, as <a href="#format_range/2"><code class="inline">format_range/2</code></a> shows it: <code class="inline">&quot;GMT+2&quot;</code>.</p>
+<p>The offset from UTC of a <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> map: <code class="inline">&quot;GMT+2&quot;</code>.</p>
   </section>
 </section>
 <section class="detail" id="past/2">
@@ -1002,7 +1069,7 @@ Returns nil if conversion fails.</p></div>
       <h1 class="signature" translate="no">relative_day(wall_time, now \\ DateTime.utc_now())</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L794" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L891" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1037,6 +1104,54 @@ Returns nil if conversion fails.</p></div>
 
 <p>Removes a specified amount of time from a <a href="https://elixir.hexdocs.pm/DateTime.html"><code class="inline">DateTime</code></a>.</p><h2 id="remove/3-examples" class="section-heading"><a href="#remove/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="o">&gt;</span><span class="w"> </span><span class="n">remove</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Date</span><span class="p" data-group-id="group-2">{</span><span class="ss">year</span><span class="p">:</span><span class="w"> </span><span class="mi">2024</span><span class="p">,</span><span class="w"> </span><span class="ss">month</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="ss">day</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p" data-group-id="group-2">}</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="ss">:day</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">DateTime</span><span class="p" data-group-id="group-3">{</span><span class="ss">year</span><span class="p">:</span><span class="w"> </span><span class="mi">2024</span><span class="p">,</span><span class="w"> </span><span class="ss">month</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="ss">day</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-3">}</span><span class="w">  </span><span class="c1"># Example output</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="short_day/2">
+
+    <span id="short_day/1"></span>
+
+  <div class="detail-header">
+    <a href="#short_day/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">short_day(wall_time, now \\ DateTime.utc_now())</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L907" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A <a href="#wall_time/2"><code class="inline">wall_time/2</code></a> map's day said as briefly as it stays clear, in its offset: Today or Tomorrow (<a href="#relative_day/2"><code class="inline">relative_day/2</code></a>), the weekday within the next 6 days, else the full day (<a href="#format_day/1"><code class="inline">format_day/1</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="time_only/2">
+
+    <span id="time_only/1"></span>
+
+  <div class="detail-header">
+    <a href="#time_only/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">time_only(dt, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L780" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The clock time of a date/time, in the locale's own short time format by default: &quot;6:00 PM&quot; in en-US, &quot;18:00&quot; in en-GB and fr.</p><p>Option <code class="inline">hour_cycle</code>: <code class="inline">:locale</code> (the default), <code class="inline">:h12</code> (as &quot;6:00 PM&quot;) or <code class="inline">:h24</code> (as &quot;18:00&quot;).</p>
   </section>
 </section>
 <section class="detail" id="to_date/1">
@@ -1163,6 +1278,30 @@ Returns nil if conversion fails.</p><h2 id="to_iso8601/1-examples" class="sectio
 
 </span><span class="gp unselectable">iex&gt; </span><span class="n">wall_time</span><span class="p" data-group-id="group-2">(</span><span class="ld">~U[2030-06-01 17:00:00Z]</span><span class="p">,</span><span class="w"> </span><span class="no">nil</span><span class="p" data-group-id="group-2">)</span><span class="o">.</span><span class="n">offset</span><span class="w">
 </span><span class="mi">0</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="zone_label/2">
+
+    <span id="zone_label/1"></span>
+
+  <div class="detail-header">
+    <a href="#zone_label/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">zone_label(start_t, end_t \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/dates_times.ex#L977" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The zone label to show beside the text of <a href="#format_range/2"><code class="inline">format_range/2</code></a> or <a href="#format_time_range/2"><code class="inline">format_time_range/2</code></a>: the offset of the clock times in it, nil for a whole day, which has none.</p>
   </section>
 </section>
 

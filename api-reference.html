@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-97B88634.js"></script>
+    <script defer src="dist/sidebar_items-13EF778F.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -4669,6 +4669,15 @@ Context for <a href="Bonfire.Data.ActivityPub.Peered.html"><code class="inline">
 </div>
 <div class="summary-row">
   <div class="summary-signature">
+    <a href="Bonfire.Files.AddedVersions.html" translate="no">Bonfire.<wbr />Files.<wbr />AddedVersions</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>Adds the versions of another definition to a Media row that already has a stored file, so one source used as an icon and as a post image is one row.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
     <a href="Bonfire.Files.BannerUploader.html" translate="no">Bonfire.<wbr />Files.<wbr />BannerUploader</a>
 
   </div>
@@ -4778,6 +4787,24 @@ Context for <a href="Bonfire.Data.ActivityPub.Peered.html"><code class="inline">
 </div>
 <div class="summary-row">
   <div class="summary-signature">
+    <a href="Bonfire.Files.Fasp.html" translate="no">Bonfire.<wbr />Files.<wbr />Fasp</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>Which FASP stores a media: the media side of the FASP glue. The FASP side (the peers, their order, the cache of calls to them) is <code class="inline">Bonfire.Fasp.Client</code> in bonfire_fasp, reached through <a href="Bonfire.Common.Utils.html#maybe_apply/3"><code class="inline">Bonfire.Common.Utils.maybe_apply/3</code></a>, so there is no provider when bonfire_fasp is off or absent.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="Bonfire.Files.FaspStorage.html" translate="no">Bonfire.<wbr />Files.<wbr />FaspStorage</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>The Entrepot storage of a file that a media provider (a FASP with <code class="inline">rms</code>) holds for us. A <a href="Bonfire.Files.Media.html"><code class="inline">Bonfire.Files.Media</code></a> row gets a locator for it (<code class="inline">id</code> is <code class="inline">&lt;Peer id&gt;/&lt;request_id&gt;</code> of the hold, see <a href="Bonfire.Files.Fasp.html#locator_id/1"><code class="inline">Bonfire.Files.Fasp.locator_id/1</code></a>) when its hold turns <code class="inline">:ok</code> (see <a href="Bonfire.Files.Fasp.html#check_hold/1"><code class="inline">Bonfire.Files.Fasp.check_hold/1</code></a>), so pages show it as a file and <code class="inline">/files/redir</code> resolves it as it does any locator.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
     <a href="Bonfire.Files.FaviconStore.html" translate="no">Bonfire.<wbr />Files.<wbr />FaviconStore</a>
 
   </div>
@@ -4797,6 +4824,15 @@ Context for <a href="Bonfire.Data.ActivityPub.Peered.html"><code class="inline">
     <a href="Bonfire.Files.GraphQL.html" translate="no">Bonfire.<wbr />Files.<wbr />GraphQL</a>
 
   </div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="Bonfire.Files.Hold.html" translate="no">Bonfire.<wbr />Files.<wbr />Hold</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>A multimixin on <a href="Bonfire.Files.Media.html"><code class="inline">Bonfire.Files.Media</code></a>: one row for each peer that was asked to store a copy of a media file. The primary key is <code class="inline">id</code> (the media's id) and <code class="inline">peer_id</code>, so there is one hold for each (media, peer). <code class="inline">media.holds</code> lists them.</p></div>
 
 </div>
 <div class="summary-row">
@@ -4860,6 +4896,15 @@ Context for <a href="Bonfire.Data.ActivityPub.Peered.html"><code class="inline">
 </div>
 <div class="summary-row">
   <div class="summary-signature">
+    <a href="Bonfire.Files.MaxVersion.html" translate="no">Bonfire.<wbr />Files.<wbr />MaxVersion</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>The <code class="inline">max</code> version of an uploaded image: the largest stored file of the row, from which the versions of any definition added later are made.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
     <a href="Bonfire.Files.Media.html" translate="no">Bonfire.<wbr />Files.<wbr />Media</a>
 
   </div>
@@ -4893,6 +4938,15 @@ Context for <a href="Bonfire.Data.ActivityPub.Peered.html"><code class="inline">
   </div>
 
     <div class="summary-synopsis"><p>The hash of the bytes of an uploaded file, as it arrived and before any transformation, recorded in the Media's <code class="inline">metadata[&quot;original_hash&quot;]</code> so a later upload of the same bytes can reuse the file already stored.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="Bonfire.Files.Placeholder.html" translate="no">Bonfire.<wbr />Files.<wbr />Placeholder</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>The &quot;being prepared&quot; image that <code class="inline">/files/redir</code> answers while a media provider has not got a file yet (see <code class="inline">Bonfire.Files.Web.UploadRedirectController</code>): the generated SVG (<a href="#svg/0"><code class="inline">svg/0</code></a>, its description in the user's language), and a WebP rendered from it for clients that do not take SVG (<code class="inline">placeholder-preparing.webp</code> in bonfire_ui_common's static images, which the controller redirects to, <a href="#webp_url/0"><code class="inline">webp_url/0</code></a>).</p></div>
 
 </div>
 <div class="summary-row">
@@ -4991,6 +5045,8 @@ Context for <a href="Bonfire.Data.ActivityPub.Peered.html"><code class="inline">
     <a href="Bonfire.Files.Versions.html" translate="no">Bonfire.<wbr />Files.<wbr />Versions</a>
 
   </div>
+
+    <div class="summary-synopsis"><p>The files made for one upload by its definition, as <code class="inline">%{version =&gt; %{path: path, filename: filename}}</code>. A version can have any name; <code class="inline">:default</code> is the file the row is stored under.</p></div>
 
 </div>
 <div class="summary-row">
@@ -8287,7 +8343,7 @@ directive, allowing this page to be embedded in iframes from external origins.</
 
   </div>
 
-    <div class="summary-synopsis"><p>A LiveView page renders only as HTML, whatever format the <code class="inline">Accept</code> header negotiated (<code class="inline">:browser_accepts</code> lists formats such as <code class="inline">text</code> and <code class="inline">xml</code> for the controllers that serve them). Any other format would reach <a href="https://plug.hexdocs.pm/1.20.5/Plug.Conn.html#send_resp/3"><code class="inline">Plug.Conn.send_resp/3</code></a> as an unencoded <code class="inline">{:safe, iodata}</code> and crash.</p></div>
+    <div class="summary-synopsis"><p>A LiveView page renders only as HTML, whatever format the <code class="inline">Accept</code> header negotiated (<code class="inline">:browser_accepts</code> lists formats such as <code class="inline">text</code> and <code class="inline">xml</code> for the controllers that serve them). Any other format would reach <a href="https://plug.hexdocs.pm/1.20.6/Plug.Conn.html#send_resp/3"><code class="inline">Plug.Conn.send_resp/3</code></a> as an unencoded <code class="inline">{:safe, iodata}</code> and crash.</p></div>
 
 </div>
 <div class="summary-row">
@@ -8367,7 +8423,7 @@ Enable via <code class="inline">PAGE_PROFILER_ENABLED=true</code>, then visit <c
 
   </div>
 
-    <div class="summary-synopsis"><p>Default <a href="https://plug.hexdocs.pm/1.20.5/Plug.Parsers.html"><code class="inline">Plug.Parsers</code></a> body reader for every flavour. </p></div>
+    <div class="summary-synopsis"><p>Default <a href="https://plug.hexdocs.pm/1.20.6/Plug.Parsers.html"><code class="inline">Plug.Parsers</code></a> body reader for every flavour. </p></div>
 
 </div>
 <div class="summary-row">

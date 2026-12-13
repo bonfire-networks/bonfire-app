@@ -11,6 +11,10 @@ Federated instances
   ap_base_uri: String.t() | nil,
   display_hostname: String.t() | nil,
   encircles: Ecto.Schema.has_many(Bonfire.Data.AccessControl.Encircle.t()),
+  fasp_peer_client:
+    Ecto.Schema.has_one(Bonfire.Fasp.Provider.PeerClient.t()) | nil,
+  fasp_peer_provider:
+    Ecto.Schema.has_one(Bonfire.Fasp.Client.PeerProvider.t()) | nil,
   id: Needle.UID.t() | nil,
   peered: Ecto.Schema.has_many(Bonfire.Data.ActivityPub.Peered.t())
 }
@@ -22,6 +26,8 @@ Federated instances
 - `ap_base_uri` (`String.t() | nil`)
 - `display_hostname` (`String.t() | nil`)
 - `peered` (`Ecto.Schema.has_many(Peered.t())`)
+- `fasp_peer_provider` (`Ecto.Schema.has_one(Bonfire.Fasp.Client.PeerProvider.t()) | nil`)
+- `fasp_peer_client` (`Ecto.Schema.has_one(Bonfire.Fasp.Provider.PeerClient.t()) | nil`)
 - `encircles` (`Ecto.Schema.has_many(Bonfire.Data.AccessControl.Encircle.t())`)
 
 # `changeset`

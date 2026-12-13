@@ -16,6 +16,7 @@
   creator_id: Needle.UID.t() | nil,
   deleted_at: DateTime.t() | nil,
   file: Entrepot.Ecto.Type.t() | nil,
+  holds: Ecto.Schema.has_many(Bonfire.Files.Hold.t()),
   id: Needle.UID.t() | nil,
   like_count: integer() | nil,
   media_type: String.t() | nil,
@@ -48,6 +49,7 @@
 - `media_type` (`String.t() | nil`)
 - `metadata` (`map() | nil`)
 - `deleted_at` (`DateTime.t() | nil`)
+- `holds` (`Ecto.Schema.has_many(Bonfire.Files.Hold.t())`)
 - `url` (`String.t() | nil`)
 - `object_count` (`integer() | nil`)
 - `reply_count` (`integer() | nil`)
@@ -76,6 +78,10 @@ Falls back to a plain HTTP fetch when the AP path is unavailable — federation 
 # `ap_publish_activity`
 
 # `ap_receive_activity`
+
+# `append_source_url`
+
+On a dedup hit, adds this (slash-normalized) source url to the existing Media's `metadata["urls"]`, where `get_by_url/2` finds it. The url is recorded only because fetching it resolved to this Media (a lookup index, derived data), so any caller may add it: the write skips the boundary check.
 
 # `article_page?`
 
@@ -115,7 +121,7 @@ The content type of a link to a file (not a web page), from the metadata fetched
 
 # `get_by_original_hash`
 
-The live Media with a stored file whose original upload had this hash (see `Bonfire.Files.OriginalHash`) and was made by this definition module, as `{:ok, media}`, else `{:error, :not_found}`. Rows from before hashes were recorded are not found.
+The live Media with a stored file whose original upload had this hash (see `Bonfire.Files.OriginalHash`) (whatever definition made it), as `{:ok, media}`, else `{:error, :not_found}`. Rows from before hashes were recorded are not found.
 
 # `get_by_path`
 
@@ -228,7 +234,7 @@ Some sites publish their favicon as `og:image`; keeping the distinction lets lin
 
 # `reusable?`
 
-Whether `media` can stand for a file that the definition `module` would store: nothing is stored on it (a link to the origin, whose file a job may still store), or what is stored was made by that definition (`metadata["module"]`, which `get_by_original_hash/2` matches too). With no definition (`nil`: it is chosen after the download, from the bytes) any row can.
+Whether `media` can stand for a file that the definition `module` would store: nothing is stored on it (a link to the origin, whose file a job may still store), what is stored was made by that definition (`metadata["module"]`), the definition's versions were added to it, or it has a `max` file to make them from (`Bonfire.Files.AddedVersions.add/2` adds them when the row is used). With no definition (`nil`: it is chosen after the download, from the bytes) any row can.
 
 # `soft_delete`
 

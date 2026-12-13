@@ -161,7 +161,7 @@ Lists subjects who have been granted a given verb on specified object(s).
 
 # `may_configure?`
 
-Whether the user may change the boundaries of the object: they created it, are its caretaker, or are permitted to `:configure` it.
+Whether the user may change the boundaries of the object: they created it, are its caretaker, or are permitted to `:configure` it. An object the admin circle takes care of (eg. an instance-wide circle) may be changed by whoever may `:assign` on the instance, as `Circles.get_for_caretaker/3` lets them open it.
 
 # `object_has_followers_grant?`
 

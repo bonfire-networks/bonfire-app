@@ -7,6 +7,7 @@ The value types a setting's declaration can name with `type:` (see `Bonfire.Comm
 
   * `:boolean` - `true`/`false`, or the texts `"true"`, `"on"`, `"1"`, `"yes"` and their opposites (`Bonfire.Common.Types.maybe_to_boolean/1`)
   * `:integer` - an integer, or a text that is one; `min:` and `max:` bound it
+  * `:float` - a number (stored as a float), or a text that is one in the form `Float.parse/1` reads (`"1.5"`, `"2"`, `"1e3"`; a decimal comma, a thousands separator, `"NaN"` and `"Infinity"` are refused); `min:` and `max:` bound it. An ordinary binary float, so it carries no exact decimal precision and nothing is rounded to a number of places: for money or an exact decimal, use `:string` and parse it where it is read, and for a count, use `:integer`
   * `:string`, `:text` - a text (an atom or a number is turned into its text); `max:` bounds its length
   * `:markdown` - a text written in Markdown, checked as `:text`
   * `{:enum, values}` - one of `values`, stored exactly as declared: a string enum stores strings and an atom enum atoms, whichever form the value arrives in

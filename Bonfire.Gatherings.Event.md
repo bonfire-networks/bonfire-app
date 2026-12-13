@@ -13,6 +13,10 @@ Casts the event's own mixins: when (`time_span`, with a beginning required), whe
 
 # `get`
 
+# `maybe_virtual_event?`
+
+Whether the event takes place online, so it may be shown in the viewer's time zone: it has an online address (a hybrid event too), or its place is named by, or has the address of, a link (eg. a link typed in the create form's place field, or on an older or federated event). Reads the event's `extra_info` and `primary_geolocation` (with its `geolocation`) as loaded; it loads nothing.
+
 # `put`
 
 # `url_keys`
