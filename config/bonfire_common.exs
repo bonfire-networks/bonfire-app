@@ -24,6 +24,27 @@ config :bonfire_common,
   localisation_path: Path.expand("../priv/localisation", __DIR__),
   ecto_repos: [Bonfire.Common.Repo]
 
+# Sizing of the Cachex stores from the RAM of the instance (see `Bonfire.Common.Cache.caps_for_ram/2`, which states how rough this is).
+# `ram_share`: the part of the RAM the caches may use.
+# `caps`: the entry cap of each store at the reference size, which is also the cap when the RAM is not known.
+# `entry_bytes`: the average size of an entry of each store (`:erlang.external_size/1`, first 200 entries, measured once on one instance); re-measure on your own instance if its content differs a lot.
+config :bonfire_common, Bonfire.Common.Cache,
+  ram_share: 0.05,
+  caps: %{
+    bonfire_cache: 2_500,
+    ap_actor_cache: 20_000,
+    ap_object_cache: 2_500,
+    ap_host_cache: 2_500,
+    ap_context_cache: 2_500
+  },
+  entry_bytes: %{
+    bonfire_cache: 200,
+    ap_actor_cache: 4_500,
+    ap_object_cache: 3_000,
+    ap_host_cache: 80,
+    ap_context_cache: 250
+  }
+
 # internationalisation
 config :bonfire_common, Bonfire.Common.Localise.Cldr,
   default_locale: default_locale,

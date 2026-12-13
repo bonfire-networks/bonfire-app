@@ -65,6 +65,10 @@ PUBLIC_PORT := env_var_or_default('PUBLIC_PORT', '4000')
 DOCKER_EXT_NETWORK := env_var_or_default('DOCKER_EXT_NETWORK', 'bonfire_default')
 DOCKER_EXT_NETWORK_BOOL := if DOCKER_EXT_NETWORK == "bonfire_default" { "false" } else { "true" }
 TUNNEL_SUBDOMAIN := env_var_or_default('TUNNEL_SUBDOMAIN', 'bonfire-test')
+# The local reference RMS provider (rms_fasp, run from a clone next to this app), for `test-fasp-live` and `dev-fasp`: its URL, its clone, and the command prefix that runs a Ruby snippet in it. What is specific to rms_fasp (its environment, starting it, the Ruby that removes its servers) lives in the clone, as the untracked `bin/local` (`bin/local server`, `bin/local run '<ruby>'`, `bin/local remove-servers <base_url>`, ...): the recipes below call that
+export RMS_FASP_DIR := env_var_or_default('RMS_FASP_DIR', justfile_directory() + '/../rms_fasp')
+export FASP_LIVE_URL := env_var_or_default('FASP_LIVE_URL', 'http://localhost:3000')
+export FASP_LIVE_RUNNER := env_var_or_default('FASP_LIVE_RUNNER', RMS_FASP_DIR + '/bin/local run')
 
 PROXY_CADDYFILE_PATH := if PUBLIC_PORT == "443" { "./config/deploy/Caddyfile2-https" } else { "./config/deploy/Caddyfile2" }
 
@@ -291,6 +295,44 @@ prepare:
 
 _dev *args='':
 	MIX_ENV=dev just dev-run "db search" {{args}}
+
+# `host:port` of the local reference RMS provider (rms_fasp, `FASP_LIVE_URL`): the SSRF check refuses a private or loopback address unless it is allowed
+FASP_LIVE_HOSTPORT := replace_regex(replace_regex(env_var_or_default('FASP_LIVE_URL', 'http://localhost:3000'), '^[a-z]+://', ''), '/.*$', '')
+
+# Runs `cmd` (a shell command line, run with `eval`, not `exec`, so what follows it still runs) with the local reference RMS provider (rms_fasp) ready, for the instance whose client base URL is `base_url` (what it registers at the provider: the instance's own base URL, then `/fasp/client`). Only when `FASP_LIVE_RUNNER` is the default one, the clone's `bin/local run`; with another runner (debug_fasp's tests) it just runs `cmd`. Steps: if the provider does not answer `/up`, `bin/local start` brings up garage, imgproxy and the server and waits for `/up` (it fails with a message after `RMS_LOCAL_UP_TIMEOUT` seconds, 120 by default); then the provider's row of `base_url` (with its storage requests) is removed, as it refuses a second registration of one (422). Only that row: other instances registered at the provider keep theirs. A peer of this instance that is still registered here then fails with "does not recognise this instance": remove it in the FASP admin page and register again. When this recipe started the provider, an EXIT trap runs `bin/local stop` when `cmd` ends (after an interactive iex exits too, and when `cmd` fails), which stops only what `start` recorded. A provider that was already running is left alone. The caller puts the environment of the instance (`SSRF_ALLOW_HOSTS`, `SERVER_IP`) in `cmd`.
+_with-fasp-provider base_url cmd:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	if [ "$FASP_LIVE_RUNNER" = "$RMS_FASP_DIR/bin/local run" ]; then
+		# asked locally (`bin/local up`), not through `FASP_LIVE_URL`: for the tunnel recipe that is the tunnel's URL, which is not open yet
+		if ! "$RMS_FASP_DIR/bin/local" up; then
+			echo "rms_fasp does not answer on localhost:3000: starting it (bin/local start)"
+			trap '"$RMS_FASP_DIR/bin/local" stop' EXIT
+			"$RMS_FASP_DIR/bin/local" start
+		else
+			# one that is running for another domain (`RMS_LOCAL_DOMAIN`, `RMS_LOCAL_SCHEME`) is not reused: the message names its base URL, and the recipe stops
+			"$RMS_FASP_DIR/bin/local" check-domain
+		fi
+		"$RMS_FASP_DIR/bin/local" remove-servers "{{base_url}}" > /dev/null
+	fi
+	eval '{{cmd}}'
+
+# Run the app in development against the local reference RMS provider (rms_fasp, `FASP_LIVE_URL`, in the clone `RMS_FASP_DIR`, started by `bin/local start` when it is not running, and stopped again then), as `just dev` does (`http://localhost:$SERVER_PORT`, so the provider can only fetch from this machine): see `_with-fasp-provider` for what it starts, checks and removes. Allows the provider's address through the SSRF check, and listens on IPv6 too (a Ruby provider resolves `localhost` to ::1 first). In the iex that opens, register and enable `rms`: `Bonfire.Fasp.Client.add_provider_with_capability(System.get_env("FASP_LIVE_URL"), "rms", skip_boundary_check: true)`
+dev-fasp *args='':
+	just _with-fasp-provider "http://localhost:${SERVER_PORT:-4000}/fasp/client" 'SSRF_ALLOW_HOSTS="{{FASP_LIVE_HOSTPORT}}" SERVER_IP=:: just dev {{args}}'
+
+# `dev-fasp`, as a federated instance behind a bore tunnel (`dev-federate-tunnel`), with rms_fasp behind a second one, so a remote server in secure mode (eg. scholar.social, which answers an unsigned fetch with 401) can fetch the key that rms_fasp's signed fetch names. Bonfire's base URL is the tunnel's, `https://<bore_port>.<BORE_SERVER>`, the one `_with-bore-tunnel` sets as HOSTNAME with PUBLIC_PORT=443. rms_fasp's is `https://<fasp_bore_port>.<BORE_SERVER>` (`fasp_bore_port` defaults to `bore_port` + 1): it runs with `RMS_LOCAL_DOMAIN` set to that host (`bin/local start` in the clone, which refuses to reuse a running rms_fasp of another domain and says so), and `FASP_LIVE_URL` is that URL, so registering from the iex of `dev-fasp` goes through the tunnel. Both hosts are public (the SSRF check only refuses private and loopback addresses; `1.dev.bonfire.cafe` resolves to a public one), so the tunnel URL needs no `SSRF_ALLOW_HOSTS`; `localhost:3000` is allowed too, so the provider can also be added as `http://localhost:3000` (its host-meta still names the tunnel's base URL, so later calls go through the tunnel). No `SERVER_IP`. Two bore tunnels to the public bore server (`BORE_SERVER`) are opened and expose the instance and rms_fasp to the internet while it runs; Mayel starts it. What else it starts (as `dev-federate-tunnel`): `services`, and the dev server with FEDERATE=yes, HOT_CODE_RELOAD=0 and PHX_SERVER=yes. It does not run `just dep-clean bonfire` (`dev-federate` does). The base URL changes with the tunnels, so an earlier registration under `localhost` is another row.
+dev-fasp-federate-tunnel bore_port="1" fasp_bore_port="":
+	#!/usr/bin/env bash
+	set -euo pipefail
+	fasp_port="{{fasp_bore_port}}"
+	[ -n "$fasp_port" ] || fasp_port=$(( {{bore_port}} + 1 ))
+	fasp_host="${fasp_port}.{{BORE_SERVER}}"
+	export RMS_LOCAL_DOMAIN="$fasp_host" RMS_LOCAL_SCHEME=https FASP_LIVE_URL="https://$fasp_host"
+	( trap '' INT; just tunnel-bore "$fasp_port" 3000 ) &
+	tunnel_pid=$!
+	trap 'kill $tunnel_pid 2>/dev/null' EXIT
+	just _with-fasp-provider "https://{{bore_port}}.{{BORE_SERVER}}/fasp/client" 'SSRF_ALLOW_HOSTS="localhost:3000" just dev-federate-tunnel {{bore_port}}'
 
 @dev-extra:
 	iex --sname extra --cookie $RELEASE_COOKIE --remsh localenv@127.0.0.1
@@ -1470,13 +1512,31 @@ _test-dance-positions:
 	# replaced: it ran outside the `test-run` lock, so it could wipe `_build/test/lib/bonfire/` while another run compiled or tested (the "router_reverse.ex missing" compile flake)
 	just with-lock test-run env TEST_INSTANCE=yes MIX_ENV=test just mix deps.clean bonfire --build
 
-# Live interop of bonfire_fasp (client role) with fasp_ruby's debug_fasp, which has to be running already with RAILS_ENV=test. Needs FASP_LIVE_URL (eg. http://localhost:3100) and FASP_LIVE_RUNNER (a command prefix that runs a Ruby snippet in debug_fasp, see the moduledoc of extensions/bonfire_fasp/test/live/debug_fasp_test.exs). FEDERATE=yes makes the test env use the real HTTP adapter instead of Tesla.Mock.
+# Live interop of bonfire_fasp (client role) with fasp_ruby's debug_fasp, which has to be running already with RAILS_ENV=test. Needs FASP_LIVE_URL (eg. http://localhost:3100) and FASP_LIVE_RUNNER (a command prefix that runs a Ruby snippet in debug_fasp, see the moduledoc of extensions/bonfire_fasp/test/live/debug_fasp_test.exs). FEDERATE=yes makes the test env use the real HTTP adapter instead of Tesla.Mock, and the test server is on at `localhost:4000` (no SQL sandbox, so what a test creates stays in the test database: the tests clean up after themselves).
 test-fasp-live *args='extensions/bonfire_fasp/test/live': services
 	#!/usr/bin/env bash
 	set -euo pipefail
-	: "${FASP_LIVE_URL:?set FASP_LIVE_URL to the debug_fasp URL, eg. http://localhost:3100}"
-	: "${FASP_LIVE_RUNNER:?set FASP_LIVE_RUNNER, see extensions/bonfire_fasp/test/live/debug_fasp_test.exs}"
-	FEDERATE=yes just test_run {{args}} --only live_fasp
+	# FASP_LIVE_URL and FASP_LIVE_RUNNER default to the local rms_fasp (see the top of this file); for debug_fasp's tests set them to its URL and runner, see extensions/bonfire_fasp/test/live/debug_fasp_test.exs
+	: "${FASP_LIVE_URL:?}" "${FASP_LIVE_RUNNER:?}"
+	# the server is on (PHX_SERVER, as for test-rate-limit), so a provider can fetch an object and a file of this instance on localhost:4000
+	# the port has to be free before anything is started or removed at the provider: a `just dev` on it would make the run fail with `:eaddrinuse`, after the provider's row of this base URL (the dev instance's registration) had been removed
+	port="${SERVER_PORT:-4000}"
+	if holder=$(lsof -nP -iTCP:"$port" -sTCP:LISTEN 2> /dev/null | awk 'NR>1 {print "pid " $2 " (" $1 ")"; exit}') && [ -n "$holder" ]; then
+		echo "port $port is held by $holder: stop it (eg. a running 'just dev') before 'just test-fasp-live'. Nothing was started or removed."
+		exit 1
+	fi
+	# the build is compiled with `:sql_sandbox` off here, and on for the other tests: the whole sequence (clear, run, clear again) holds the `test-run` lock, so no other run sees the other mode
+	just _with-fasp-provider "http://localhost:4000/fasp/client" 'just with-lock test-run just _test-fasp-live-locked {{args}}'
+
+# The body of `test-fasp-live`, always called under the `test-run` lock (nested `with-lock` calls of its children pass). The second clear is an EXIT trap, so it runs when the tests fail too, and the exit status is the tests'.
+_test-fasp-live-locked *args='':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	trap 'just _test-dance-positions' EXIT
+	just _test-dance-positions
+	# SERVER_IP=:: listens on IPv6 too (and IPv4): a Ruby provider resolves `localhost` to ::1 first and does not fall back to 127.0.0.1
+	# the provider's `host:port` is allowed for the server's own requests too (the provider's signing key is fetched by a server process, which the tests' per-process allowlist doesn't reach)
+	FEDERATE=yes PHX_SERVER=yes TEST_INSTANCE=yes HOSTNAME=localhost PUBLIC_PORT=4000 SERVER_IP=:: SSRF_ALLOW_HOSTS="{{FASP_LIVE_HOSTPORT}}" just test_run {{args}} --only live_fasp
 
 # Run rate limit tests (requires a running server on port 4000)
 test-rate-limit *args='': services 

@@ -195,3 +195,7 @@ if Map.has_key?(Mix.Project.deps_paths(), :live_view_native_stylesheet) do
 end
 
 config :bonfire_ui_common, static_cache_dev: System.get_env("STATIC_CACHE_DEV") in yes?
+
+# the local reference media provider's imgproxy, plain http in dev
+config :bonfire_ui_common, Bonfire.UI.Common.Plugs.ContentSecurityPolicy,
+  extra_media_sources: ["http://localhost:8080"]

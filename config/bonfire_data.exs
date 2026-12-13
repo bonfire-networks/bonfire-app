@@ -637,6 +637,12 @@ config :bonfire_data_activity_pub, Actor,
 config :bonfire_data_activity_pub, Peer,
   code:
     (quote do
+       # the FASP registrations of this server, one row for each side (mixins)
+       # a FASP we use
+       has_one(:fasp_peer_provider, Bonfire.Fasp.Client.PeerProvider, unquote(mixin))
+       # a server using us as its FASP
+       has_one(:fasp_peer_client, Bonfire.Fasp.Provider.PeerClient, unquote(mixin))
+
        # circle memberships (e.g. a remote instance Peer silenced/ghosted into a circle)
        (unquote_splicing(common.([:encircles])))
      end)
@@ -1382,6 +1388,9 @@ end
 config :bonfire_files, Media,
   code:
     (quote do
+       # the peers that hold a copy of this media (a multimixin)
+       has_many(:holds, Bonfire.Files.Hold, unquote(mixin))
+
        field(:url, :string, virtual: true)
 
        # Virtual fields for trending links aggregation
