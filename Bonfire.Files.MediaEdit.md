@@ -86,7 +86,7 @@ An orientation other than 1 means the picture is stored turned, and viewers turn
 
 # `heif_to_webp`
 
-The transformation that converts a HEIC, HEIF or AVIF image to WebP, always (even when it is small enough), shrunk to fit the given size and with its metadata removed. The file is then stored as a `.webp`. The frames of an animated AVIF are kept by ImageMagick: libvips reads an animated AVIF only through its ImageMagick loader, which is blocked as untrusted (`VIPS_BLOCK_UNTRUSTED`, set at boot by `block_untrusted_loaders/0` unless an admin set it), so `vipsthumbnail` can't open one.
+The transformation that converts a HEIC, HEIF or AVIF image to WebP, always (even when it is small enough), shrunk to fit the given size and with its metadata removed. The file is then stored as a `.webp`. The frames of an animated AVIF are kept by ImageMagick, where it reads them: some builds read only the first frame (eg. ImageMagick 7.1.2-18 with libheif 1.21.2, the Ubuntu 26.04 package), and then the WebP is a still image of that frame, with no error. A newer ImageMagick (7.1.2-37 reads all of them) keeps the animation. libvips reads an animated AVIF only through its ImageMagick loader, which is blocked as untrusted (`VIPS_BLOCK_UNTRUSTED`, set at boot by `block_untrusted_loaders/0` unless an admin set it), so `vipsthumbnail` can't open one.
 
 It tries `vipsthumbnail`, then ImageMagick, then the `Image` library, whichever is available and able to read the format (the libheif support of each is a separate package on some systems). When none can, the result is an error naming the file and its format, so the original is never stored as it was.
 

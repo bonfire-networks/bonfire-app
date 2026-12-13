@@ -5,10 +5,10 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.7">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.8">
 
 
-    <title>Bonfire.Files.MediaEdit — Bonfire v1.1.3-community-alpha.7</title>
+    <title>Bonfire.Files.MediaEdit — Bonfire v1.1.3-community-alpha.8</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.7
+          v1.1.3-community-alpha.8
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Files.<wbr />MediaEdit</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.7)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.8)</small>
 
     </h1>
 
@@ -272,7 +272,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The transformation that converts a HEIC, HEIF or AVIF image to WebP, always (even when it is small enough), shrunk to fit the given size and with its metadata removed. The file is then stored as a <code class="inline">.webp</code>. The frames of an animated AVIF are kept by ImageMagick: libvips reads an animated AVIF only through its ImageMagick loader, which is blocked as untrusted (<code class="inline">VIPS_BLOCK_UNTRUSTED</code>, set at boot by <a href="#block_untrusted_loaders/0"><code class="inline">block_untrusted_loaders/0</code></a> unless an admin set it), so <code class="inline">vipsthumbnail</code> can't open one.</p></div>
+        <div class="summary-synopsis"><p>The transformation that converts a HEIC, HEIF or AVIF image to WebP, always (even when it is small enough), shrunk to fit the given size and with its metadata removed. The file is then stored as a <code class="inline">.webp</code>. The frames of an animated AVIF are kept by ImageMagick, where it reads them: some builds read only the first frame (eg. ImageMagick 7.1.2-18 with libheif 1.21.2, the Ubuntu 26.04 package), and then the WebP is a still image of that frame, with no error. A newer ImageMagick (7.1.2-37 reads all of them) keeps the animation. libvips reads an animated AVIF only through its ImageMagick loader, which is blocked as untrusted (<code class="inline">VIPS_BLOCK_UNTRUSTED</code>, set at boot by <a href="#block_untrusted_loaders/0"><code class="inline">block_untrusted_loaders/0</code></a> unless an admin set it), so <code class="inline">vipsthumbnail</code> can't open one.</p></div>
 
     </div>
 
@@ -818,7 +818,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The transformation that converts a HEIC, HEIF or AVIF image to WebP, always (even when it is small enough), shrunk to fit the given size and with its metadata removed. The file is then stored as a <code class="inline">.webp</code>. The frames of an animated AVIF are kept by ImageMagick: libvips reads an animated AVIF only through its ImageMagick loader, which is blocked as untrusted (<code class="inline">VIPS_BLOCK_UNTRUSTED</code>, set at boot by <a href="#block_untrusted_loaders/0"><code class="inline">block_untrusted_loaders/0</code></a> unless an admin set it), so <code class="inline">vipsthumbnail</code> can't open one.</p><p>It tries <code class="inline">vipsthumbnail</code>, then ImageMagick, then the <code class="inline">Image</code> library, whichever is available and able to read the format (the libheif support of each is a separate package on some systems). When none can, the result is an error naming the file and its format, so the original is never stored as it was.</p>
+<p>The transformation that converts a HEIC, HEIF or AVIF image to WebP, always (even when it is small enough), shrunk to fit the given size and with its metadata removed. The file is then stored as a <code class="inline">.webp</code>. The frames of an animated AVIF are kept by ImageMagick, where it reads them: some builds read only the first frame (eg. ImageMagick 7.1.2-18 with libheif 1.21.2, the Ubuntu 26.04 package), and then the WebP is a still image of that frame, with no error. A newer ImageMagick (7.1.2-37 reads all of them) keeps the animation. libvips reads an animated AVIF only through its ImageMagick loader, which is blocked as untrusted (<code class="inline">VIPS_BLOCK_UNTRUSTED</code>, set at boot by <a href="#block_untrusted_loaders/0"><code class="inline">block_untrusted_loaders/0</code></a> unless an admin set it), so <code class="inline">vipsthumbnail</code> can't open one.</p><p>It tries <code class="inline">vipsthumbnail</code>, then ImageMagick, then the <code class="inline">Image</code> library, whichever is available and able to read the format (the libheif support of each is a separate package on some systems). When none can, the result is an error naming the file and its format, so the original is never stored as it was.</p>
   </section>
 </section>
 <section class="detail" id="image/4">
