@@ -84,8 +84,8 @@ defmodule Bonfire.Umbrella.MixProject do
   maybe_image_vix =
     if(with_vix && with_vix not in no?,
       do: [
-        {:image, "~> 0.62", runtime: true, override: true},
-        {:evision, "~> 0.2", runtime: true, override: true}
+        {:image, "~> 0.62", runtime: true, override: true}
+        # {:evision, "~> 0.2", runtime: true, override: true}
       ],
       else: []
     )

@@ -17,4 +17,5 @@ dnf install -q -y vips-tools || true
 dnf install -q -y vips-heif || true
 dnf install -q -y ImageMagick-heic || true
 dnf install -q -y gifsicle || true
+dnf install -q -y perl-Image-ExifTool libjpeg-turbo-utils || true
 dnf install -q -y libwebp-tools || true

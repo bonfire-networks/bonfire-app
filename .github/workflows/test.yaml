@@ -295,6 +295,7 @@ jobs:
         echo "suites=$suites" >> "$GITHUB_OUTPUT"
 
   # The same suites on YugabyteDB, each only once it has passed on Postgres, so a YugabyteDB failure points at YugabyteDB rather than at a bug both databases share.
+  # TODO: make this a job that re-runs the suites that passed on Postgres with one build variant changed (YugabyteDB, or `WITH_IMAGE_VIX=1`), so the media tests also run with the `Image` library, which the release image has and the default test build doesn't
   # test-yugabyte:
   #   needs: [check_file_changed, prepare, postgres-passed]
   #   if: ${{ always() && needs.check_file_changed.outputs.changed == 'true' && needs.prepare.result == 'success' && needs.postgres-passed.outputs.suites != '[]' && needs.postgres-passed.outputs.suites != '' }}
