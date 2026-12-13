@@ -46,6 +46,14 @@ Whether a category has at least one declared setting storable at `scope` (`:user
     iex> Bonfire.Common.ConfigSettingsRegistry.category_has_rows?(:registration, :instance, entries: entries)
     false
 
+# `category_in_cycle?`
+
+Whether going up from `slug` through its parents in `tree` (shaped like `category_tree/0`) comes back to it. A category under a cycle without being in it is not. Public for the settings pages, which list an orphan category under "Other" but give one in a cycle no page: both have `path: nil`.
+
+    iex> tree = %{a: %{parent: :b}, b: %{parent: :a}, c: %{parent: :a}, d: %{parent: :missing}}
+    iex> Enum.map([:a, :c, :d], &Bonfire.Common.ConfigSettingsRegistry.category_in_cycle?(&1, tree))
+    [true, false, false]
+
 # `category_tree`
 
 The categories as a tree, by slug: each a map with its `parent:`, its `path:` (the slugs from the root down to itself, or `nil` when it has no way up to a root) and its `children:`. Built with the registry.

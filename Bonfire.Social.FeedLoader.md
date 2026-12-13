@@ -33,6 +33,8 @@ The time window (in days) a popularity or count sort of media gets when none was
 
 # `default_time_limit`
 
+How many days back a feed goes when no time limit is asked for (0 for all time): the viewer's choice in `opts`, else the instance's, else 30.
+
 # `feed`
 
 ```elixir

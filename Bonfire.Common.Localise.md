@@ -70,6 +70,12 @@ Converts a locale atom to its string representation.
     iex> locale_name("fr")
     "français"
 
+# `locale_options`
+
+The languages a settings select offers, as `{locale, name}` options, each name followed by how much of the interface is translated to it when that is known (`Bonfire.Common.Localise.Gettext.Coverage.translated_label/1`). Takes a context only as `{:enum_from_fun, _}` passes one.
+
+The name is wrapped in Unicode isolate marks (U+2068 … U+2069), as an option takes its direction from its first strong letter and a right-to-left name would reverse the share after it.
+
 # `locales_with_names`
 
 Returns a list of locales paired with their localised display names, sorted alphabetically by display name.

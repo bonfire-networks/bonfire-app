@@ -12,9 +12,12 @@ The value types a setting's declaration can name with `type:` (see `Bonfire.Comm
   * `:markdown` - a text written in Markdown, checked as `:text`
   * `{:enum, values}` - one of `values`, stored exactly as declared: a string enum stores strings and an atom enum atoms, whichever form the value arrives in
   * `{:enum_from, keys}` - one of the values listed in the app config at `keys` when the value is written (eg. `{:enum_from, [:ui, :font_families]}`), checked as `{:enum, values}`
+  * `{:enum_from_fun, {module, fun}}` - an option of `module.fun(context)`, a list of `{value, label}` worked out for whoever views the setting (eg. the groups they can see). A write (or boot) has no viewer to ask, so only the shape is checked: a text, stored trimmed, or with `stored_as: :atom` the existing atom of that text, never a new one
   * `:atom` - an atom, or a text naming an atom that exists
+  * `:domain` - a domain name, stored trimmed, lowercased and without a leading `@` (`Bonfire.Common.Text.normalize_domain/1`), so a comparison with a domain normalised the same way matches however it was typed; a `{:list, :domain}` drops items left empty and repeats
   * `{:list, type}` - a list (or a form's `%{"0" => ..., "1" => ...}`) of values of `type`; `max:` bounds its length. A list replaces what is stored rather than merging into it
   * `:link` - a `%{name: label, url: address}` with a label, going to a safe address (`Bonfire.Common.URIs.safe_link?/1`)
+  * `:url` - an address alone, a web address or a page of this instance (`Bonfire.Common.URIs.safe_link?/1`), stored trimmed
   * `:image` - the address of an image: a web address or a path of this instance (`Bonfire.Common.URIs.safe_link?/1`), as an upload stores it
   * `:map` - a map
 

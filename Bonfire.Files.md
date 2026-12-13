@@ -303,6 +303,8 @@ Moves every media whose file is not on `dest_storage` yet (see `move_to_storage/
 
 Gives `{:ok, %{moved: count, failed: [{media_id, reason}]}}`. A failure is logged and does not stop the run.
 
+With `delete_source: true`, a `/files/redir` URL that names the old storage points at the deleted file, in bodies here and in copies already federated (see `move_to_storage/3`). Alternative: keep the source.
+
 Options (all of `move_to_storage/3`'s, and):
 - `batch_size:` media per batch, 100 by default.
 - `throttle_ms:` pause between batches, 200 by default (as the data migrations).
@@ -320,6 +322,8 @@ A media already on `dest_storage` is returned as it is, so this can run again ov
 Options:
 - `delete_source: true`: after the row is updated, delete the source files (never before, and never when a copy failed).
 - `copy_opts:` options for `Entrepot.copy/3`, eg. `source: [...]` for a source S3 with other credentials than the destination's.
+
+With `delete_source: true`, a `/files/redir` URL that names the old storage points at the deleted file. That includes the URL in post bodies here and in copies of them already federated (the redirect builds a `local` or `s3` URL with no lookup of the media). Where a body places the media (see `Bonfire.Files.InlineMedia`) it still finds it, but a copy elsewhere or a link to the old URL breaks. Alternative: keep the source (the default), and delete it later once no such URL is wanted.
 
 Check of the copies: each must exist in the destination, and where the source and the destination both have a local path their sizes must be equal. A copy that fails the check is removed from the destination and the media is left as it was. For a destination without a local path (S3) only the existence is checked.
 
@@ -346,6 +350,12 @@ The seconds a client is told to wait before asking again for a media a provider 
 # `put_storage_locator`
 
 Records that `media`'s file is in `storage` (a configured `/files/redir` storage, see `redir_url/2`) at the path an upload of its type gets (`data/uploads/<creator>/<dir>/<media id>.<ext>`), so its URL is that storage's, while its `path` stays where the file is now. Returns the updated `Media`, or it as it is when it already has a file, or an error when this instance doesn't take uploads of its type (so it can never be stored here).
+
+# `redir_storage_names`
+
+The storage names a `/files/redir/<name>/<id>` URL can have: our own (`"local"`, `"s3"`) and each key of `redir_storages/0`. For finding a file by its id whichever of them a stored URL names (see `Bonfire.Files.InlineMedia`).
+
+Limits: only the names known now. A URL naming a key since removed from config isn't listed, nor is `remote` (a lookup that exists with no config, see `Bonfire.Files.RemoteMedia.pending_link_url/1`). Alternative: `redir_storages/0` for the configured keys alone.
 
 # `redir_storages`
 

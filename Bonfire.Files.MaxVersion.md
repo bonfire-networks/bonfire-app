@@ -11,6 +11,8 @@ The boxes of the definitions are instance settings, so they are read on every ca
 
 Adds the `max` version to the `versions` made for the upload of `file`, when it has one. A `max` that could not be made is left out (the upload is not refused for it), and one identical to the default file is not stored twice: it points at it.
 
+  Limit: the sizes are read with `MediaEdit.dimensions/1` (the `Image` library, `vipsheader` or `identify`). When none of them can read the upload, nothing could crop or resize it either, so `max` is the default file at its original size (as for a GIF or an SVG): the ratio limit and the shrink to the largest box do not apply. Install one of those tools to get a `max` of its own.
+
 # `applies?`
 
 Whether an upload of this definition and type has a `max`: an image, of a definition that is one of the sizes above. A GIF is not resized, so its `max` is the file itself.

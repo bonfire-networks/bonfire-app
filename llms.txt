@@ -916,6 +916,7 @@ File management extension for Bonfire.
   - [Bonfire.Files.DataMigrations.RetypeLinkPreviews](Bonfire.Files.DataMigrations.RetypeLinkPreviews.md): Gives each link preview saved before 25 November the `media_type` a new one gets (`Bonfire.Files.link_type/2`): `link`, `research`, a kind (`book`, `event`, `place`…), `video/embed`, `audio/embed` or `document/embed`, in place of its page's own Open Graph or oEmbed type (`article`, `video`, `rich`, `music.song`…), which stays in its metadata. So the feeds filter on one stored type and never on its metadata.
   - [Bonfire.Files.Definition](Bonfire.Files.Definition.md): Base for the uploaders: checks media types parsed through magic bytes instead of file extensions, which can be modified by the user.
   - [Bonfire.Files.DocumentUploader](Bonfire.Files.DocumentUploader.md)
+  - [Bonfire.Files.EmbeddedMetadata](Bonfire.Files.EmbeddedMetadata.md): Finds out whether an image file carries any EXIF, XMP or IPTC block. One reader is used: `exiftool` where `Bonfire.Files.MediaEdit.choose_executable/2` finds it (for its EXIF, XMP and IPTC groups only), else the byte scan below, which needs no tool and decompresses nothing, since a block that is there is enough. They are not both run: on every real JPEG, PNG, WebP and GIF fixture the scan finds nothing that `exiftool` misses (the tests record where they differ). Either can be forced off in a test: `Process.put([:bonfire_files, :choose_executable, "exiftool"], false)`, and the same with `"scan"`.
   - [Bonfire.Files.EmojiUploader](Bonfire.Files.EmojiUploader.md): Uploader for custom emoji. An image bigger than `max_size/0` is shrunk to fit it and stripped of its metadata (a GIF or WebP keeps its frames). One that fits is stripped of its metadata without being re-encoded where `gifsicle` (GIF) or `webpmux` (WebP) is available, else it is stored as it is. SVG is sanitised (see `Bonfire.Files.MediaEdit.sanitize_svg/0`).
 
   - [Bonfire.Files.ExCmdRunner](Bonfire.Files.ExCmdRunner.md): The `Entrepot.Runner` of Bonfire. It runs a command with `ExCmd`, in a task, with standard error merged into standard output.
@@ -927,6 +928,7 @@ File management extension for Bonfire.
   - [Bonfire.Files.GraphQL](Bonfire.Files.GraphQL.md)
   - [Bonfire.Files.Hold](Bonfire.Files.Hold.md): A multimixin on `Bonfire.Files.Media`: one row for each peer that was asked to store a copy of a media file. The primary key is `id` (the media's id) and `peer_id`, so there is one hold for each (media, peer). `media.holds` lists them.
   - [Bonfire.Files.IconUploader](Bonfire.Files.IconUploader.md)
+  - [Bonfire.Files.ImageHeader](Bonfire.Files.ImageHeader.md): Reads the pixel size an image file declares, from its header bytes, with no tool and no decoding: a PNG (`IHDR`), a JPEG (the first start-of-frame marker, baseline or progressive), a WebP (`VP8 `, `VP8L` or `VP8X`) and a GIF (the logical screen).
   - [Bonfire.Files.ImageUploader](Bonfire.Files.ImageUploader.md): Uploader for larger images, for example, a profile page banner.
   - [Bonfire.Files.InlineMedia](Bonfire.Files.InlineMedia.md): Media an author places in an object's body, rather than only attaching it.
   - [Bonfire.Files.InstanceIconUploader](Bonfire.Files.InstanceIconUploader.md): Uploader for the instance icon used in navigation, favicons, and social previews.
@@ -952,6 +954,7 @@ File management extension for Bonfire.
   - [Bonfire.Files.ResponsiveImage](Bonfire.Files.ResponsiveImage.md): Resizes images at compile time (when possible) or runtime
   - [Bonfire.Files.Routes](Bonfire.Files.Routes.md)
   - [Bonfire.Files.RuntimeConfig](Bonfire.Files.RuntimeConfig.md)
+  - [Bonfire.Files.ServingSize](Bonfire.Files.ServingSize.md): The largest image file the instance serves as it is (the serving size), the upload limit that follows from it (the serving size times a ratio), and the metadata check an image passes to be kept as it was uploaded.
   - [Bonfire.Files.Simulation](Bonfire.Files.Simulation.md)
   - [Bonfire.Files.UriFetcher](Bonfire.Files.UriFetcher.md): The `:entrepot, :uri_fetcher` of Bonfire: fetches the body of a `%URI{}` through `Bonfire.Common.HTTP`, which refuses a private or loopback host (unless allowlisted in `:ssrf_allow_hosts`) on every hop, caps the body size, and here follows a few redirects.
   - [Bonfire.Files.Versions](Bonfire.Files.Versions.md): The files made for one upload by its definition, as `%{version => %{path: path, filename: filename}}`. A version can have any name; `:default` is the file the row is stored under.

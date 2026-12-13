@@ -9,7 +9,9 @@ No tool here writes an APNG, so resizing one keeps only its first frame: see `ap
 
 # `apng_transform`
 
-What to do with the file at `path` when it may be an APNG: `nil` if it isn't one (the caller goes on to its usual transformation), `:noaction` if it is one that fits in `max_width` x `max_height` (stored as it is, so its frames and loop stay; the location check still applies), else a transformation that refuses it with a `%Bonfire.Fail{}`, since resizing it would flatten it to its first frame.
+What to do with the file at `path` when it may be an APNG: `nil` if it isn't one (the caller goes on to its usual transformation), else, if it fits in `max_width` x `max_height`, `:noaction` (stored as it is, so its frames and loop stay; the location check still applies) or, when a `scope` map is given, what `Bonfire.Files.ServingSize.strip/3` says: with the metadata check `:any`, a copy with its metadata chunks removed and every frame chunk untouched. Where that gives `nil` (the chunks can't be walked, or something is left), it is `:noaction`, since the alternative is to flatten it. A file that does not fit gets a transformation that refuses it with a `%Bonfire.Fail{}`, since resizing it would flatten it to its first frame.
+
+`scope` is the upload's scope, as the definitions get it. Without it (`nil`, the default: emoji and the remote checks) an APNG that fits is stored as it is and nothing is stripped.
 
 # `apply_transform`
 
@@ -44,19 +46,35 @@ Use a small indirection so tests can override tool availability by setting `Proc
 
 The number of pixels an image declares in its header (width times height), or `nil` if that can't be read. Nothing is decoded: a few KB of PNG can declare billions of pixels, which is what a thumbnailer would then try to allocate.
 
-Reads it with the `Image`/vix header when that is available, else with `vipsheader`.
+Reads it with `dimensions/1` (so with the tools it tries, in its order), from a path only. `nil` when no tool can read it.
 
 # `dimensions`
 
 Returns the pixel dimensions of an image (given as path, binary, or stream) as `{width, height}`, or `nil` if they can't be read.
 
-Uses the `Image`/vix header so it does not fully decode the image, making it cheap enough to call at render time as a lazy backfill.
+Only the header is read, the image is not decoded. The tools are tried in this order, each only if `choose_executable/2` finds it, and the first answer is used:
+
+1. the `Image` library (in-process, no cost beyond opening the image). It reads a path, a binary or a stream.
+2. `vipsheader` (two processes per call, one for the width and one for the height)
+3. ImageMagick's `identify` (one process per call; of an animated image, the size of its first frame)
+
+4. the header bytes of the file (`Bonfire.Files.ImageHeader.size/1`, needing no tool), for a PNG, JPEG, WebP or GIF. It trusts the size the file declares, and a decoder can still refuse the file. It is always tried, as it needs no tool, so it can't be turned off.
+
+The two command line tools and the header reader read a path only: for a binary or a stream, which would need a temp file, they are not tried and the result is `nil` when `Image` is not available. Each process is run through the configured runner, so it is killed at the version timeout.
+
+Returns `nil` when no tool is installed and the header is not one of those four types (or is cut short), or none can read the file. Callers that need a size to decide (eg. whether two files are the same size) must treat `nil` as "unknown".
 
 # `dominant_color`
 
 Returns the dominant color of an image (given as path, binary, or stream) as HEX value.
 
 `bins` is an integer number of color frequency bins the image is divided into. The default is 10.
+
+# `exif_orientation`
+
+The EXIF orientation of the image at `path`: an integer 1 to 8, `nil` when it has none, or `:unknown` when no tool can tell (`exiftool`, else `vipsheader`, else ImageMagick's `identify`).
+
+An orientation other than 1 means the picture is stored turned, and viewers turn it back from the EXIF tag: so a file whose EXIF is removed must have its pixels turned first (a re-encode does), and is shown turned if it is not.
 
 # `frame_to_scrub`
 
@@ -98,11 +116,24 @@ Sanitises the bytes of an SVG, see `sanitize_svg/0`. Returns `{:ok, binary}` or 
 
 # `strip_author_metadata?`
 
-Whether resized images have all their metadata removed, rather than keeping the author's copyright and artist tags.
+Whether an uploaded image has all its metadata removed, rather than keeping the author's EXIF Artist and Copyright tags (`[:bonfire_files, :strip_author_metadata]`, an instance setting, off by default; the environment variable `STRIP_IMAGE_AUTHOR_METADATA` sets it while nothing is saved).
+
+Limits: the tags are kept only where a tool can keep chosen tags: a re-encode with the `Image` library, and the exiftool strip of a kept original. vipsthumbnail and ImageMagick re-encodes, and the jpegtran, gifsicle and webpmux strips, remove them whatever the setting.
 
 # `strip_metadata`
 
 The transformation that removes the metadata (GPS included) from a GIF or WebP without decoding and encoding it again, so its frames come out as they went in. `nil` for other types, or where `gifsicle` (GIF) or `webpmux` (WebP) is not available.
+
+# `strip_to_file`
+
+Writes a copy of the image at `path` with its EXIF, XMP, IPTC and other metadata removed, without decoding and encoding the pixels again, and gives `{:ok, copy_path}` (a new temporary file, for the caller to hand on or remove), or `nil` when there is no tool for the type or it failed. The type is found as `image_ext/2` does.
+
+The tools, in this order, each only if `choose_executable/2` finds it:
+1. `exiftool`, for a JPEG, PNG (an animated one too, with its frames), WebP and GIF: everything is removed except the ICC colour profile
+2. `jpegtran`, for a JPEG: `-copy icc` is lossless and keeps the colour profile
+3. `webpmux` for a WebP and `gifsicle` for a GIF, as `strip_metadata/2` uses them (they keep no colour profile that is not part of the image data)
+
+Limits: a PNG has no other tool, so with no `exiftool` it gives `nil`; so does any other type (SVG, TIFF, HEIC). It does not check that nothing is left: call `Bonfire.Files.EmbeddedMetadata.find/1` on the copy. It does not look at the EXIF orientation: removing an orientation other than 1 makes browsers show the picture turned, so see `exif_orientation/1`.
 
 # `svg?`
 

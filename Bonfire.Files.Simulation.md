@@ -15,6 +15,10 @@
 
 # `image_file`
 
+# `image_files`
+
+Distinct image files (different bytes, so different hashes) that `Bonfire.Files.ImageUploader` accepts, with no GPS data. The first is `icon_file/0`.
+
 # `image_with_exif_file`
 
 # `pdf_file`

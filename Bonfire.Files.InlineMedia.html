@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-13EF778F.js"></script>
+    <script defer src="dist/sidebar_items-05EECA3B.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -211,7 +211,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The media <code class="inline">body</code> places (see <a href="#placed/2"><code class="inline">placed/2</code></a>) by each URL a body can have for it (absolute, and as a local path), for rendering each where it sits.</p></div>
+        <div class="summary-synopsis"><p>The media <code class="inline">body</code> places (see <a href="#placed/2"><code class="inline">placed/2</code></a>) by each URL a body can have for it (absolute, and as a local path, and the <code class="inline">/files/redir/&lt;storage&gt;/&lt;id&gt;</code> ones the body holds under another storage, see <a href="#inline_ids/2"><code class="inline">inline_ids/2</code></a> for the limits), for rendering each where it sits.</p></div>
 
     </div>
 
@@ -249,7 +249,7 @@ Bonfire
       <h1 class="signature" translate="no">absolute_url(path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L372" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L384" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -271,7 +271,7 @@ Bonfire
       <h1 class="signature" translate="no">embeds_as_links(html)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L311" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L323" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -293,7 +293,7 @@ Bonfire
       <h1 class="signature" translate="no">inline_ids(body, media_list)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L15" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L17" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -302,7 +302,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The ids of the media in <code class="inline">media_list</code> that <code class="inline">body</code> places inline: the media's URL is alone in a paragraph, or is the source of an image anywhere in the body (an image shows once, wherever it sits). A link to it in the middle of a sentence isn't.</p>
+<p>The ids of the media in <code class="inline">media_list</code> that <code class="inline">body</code> places inline: the media's URL is alone in a paragraph, or is the source of an image anywhere in the body (an image shows once, wherever it sits). A link to it in the middle of a sentence isn't.</p><p>A body's <code class="inline">/files/redir/&lt;storage&gt;/&lt;id&gt;</code> URL names the media whose file has that <code class="inline">id</code>, whatever <code class="inline">&lt;storage&gt;</code> is among the names <a href="Bonfire.Files.html#redir_storage_names/0"><code class="inline">Bonfire.Files.redir_storage_names/0</code></a> lists: the file may have moved to another storage since the body was written (see <a href="Bonfire.Files.html#move_to_storage/3"><code class="inline">Bonfire.Files.move_to_storage/3</code></a>). Limits: a body naming a key since removed from config doesn't match; only the <code class="inline">/files/redir</code> form is matched this way, any other URL (a remote media's, a link, a URL the row was fetched from) must be equal to one of the media's; and the <code class="inline">id</code> must be the whole one, not the start of a longer one. Alternative: write the body with the media's current <a href="Bonfire.Files.html#inline_url/1"><code class="inline">Bonfire.Files.inline_url/1</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="placed/2">
@@ -315,7 +315,7 @@ Bonfire
       <h1 class="signature" translate="no">placed(media, body)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L56" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L58" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -324,7 +324,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Which of <code class="inline">media</code> (attachment rows or <code class="inline">Media</code>) <code class="inline">body</code> places, so they're left out of the attachment list and rendered where they sit: any whose URL is in the body, a file or a link alike. A link in a sentence then has no card (until links get previews on hover).</p><p>Only compares URLs, with no parse and no query: cheap enough to run on every render.</p>
+<p>Which of <code class="inline">media</code> (attachment rows or <code class="inline">Media</code>) <code class="inline">body</code> places, so they're left out of the attachment list and rendered where they sit: any whose URL is in the body, a file or a link alike. A link in a sentence then has no card (until links get previews on hover).</p><p>Only compares URLs, with no parse and no query: cheap enough to run on every render. A <code class="inline">/files/redir/&lt;storage&gt;/&lt;id&gt;</code> URL matches the media with that file <code class="inline">id</code> whatever the storage, the same limits as <a href="#inline_ids/2"><code class="inline">inline_ids/2</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="referenced_media/2">
@@ -337,7 +337,7 @@ Bonfire
       <h1 class="signature" translate="no">referenced_media(body, current_user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L36" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L38" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -361,7 +361,7 @@ Bonfire
       <h1 class="signature" translate="no">split(media, body, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L96" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L98" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -370,7 +370,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>One pass over <code class="inline">media</code> (attachment rows or <code class="inline">Media</code>) and the <code class="inline">body</code> they're attached with, by where the body is actually cut, for rendering each placed media where it sits and listing the rest:</p><ul><li><code class="inline">parts</code>: the body cut at each media URL that ends a line (<a href="Bonfire.Common.Text.html#markdown_parts/3"><code class="inline">Bonfire.Common.Text.markdown_parts/3</code></a>, and <code class="inline">html_parts/3</code> for an HTML body, with <code class="inline">opts</code> as the body is rendered), or nil when no media URL is in the body at all, so it isn't parsed.</li><li><code class="inline">inline_media</code>: the media the body places, by each URL a body can have for it (as <a href="#url_map/2"><code class="inline">url_map/2</code></a>): each one it's cut at, and each image it shows by its source wherever it sits, since that image shows once.</li><li><code class="inline">unplaced</code>: the rest of <code class="inline">media</code>, for the attachment list. A link in the middle of a sentence isn't cut, so its card stays in the list.</li></ul><p>Each media's URLs are computed once, and the cheap string check of <a href="#placed/2"><code class="inline">placed/2</code></a> only decides whether the body is cut at all.</p>
+<p>One pass over <code class="inline">media</code> (attachment rows or <code class="inline">Media</code>) and the <code class="inline">body</code> they're attached with, by where the body is actually cut, for rendering each placed media where it sits and listing the rest:</p><ul><li><code class="inline">parts</code>: the body cut at each media URL that ends a line (<a href="Bonfire.Common.Text.html#markdown_parts/3"><code class="inline">Bonfire.Common.Text.markdown_parts/3</code></a>, and <code class="inline">html_parts/3</code> for an HTML body, with <code class="inline">opts</code> as the body is rendered), or nil when no media URL is in the body at all, so it isn't parsed.</li><li><code class="inline">inline_media</code>: the media the body places, by each URL a body can have for it (as <a href="#url_map/2"><code class="inline">url_map/2</code></a>): each one it's cut at, and each image it shows by its source wherever it sits, since that image shows once.</li><li><code class="inline">unplaced</code>: the rest of <code class="inline">media</code>, for the attachment list. A link in the middle of a sentence isn't cut, so its card stays in the list.</li></ul><p>Each media's URLs (including the <code class="inline">/files/redir</code> ones the body holds under another storage, see <a href="#inline_ids/2"><code class="inline">inline_ids/2</code></a> for the limits) are computed once, and the cheap string check of <a href="#placed/2"><code class="inline">placed/2</code></a> only decides whether the body is cut at all.</p>
   </section>
 </section>
 <section class="detail" id="swap_upload_refs/2">
@@ -383,7 +383,7 @@ Bonfire
       <h1 class="signature" translate="no">swap_upload_refs(body, media_by_ref)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L291" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L303" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -405,7 +405,7 @@ Bonfire
       <h1 class="signature" translate="no">url_map(media, body)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L63" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L65" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -414,7 +414,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The media <code class="inline">body</code> places (see <a href="#placed/2"><code class="inline">placed/2</code></a>) by each URL a body can have for it (absolute, and as a local path), for rendering each where it sits.</p>
+<p>The media <code class="inline">body</code> places (see <a href="#placed/2"><code class="inline">placed/2</code></a>) by each URL a body can have for it (absolute, and as a local path, and the <code class="inline">/files/redir/&lt;storage&gt;/&lt;id&gt;</code> ones the body holds under another storage, see <a href="#inline_ids/2"><code class="inline">inline_ids/2</code></a> for the limits), for rendering each where it sits.</p>
   </section>
 </section>
 <section class="detail" id="url_map_for/2">
@@ -427,7 +427,7 @@ Bonfire
       <h1 class="signature" translate="no">url_map_for(activity, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L72" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/inline_media.ex#L74" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

@@ -17,11 +17,13 @@ Turns each player in `html` (`<iframe>`, `<video>`, `<audio>`, with a `src` of t
 
 The ids of the media in `media_list` that `body` places inline: the media's URL is alone in a paragraph, or is the source of an image anywhere in the body (an image shows once, wherever it sits). A link to it in the middle of a sentence isn't.
 
+A body's `/files/redir/<storage>/<id>` URL names the media whose file has that `id`, whatever `<storage>` is among the names `Bonfire.Files.redir_storage_names/0` lists: the file may have moved to another storage since the body was written (see `Bonfire.Files.move_to_storage/3`). Limits: a body naming a key since removed from config doesn't match; only the `/files/redir` form is matched this way, any other URL (a remote media's, a link, a URL the row was fetched from) must be equal to one of the media's; and the `id` must be the whole one, not the start of a longer one. Alternative: write the body with the media's current `Bonfire.Files.inline_url/1`.
+
 # `placed`
 
 Which of `media` (attachment rows or `Media`) `body` places, so they're left out of the attachment list and rendered where they sit: any whose URL is in the body, a file or a link alike. A link in a sentence then has no card (until links get previews on hover).
 
-Only compares URLs, with no parse and no query: cheap enough to run on every render.
+Only compares URLs, with no parse and no query: cheap enough to run on every render. A `/files/redir/<storage>/<id>` URL matches the media with that file `id` whatever the storage, the same limits as `inline_ids/2`.
 
 # `referenced_media`
 
@@ -35,7 +37,7 @@ One pass over `media` (attachment rows or `Media`) and the `body` they're attach
 - `inline_media`: the media the body places, by each URL a body can have for it (as `url_map/2`): each one it's cut at, and each image it shows by its source wherever it sits, since that image shows once.
 - `unplaced`: the rest of `media`, for the attachment list. A link in the middle of a sentence isn't cut, so its card stays in the list.
 
-Each media's URLs are computed once, and the cheap string check of `placed/2` only decides whether the body is cut at all.
+Each media's URLs (including the `/files/redir` ones the body holds under another storage, see `inline_ids/2` for the limits) are computed once, and the cheap string check of `placed/2` only decides whether the body is cut at all.
 
 # `swap_upload_refs`
 
@@ -43,7 +45,7 @@ The composer places a file it hasn't uploaded yet as `![](upload:<ref>)`, `<ref>
 
 # `url_map`
 
-The media `body` places (see `placed/2`) by each URL a body can have for it (absolute, and as a local path), for rendering each where it sits.
+The media `body` places (see `placed/2`) by each URL a body can have for it (absolute, and as a local path, and the `/files/redir/<storage>/<id>` ones the body holds under another storage, see `inline_ids/2` for the limits), for rendering each where it sits.
 
 # `url_map_for`
 

@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-13EF778F.js"></script>
+    <script defer src="dist/sidebar_items-05EECA3B.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -143,11 +143,11 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#apng_transform/3" data-no-tooltip="" translate="no">apng_transform(path, max_width, max_height)</a>
+        <a href="#apng_transform/4" data-no-tooltip="" translate="no">apng_transform(path, max_width, max_height, scope \\ nil)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>What to do with the file at <code class="inline">path</code> when it may be an APNG: <code class="inline">nil</code> if it isn't one (the caller goes on to its usual transformation), <code class="inline">:noaction</code> if it is one that fits in <code class="inline">max_width</code> x <code class="inline">max_height</code> (stored as it is, so its frames and loop stay; the location check still applies), else a transformation that refuses it with a <code class="inline">%Bonfire.Fail{}</code>, since resizing it would flatten it to its first frame.</p></div>
+        <div class="summary-synopsis"><p>What to do with the file at <code class="inline">path</code> when it may be an APNG: <code class="inline">nil</code> if it isn't one (the caller goes on to its usual transformation), else, if it fits in <code class="inline">max_width</code> x <code class="inline">max_height</code>, <code class="inline">:noaction</code> (stored as it is, so its frames and loop stay; the location check still applies) or, when a <code class="inline">scope</code> map is given, what <a href="Bonfire.Files.ServingSize.html#strip/3"><code class="inline">Bonfire.Files.ServingSize.strip/3</code></a> says: with the metadata check <code class="inline">:any</code>, a copy with its metadata chunks removed and every frame chunk untouched. Where that gives <code class="inline">nil</code> (the chunks can't be walked, or something is left), it is <code class="inline">:noaction</code>, since the alternative is to flatten it. A file that does not fit gets a transformation that refuses it with a <code class="inline">%Bonfire.Fail{}</code>, since resizing it would flatten it to its first frame.</p></div>
 
     </div>
 
@@ -235,6 +235,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>Returns the dominant color of an image (given as path, binary, or stream) as HEX value.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#exif_orientation/1" data-no-tooltip="" translate="no">exif_orientation(path)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The EXIF orientation of the image at <code class="inline">path</code>: an integer 1 to 8, <code class="inline">nil</code> when it has none, or <code class="inline">:unknown</code> when no tool can tell (<code class="inline">exiftool</code>, else <code class="inline">vipsheader</code>, else ImageMagick's <code class="inline">identify</code>).</p></div>
 
     </div>
 
@@ -338,7 +348,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Whether resized images have all their metadata removed, rather than keeping the author's copyright and artist tags.</p></div>
+        <div class="summary-synopsis"><p>Whether an uploaded image has all its metadata removed, rather than keeping the author's EXIF Artist and Copyright tags (<code class="inline">[:bonfire_files, :strip_author_metadata]</code>, an instance setting, off by default; the environment variable <code class="inline">STRIP_IMAGE_AUTHOR_METADATA</code> sets it while nothing is saved).</p></div>
 
     </div>
 
@@ -349,6 +359,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>The transformation that removes the metadata (GPS included) from a GIF or WebP without decoding and encoding it again, so its frames come out as they went in. <code class="inline">nil</code> for other types, or where <code class="inline">gifsicle</code> (GIF) or <code class="inline">webpmux</code> (WebP) is not available.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#strip_to_file/3" data-no-tooltip="" translate="no">strip_to_file(path, filename, scope \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Writes a copy of the image at <code class="inline">path</code> with its EXIF, XMP, IPTC and other metadata removed, without decoding and encoding the pixels again, and gives <code class="inline">{:ok, copy_path}</code> (a new temporary file, for the caller to hand on or remove), or <code class="inline">nil</code> when there is no tool for the type or it failed. The type is found as <a href="#image_ext/2"><code class="inline">image_ext/2</code></a> does.</p></div>
 
     </div>
 
@@ -458,7 +478,7 @@ Bonfire
       <h1 class="signature" translate="no">apng_size(path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L613" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L754" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -470,17 +490,19 @@ Bonfire
 <p><code class="inline">{width, height}</code> of the image at <code class="inline">path</code> if it is an APNG (animated PNG), else <code class="inline">nil</code>. An APNG is a PNG with an <code class="inline">acTL</code> chunk before its first <code class="inline">IDAT</code> chunk: it is found from those bytes alone, since it has the type and extension of a PNG, and its size is read from the <code class="inline">IHDR</code> chunk, so neither needs a tool or the <code class="inline">Image</code> library.</p><p>No tool here writes an APNG, so resizing one keeps only its first frame: see <a href="#apng_transform/3"><code class="inline">apng_transform/3</code></a>.</p>
   </section>
 </section>
-<section class="detail" id="apng_transform/3">
+<section class="detail" id="apng_transform/4">
+
+    <span id="apng_transform/3"></span>
 
   <div class="detail-header">
-    <a href="#apng_transform/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#apng_transform/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">apng_transform(path, max_width, max_height)</h1>
+      <h1 class="signature" translate="no">apng_transform(path, max_width, max_height, scope \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L660" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L803" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -489,7 +511,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>What to do with the file at <code class="inline">path</code> when it may be an APNG: <code class="inline">nil</code> if it isn't one (the caller goes on to its usual transformation), <code class="inline">:noaction</code> if it is one that fits in <code class="inline">max_width</code> x <code class="inline">max_height</code> (stored as it is, so its frames and loop stay; the location check still applies), else a transformation that refuses it with a <code class="inline">%Bonfire.Fail{}</code>, since resizing it would flatten it to its first frame.</p>
+<p>What to do with the file at <code class="inline">path</code> when it may be an APNG: <code class="inline">nil</code> if it isn't one (the caller goes on to its usual transformation), else, if it fits in <code class="inline">max_width</code> x <code class="inline">max_height</code>, <code class="inline">:noaction</code> (stored as it is, so its frames and loop stay; the location check still applies) or, when a <code class="inline">scope</code> map is given, what <a href="Bonfire.Files.ServingSize.html#strip/3"><code class="inline">Bonfire.Files.ServingSize.strip/3</code></a> says: with the metadata check <code class="inline">:any</code>, a copy with its metadata chunks removed and every frame chunk untouched. Where that gives <code class="inline">nil</code> (the chunks can't be walked, or something is left), it is <code class="inline">:noaction</code>, since the alternative is to flatten it. A file that does not fit gets a transformation that refuses it with a <code class="inline">%Bonfire.Fail{}</code>, since resizing it would flatten it to its first frame.</p><p><code class="inline">scope</code> is the upload's scope, as the definitions get it. Without it (<code class="inline">nil</code>, the default: emoji and the remote checks) an APNG that fits is stored as it is and nothing is stripped.</p>
   </section>
 </section>
 <section class="detail" id="apply_transform/3">
@@ -504,7 +526,7 @@ Bonfire
       <h1 class="signature" translate="no">apply_transform(transform, file, version \\ :default)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L334" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L333" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -528,7 +550,7 @@ Bonfire
       <h1 class="signature" translate="no">banner(filename, max_width, max_height, scope \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L438" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L437" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -550,7 +572,7 @@ Bonfire
       <h1 class="signature" translate="no">block_untrusted_loaders()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L68" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L67" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -572,7 +594,7 @@ Bonfire
       <h1 class="signature" translate="no">blur(path, final_path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1049" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1250" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -594,7 +616,7 @@ Bonfire
       <h1 class="signature" translate="no">capabilities()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L58" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L57" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -616,7 +638,7 @@ Bonfire
       <h1 class="signature" translate="no">choose_executable(key, name)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L29" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L28" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -639,7 +661,7 @@ Bonfire
       <h1 class="signature" translate="no">declared_pixels(path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1019" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1230" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -648,7 +670,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The number of pixels an image declares in its header (width times height), or <code class="inline">nil</code> if that can't be read. Nothing is decoded: a few KB of PNG can declare billions of pixels, which is what a thumbnailer would then try to allocate.</p><p>Reads it with the <code class="inline">Image</code>/vix header when that is available, else with <code class="inline">vipsheader</code>.</p>
+<p>The number of pixels an image declares in its header (width times height), or <code class="inline">nil</code> if that can't be read. Nothing is decoded: a few KB of PNG can declare billions of pixels, which is what a thumbnailer would then try to allocate.</p><p>Reads it with <a href="#dimensions/1"><code class="inline">dimensions/1</code></a> (so with the tools it tries, in its order), from a path only. <code class="inline">nil</code> when no tool can read it.</p>
   </section>
 </section>
 <section class="detail" id="dimensions/1">
@@ -661,7 +683,7 @@ Bonfire
       <h1 class="signature" translate="no">dimensions(file_path_or_binary_or_stream)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L996" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1165" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -670,7 +692,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Returns the pixel dimensions of an image (given as path, binary, or stream) as <code class="inline">{width, height}</code>, or <code class="inline">nil</code> if they can't be read.</p><p>Uses the <code class="inline">Image</code>/vix header so it does not fully decode the image, making it cheap enough to call at render time as a lazy backfill.</p>
+<p>Returns the pixel dimensions of an image (given as path, binary, or stream) as <code class="inline">{width, height}</code>, or <code class="inline">nil</code> if they can't be read.</p><p>Only the header is read, the image is not decoded. The tools are tried in this order, each only if <a href="#choose_executable/2"><code class="inline">choose_executable/2</code></a> finds it, and the first answer is used:</p><ol><li><p>the <code class="inline">Image</code> library (in-process, no cost beyond opening the image). It reads a path, a binary or a stream.</p></li><li><p><code class="inline">vipsheader</code> (two processes per call, one for the width and one for the height)</p></li><li><p>ImageMagick's <code class="inline">identify</code> (one process per call; of an animated image, the size of its first frame)</p></li><li><p>the header bytes of the file (<a href="Bonfire.Files.ImageHeader.html#size/1"><code class="inline">Bonfire.Files.ImageHeader.size/1</code></a>, needing no tool), for a PNG, JPEG, WebP or GIF. It trusts the size the file declares, and a decoder can still refuse the file. It is always tried, as it needs no tool, so it can't be turned off.</p></li></ol><p>The two command line tools and the header reader read a path only: for a binary or a stream, which would need a temp file, they are not tried and the result is <code class="inline">nil</code> when <code class="inline">Image</code> is not available. Each process is run through the configured runner, so it is killed at the version timeout.</p><p>Returns <code class="inline">nil</code> when no tool is installed and the header is not one of those four types (or is cut short), or none can read the file. Callers that need a size to decide (eg. whether two files are the same size) must treat <code class="inline">nil</code> as &quot;unknown&quot;.</p>
   </section>
 </section>
 <section class="detail" id="dominant_color/3">
@@ -687,7 +709,7 @@ Bonfire
       <h1 class="signature" translate="no">dominant_color(file_path_or_binary_or_stream, bins \\ 15, fallback \\ &quot;#FFF8E7&quot;)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L973" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1132" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -697,6 +719,28 @@ Bonfire
   <section class="docstring">
 
 <p>Returns the dominant color of an image (given as path, binary, or stream) as HEX value.</p><p><code class="inline">bins</code> is an integer number of color frequency bins the image is divided into. The default is 10.</p>
+  </section>
+</section>
+<section class="detail" id="exif_orientation/1">
+
+  <div class="detail-header">
+    <a href="#exif_orientation/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">exif_orientation(path)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L681" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The EXIF orientation of the image at <code class="inline">path</code>: an integer 1 to 8, <code class="inline">nil</code> when it has none, or <code class="inline">:unknown</code> when no tool can tell (<code class="inline">exiftool</code>, else <code class="inline">vipsheader</code>, else ImageMagick's <code class="inline">identify</code>).</p><p>An orientation other than 1 means the picture is stored turned, and viewers turn it back from the EXIF tag: so a file whose EXIF is removed must have its pixels turned first (a re-encode does), and is shown turned if it is not.</p>
   </section>
 </section>
 <section class="detail" id="frame_to_scrub/3">
@@ -709,7 +753,7 @@ Bonfire
       <h1 class="signature" translate="no">frame_to_scrub(fps, frame_count, scrub_opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L849" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L994" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -733,7 +777,7 @@ Bonfire
       <h1 class="signature" translate="no">heif_to_webp(filename, max_width, max_height, scope \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L704" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L849" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -757,7 +801,7 @@ Bonfire
       <h1 class="signature" translate="no">image(filename, max_width, max_height, scope \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L149" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L148" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -781,7 +825,7 @@ Bonfire
       <h1 class="signature" translate="no">image_ext(filename, scope \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L560" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L559" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -803,7 +847,7 @@ Bonfire
       <h1 class="signature" translate="no">image_quality()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L546" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L545" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -827,7 +871,7 @@ Bonfire
       <h1 class="signature" translate="no">image_resize_thumbnail(image, max_size, file \\ %Entrepot.LocalFile{}, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L870" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1015" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -853,7 +897,7 @@ Bonfire
       <h1 class="signature" translate="no">image_save_temp_file(image, file \\ %Entrepot.LocalFile{}, tmp_path \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L941" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1100" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -877,7 +921,7 @@ Bonfire
       <h1 class="signature" translate="no">resize_tool(key \\ :image)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L77" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L76" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -899,7 +943,7 @@ Bonfire
       <h1 class="signature" translate="no">sanitize_svg()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L489" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L488" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -921,7 +965,7 @@ Bonfire
       <h1 class="signature" translate="no">sanitize_svg_binary(svg)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L507" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L506" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -943,7 +987,7 @@ Bonfire
       <h1 class="signature" translate="no">strip_author_metadata?()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L913" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L1058" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -952,7 +996,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Whether resized images have all their metadata removed, rather than keeping the author's copyright and artist tags.</p>
+<p>Whether an uploaded image has all its metadata removed, rather than keeping the author's EXIF Artist and Copyright tags (<code class="inline">[:bonfire_files, :strip_author_metadata]</code>, an instance setting, off by default; the environment variable <code class="inline">STRIP_IMAGE_AUTHOR_METADATA</code> sets it while nothing is saved).</p><p>Limits: the tags are kept only where a tool can keep chosen tags: a re-encode with the <code class="inline">Image</code> library, and the exiftool strip of a kept original. vipsthumbnail and ImageMagick re-encodes, and the jpegtran, gifsicle and webpmux strips, remove them whatever the setting.</p>
   </section>
 </section>
 <section class="detail" id="strip_metadata/2">
@@ -967,7 +1011,7 @@ Bonfire
       <h1 class="signature" translate="no">strip_metadata(filename, scope \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L554" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L553" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -977,6 +1021,30 @@ Bonfire
   <section class="docstring">
 
 <p>The transformation that removes the metadata (GPS included) from a GIF or WebP without decoding and encoding it again, so its frames come out as they went in. <code class="inline">nil</code> for other types, or where <code class="inline">gifsicle</code> (GIF) or <code class="inline">webpmux</code> (WebP) is not available.</p>
+  </section>
+</section>
+<section class="detail" id="strip_to_file/3">
+
+    <span id="strip_to_file/2"></span>
+
+  <div class="detail-header">
+    <a href="#strip_to_file/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">strip_to_file(path, filename, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L615" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Writes a copy of the image at <code class="inline">path</code> with its EXIF, XMP, IPTC and other metadata removed, without decoding and encoding the pixels again, and gives <code class="inline">{:ok, copy_path}</code> (a new temporary file, for the caller to hand on or remove), or <code class="inline">nil</code> when there is no tool for the type or it failed. The type is found as <a href="#image_ext/2"><code class="inline">image_ext/2</code></a> does.</p><p>The tools, in this order, each only if <a href="#choose_executable/2"><code class="inline">choose_executable/2</code></a> finds it:</p><ol><li><code class="inline">exiftool</code>, for a JPEG, PNG (an animated one too, with its frames), WebP and GIF: everything is removed except the ICC colour profile</li><li><code class="inline">jpegtran</code>, for a JPEG: <code class="inline">-copy icc</code> is lossless and keeps the colour profile</li><li><code class="inline">webpmux</code> for a WebP and <code class="inline">gifsicle</code> for a GIF, as <a href="#strip_metadata/2"><code class="inline">strip_metadata/2</code></a> uses them (they keep no colour profile that is not part of the image data)</li></ol><p>Limits: a PNG has no other tool, so with no <code class="inline">exiftool</code> it gives <code class="inline">nil</code>; so does any other type (SVG, TIFF, HEIC). It does not check that nothing is left: call <a href="Bonfire.Files.EmbeddedMetadata.html#find/1"><code class="inline">Bonfire.Files.EmbeddedMetadata.find/1</code></a> on the copy. It does not look at the EXIF orientation: removing an orientation other than 1 makes browsers show the picture turned, so see <a href="#exif_orientation/1"><code class="inline">exif_orientation/1</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="svg?/2">
@@ -991,7 +1059,7 @@ Bonfire
       <h1 class="signature" translate="no">svg?(filename, scope \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L477" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L476" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1013,7 +1081,7 @@ Bonfire
       <h1 class="signature" translate="no">svg_sanitizer()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L83" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L82" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1037,7 +1105,7 @@ Bonfire
       <h1 class="signature" translate="no">thumbnail(filename, max_size, scope \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L197" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L196" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1059,7 +1127,7 @@ Bonfire
       <h1 class="signature" translate="no">thumbnail_pdf(filename, scope)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L404" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L403" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1081,7 +1149,7 @@ Bonfire
       <h1 class="signature" translate="no">thumbnail_video(filename, max_size, scrub_opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L232" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L231" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1103,7 +1171,7 @@ Bonfire
       <h1 class="signature" translate="no">tool_available?(tool)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L342" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L341" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1125,7 +1193,7 @@ Bonfire
       <h1 class="signature" translate="no">video_convert(filename)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L374" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L373" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1149,7 +1217,7 @@ Bonfire
       <h1 class="signature" translate="no">video_image_thumbnail(filename, max_size, scrub_opts, file \\ %Entrepot.LocalFile{})</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L807" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L952" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1171,7 +1239,7 @@ Bonfire
       <h1 class="signature" translate="no">video_strip(scope)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L355" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/media_edit.ex#L354" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

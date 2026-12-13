@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.7">
+
+
+    <title>Bonfire.Files.ServingSize — Bonfire v1.1.3-community-alpha.7</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-05EECA3B.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.7
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Files.<wbr />ServingSize</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.7)</small>
+
+    </h1>
+
+<a href="Bonfire.Files.ServingSize.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/serving_size.ex#L2" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>The largest image file the instance serves as it is (the serving size), the upload limit that follows from it (the serving size times a ratio), and the metadata check an image passes to be kept as it was uploaded.</p><p>Three instance settings, all in the upload limits of the media page:</p><ul><li><code class="inline">[:bonfire_files, :max_image_serving_size]</code> (MB, default 0.5)</li><li><code class="inline">[:bonfire_files, :image_upload_ratio]</code> (default 20, so the default upload limit is 10 MB)</li><li><code class="inline">[:bonfire_files, :keep_image_metadata_except_location]</code> (off by default; see <a href="#metadata_check/0"><code class="inline">metadata_check/0</code></a>)</li></ul><p>The fourth setting of a kept original, <code class="inline">[:bonfire_files, :strip_author_metadata]</code>, is read by <a href="Bonfire.Files.MediaEdit.html#strip_author_metadata?/0"><code class="inline">Bonfire.Files.MediaEdit.strip_author_metadata?/0</code></a>.</p><p>The image definitions that take part are <a href="Bonfire.Files.ImageUploader.html"><code class="inline">Bonfire.Files.ImageUploader</code></a>, <code class="inline">BannerUploader</code>, <code class="inline">IconUploader</code> and <code class="inline">InstanceIconUploader</code>: their <code class="inline">max_file_size/0</code> is <a href="#max_upload_size/0"><code class="inline">max_upload_size/0</code></a>. <code class="inline">EmojiUploader</code> and <a href="Bonfire.Files.FaviconStore.html"><code class="inline">Bonfire.Files.FaviconStore</code></a> have their own limits and don't take part. Images only: videos and documents keep their own limits.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#keep/4" data-no-tooltip="" translate="no">keep(filename, path, box, scope)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether an image upload is stored as it is, or stripped of its metadata without re-encoding it, which a definition's <code class="inline">:default</code> transform asks before it re-encodes: <code class="inline">:noaction</code> (store the upload untouched), a transformation (store the stripped copy it makes, see <a href="#strip/3"><code class="inline">strip/3</code></a>) or <code class="inline">nil</code> (go on to the usual transformation).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#max_upload_size/0" data-no-tooltip="" translate="no">max_upload_size()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The upload limit of an image in bytes, which is the <code class="inline">max_file_size/0</code> of the image definitions.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#metadata_check/0" data-no-tooltip="" translate="no">metadata_check()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The metadata an image may carry to be kept as it was uploaded, from the toggle <code class="inline">[:bonfire_files, :keep_image_metadata_except_location]</code>: <code class="inline">:any</code> (the toggle off, the default) keeps only an image with no EXIF, XMP or IPTC block (see <a href="Bonfire.Files.EmbeddedMetadata.html"><code class="inline">Bonfire.Files.EmbeddedMetadata</code></a>); <code class="inline">:location</code> (the toggle on) keeps an image that has no location in it (see <a href="Bonfire.Files.LocationMetadata.html"><code class="inline">Bonfire.Files.LocationMetadata</code></a>), whatever else it carries. An image that does not pass is re-encoded, which removes its metadata.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#serving_size/0" data-no-tooltip="" translate="no">serving_size()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The serving size in bytes: the largest image file that is stored as it was uploaded (when it also passes the metadata check and is close to the size it would be resized to).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#strip/3" data-no-tooltip="" translate="no">strip(filename, path, scope)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What to do with an image that is to be kept, as far as its metadata goes: <code class="inline">:noaction</code> (store it as it is), a transformation (store what it makes), or <code class="inline">nil</code> (don't keep it: re-encode it).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#upload_ratio/0" data-no-tooltip="" translate="no">upload_ratio()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How many times the serving size an image upload may be (<code class="inline">[:bonfire_files, :image_upload_ratio]</code>, default 20). Applies to uploads made after it is saved. A high ratio lets members upload large images that are then re-encoded (which costs the server time and memory); at 1 an upload can't be bigger than what would be kept as it is.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="keep/4">
+
+  <div class="detail-header">
+    <a href="#keep/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">keep(filename, path, box, scope)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/serving_size.ex#L120" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether an image upload is stored as it is, or stripped of its metadata without re-encoding it, which a definition's <code class="inline">:default</code> transform asks before it re-encodes: <code class="inline">:noaction</code> (store the upload untouched), a transformation (store the stripped copy it makes, see <a href="#strip/3"><code class="inline">strip/3</code></a>) or <code class="inline">nil</code> (go on to the usual transformation).</p><p><code class="inline">box</code> is the <code class="inline">{kind, width, height}</code> of the definition, <code class="inline">:fit</code> (the whole picture resized into the box) or <code class="inline">:crop</code> (the box filled and cut), as in <a href="Bonfire.Files.MaxVersion.html#boxes/0"><code class="inline">Bonfire.Files.MaxVersion.boxes/0</code></a>. <code class="inline">scope</code> is the upload's scope: its type is the one found in the bytes, and an upload option <code class="inline">metadata_check: :location</code> in it (see <a href="#metadata_check/0"><code class="inline">metadata_check/0</code></a>) asks for that check whatever the setting.</p><p>All of these must hold, else <code class="inline">nil</code>:</p><ul><li>the image is a JPEG, PNG, WebP or GIF (an SVG, HEIC and the like have their own transformation; an animated PNG is dealt with before this, by <a href="Bonfire.Files.MediaEdit.html#apng_transform/4"><code class="inline">Bonfire.Files.MediaEdit.apng_transform/4</code></a>)</li><li>the file is at or under the serving size (<a href="#serving_size/0"><code class="inline">serving_size/0</code></a>)</li><li>its size can be read (<a href="Bonfire.Files.MediaEdit.html#dimensions/1"><code class="inline">Bonfire.Files.MediaEdit.dimensions/1</code></a>, which reads the header bytes when no tool is installed), and it is close to the box. For a <code class="inline">:fit</code> box that is: fewer than <a href="Bonfire.Files.MaxVersion.html#reuse_pixel_factor/0"><code class="inline">Bonfire.Files.MaxVersion.reuse_pixel_factor/0</code></a> times the pixels of its size fitted into the box (<code class="inline">MaxVersion.reuse_ratio?/3</code>), the same leeway as the reuse of the largest stored file, so an original a little bigger than the box is kept. For a <code class="inline">:crop</code> box it is: no side outside the box, as the definition would cut it</li><li>it passes the metadata check (<a href="#metadata_check/0"><code class="inline">metadata_check/0</code></a>), after being stripped where the check is <code class="inline">:any</code> (<a href="#strip/3"><code class="inline">strip/3</code></a>)</li><li>it is not cut short: it ends where its format says (<a href="Bonfire.Files.ImageHeader.html#complete?/1"><code class="inline">Bonfire.Files.ImageHeader.complete?/1</code></a>: a PNG's <code class="inline">IEND</code>, a JPEG's end marker, a WebP's RIFF size)</li></ul><p>Limits: this does not decode the image, so a file whose header and end are sound but whose data in the middle is damaged is kept as long as it passes (a resize would have refused it). With no resize tool, this is also what lets an upload through: an upload that is not kept is refused as before (<code class="inline">:no_image_tool</code>).</p>
+  </section>
+</section>
+<section class="detail" id="max_upload_size/0">
+
+  <div class="detail-header">
+    <a href="#max_upload_size/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">max_upload_size()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/serving_size.ex#L38" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The upload limit of an image in bytes, which is the <code class="inline">max_file_size/0</code> of the image definitions.</p><p>In this order: the serving size setting when it is set, times the ratio; else the environment variable <code class="inline">UPLOAD_LIMIT_IMAGES</code> (MB, a whole number above 0), as it is; else the default serving size times the ratio, which is 10 MB when nothing is set (it was 5 MB before the serving size existed). A value stored under the old setting <code class="inline">[:bonfire_files, :max_user_images_file_size]</code> is not read. An image over the limit is refused at upload, not resized.</p>
+  </section>
+</section>
+<section class="detail" id="metadata_check/0">
+
+  <div class="detail-header">
+    <a href="#metadata_check/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">metadata_check()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/serving_size.ex#L73" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The metadata an image may carry to be kept as it was uploaded, from the toggle <code class="inline">[:bonfire_files, :keep_image_metadata_except_location]</code>: <code class="inline">:any</code> (the toggle off, the default) keeps only an image with no EXIF, XMP or IPTC block (see <a href="Bonfire.Files.EmbeddedMetadata.html"><code class="inline">Bonfire.Files.EmbeddedMetadata</code></a>); <code class="inline">:location</code> (the toggle on) keeps an image that has no location in it (see <a href="Bonfire.Files.LocationMetadata.html"><code class="inline">Bonfire.Files.LocationMetadata</code></a>), whatever else it carries. An image that does not pass is re-encoded, which removes its metadata.</p><p>A caller can ask for <code class="inline">:location</code> for one upload, whatever the setting, with the upload option <code class="inline">metadata_check: :location</code> (for example the instance icon and banner); <code class="inline">:any</code> can't be asked for that way, as it is the stricter one.</p>
+  </section>
+</section>
+<section class="detail" id="serving_size/0">
+
+  <div class="detail-header">
+    <a href="#serving_size/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">serving_size()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/serving_size.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The serving size in bytes: the largest image file that is stored as it was uploaded (when it also passes the metadata check and is close to the size it would be resized to).</p><p>In this order: the serving size setting when it is set; else, when the environment variable <code class="inline">UPLOAD_LIMIT_IMAGES</code> (MB) is set to a whole number above 0, that limit divided by the ratio; else the default of 0.5 MB. The old setting <code class="inline">[:bonfire_files, :max_user_images_file_size]</code> is not read. A limit for another kind of file (videos, documents) is not changed by this.</p>
+  </section>
+</section>
+<section class="detail" id="strip/3">
+
+  <div class="detail-header">
+    <a href="#strip/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">strip(filename, path, scope)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/serving_size.ex#L153" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What to do with an image that is to be kept, as far as its metadata goes: <code class="inline">:noaction</code> (store it as it is), a transformation (store what it makes), or <code class="inline">nil</code> (don't keep it: re-encode it).</p><p>The image type is the one found in the bytes (<code class="inline">scope.file_info.media_type</code>), else the one of <code class="inline">filename</code>: JPEG, PNG (animated or not), WebP or GIF. With the check <code class="inline">:location</code> (the setting, or the upload option in <code class="inline">scope</code>, see <a href="#metadata_check/0"><code class="inline">metadata_check/0</code></a>) nothing is stripped: the file is kept as it is when it has no location, else <code class="inline">nil</code>. With the check <code class="inline">:any</code>: a file with no EXIF, XMP or IPTC block is kept as it is; one with a block is stripped without re-encoding it (<a href="Bonfire.Files.MediaEdit.html#strip_to_file/3"><code class="inline">Bonfire.Files.MediaEdit.strip_to_file/3</code></a>: <code class="inline">exiftool</code>, else <code class="inline">jpegtran</code> for a JPEG, <code class="inline">webpmux</code> for a WebP, <code class="inline">gifsicle</code> for a GIF, the colour profile kept where the tool can), and the stripped copy is kept when <a href="Bonfire.Files.EmbeddedMetadata.html#find/1"><code class="inline">Bonfire.Files.EmbeddedMetadata.find/1</code></a> finds nothing left in it.</p><p>Limits: <code class="inline">nil</code> (so a re-encode, which removes the metadata) when no tool can strip the type (a PNG with no <code class="inline">exiftool</code>), when it fails, when something is left, or when the file's EXIF orientation is not 1 or can't be read (removing the EXIF of a turned picture would show it turned, and a re-encode turns the pixels). A GIF has no orientation. The setting <code class="inline">strip_author_metadata</code> is read by the exiftool strip and by <code class="inline">EmbeddedMetadata.find/1</code>, not here: when it is off, a kept original keeps its EXIF Artist and Copyright tags and ICC profile; when it is on, all metadata is removed. The other strip tools (jpegtran, gifsicle, webpmux) remove those tags in either case. The stripped copy is a temporary file marked as one, like the output of a re-encode; one whose transformation is never run (the upload is refused first) stays in the temporary directory.</p>
+  </section>
+</section>
+<section class="detail" id="upload_ratio/0">
+
+  <div class="detail-header">
+    <a href="#upload_ratio/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">upload_ratio()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/serving_size.ex#L48" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How many times the serving size an image upload may be (<code class="inline">[:bonfire_files, :image_upload_ratio]</code>, default 20). Applies to uploads made after it is saved. A high ratio lets members upload large images that are then re-encoded (which costs the server time and memory); at 1 an upload can't be bigger than what would be kept as it is.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -28,7 +28,7 @@ Checks if signup is allowed based on instance config and provided options.
 
 # `allowed_email_domains`
 
-The instance's allowed email domains for signup (an instance setting). Empty means no restriction. Values are normalized (downcased, leading `@` dropped) where they are set, not on read.
+The instance's allowed email domains for signup (an instance setting). Empty means no restriction. Normalised on write by the declared type `{:list, :domain}` (downcased, no leading `@`), so `email_on_allowed_domain?/1` matches however a domain was typed.
 
 # `by_id_email_or_username`
 
