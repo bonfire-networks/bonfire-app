@@ -137,6 +137,18 @@ jobs:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         setup: restore
         cache-suffix: -annotate
+    # TODO: remove once heif_to_webp_test's "an animated AVIF emoji keeps its 3 frames as an animated WebP, with convert only" is understood: it fails here (the WebP is not animated) and passes locally. Prints what this runner's ImageMagick reads from the fixture and writes.
+    - name: Diagnose ImageMagick with an animated AVIF
+      if: matrix.suite.suite == 'backend' && matrix.suite.partition == 1
+      continue-on-error: true
+      run: |
+        set -x
+        convert -version || magick -version
+        convert -list format | grep -iE "avif|heic|heif|webp" || true
+        identify deps/bonfire_files/test/fixtures/formats/anim.avif || true
+        convert deps/bonfire_files/test/fixtures/formats/anim.avif /tmp/anim.webp && identify /tmp/anim.webp || true
+        exiftool -WebP_Flags /tmp/anim.webp || true
+        vipsheader -a /tmp/anim.webp 2>/dev/null | grep -iE "n-pages|page-height" || true
     - name: Run tests
       if: matrix.suite.suite != 'db-down-migrations'
       # which part of the suite this job runs (`test_run` passes `--partitions` to mix when there are several)
