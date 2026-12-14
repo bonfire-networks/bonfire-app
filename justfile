@@ -10,6 +10,11 @@ set export
 
 # what flavour do we want?
 FLAVOUR := env_var_or_default('FLAVOUR', "ember")
+# the flavour CI tests when no other is picked, and whose build makes the docs and the localisation annotations (read by .github/workflows and `flavours-affected`)
+CI_FLAVOUR := env_var_or_default('CI_FLAVOUR', "community")
+# the Erlang/OTP and Elixir versions in .tool-versions (Elixir without its `-otp-NN` suffix), which CI installs too
+ERLANG_TOOL_VERSION := `awk '$1 == "erlang" {print $2}' .tool-versions`
+ELIXIR_TOOL_VERSION := `awk '$1 == "elixir" {sub(/-otp-.*/, "", $2); print $2}' .tool-versions`
 # FLAVOUR_PATH := env_var_or_default('FLAVOUR_PATH', "flavours/" + FLAVOUR)
 
 # do we want to use Docker? set as env var:
@@ -33,7 +38,7 @@ APP_DOCKER_REPO_ALT := "ghcr.io/bonfire-networks/bonfire-app"
 
 ARCH_JUST := arch()
 NUM_CPU := num_cpus()
-ARCH := if ARCH_JUST == "x86_64" { "amd64" } else { ARCH_JUST }
+ARCH := env_var_or_default('ARCH', if ARCH_JUST == "x86_64" { "amd64" } else { ARCH_JUST })
 BORE_SERVER := env_var_or_default('BORE_SERVER', "dev.bonfire.cafe")
 APP_DOCKER_IMAGE := env_var_or_default('APP_DOCKER_IMAGE', APP_DOCKER_REPO + ":latest-" + FLAVOUR + "-" + ARCH)
 DB_DOCKER_VERSION := env_var_or_default('DB_DOCKER_VERSION', "17-3.5") 
@@ -262,6 +267,77 @@ _clone_flavour_apps:
 _clone_extension name:
 	test -d extensions/{{name}} || (mkdir -p extensions && git clone https://github.com/bonfire-networks/{{name}} extensions/{{name}} || echo "Could not clone the {{name}} extension")
 	ref=$(grep -o '"{{name}}": {:git, "[^"]*", "[0-9a-f]\{40\}"' mix.lock | grep -o '[0-9a-f]\{40\}'); [ -z "$ref" ] || [ ! -d extensions/{{name}} ] || ( (git -C extensions/{{name}} cat-file -e "$ref^{commit}" 2>/dev/null || git -C extensions/{{name}} fetch -q origin) && git -C extensions/{{name}} checkout -q "$ref" ) || echo "Could not check out extensions/{{name}} at the mix.lock commit $ref, so it stays as it is"
+
+# Prints `file` from the flavour repo `name`, as of the bonfire-app commit `head`: at the commit that commit's mix.lock pins for it, or at the repo's default branch when it pins none. Clones the repo into extensions/ when it is missing; an existing clone is only fetched from, and its checkout stays as it is. Fails when the file is not there.
+_flavour-file name file head='HEAD':
+	#!/usr/bin/env bash
+	set -eo pipefail
+	dir=extensions/{{name}}
+	[ -d "$dir" ] || just _clone_extension {{name}} >&2
+	ref=$(git show "{{head}}:mix.lock" | grep -o '"{{name}}": {:git, "[^"]*", "[0-9a-f]\{40\}"' | grep -o '[0-9a-f]\{40\}' || true)
+	[ -n "$ref" ] || ref=$(git -C "$dir" ls-remote origin HEAD | cut -f1)
+	git -C "$dir" cat-file -e "$ref^{commit}" 2>/dev/null || git -C "$dir" fetch -q origin "$ref" >&2
+	git -C "$dir" show "$ref:{{file}}"
+
+# Prints which of `flavours` a mix.lock change between the bonfire-app commits `base` and `head` can affect, separated by spaces (CI passes the release list from .github/workflows/flavours.yaml). A flavour is picked when any of these is true:
+# - its own pin in mix.lock changed
+# - the pin of one of its parents changed: a flavour named in its deps.git, or a parent of that one. Ember is left out, as every flavour has it.
+# - a dep that its deps.git or deps.hex lists, and the CI_FLAVOUR's don't, changed
+# - mix.lock pins no commit for it (eg. open_science and bovenjan), and its repo's default branch got commits between the commit dates of `base` and `head`. This is a date window: an unrelated push can pick the flavour up, and a push made long after its commit misses it.
+# When no flavour is picked, prints CI_FLAVOUR. A change to ember or to a dep that all flavours share is left to that run.
+# The reasons go to stderr. Example: `just flavours-affected HEAD^ HEAD social community coordination`
+flavours-affected base head='HEAD' *flavours:
+	#!/usr/bin/env bash
+	set -eo pipefail
+	flavours=({{flavours}})
+	known=" {{CI_FLAVOUR}} ${flavours[*]} "
+	tmp=$(mktemp -d)
+	trap 'rm -rf "$tmp"' EXIT
+	changed=" $(git diff "{{base}}" "{{head}}" -- mix.lock | sed -n 's/^[-+]  "\([a-z0-9_]*\)":.*/\1/p' | sort -u | tr '\n' ' ') "
+	echo "Changed in mix.lock:$changed" >&2
+	lock=$(git show "{{head}}:mix.lock")
+	since=$(git log -1 --format=%cI "{{base}}")
+	until=$(git log -1 --format=%cI "{{head}}")
+	dep_names() {
+		[ -f "$tmp/$1" ] || { just _flavour-file "$1" deps.git "{{head}}"; just _flavour-file "$1" deps.hex "{{head}}" 2>/dev/null || true; } | sed -n 's/^\([a-z0-9_]*\) *=.*/\1/p' | sort -u > "$tmp/$1"
+		cat "$tmp/$1"
+	}
+	parents() {
+		local p
+		for p in $(dep_names "$1"); do
+			case "$known" in *" $p "*) ;; *) continue ;; esac
+			case " $seen " in *" $p "*) continue ;; esac
+			seen="$seen $p"
+			echo "$p"
+			parents "$p"
+		done
+	}
+	default_deps=" $(dep_names {{CI_FLAVOUR}} | tr '\n' ' ') "
+	picked=()
+	for f in "${flavours[@]}"; do
+		reasons=""
+		case "$changed" in *" $f "*) reasons="$reasons own pin;" ;; esac
+		seen="$f"
+		for p in $(parents "$f"); do
+			case "$changed" in *" $p "*) reasons="$reasons parent $p;" ;; esac
+		done
+		for d in $(dep_names "$f"); do
+			case "$default_deps" in *" $d "*) continue ;; esac
+			case "$known" in *" $d "*) continue ;; esac
+			case "$changed" in *" $d "*) reasons="$reasons dep $d;" ;; esac
+		done
+		if ! grep -q "^  \"$f\": {:git" <<< "$lock"; then
+			head_ref=$(git -C "extensions/$f" ls-remote origin HEAD | cut -f1)
+			git -C "extensions/$f" cat-file -e "$head_ref^{commit}" 2>/dev/null || git -C "extensions/$f" fetch -q origin "$head_ref" >&2
+			[ -z "$(git -C "extensions/$f" log -1 --format=%h --since="$since" --until="$until" "$head_ref")" ] || reasons="$reasons repo commits since {{base}};"
+		fi
+		if [ -n "$reasons" ]; then
+			picked+=("$f")
+			echo "$f:$reasons" >&2
+		fi
+	done
+	[ ${#picked[@]} -gt 0 ] || { picked=({{CI_FLAVOUR}}); echo "{{CI_FLAVOUR}}: fallback, no flavour picked" >&2; }
+	echo "${picked[*]}"
 
 _ext-migrations-copy:
 	MIX_OS_DEPS_COMPILE_PARTITION_COUNT=1 just compile
@@ -890,6 +966,12 @@ db-rollback: services
 db-rollback-all: services
 	just mix "ecto.rollback --all"
 
+# Checks that every migration rolls back: creates the database, migrates it up, then rolls everything back. Always the test database (MIX_ENV=test), as the rollback drops every table. Create and migrate come first because the test database is normally created when the app boots during `mix test`, and without it `ecto.rollback` finds no database
+db-check-down-migrations:
+	MIX_ENV=test just db-create
+	MIX_ENV=test just db-migrate
+	MIX_ENV=test just db-rollback-all
+
 #### UPDATE COMMANDS ####
 
 # Update the dev app and all dependencies/extensions/forks, and run migrations
@@ -1152,6 +1234,11 @@ _pre-push-hooks: _pre-contrib-hooks
 # just deps-clean bonfire
 # just mix format.all  # FIXME
 # just mix changelog
+
+# Writes docs/CHANGELOG-autogenerated.md (`mix changelog`, which fetches from GitHub) and fails when it has no entries, which means that fetch failed. FEDERATE=yes, as the test env mocks HTTP (Tesla.Mock in config/test.exs) unless federating, and the fetch then fails quietly
+changelog:
+	FEDERATE=yes just mix changelog
+	grep -q '^- ' docs/CHANGELOG-autogenerated.md || { echo "The changelog has no entries, so the GitHub fetch probably failed: see the log above" >&2; exit 1; }
 
 _pre-contrib-hooks: config_follow_symlinks
 	-ex +%s,/extensions/,/deps/,e -scwq config/deps.hooks.js
@@ -1668,6 +1755,10 @@ rel-build *ARGS="":
 	@echo "Please note that the build will not include any changes in clones that haven't been committed and pushed, you may want to run just contrib-release first."
 	@just rel-build-with-opts remote {{ ARGS }}
 
+# Packs the release that `rel-build` made into `_build/prod/rel/bonfire-<FLAVOUR>-<ARCH>-<distro>-<distro_version>.tar.gz`, the file a GitHub Release gets (eg. `just rel-tarball debian bookworm`)
+rel-tarball distro distro_version:
+	cd _build/prod/rel && tar -czvf bonfire-{{FLAVOUR}}-{{ARCH}}-{{distro}}-{{distro_version}}.tar.gz bonfire
+
 rel-build-with-clones *ARGS="":
 	@echo "Please note that the build will include changes in clones that haven't been committed and pushed."
 	@just rel-build-with-opts local {{ ARGS }}
@@ -1914,17 +2005,109 @@ shell:
 
 docker-cmd cmd="docker" *args='':
 	#!/usr/bin/env bash
-	export $(./tool-versions-to-env.sh 3 | xargs)
-	ELIXIR_VERSION_CLEAN="${ELIXIR_VERSION%%-otp-*}"
-	if [ "$ARCH" = "arm32v7" ]; then
-		ERLANG_VERSION_MAJOR="${ERLANG_VERSION%%.*}"
-		export ELIXIR_DOCKER_IMAGE="arm32v7/elixir:${ELIXIR_VERSION_CLEAN}-otp-${ERLANG_VERSION_MAJOR}-alpine"
-		export RUSTLER_BUILD_ALL="true"
-	else
-		export ELIXIR_DOCKER_IMAGE="hexpm/elixir:${ELIXIR_VERSION_CLEAN}-erlang-${ERLANG_VERSION}-alpine-${ALPINE_VERSION}"
-	fi
+	export $(just docker-build-env | xargs)
 	echo $ELIXIR_DOCKER_IMAGE
 	{{cmd}} {{args}}
+
+# Prints the Docker build settings for `arch` (eg. `ARCH=arm32v7 just docker-cmd …`, or CI's `arch` input) as KEY=VALUE lines: every version in .tool-versions as <TOOL>_VERSION (ELIXIR_VERSION without its `-otp-NN` suffix), then ELIXIR_DOCKER_IMAGE (arm32v7 takes the arm32v7/elixir image, which tags only the OTP major; the others hexpm's, which tags the full Erlang and Alpine versions) and RUSTLER_BUILD_ALL (true on arm32v7, which gets no precompiled NIFs). `docker-cmd` exports them, CI appends them to $GITHUB_ENV
+docker-build-env arch=ARCH:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	tool_vars=$(./tool-versions-to-env.sh 3 | xargs)
+	export $tool_vars
+	ELIXIR_VERSION="${ELIXIR_VERSION%%-otp-*}"
+	RUSTLER_BUILD_ALL=""
+	if [ "{{arch}}" = "arm32v7" ]; then
+		ELIXIR_DOCKER_IMAGE="arm32v7/elixir:${ELIXIR_VERSION}-otp-${ERLANG_VERSION%%.*}-alpine"
+		RUSTLER_BUILD_ALL="true"
+	else
+		ELIXIR_DOCKER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${ERLANG_VERSION}-alpine-${ALPINE_VERSION}"
+	fi
+	for name in $(printf '%s\n' $tool_vars | cut -d= -f1) ELIXIR_DOCKER_IMAGE RUSTLER_BUILD_ALL; do
+		echo "$name=${!name}"
+	done
+
+# Prints the Docker tags of a release as KEY=VALUE lines (CI appends them to $GITHUB_OUTPUT):
+# - tag_suffixes: the latest-* suffixes up to the stage of `version` (alpha < beta < rc < stable, from `-alpha`, `-beta` or `-rc` in it), highest first, after a `latest-<extra>` for each of `extra_suffixes`
+# - tags_by_flavour: JSON of each flavour in `flavour_release_stage` (JSON of each flavour to its highest stage, see .github/workflows/flavours.yaml) to its tag prefixes: the suffixes up to the lower of the version's stage and the flavour's, then `version` itself
+# - prerelease: false only for a stable version
+# Fails on a stage it does not know. The reasons go to stderr. Example: `just release-tags 1.2.0-beta.1 '{"social": "stable", "coordination": "alpha"}' unstable`
+release-tags version flavour_release_stage='{}' extra_suffixes='':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	stages=(alpha beta rc stable)
+	suffixes=(latest-alpha latest-beta latest-rc latest)
+	stage_index() {
+		local i
+		for i in "${!stages[@]}"; do
+			[ "${stages[$i]}" = "$1" ] && echo "$i" && return
+		done
+		echo "Unknown release stage '$1' (expected one of: ${stages[*]})" >&2
+		return 1
+	}
+	suffixes_up_to() {
+		local tags=() i extra
+		for extra in {{extra_suffixes}}; do tags+=("latest-$extra"); done
+		for ((i = $1; i >= 0; i--)); do tags+=("${suffixes[$i]}"); done
+		echo "${tags[*]}"
+	}
+	version='{{version}}'
+	case "$version" in
+		*-rc*) version_stage=rc ;;
+		*-beta*) version_stage=beta ;;
+		*-alpha*) version_stage=alpha ;;
+		*) version_stage=stable ;;
+	esac
+	version_index=$(stage_index "$version_stage")
+	[ "$version_stage" = stable ] && prerelease=false || prerelease=true
+	tag_suffixes=$(suffixes_up_to "$version_index")
+	tags_by_flavour='{}'
+	while IFS=$'\t' read -r flavour flavour_stage; do
+		flavour_index=$(stage_index "$flavour_stage")
+		index=$(( flavour_index < version_index ? flavour_index : version_index ))
+		flavour_tags="$(suffixes_up_to "$index") $version"
+		echo "Flavour '$flavour' (stage $flavour_stage) gets tags '$flavour_tags'" >&2
+		tags_by_flavour=$(jq -c --arg f "$flavour" --arg t "$flavour_tags" '. + {($f): $t}' <<< "$tags_by_flavour")
+	done < <(jq -r 'to_entries[] | "\(.key)\t\(.value)"' <<< '{{flavour_release_stage}}')
+	echo "Computed tag_suffixes='$tag_suffixes' prerelease='$prerelease' for version '$version' (stage $version_stage)" >&2
+	echo "tag_suffixes=$tag_suffixes"
+	echo "tags_by_flavour=$tags_by_flavour"
+	echo "prerelease=$prerelease"
+
+# Prints `true` when the version in mix.exs differs from the one at the commit `base`, or `base` has none (eg. it does not exist), else `false`
+version-changed base='HEAD^':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	previous=$({ git show "{{base}}:mix.exs" 2>/dev/null || true; } | grep -m 1 'version:' | cut -d '"' -f2 || true)
+	echo "Version {{APP_VSN}}, was '$previous' at {{base}}" >&2
+	[ "$previous" = "{{APP_VSN}}" ] && echo false || echo true
+
+# Prints what a release promotion publishes, as KEY=VALUE lines (CI appends them to $GITHUB_OUTPUT): `version` (default: the one in mix.exs), its tag `v<version>`, the commit that tag points at (fetched from origin), the version it is published as (`new_version`, or the same) and that one's tag, and display_version, set only when the two versions differ. Fails when the tag is missing, ie. step 1 (release.yaml) was not run for that version. Example: `just release-resolve 1.1.0-beta.29 1.1.0-rc.1`
+release-resolve version='' new_version='':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	source_version='{{ if version == "" { APP_VSN } else { version } }}'
+	target_version='{{new_version}}'
+	target_version="${target_version:-$source_version}"
+	tag="v$source_version"
+	# the tag marks the commit the version's images were built from, so everything promoted is built from that commit, wherever main has moved on to
+	git fetch -q --depth=1 origin "refs/tags/$tag:refs/tags/$tag" 2>/dev/null || git rev-parse -q --verify "refs/tags/$tag" > /dev/null || { echo "Tag $tag not found. Was step 1 (release.yaml) run for this version?" >&2; exit 1; }
+	commit=$(git rev-parse "refs/tags/$tag^{commit}")
+	echo "Promoting version '$source_version' (tag $tag, commit $commit) as '$target_version'" >&2
+	echo "version=$source_version"
+	echo "tag=$tag"
+	echo "commit=$commit"
+	echo "target_version=$target_version"
+	echo "target_tag=v$target_version"
+	echo "display_version=$([ "$target_version" != "$source_version" ] && echo "$target_version" || true)"
+
+# Prints the Docker image name for each of the space-separated tag `prefixes` (eg. `latest-beta 1.2.0`) and `flavour`, one per line: `APP_DOCKER_REPO:<prefix>-<flavour>`, with `-<arch>` after it when `arch` is given (the per-arch images a multi-arch manifest combines)
+docker-image-names prefixes flavour arch='':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	for prefix in {{prefixes}}; do
+		echo "{{APP_DOCKER_REPO}}:$prefix-{{flavour}}{{ if arch == "" { "" } else { "-" + arch } }}"
+	done
 
 @docker-compose *args='':
 	just docker compose {{args}}
@@ -2107,6 +2290,26 @@ localise-prune:
 
 @localise-tx-push:
 	tx push
+
+# Pushes to Transifex the source strings of each resource in .tx/config whose source file is here, and skips the others: a domain kept by an extension the current flavour doesn't have is never gathered by `localise-sync`. Writes to the shared Transifex project
+localise-tx-push-sources:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	resources=""
+	while read -r header source; do
+		id=$(echo "$header" | sed -E 's/^\[o:([^:]+):p:([^:]+):r:([^]]+)\]$/\2.\3/')
+		if [ -f "$source" ]; then resources="$resources $id"; else echo "Skipping $id: $source is not in this flavour"; fi
+	done < <(awk '/^\[o:/ {header=$1} /^source_file/ {print header, $3}' .tx/config)
+	[ -n "$resources" ] || { echo "No resource in .tx/config has its source here" >&2; exit 1; }
+	tx push $resources
+
+# Fails when no `.pot` in priv/localisation has a `#. URLs:` comment, ie. the ui tests ran without the annotator (BONFIRE_POT_URL_BASE set) or it annotated nothing. Run it after the ui suite
+localise-check-annotated:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	annotated=$({ grep -l '^#\. URLs:' priv/localisation/*.pot 2>/dev/null || true; } | wc -l | tr -d ' ')
+	echo "$annotated sources have page URLs"
+	[ "$annotated" -gt 0 ] || { echo "No string was annotated with the pages it rendered on, see the POAnnotator notes in the ui test log" >&2; exit 1; }
 
 # Push translations for a specific language to Transifex, to be used only if editing the .po files locally or using a different tool (pass --replace-edited-strings to override reviewed strings)
 @localise-tx-push-lang-files lang *args='':

@@ -26,6 +26,9 @@ jobs:
       matrix:
         flavour: ${{ fromJSON(inputs.flavours) }}
     steps:
+      # for `just docker-image-names`, so the names match the ones the images were pushed under
+      - uses: actions/checkout@v7
+      - uses: extractions/setup-just@v4
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
       - name: Login to DockerHub
@@ -34,13 +37,16 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Create and push manifest
+        env:
+          PREFIXES: ${{ fromJSON(inputs.tags_by_flavour)[matrix.flavour] || inputs.tags }}
+          FLAVOUR: ${{ matrix.flavour }}
         run: |
           set -e
           # Combine each requested tag prefix into a multi-arch manifest
-          for TAG in ${{ fromJSON(inputs.tags_by_flavour)[matrix.flavour] || inputs.tags }}; do
+          for TAG in $PREFIXES; do
             images=""
             for platform in amd64 aarch64 arm32v7; do
-              image=bonfirenetworks/bonfire:${TAG}-${{ matrix.flavour }}-$(echo $platform | sed 's#/#-#g')
+              image=$(just docker-image-names "$TAG" "$FLAVOUR" "$platform")
               if docker buildx imagetools inspect $image > /dev/null 2>&1; then
                 images="$images $image"
               else
@@ -48,7 +54,7 @@ jobs:
               fi
             done
             if [ -n "$images" ]; then
-              docker buildx imagetools create -t bonfirenetworks/bonfire:${TAG}-${{ matrix.flavour }} $images
+              docker buildx imagetools create -t "$(just docker-image-names "$TAG" "$FLAVOUR")" $images
             else
               echo "No images found for manifest for tag $TAG, skipping."
             fi

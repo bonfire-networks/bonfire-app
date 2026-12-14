@@ -42,35 +42,14 @@ jobs:
           fetch-depth: 5
       - name: Trust my repo
         run: export GIT_CEILING_DIRECTORIES=/__w && git config --global --add safe.directory $(realpath .)
-      - name: Detect version
-        id: version
-        uses: salsify/action-detect-and-tag-new-version@v2
-        with:
-          create-tag: false
-          version-command: |
-            grep -m 1 'version:' mix.exs | cut -d '"' -f2
+      - uses: extractions/setup-just@v4
+      # the version defaults to mix.exs's; the tag `v<version>` (release.yaml creates it in step 1) marks the commit everything here is built from
       - name: Resolve versions (inputs override detected)
         id: resolve
         env:
-          SOURCE_VERSION: ${{ inputs.version || steps.version.outputs.current-version }}
+          VERSION: ${{ inputs.version }}
           NEW_VERSION: ${{ inputs.new_version }}
-        run: |
-          set -e
-          TARGET_VERSION="${NEW_VERSION:-$SOURCE_VERSION}"
-          # The tag marks the commit the version's images were built from (release.yaml creates it in step 1). Everything built here is built from that commit, so main having moved on does not change what gets promoted.
-          git fetch --depth=1 origin "refs/tags/v${SOURCE_VERSION}:refs/tags/v${SOURCE_VERSION}" || { echo "::error::Tag v${SOURCE_VERSION} not found. Was step 1 (release.yaml) run for this version?"; exit 1; }
-          COMMIT=$(git rev-parse "refs/tags/v${SOURCE_VERSION}^{commit}")
-          echo "version=$SOURCE_VERSION" >> $GITHUB_OUTPUT
-          echo "tag=v$SOURCE_VERSION" >> $GITHUB_OUTPUT
-          echo "commit=$COMMIT" >> $GITHUB_OUTPUT
-          echo "target_version=$TARGET_VERSION" >> $GITHUB_OUTPUT
-          echo "target_tag=v$TARGET_VERSION" >> $GITHUB_OUTPUT
-          if [ "$TARGET_VERSION" != "$SOURCE_VERSION" ]; then
-            echo "display_version=$TARGET_VERSION" >> $GITHUB_OUTPUT
-          else
-            echo "display_version=" >> $GITHUB_OUTPUT
-          fi
-          echo "Promoting version '$SOURCE_VERSION' (tag v$SOURCE_VERSION, commit $COMMIT) as '$TARGET_VERSION'"
+        run: just release-resolve "$VERSION" "$NEW_VERSION" >> $GITHUB_OUTPUT
 
   flavours:
     uses: ./.github/workflows/flavours.yaml
@@ -108,6 +87,9 @@ jobs:
       matrix:
         flavour: ${{ fromJSON(needs.flavours.outputs.build) }}
     steps:
+      # for `just docker-image-names`, so the names match the ones step 1 pushed under
+      - uses: actions/checkout@v7
+      - uses: extractions/setup-just@v4
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
       - name: Login to DockerHub
@@ -124,7 +106,7 @@ jobs:
         run: |
           set -e
           # Source is the untested amd64 image from step 1 (release.yaml); only latest-unstable exists yet.
-          SOURCE=bonfirenetworks/bonfire:latest-unstable-${FLAVOUR}-amd64
+          SOURCE=$(just docker-image-names latest-unstable "$FLAVOUR" amd64)
           if ! docker buildx imagetools inspect "$SOURCE" > /dev/null 2>&1; then
             echo "Source image $SOURCE not found (was ${FLAVOUR} built+pushed in step 1?), skipping this flavour."
             exit 0
@@ -140,7 +122,7 @@ jobs:
           fi
 
           for PREFIX in $PREFIXES; do
-            TARGET=bonfirenetworks/bonfire:${PREFIX}-${FLAVOUR}-amd64
+            TARGET=$(just docker-image-names "$PREFIX" "$FLAVOUR" amd64)
             if [ -z "$DISPLAY_VERSION" ]; then
               echo "Re-tagging $SOURCE -> $TARGET (same digest)"
               docker buildx imagetools create -t "$TARGET" "$SOURCE"
@@ -271,7 +253,7 @@ jobs:
         with:
           run: |
             just rel-build
-            cd _build/prod/rel && tar -czvf bonfire-${{ env.FLAVOUR }}-amd64-${{ matrix.distro }}-${{ matrix.distro_version }}.tar.gz bonfire
+            just rel-tarball ${{ matrix.distro }} ${{ matrix.distro_version }}
           post: |
             ls .
       - name: Release to github

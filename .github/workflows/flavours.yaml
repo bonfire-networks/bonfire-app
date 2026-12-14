@@ -3,7 +3,12 @@ on:
   workflow_call:
     inputs:
       select:
-        description: 'Flavours to test: one, several comma-separated, or "all" for every flavour listed below. Empty means community.'
+        description: 'Flavours to test: one, several comma-separated, or "all" for every flavour listed below. Empty defaults to CI_FLAVOUR (justfile).'
+        required: false
+        type: string
+        default: ''
+      base:
+        description: 'With no `select`: the commit to compare mix.lock against, so the flavours the change can affect get tested (`just flavours-affected`). If no match, then tests CI_FLAVOUR (justfile).'
         required: false
         type: string
         default: ''
@@ -20,6 +25,15 @@ on:
       flavour_release_stage:
         description: 'JSON object of each flavour to the highest release stage (alpha, beta, rc or stable) whose latest-* tags it gets'
         value: ${{ jobs.flavours.outputs.flavour_release_stage }}
+      default:
+        description: 'The flavour CI tests when no other is picked, and whose build makes the docs and the localisation annotations (CI_FLAVOUR in the justfile)'
+        value: ${{ jobs.flavours.outputs.default }}
+      erlang:
+        description: 'The Erlang/OTP version CI tests on, from .tool-versions (ERLANG_TOOL_VERSION in the justfile)'
+        value: ${{ jobs.flavours.outputs.erlang }}
+      elixir:
+        description: 'The Elixir version CI tests on, from .tool-versions without its -otp-NN suffix (ELIXIR_TOOL_VERSION in the justfile)'
+        value: ${{ jobs.flavours.outputs.elixir }}
 
 # Single source of truth for the flavour lists used across release.yaml, release-promote.yaml and test.yaml.
 jobs:
@@ -30,19 +44,37 @@ jobs:
       build: ${{ steps.set.outputs.build }}
       otp: ${{ steps.set.outputs.otp }}
       flavour_release_stage: ${{ steps.set.outputs.flavour_release_stage }}
+      default: ${{ steps.set.outputs.default }}
+      erlang: ${{ steps.set.outputs.erlang }}
+      elixir: ${{ steps.set.outputs.elixir }}
     steps:
+      # the full history when there is a `base`, as it can be any earlier commit
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ inputs.base != '' && inputs.select == '' && '0' || '1' }}
+      - uses: extractions/setup-just@v4
       - id: set
         env:
           SELECT: ${{ inputs.select }}
+          BASE: ${{ inputs.base }}
         run: |
           # Add a flavour here to build it. Its stage caps the latest-* tags it gets: an alpha-stage flavour gets only latest-alpha, even when the version is a beta, rc or stable one.
           FLAVOUR_RELEASE_STAGE='{"social": "stable", "community": "stable", "bovenjan": "stable", "jacobin": "stable", "open_science": "alpha", "coordination": "alpha"}'
           echo "flavour_release_stage=$(echo "$FLAVOUR_RELEASE_STAGE" | jq -c .)" >> $GITHUB_OUTPUT
           echo "build=$(echo "$FLAVOUR_RELEASE_STAGE" | jq -c keys_unsorted)" >> $GITHUB_OUTPUT
           echo 'otp=["community", "open_science"]' >> $GITHUB_OUTPUT
-          # A push or PR passes no selection and tests community only. A name not in the list above fails here, rather than as a matrix job that can't install it.
+          DEFAULT=$(just --evaluate CI_FLAVOUR)
+          echo "default=$DEFAULT" >> $GITHUB_OUTPUT
+          echo "erlang=$(just --evaluate ERLANG_TOOL_VERSION)" >> $GITHUB_OUTPUT
+          echo "elixir=$(just --evaluate ELIXIR_TOOL_VERSION)" >> $GITHUB_OUTPUT
+          # A push or PR passes no selection but a `base`, and tests the flavours its mix.lock change can affect (CI_FLAVOUR when none). A name not in the list above fails here, rather than as a matrix job that can't install it.
+          if [ -z "$SELECT" ] && [ -n "$BASE" ]; then
+            # a force push's previous commit is not in the history any more: compare with the parent commit instead
+            git cat-file -e "$BASE^{commit}" 2>/dev/null || { echo "::warning::$BASE is not in the history, comparing with HEAD^"; BASE='HEAD^'; }
+            SELECT=$(just flavours-affected "$BASE" HEAD $(echo "$FLAVOUR_RELEASE_STAGE" | jq -r 'keys_unsorted | join(" ")') | tr ' ' ',')
+          fi
           case "$SELECT" in
-            "") TEST='["community"]' ;;
+            "") TEST=$(jq -cn --arg d "$DEFAULT" '[$d]') ;;
             all) TEST=$(echo "$FLAVOUR_RELEASE_STAGE" | jq -c keys_unsorted) ;;
             *)
               TEST=$(jq -cn --arg s "$SELECT" '$s | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != "")) | unique')

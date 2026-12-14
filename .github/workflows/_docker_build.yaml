@@ -46,7 +46,8 @@ jobs:
     permissions: write-all
     env:
       FLAVOUR: ${{ matrix.flavour }}
-      DOCKER_REPO: bonfire
+      # TODO: remove, unused since the tag names come from `just docker-image-names` (APP_DOCKER_REPO in the justfile)
+      # DOCKER_REPO: bonfire
       WITH_AI: "0"
       WITH_LV_NATIVE: "0"
       WITH_IMAGE_VIX: "1"
@@ -63,28 +64,13 @@ jobs:
       - name: Read the built commit
         id: built_commit
         run: echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
-      - name: Load .tool-versions to env
-        run: |
-          ls -la && chmod +x tool-versions-to-env.sh
-          # Run the script to extract versions and save to output
-          ./tool-versions-to-env.sh 2
-      - name: Set computed env vars
-        run: |
-          # Strip any -otp suffix from ELIXIR_VERSION
-          if [[ "$ELIXIR_VERSION" == *-otp-* ]]; then
-            ELIXIR_VERSION="${ELIXIR_VERSION%%-otp-*}"
-            echo "ELIXIR_VERSION=$ELIXIR_VERSION" >> $GITHUB_ENV
-          fi
-
-          if [ "${{ inputs.arch }}" = "arm32v7" ]; then
-            ERLANG_VERSION_MAJOR="${ERLANG_VERSION%%.*}" # e.g. 27 from 27.3.4
-            export ELIXIR_DOCKER_IMAGE="arm32v7/elixir:${ELIXIR_VERSION}-otp-${ERLANG_VERSION_MAJOR}-alpine"
-            export RUSTLER_BUILD_ALL="true"
-          else
-            export ELIXIR_DOCKER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${ERLANG_VERSION}-alpine-${ALPINE_VERSION}"
-          fi
-          echo "ELIXIR_DOCKER_IMAGE=$ELIXIR_DOCKER_IMAGE" >> $GITHUB_ENV
-          echo "RUSTLER_BUILD_ALL=$RUSTLER_BUILD_ALL" >> $GITHUB_ENV
+      # from GitHub releases rather than `cargo install`, which compiles just from source
+      - uses: extractions/setup-just@v4
+      # the .tool-versions versions and the image settings computed from them
+      - name: Set the build env
+        env:
+          BUILD_ARCH: ${{ inputs.arch }}
+        run: just docker-build-env "$BUILD_ARCH" >> $GITHUB_ENV
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -98,9 +84,6 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       -
-        name: Install tools
-        run: sudo apt-get update -y && sudo apt-get install -y cargo && cargo install just && echo "/github/home/.cargo/bin" >> $GITHUB_PATH
-      -
         name: Configure Git authentication for GitHub
         run: |
           git config --global url."https://${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
@@ -109,12 +92,11 @@ jobs:
         run: just _clone_flavour_apps && just _config_flavour ${{ env.FLAVOUR }} && just _flavour_install ${{ env.FLAVOUR }} --yes && just flavour_make_symlinks ${{ env.FLAVOUR }} && just _rel-prepare
       - name: Build docker tags list
         id: read_tags
+        env:
+          PREFIXES: ${{ fromJSON(inputs.tags_by_flavour)[matrix.flavour] || inputs.tags }}
+          BUILD_ARCH: ${{ inputs.arch }}
         run: |
-          : > docker_tags.txt
-          for PREFIX in ${{ fromJSON(inputs.tags_by_flavour)[matrix.flavour] || inputs.tags }}; do
-            echo "bonfirenetworks/${{ env.DOCKER_REPO }}:${PREFIX}-${{ env.FLAVOUR }}-${{ inputs.arch }}" >> docker_tags.txt
-          done
-          TAGS=$(paste -sd, docker_tags.txt)
+          TAGS=$(just docker-image-names "$PREFIXES" "$FLAVOUR" "$BUILD_ARCH" | paste -sd, -)
           echo "DOCKER_TAGS=$TAGS" >> $GITHUB_ENV
           echo "Tags: $TAGS"
       -
