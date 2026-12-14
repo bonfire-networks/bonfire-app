@@ -13,6 +13,50 @@ config :bonfire_gatherings, Bonfire.Gatherings.Events,
   # how wide the map's view can be, in degrees of longitude, before it takes the soonest events that have a place instead of those in the box
   map_wide_longitude: 180
 
+config :bonfire_gatherings, Bonfire.Gatherings.Calendar,
+  # how long an event with no end lasts in the "Add to calendar" links of the web calendars, which need an end (its ICS file has none)
+  default_duration: to_timeout(hour: 1),
+  # how many characters of an event's description the "Add to calendar" links of the web calendars carry (cut at a word), since browsers and calendars limit a URL's length; its ICS file has it all
+  link_description_length: 1000,
+  # how often a calendar app is told to fetch a calendar feed again (`REFRESH-INTERVAL` and `X-PUBLISHED-TTL` of `Bonfire.Gatherings.Calendar.to_ics/2`); each app decides for itself whether to follow it
+  refresh_interval: to_timeout(hour: 6),
+  # the items of the "Add to calendar" and "Subscribe in calendar" menus, in the order shown. An item with a `subscribe` format is also in the second menu, with a link to subscribe to a feed (its ICS URL): `:google`, `:outlook` (both on the host of the item's `url`) or `:webcal` (a `webcal://` URL, for apps that take one); one without is only in the first. Each has an `id`, a `name` (shown unless the id has a localised one), the `format` of its link: `:google`, `:outlook`, `:yahoo` (Yahoo's own, which AOL takes too), `:proton` (title, place and description only, it has no time parameters), `:ics` (the event's ICS file, for calendar apps), or `{Module, :function}` for another, called with the provider and the event's data and returning the URL; the web calendars also have the `url` their link starts from. Items with the same `group` are shown together in a submenu of that name. An item with `fixed: true` stays where the list puts it, whatever order a user saves or uses. The list is replaced as a whole by a config that sets it
+  providers: [
+    %{id: :ics, name: "Download iCal", format: :ics, subscribe: :webcal, fixed: true},
+    %{
+      id: :proton,
+      name: "Proton",
+      url: "https://calendar.proton.me/?action=create",
+      format: :proton
+    },
+    %{
+      id: :google,
+      name: "Google",
+      url: "https://calendar.google.com/calendar/render",
+      format: :google,
+      subscribe: :google
+    },
+    %{
+      id: :outlook_com,
+      name: "Outlook.com",
+      url: "https://outlook.live.com/calendar/deeplink/compose?path=/calendar/action/compose&rru=addevent",
+      format: :outlook,
+      subscribe: :outlook,
+      group: "Outlook"
+    },
+    %{
+      id: :outlook_work,
+      name: "Work or school",
+      url: "https://outlook.cloud.microsoft/calendar/deeplink/compose?path=/calendar/action/compose&rru=addevent",
+      format: :outlook,
+      subscribe: :outlook,
+      group: "Outlook"
+    },
+    %{id: :outlook_desktop, name: "Desktop app", format: :ics, subscribe: :webcal, group: "Outlook"},
+    %{id: :yahoo, name: "Yahoo", url: "https://calendar.yahoo.com/?v=60", format: :yahoo},
+    %{id: :aol, name: "AOL", url: "https://calendar.aol.com/?v=60", format: :yahoo}
+  ]
+
 # how an event's boundary is read and named (`Bonfire.Boundaries.Presets.object_type_config/1`): its `dimensions` loaded with a card's boundary, for what its block shows (an event's membership: who may join or ask to); named by its `presets`, whose visibility is a post boundary preset. A keyword list, so the extensions that declare a type merge
 config :bonfire_boundaries, :object_types, [
   {Bonfire.Gatherings.Event,
