@@ -141,7 +141,8 @@ To use the uploader:
   id: Needle.UID.t() | nil,
   media: Ecto.Schema.belongs_to(Bonfire.Files.Media.t()) | nil,
   media_id: Needle.UID.t() | nil,
-  pointer: Ecto.Schema.belongs_to(Needle.Pointer.t()) | nil
+  pointer: Ecto.Schema.belongs_to(Needle.Pointer.t()) | nil,
+  primary_image: boolean() | nil
 }
 ```
 
@@ -151,6 +152,7 @@ To use the uploader:
 - `id` (`Needle.UID.t() | nil`)
 - `media` (`Ecto.Schema.belongs_to(Media.t()) | nil`)
 - `media_id` (`Needle.UID.t() | nil`)
+- `primary_image` (`boolean() | nil`)
 
 # `all_allowed_media_types`
 
@@ -297,6 +299,12 @@ The page's own Open Graph or oEmbed type stays in the metadata.
 
 # `maybe_update_media_assoc`
 
+# `media_preloader`
+
+A 1-arity preload function for the `:media` association of an object (a `many_to_many` through the `bonfire_files` link rows), which loads the media with their virtual `primary_image` set from the link row of that object, in one query: `repo().preload(object, media: Bonfire.Files.media_preloader())`, or the same in a query's `preload`.
+
+Limits: a plain `:media` preload leaves `primary_image` nil on every media, so `split_primary_image/1` finds no cover. A custom preload query cannot reach the link row (Ecto adds the join after it), hence the function. It does not skip soft-deleted media, as the plain preload does not either. For objects loaded with `files: :media`, the flag is already on each link row.
+
 # `move_all_to_storage`
 
 Moves every media whose file is not on `dest_storage` yet (see `move_to_storage/3`), by id, a batch at a time. It can be stopped and run again: a media already moved is no longer selected, and one that failed is tried again by the next run.
@@ -411,6 +419,8 @@ Makes `object`'s media the ones at `urls`, eg. when the site a post was imported
 Attempt to store a file, returning an upload, for any parent item that
 participates in the meta abstraction, providing the user/context of
 the upload.
+
+`attrs[:metadata]` may flag the file as a cover image with `"primary_image"` (or `:primary_image`), set to `true` or `"true"`. The flag is not stored in the metadata: the Media returned (a new row, or the earlier row of the same creator for the same bytes) has its virtual `primary_image` field set to `true`, and `Bonfire.Files.Acts.AttachMedia.cast/2` copies it into the link row of the object the media is attached to. Limits: the flag lives on the returned struct only, so an upload of the same file without it, or a load of the media from the database, has `primary_image` nil; to read the flag of an object's media use `media_preloader/0`.
 
 # `url_cache_ttl_enqueued`
 

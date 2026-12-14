@@ -7,8 +7,6 @@ NOTE: you can override this default config in your app's `runtime.exs`, by placi
 
 # `config_module`
 
-# `declared_component`
-
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

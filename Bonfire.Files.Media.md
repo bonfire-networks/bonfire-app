@@ -28,6 +28,7 @@
   path: String.t() | nil,
   peered: Ecto.Schema.has_one(Bonfire.Data.ActivityPub.Peered.t()) | nil,
   popularity_score: float() | nil,
+  primary_image: boolean() | nil,
   replied: Ecto.Schema.has_one(Bonfire.Data.Social.Replied.t()) | nil,
   reply_count: integer() | nil,
   size: integer() | nil,
@@ -49,6 +50,7 @@
 - `media_type` (`String.t() | nil`)
 - `metadata` (`map() | nil`)
 - `deleted_at` (`DateTime.t() | nil`)
+- `primary_image` (`boolean() | nil`)
 - `holds` (`Ecto.Schema.has_many(Bonfire.Files.Hold.t())`)
 - `url` (`String.t() | nil`)
 - `object_count` (`integer() | nil`)
