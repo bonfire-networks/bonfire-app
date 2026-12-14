@@ -233,6 +233,8 @@ jobs:
         run: mix -v
       -
         name: Install mix tools
+        # outside the project: Mix loads mix.exs first, and without Hex it can't resolve hex deps
+        working-directory: ${{ runner.temp }}
         run: |
           mix local.hex --force
           mix local.rebar --force
