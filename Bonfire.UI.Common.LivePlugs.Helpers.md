@@ -3,6 +3,10 @@
 
 Like a plug, but for a liveview
 
+# `known_timezone`
+
+The zone if it is a real IANA zone name (in the time zone database), else `nil`: what a browser sends as its time zone (a connect param, or the `timezone` cookie, `Bonfire.UI.Common.Plugs.ClientTimezonePlug`) is not trusted as such.
+
 # `on_mount`
 
 ---

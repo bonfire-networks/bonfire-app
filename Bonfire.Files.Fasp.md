@@ -5,7 +5,7 @@ Which FASP stores a media: the media side of the FASP glue. The FASP side (the p
 
 # `check_hold`
 
-Reads the provider's status of a `hold` and saves it: the on-demand check (there is no poll job, and no webhook yet).
+Reads the provider's status of a `hold` and saves it: the on-demand check (there is no poll job; the provider's webhooks, `receive_hook/2`, set the status without a call).
 
 - `:ok` and `:rejected` are final: the hold is returned as it is, with no call.
 - `:enqueued`: asks the provider once (`Fasp.Media.Client.media/2`, not cached here, the caller's cache is the debounce). The answer `:ok` makes the hold `:ok`; `:rejected` makes it `:rejected`, with the reason's `code` as `reason_code`; `:enqueued`, `:processing` or a status we don't know (a warning is logged) leave it `:enqueued`.
@@ -36,6 +36,16 @@ The URL at which the provider serves the media of a hold (given as the hold, or 
 The extension is the media's own, so the provider keeps its type. The namespace is asked once per provider and hour (`Bonfire.Fasp.Client.cached_capability_call/3`), the signature is computed here.
 
 Limits: it does not check the hold's `status`, a caller that has none (`Bonfire.Files.FaspStorage`, which is given only a locator's id) leaves that to whoever set the locator; the provider is not asked whether it still has the file; an id that is only a `request_id` (no Peer id before it) gives `nil`, as there is no telling which provider it is of. Alternative: `check_hold/1` for the status.
+
+# `receive_hook`
+
+Applies a webhook the provider `peer` (the verified `Fasp.Peer` that sent it) posted to us, given as its raw JSON `body`: the push counterpart of `check_hold/1`.
+
+The body's `hook` decides, not the URL it came to. The hold is found by the peer's id and the payload's `id` (the hold's `request_id`; an integer is read as its string), so a provider can only change its own holds. When that hold is `:enqueued`, `create` makes it `:ok` and gives its media the locator file, and `reject` makes it `:rejected` with the reason's `code` and applies the fallback, exactly as `check_hold/1` does for those answers; the provider is not called.
+
+Returns `:ok` for every well-formed hook, including one for a hold we don't have (eg. its media was deleted), a hold that is already final (left as it is), a `delete` hook (not acted on, logged: a hold whose file the provider removed stays as it is) and an unknown hook (logged), as the provider rolls its store back on any other answer. Returns `{:error, :invalid}` for a body that is not a JSON object with a `hook` and a `data` object that has an `id`.
+
+Limits: a `create` or `reject` for a hold that is `:ok` or `:rejected` is ignored, so a provider can't change a final status (nor correct a wrong one); the payload's `status` is not read, the hook's name is; two hooks at the same moment for one hold can both apply. Alternative: `check_hold/1` asks the provider for the status.
 
 # `supports_kind?`
 

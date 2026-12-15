@@ -95,6 +95,14 @@ The ids of the events the search index finds for `term`, at most `search_limit` 
 
 Whether there is a search index to ask (else `search/2` returns nil and the page offers no search).
 
+# `tag_groups`
+
+The `tags` filter of a list of events by a category and/or a tag (a label), as the events page and its calendar feed (`Bonfire.Gatherings.CalendarFeed`) both use it: `{:ok, %{category: category, tag: tag, tags: groups}}`, where `groups` is a list of lists of ids (an event must be tagged with one of each list: the category and its direct subtopics, and the tag alone), or `[]` when there is neither.
+
+`category_ref` and `tag_ref` are a username or an id, or `nil`. Each is found with the viewer's read boundary (`current_user` in `opts`), so one they may not read is `{:error, :not_found}` like one that does not exist. Limitations: one level of subtopics (as a group's page lists), the tag has none; needs `bonfire_classify`, else `{:error, :not_found}`.
+
+Cost: one query for each of `category_ref` and `tag_ref` given, one more for the category's subtopics.
+
 # `update`
 
 Updates an event's name, summary and body, its time span, its place, and its hashtags and categories.

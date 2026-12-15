@@ -114,6 +114,10 @@ Given a set of filters, returns an Ecto.Query for matching post contents.
 
 # `query_base`
 
+# `sanitise_edit`
+
+The `name`, `summary` and `html_body` of post content `attrs` with markup that would run removed, as an edit stores them; other keys are left as they are. `sanitise` is an import source's choice for the body (see `Text.maybe_sane_html/2`), nil for the usual one. Limitation: it sanitises what it is given, so it is for content that has not been through publishing's preparation.
+
 # `search_query`
 
 Performs a search query on post contents based on the given text.

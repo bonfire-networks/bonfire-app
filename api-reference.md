@@ -148,6 +148,7 @@ process dictionary for correlation with the HTTP request in `ServerTimingPlug`.
 Similar to LivePlugs.AllowTestSandbox but for regular HTTP requests.
 
   - [Bonfire.UI.Common.Plugs.CSPReport](Bonfire.UI.Common.Plugs.CSPReport.md): Receives the Content-Security-Policy violation reports that browsers POST to `path/0`, so the report-only script policy shows what enforcing it would break.
+  - [Bonfire.UI.Common.Plugs.ClientTimezonePlug](Bonfire.UI.Common.Plugs.ClientTimezonePlug.md): Sets `client_timezone` in the conn's assigns from the `timezone` cookie that the browser keeps up to date (`bonfire_basic.js`), when it names a real zone (`Bonfire.UI.Common.LivePlugs.Helpers.known_timezone/1`, which also reads the zone a connected LiveView sends), and when no zone is set already. It is how a controller, which has no LiveView socket, knows the zone of a guest.
   - [Bonfire.UI.Common.Plugs.ContentSecurityPolicy](Bonfire.UI.Common.Plugs.ContentSecurityPolicy.md): Adds to the response's `content-security-policy` header the directives that cannot break a page, and sends the script policy as `content-security-policy-report-only`, so a browser logs what an enforced policy would block without blocking it.
   - [Bonfire.UI.Common.Plugs.IframeEmbeddablePlug](Bonfire.UI.Common.Plugs.IframeEmbeddablePlug.md): Removes the default `x-frame-options: SAMEORIGIN` header set by
 `put_secure_browser_headers` and replaces it with a CSP `frame-ancestors`
@@ -226,6 +227,7 @@ URL param (`?token=...`).
   - [Bonfire.UI.Me.Plugs.LoadCurrentAccount](Bonfire.UI.Me.Plugs.LoadCurrentAccount.md)
   - [Bonfire.UI.Me.Plugs.LoadCurrentAccountUsers](Bonfire.UI.Me.Plugs.LoadCurrentAccountUsers.md)
   - [Bonfire.UI.Me.Plugs.LoadCurrentUser](Bonfire.UI.Me.Plugs.LoadCurrentUser.md)
+  - [Bonfire.UI.Me.Plugs.LoadCurrentUserFromURIAuthToken](Bonfire.UI.Me.Plugs.LoadCurrentUserFromURIAuthToken.md): Sets `current_user` for routes that feed readers and downloads fetch, from whichever of these comes first, and skips the other: a valid `?token=` (`Bonfire.Me.Auth.URIAuthToken`, which needs no session, so none is read), else the session as `Bonfire.UI.Me.Plugs.LoadCurrentUser` does (which does not look at the token). A token that is not valid for the route, or was rotated, is ignored, so the request gets the session's answer, or a guest's.
   - [Bonfire.UI.Me.Plugs.UserRequired](Bonfire.UI.Me.Plugs.UserRequired.md)
   - [Bonfire.UI.Me.Plugs.UserSessionRequired](Bonfire.UI.Me.Plugs.UserSessionRequired.md): Lightweight auth gate for hot endpoints (e.g. tag/@mention autocomplete on every keystroke):
 requires an authenticated user SESSION but does NOT load the full user struct from the DB
@@ -678,6 +680,7 @@ Back by a global cache of known query_modules to be queried by their schema, or 
   - [Bonfire.Common.Settings.IdCutoffs](Bonfire.Common.Settings.IdCutoffs.md): Records and reads per-instance chronological ID cutoffs.
   - [Bonfire.Common.Settings.LiveHandler](Bonfire.Common.Settings.LiveHandler.md)
   - [Bonfire.Common.Settings.LoadInstanceConfig](Bonfire.Common.Settings.LoadInstanceConfig.md): Loads instance Settings (see `Bonfire.Common.Settings`) from DB into OTP config / application env (see `Bonfire.Common.Config`)
+  - [Bonfire.Common.Settings.OrderedSubset](Bonfire.Common.Settings.OrderedSubset.md): Works out what an `{:ordered_subset, options}` setting (see `Bonfire.Common.Settings.ValueType`) shows: which of the options, in what order, when some options are fixed.
   - [Bonfire.Common.Settings.ValueType](Bonfire.Common.Settings.ValueType.md): The value types a setting's declaration can name with `type:` (see `Bonfire.Common.Settings.declare_and_get/4`), and the casting and checking that every write of a declared key goes through.
   - [Bonfire.Common.SettingsHookModule](Bonfire.Common.SettingsHookModule.md): A global registry of modules that follow a setting: they process its stored value when it is read (`settings_loaded/2`), and they react when it is written at instance scope (`settings_set/2`). A module implements either callback, or both, besides `settings_hook_paths/0`.
   - [Bonfire.Common.Simulation](Bonfire.Common.Simulation.md): Fake data generators
@@ -708,6 +711,7 @@ without the starting time penalty.
 and caching strategies.
   - [Bonfire.Common.Text.SanitizeHTML](Bonfire.Common.Text.SanitizeHTML.md)
   - [Bonfire.Common.Text.SanitizeImportedHTML](Bonfire.Common.Text.SanitizeImportedHTML.md): Sanitises the HTML of an article imported from another site (eg. Ghost, WordPress), keeping more of its structure than `Bonfire.Common.Text.SanitizeHTML`: figures and their captions, sections, galleries, `picture`, `details`, audio and video players, superscripts and subscripts, a text's writing direction (`dir`), a link's `rel` tokens, and the source's own card and block classes (`kg-*`, `wp-block-*`, alignment, image size, `language-*`). Everything `SanitizeHTML` allows is allowed too. Anything that could run is removed with its content: scripts, styles, forms and their controls, SVG, iframes, objects and embeds; as are event, `style` and `data-*` attributes, and URLs that aren't web addresses.
+  - [Bonfire.Common.Text.SanitizePageHTML](Bonfire.Common.Text.SanitizePageHTML.md): Sanitises the HTML of a page or a section written on this instance: everything `Bonfire.Common.Text.SanitizeImportedHTML` does (its tags, attributes and URLs, and removing anything that could run), except that a `class` keeps every token that looks like a utility class, as the layout of a page is written with them.
   - [Bonfire.Common.TriggerCI](Bonfire.Common.TriggerCI.md): WIP: A module for triggering CI/CD rebuilds across different providers.
 Requires explicit provider specification for reliable operation.
   - [Bonfire.Common.Types](Bonfire.Common.Types.md): Helpers for handling the type of objects (structs and more)
@@ -918,6 +922,10 @@ Context for `Bonfire.Data.ActivityPub.Peered`
   - [Bonfire.Gatherings.API.APActivityEventsMastoAdapter](Bonfire.Gatherings.API.APActivityEventsMastoAdapter.md): Mastodon-compatible Events API adapter using GraphQL.
   - [Bonfire.Gatherings.API.APActivityEventsMastoAdapter.GraphQL](Bonfire.Gatherings.API.APActivityEventsMastoAdapter.GraphQL.md)
   - [Bonfire.Gatherings.Acts.Membership](Bonfire.Gatherings.Acts.Membership.md): Applies who may attend an event (a slug of the `membership` dimension: `open`, `local:members`, `on_request` or `invite_only`) to the event the epic has just stored, inside the same transaction as the insert, so an event whose membership is refused is not stored. It runs before the event is federated, as what is sent of how it takes answers is read from that membership.
+  - [Bonfire.Gatherings.Calendar](Bonfire.Gatherings.Calendar.md): An event for calendars: whether it lasts whole days, the "Add to calendar" links of the web calendars, and its iCalendar (ICS) file.
+
+  - [Bonfire.Gatherings.CalendarFeed](Bonfire.Gatherings.CalendarFeed.md): A feed as a calendar to subscribe to: the upcoming events of any feed (the local feed, a person's, ...), as an iCalendar file, which a calendar app fetches again from time to time. Served by `Bonfire.UI.Social.FeedController` for `/feed/:feed_name[/:param]/feed.ics`.
+
   - [Bonfire.Gatherings.Event](Bonfire.Gatherings.Event.md): A native Event. A `Needle.Virtual` (a DB view over the shared pointers table, filtered by `table_id`) with no columns of its own: every field lives in a reusable mixin (`post_content` for name, summary and body, `time_span` for when, `primary_geolocation` for where, and so on), so deleting it through its pointer keeps it restorable.
   - [Bonfire.Gatherings.Event.Create](Bonfire.Gatherings.Event.Create.md): Builds the initial `Bonfire.Gatherings.Event` changeset for the event-creation epic and registers it for insertion via `Bonfire.Ecto.Acts.Work`.
   - [Bonfire.Gatherings.EventCategories](Bonfire.Gatherings.EventCategories.md): Deprecated, until how a native event holds an FEP-8a8e category is decided (possibly as topics in a scheme): until then the `/events` category chips filter by the hashtag of the same name.
@@ -1030,6 +1038,8 @@ query per page instead of one per user. Mirrors `Bonfire.Me.API.FollowCountsData
   - [Bonfire.Me.Acts.Creator](Bonfire.Me.Acts.Creator.md): An act that deals with maintaining a `Created` record for a changeset.
   - [Bonfire.Me.Archive.LiveHandler](Bonfire.Me.Archive.LiveHandler.md)
   - [Bonfire.Me.Auth.BearerToken](Bonfire.Me.Auth.BearerToken.md): Issues and verifies signed Phoenix.Token bearer tokens.
+  - [Bonfire.Me.Auth.URIAuthToken](Bonfire.Me.Auth.URIAuthToken.md): Tokens for URLs that feed readers and downloads fetch without a session cookie (Atom, RSS and ICS feeds, Markdown exports): a `?token=` on the URL stands for the user who got it.
+  - [Bonfire.Me.Auth.URIAuthToken.LiveHandler](Bonfire.Me.Auth.URIAuthToken.LiveHandler.md): Events that end the links the user subscribed with (`Bonfire.Me.Auth.URIAuthToken`): one feed's (`reset`, from `Bonfire.UI.Me.ResetSubscriptionLinkLive`) or all of them (`reset_all`, from `Bonfire.UI.Me.ResetSubscriptionLinksLive`).
   - [Bonfire.Me.Characters](Bonfire.Me.Characters.md): Shared helpers for character types (such as User or Category)
   - [Bonfire.Me.DeleteWorker](Bonfire.Me.DeleteWorker.md): Handles queued deletion of a user and its data.
   - [Bonfire.Me.EmailAllowedDomainsLoginProvider](Bonfire.Me.EmailAllowedDomainsLoginProvider.md): Implements `Bonfire.Me.LoginEmailProvider` so that anyone whose email is on the instance's

@@ -54,7 +54,8 @@
      | :popularity_score
      | :object_count
      | :last_used
-     | :starts_at)
+     | :starts_at
+     | :upcoming_first)
     | nil,
   sort_order: (:asc | :desc) | nil,
   subject_circles: Bonfire.Social.FeedFilters.StringList.t() | nil,
@@ -113,7 +114,8 @@
  | :popularity_score
  | :object_count
  | :last_used
- | :starts_at)
+ | :starts_at
+ | :upcoming_first)
 | nil`)
 - `show_objects_only_once` (`boolean() | nil`)
 - `dedup_by_like_or_boost` (`boolean() | nil`)

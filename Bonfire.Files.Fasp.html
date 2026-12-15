@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-B16CFD66.js"></script>
+    <script defer src="dist/sidebar_items-A252FC88.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -141,7 +141,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Reads the provider's status of a <code class="inline">hold</code> and saves it: the on-demand check (there is no poll job, and no webhook yet).</p></div>
+        <div class="summary-synopsis"><p>Reads the provider's status of a <code class="inline">hold</code> and saves it: the on-demand check (there is no poll job; the provider's webhooks, <a href="#receive_hook/2"><code class="inline">receive_hook/2</code></a>, set the status without a call).</p></div>
 
     </div>
 
@@ -182,6 +182,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>The URL at which the provider serves the media of a hold (given as the hold, or the id of its locator, <a href="#locator_id/1"><code class="inline">locator_id/1</code></a>), signed by us (<code class="inline">Fasp.Media.PublicUrl.build/4</code>), or <code class="inline">nil</code>: no hold has that id, its media has no extension listed for its type (<a href="Bonfire.Files.MimeTypes.html#canonical_extension/1"><code class="inline">Bonfire.Files.MimeTypes.canonical_extension/1</code></a>), the provider is gone, or its namespace can't be had.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#receive_hook/2" data-no-tooltip="" translate="no">receive_hook(peer, body)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Applies a webhook the provider <code class="inline">peer</code> (the verified <code class="inline">Fasp.Peer</code> that sent it) posted to us, given as its raw JSON <code class="inline">body</code>: the push counterpart of <a href="#check_hold/1"><code class="inline">check_hold/1</code></a>.</p></div>
 
     </div>
 
@@ -228,7 +238,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Reads the provider's status of a <code class="inline">hold</code> and saves it: the on-demand check (there is no poll job, and no webhook yet).</p><ul><li><code class="inline">:ok</code> and <code class="inline">:rejected</code> are final: the hold is returned as it is, with no call.</li><li><code class="inline">:enqueued</code>: asks the provider once (<code class="inline">Fasp.Media.Client.media/2</code>, not cached here, the caller's cache is the debounce). The answer <code class="inline">:ok</code> makes the hold <code class="inline">:ok</code>; <code class="inline">:rejected</code> makes it <code class="inline">:rejected</code>, with the reason's <code class="inline">code</code> as <code class="inline">reason_code</code>; <code class="inline">:enqueued</code>, <code class="inline">:processing</code> or a status we don't know (a warning is logged) leave it <code class="inline">:enqueued</code>.</li><li>A call that fails (an error, an unsigned answer, a timeout, a peer that is gone) writes nothing and returns the hold.</li></ul><p>Returns <code class="inline">{:ok, hold}</code> with the hold as it is now. Limits: a final status is never checked again, so a file the provider later loses stays <code class="inline">:ok</code>; the 401 of a provider that lost our registration is not marked here (<code class="inline">Bonfire.Fasp.Client.cached_capability_call/3</code> marks it, this call is not wrapped in it); two checks at the same moment can both call the provider. Alternative: a background job per hold, not built.</p>
+<p>Reads the provider's status of a <code class="inline">hold</code> and saves it: the on-demand check (there is no poll job; the provider's webhooks, <a href="#receive_hook/2"><code class="inline">receive_hook/2</code></a>, set the status without a call).</p><ul><li><code class="inline">:ok</code> and <code class="inline">:rejected</code> are final: the hold is returned as it is, with no call.</li><li><code class="inline">:enqueued</code>: asks the provider once (<code class="inline">Fasp.Media.Client.media/2</code>, not cached here, the caller's cache is the debounce). The answer <code class="inline">:ok</code> makes the hold <code class="inline">:ok</code>; <code class="inline">:rejected</code> makes it <code class="inline">:rejected</code>, with the reason's <code class="inline">code</code> as <code class="inline">reason_code</code>; <code class="inline">:enqueued</code>, <code class="inline">:processing</code> or a status we don't know (a warning is logged) leave it <code class="inline">:enqueued</code>.</li><li>A call that fails (an error, an unsigned answer, a timeout, a peer that is gone) writes nothing and returns the hold.</li></ul><p>Returns <code class="inline">{:ok, hold}</code> with the hold as it is now. Limits: a final status is never checked again, so a file the provider later loses stays <code class="inline">:ok</code>; the 401 of a provider that lost our registration is not marked here (<code class="inline">Bonfire.Fasp.Client.cached_capability_call/3</code> marks it, this call is not wrapped in it); two checks at the same moment can both call the provider. Alternative: a background job per hold, not built.</p>
   </section>
 </section>
 <section class="detail" id="hold_for/1">
@@ -241,7 +251,7 @@ Bonfire
       <h1 class="signature" translate="no">hold_for(media_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/fasp.ex#L109" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/fasp.ex#L172" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -263,7 +273,7 @@ Bonfire
       <h1 class="signature" translate="no">locator_id(hold)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/fasp.ex#L150" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/fasp.ex#L213" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -319,6 +329,28 @@ Bonfire
 <p>The URL at which the provider serves the media of a hold (given as the hold, or the id of its locator, <a href="#locator_id/1"><code class="inline">locator_id/1</code></a>), signed by us (<code class="inline">Fasp.Media.PublicUrl.build/4</code>), or <code class="inline">nil</code>: no hold has that id, its media has no extension listed for its type (<a href="Bonfire.Files.MimeTypes.html#canonical_extension/1"><code class="inline">Bonfire.Files.MimeTypes.canonical_extension/1</code></a>), the provider is gone, or its namespace can't be had.</p><p>The extension is the media's own, so the provider keeps its type. The namespace is asked once per provider and hour (<code class="inline">Bonfire.Fasp.Client.cached_capability_call/3</code>), the signature is computed here.</p><p>Limits: it does not check the hold's <code class="inline">status</code>, a caller that has none (<a href="Bonfire.Files.FaspStorage.html"><code class="inline">Bonfire.Files.FaspStorage</code></a>, which is given only a locator's id) leaves that to whoever set the locator; the provider is not asked whether it still has the file; an id that is only a <code class="inline">request_id</code> (no Peer id before it) gives <code class="inline">nil</code>, as there is no telling which provider it is of. Alternative: <a href="#check_hold/1"><code class="inline">check_hold/1</code></a> for the status.</p>
   </section>
 </section>
+<section class="detail" id="receive_hook/2">
+
+  <div class="detail-header">
+    <a href="#receive_hook/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">receive_hook(peer, body)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/fasp.ex#L117" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Applies a webhook the provider <code class="inline">peer</code> (the verified <code class="inline">Fasp.Peer</code> that sent it) posted to us, given as its raw JSON <code class="inline">body</code>: the push counterpart of <a href="#check_hold/1"><code class="inline">check_hold/1</code></a>.</p><p>The body's <code class="inline">hook</code> decides, not the URL it came to. The hold is found by the peer's id and the payload's <code class="inline">id</code> (the hold's <code class="inline">request_id</code>; an integer is read as its string), so a provider can only change its own holds. When that hold is <code class="inline">:enqueued</code>, <code class="inline">create</code> makes it <code class="inline">:ok</code> and gives its media the locator file, and <code class="inline">reject</code> makes it <code class="inline">:rejected</code> with the reason's <code class="inline">code</code> and applies the fallback, exactly as <a href="#check_hold/1"><code class="inline">check_hold/1</code></a> does for those answers; the provider is not called.</p><p>Returns <code class="inline">:ok</code> for every well-formed hook, including one for a hold we don't have (eg. its media was deleted), a hold that is already final (left as it is), a <code class="inline">delete</code> hook (not acted on, logged: a hold whose file the provider removed stays as it is) and an unknown hook (logged), as the provider rolls its store back on any other answer. Returns <code class="inline">{:error, :invalid}</code> for a body that is not a JSON object with a <code class="inline">hook</code> and a <code class="inline">data</code> object that has an <code class="inline">id</code>.</p><p>Limits: a <code class="inline">create</code> or <code class="inline">reject</code> for a hold that is <code class="inline">:ok</code> or <code class="inline">:rejected</code> is ignored, so a provider can't change a final status (nor correct a wrong one); the payload's <code class="inline">status</code> is not read, the hook's name is; two hooks at the same moment for one hold can both apply. Alternative: <a href="#check_hold/1"><code class="inline">check_hold/1</code></a> asks the provider for the status.</p>
+  </section>
+</section>
 <section class="detail" id="supports_kind?/1">
 
   <div class="detail-header">
@@ -329,7 +361,7 @@ Bonfire
       <h1 class="signature" translate="no">supports_kind?(kind)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/fasp.ex#L218" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/fasp.ex#L281" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

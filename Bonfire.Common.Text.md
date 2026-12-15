@@ -409,6 +409,14 @@ Renders markdown (HTML stays as it is) and then takes the markup out, for a text
     iex> markdown_to_text(nil)
     nil
 
+Paragraphs and headings are kept apart by a blank line, and line breaks and list items start a new line, so the text reads right outside the app (a calendar, an email's plain part); in HTML these show as spaces. Lists get no bullet or number, links keep their text but lose their URL, and tables run together.
+
+    iex> markdown_to_text("It's **on**\n\nBring food")
+    "It's on\n\nBring food"
+
+    iex> markdown_to_text("<p>Fish &amp; chips<br>at 6</p><ul><li>a</li><li>b</li></ul>")
+    "Fish & chips\nat 6\n\na\nb"
+
 # `mask_markdown_code`
 
 Replaces each code span and code block in Markdown with an opaque token, so that processing meant for prose (sanitizing, mentions and hashtags, emoji, link rewriting...) can't alter code. Returns the masked text and a function that puts the original code back.
@@ -509,6 +517,7 @@ Uses HtmlSanitizeEx if enabled, otherwise returns input.
 As `maybe_sane_html/1`, with the sanitising an import source's admin chose for its articles' bodies:
 
 - `:imported`: keeps more of an imported article's structure (see `Bonfire.Common.Text.SanitizeImportedHTML`), still without anything that could run;
+- `:page`: as `:imported`, also keeping utility classes, for the pages and sections an instance's writers make (see `Bonfire.Common.Text.SanitizePageHTML`);
 - `:unsafe`: the HTML as it came, for a source whose authors are trusted (whoever can write raw HTML there could then run script here);
 - anything else (`:strict`, nil): `maybe_sane_html/1`.
 

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.8">
+
+
+    <title>Bonfire.Me.Auth.URIAuthToken — Bonfire v1.1.3-community-alpha.8</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-A252FC88.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.8
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Me.<wbr />Auth.<wbr />URIAuthToken</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.8)</small>
+
+    </h1>
+
+<a href="Bonfire.Me.Auth.URIAuthToken.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/accounts/uri_auth_token.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Tokens for URLs that feed readers and downloads fetch without a session cookie (Atom, RSS and ICS feeds, Markdown exports): a <code class="inline">?token=</code> on the URL stands for the user who got it.</p><p>A token is signed through <a href="Bonfire.Me.Auth.BearerToken.html"><code class="inline">Bonfire.Me.Auth.BearerToken</code></a> with its own salt, for one user and one name (a feed name such as <code class="inline">&quot;my&quot;</code>, or <code class="inline">&quot;markdown&quot;</code>), and optionally one scope (the subject or object the URL is about), and records when it was issued. It does not expire, and a password change does not end it (a feed reader cannot sign in again). The user ends tokens with <a href="#rotate/2"><code class="inline">rotate/2</code></a> (one name) or <a href="#rotate_all/1"><code class="inline">rotate_all/1</code></a> (every name): each stores a &quot;revoked before&quot; time in the user's settings, and a token issued before it is refused.</p><p>Limitations: a token is a bearer credential, so anyone with the URL reads what the user may read from it, until it is rotated. It cannot be ended by itself, only together with the other tokens of its name (every scope of it), and it is not recorded anywhere but in the URLs it was given out in.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#load_user/3" data-no-tooltip="" translate="no">load_user(token, feed, scope \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The user a token stands for, or <code class="inline">nil</code> when it is not valid for this name and scope or was rotated. Loads the user as <code class="inline">Users.get_current/1</code> does for a session (one query), and reads the &quot;revoked before&quot; times from the settings that load brings, so checking them adds none. Does not check the account's sessions, so a password change leaves the token valid.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#revoked?/3" data-no-tooltip="" translate="no">revoked?(user, feed, issued_at)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a token for this name, issued at <code class="inline">issued_at</code>, was ended by <a href="#rotate/2"><code class="inline">rotate/2</code></a> or <a href="#rotate_all/1"><code class="inline">rotate_all/1</code></a>. Reads the user's loaded settings: no query.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#rotate/2" data-no-tooltip="" translate="no">rotate(user, feed)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Ends every token issued so far for this user and name, whatever its scope: <code class="inline">{:ok, revoked_before}</code> (the time, in microseconds). A token signed after this works.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#rotate_all/1" data-no-tooltip="" translate="no">rotate_all(user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Ends every token issued so far for this user, for every name: <code class="inline">{:ok, revoked_before}</code>. A token signed after this works.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sign/3" data-no-tooltip="" translate="no">sign(user_or_id, feed, scope \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Signs a token for this user (or user id) and name (a string or an atom). With a <code class="inline">scope</code> (eg. the username in a feed's URL, or the id of the object a URL is for), the token only reads as valid for that same scope, so one token cannot be used on another subject's or object's URL; rotating still ends the tokens of every scope of the name together, as nothing is stored per scope. A name that is not about one subject leaves it <code class="inline">nil</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#verify/3" data-no-tooltip="" translate="no">verify(token, feed, scope \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Reads the token as signed for this name and scope: <code class="inline">{:ok, user_id, issued_at}</code>, or <code class="inline">:error</code> for a token that is forged, for another name or scope (a token with no scope is not valid for a scope, nor the reverse), or not a token. Does not check whether it was rotated, nor load anything: see <a href="#load_user/3"><code class="inline">load_user/3</code></a>.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="load_user/3">
+
+    <span id="load_user/2"></span>
+
+  <div class="detail-header">
+    <a href="#load_user/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">load_user(token, feed, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/accounts/uri_auth_token.ex#L51" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The user a token stands for, or <code class="inline">nil</code> when it is not valid for this name and scope or was rotated. Loads the user as <code class="inline">Users.get_current/1</code> does for a session (one query), and reads the &quot;revoked before&quot; times from the settings that load brings, so checking them adds none. Does not check the account's sessions, so a password change leaves the token valid.</p>
+  </section>
+</section>
+<section class="detail" id="revoked?/3">
+
+  <div class="detail-header">
+    <a href="#revoked?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">revoked?(user, feed, issued_at)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/accounts/uri_auth_token.ex#L62" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a token for this name, issued at <code class="inline">issued_at</code>, was ended by <a href="#rotate/2"><code class="inline">rotate/2</code></a> or <a href="#rotate_all/1"><code class="inline">rotate_all/1</code></a>. Reads the user's loaded settings: no query.</p>
+  </section>
+</section>
+<section class="detail" id="rotate/2">
+
+  <div class="detail-header">
+    <a href="#rotate/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">rotate(user, feed)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/accounts/uri_auth_token.ex#L78" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Ends every token issued so far for this user and name, whatever its scope: <code class="inline">{:ok, revoked_before}</code> (the time, in microseconds). A token signed after this works.</p>
+  </section>
+</section>
+<section class="detail" id="rotate_all/1">
+
+  <div class="detail-header">
+    <a href="#rotate_all/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">rotate_all(user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/accounts/uri_auth_token.ex#L98" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Ends every token issued so far for this user, for every name: <code class="inline">{:ok, revoked_before}</code>. A token signed after this works.</p>
+  </section>
+</section>
+<section class="detail" id="sign/3">
+
+    <span id="sign/2"></span>
+
+  <div class="detail-header">
+    <a href="#sign/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sign(user_or_id, feed, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/accounts/uri_auth_token.ex#L21" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Signs a token for this user (or user id) and name (a string or an atom). With a <code class="inline">scope</code> (eg. the username in a feed's URL, or the id of the object a URL is for), the token only reads as valid for that same scope, so one token cannot be used on another subject's or object's URL; rotating still ends the tokens of every scope of the name together, as nothing is stored per scope. A name that is not about one subject leaves it <code class="inline">nil</code>.</p>
+  </section>
+</section>
+<section class="detail" id="verify/3">
+
+    <span id="verify/2"></span>
+
+  <div class="detail-header">
+    <a href="#verify/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">verify(token, feed, scope \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/accounts/uri_auth_token.ex#L30" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Reads the token as signed for this name and scope: <code class="inline">{:ok, user_id, issued_at}</code>, or <code class="inline">:error</code> for a token that is forged, for another name or scope (a token with no scope is not valid for a scope, nor the reverse), or not a token. Does not check whether it was rotated, nor load anything: see <a href="#load_user/3"><code class="inline">load_user/3</code></a>.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>
