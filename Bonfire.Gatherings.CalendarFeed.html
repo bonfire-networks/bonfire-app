@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.8">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.9">
 
 
-    <title>Bonfire.Gatherings.CalendarFeed — Bonfire v1.1.3-community-alpha.8</title>
+    <title>Bonfire.Gatherings.CalendarFeed — Bonfire v1.1.3-community-alpha.9</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A252FC88.js"></script>
+    <script defer src="dist/sidebar_items-1D1E5597.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.8
+          v1.1.3-community-alpha.9
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Gatherings.<wbr />CalendarFeed</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.8)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.9)</small>
 
     </h1>
 
@@ -203,7 +203,7 @@ Bonfire
       <h1 class="signature" translate="no">feed(feed_name, filters \\ %{}, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar_feed.ex#L24" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar_feed.ex#L23" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -212,7 +212,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The calendar of the events in a feed, as the file of <code class="inline">Calendar.to_ics/2</code>, named and with its refresh hint: <code class="inline">{:ok, ics}</code>.</p><p><code class="inline">feed_name</code> and <code class="inline">filters</code> are those of <a href="Bonfire.Social.FeedLoader.html#feed/3"><code class="inline">Bonfire.Social.FeedLoader.feed/3</code></a>, so the feed's own filters apply (eg. <code class="inline">by</code> for a person's), on top of the events-only and upcoming filters. Each event is shown only if the viewer (<code class="inline">current_user</code> in <code class="inline">opts</code>, none for a guest) may read it. Other <code class="inline">opts</code> are <code class="inline">limit</code> and <code class="inline">after</code>, as for a feed, and <code class="inline">category</code> and <code class="inline">tag</code> (a username or id each), which keep to the events of that category (with its subtopics) and with that tag, both for those with both, as the events page does (<a href="Bonfire.Gatherings.Events.html#tag_groups/3"><code class="inline">Bonfire.Gatherings.Events.tag_groups/3</code></a>): <code class="inline">{:error, :not_found}</code> when either is not found for the viewer.</p><p>Limitations: one page of the feed, at most <a href="#limit/1"><code class="inline">limit/1</code></a> events of those that ended within the last <a href="#past_days/1"><code class="inline">past_days/1</code></a> days or are still to come: the upcoming ones first, soonest first, then the past ones, latest first (the feed sort <code class="inline">:upcoming_first</code>), so a calendar with more loses its oldest past events, then its furthest upcoming ones. The <code class="inline">limit</code> of <code class="inline">opts</code> is ignored, as the feed route's page size is not a calendar's. It does not check that the viewer may open the feed itself: the caller does. Federated events are included as the feed holds them.</p><p>Cost: the feed's own query, plus one query per mixin of the events (their post content, time span, place and links) and one for their <code class="inline">peered</code>, for the whole page.</p>
+<p>The calendar of the events in a feed, as the file of <code class="inline">Calendar.to_ics/2</code>, named and with its refresh hint: <code class="inline">{:ok, ics}</code>.</p><p><code class="inline">feed_name</code> and <code class="inline">filters</code> are those of <a href="Bonfire.Social.FeedLoader.html#feed/3"><code class="inline">Bonfire.Social.FeedLoader.feed/3</code></a>, so the feed's own filters apply (eg. <code class="inline">by</code> for a person's), on top of the events-only and upcoming filters. Each event is shown only if the viewer (<code class="inline">current_user</code> in <code class="inline">opts</code>, none for a guest) may read it. Other <code class="inline">opts</code> are <code class="inline">limit</code> and <code class="inline">after</code>, as for a feed, and <code class="inline">category</code> and <code class="inline">tag</code> (a username or id each), which keep to the events of that category (with its subtopics) and with that tag, both for those with both, as the events page does (<a href="Bonfire.Gatherings.Events.html#tag_groups/3"><code class="inline">Bonfire.Gatherings.Events.tag_groups/3</code></a>): <code class="inline">{:error, :not_found}</code> when either is not found for the viewer.</p><p>Limitations: one page of the feed, at most <a href="#limit/1"><code class="inline">limit/1</code></a> events of those that ended within the last <a href="#past_days/1"><code class="inline">past_days/1</code></a> days or are still to come: the upcoming ones first, soonest first, then the past ones, latest first (the feed sort <code class="inline">:upcoming_first</code>), so a calendar with more loses its oldest past events, then its furthest upcoming ones. The <code class="inline">limit</code> of <code class="inline">opts</code> is ignored, as the feed route's page size is not a calendar's. It does not check that the viewer may open the feed itself: the caller does. Federated events are included as the feed holds them.</p><p>Cost: the feed's own query, plus one query per mixin of the events (their post content, time span, place and links) and one for their <code class="inline">peered</code>, for the whole page. The creators (the organizer of each event) add 6 more queries (see <a href="Bonfire.Gatherings.Calendar.html#ics_preloads/0"><code class="inline">Bonfire.Gatherings.Calendar.ics_preloads/0</code></a>), also for the whole page whatever its size.</p>
   </section>
 </section>
 <section class="detail" id="limit/1">
@@ -227,7 +227,7 @@ Bonfire
       <h1 class="signature" translate="no">limit(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar_feed.ex#L77" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar_feed.ex#L76" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -249,7 +249,7 @@ Bonfire
       <h1 class="signature" translate="no">name(feed_name)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar_feed.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar_feed.ex#L92" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -273,7 +273,7 @@ Bonfire
       <h1 class="signature" translate="no">past_days(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar_feed.ex#L58" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar_feed.ex#L57" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

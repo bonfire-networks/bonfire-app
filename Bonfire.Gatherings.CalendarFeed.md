@@ -11,7 +11,7 @@ The calendar of the events in a feed, as the file of `Calendar.to_ics/2`, named 
 
 Limitations: one page of the feed, at most `limit/1` events of those that ended within the last `past_days/1` days or are still to come: the upcoming ones first, soonest first, then the past ones, latest first (the feed sort `:upcoming_first`), so a calendar with more loses its oldest past events, then its furthest upcoming ones. The `limit` of `opts` is ignored, as the feed route's page size is not a calendar's. It does not check that the viewer may open the feed itself: the caller does. Federated events are included as the feed holds them.
 
-Cost: the feed's own query, plus one query per mixin of the events (their post content, time span, place and links) and one for their `peered`, for the whole page.
+Cost: the feed's own query, plus one query per mixin of the events (their post content, time span, place and links) and one for their `peered`, for the whole page. The creators (the organizer of each event) add 6 more queries (see `Bonfire.Gatherings.Calendar.ics_preloads/0`), also for the whole page whatever its size.
 
 # `limit`
 

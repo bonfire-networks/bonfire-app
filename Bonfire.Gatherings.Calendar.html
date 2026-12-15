@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.8">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.9">
 
 
-    <title>Bonfire.Gatherings.Calendar — Bonfire v1.1.3-community-alpha.8</title>
+    <title>Bonfire.Gatherings.Calendar — Bonfire v1.1.3-community-alpha.9</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A252FC88.js"></script>
+    <script defer src="dist/sidebar_items-1D1E5597.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.8
+          v1.1.3-community-alpha.9
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Gatherings.<wbr />Calendar</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.8)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.9)</small>
 
     </h1>
 
@@ -142,6 +142,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>Whether the event lasts whole days, in its own time zone (<code class="inline">time_span.timezone</code>, else UTC): it starts at midnight and ends at midnight, or the last minute of a day, or has no end (<code class="inline">DatesTimes.all_day?/2</code>). Reads the event's <code class="inline">time_span</code> as loaded; it loads nothing, so an event with none loaded is not all day. An event with no start is not all day.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ics_preloads/0" data-no-tooltip="" translate="no">ics_preloads()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What <a href="#to_ics/2"><code class="inline">to_ics/2</code></a> reads of an event, for the callers to preload: the card's data (<code class="inline">Bonfire.Gatherings.Web.Preview.EventLive.preloads/0</code>) and the creator (<code class="inline">created.creator</code> with their <code class="inline">profile</code>, <code class="inline">shared_user</code>, which tells a person from an organisation in their URL, and <code class="inline">character.peered</code>) for the organizer. Cost: the preload is batched, so it adds the same 6 queries (<code class="inline">created</code>, <code class="inline">creator</code>, <code class="inline">profile</code>, <code class="inline">shared_user</code>, <code class="inline">character</code>, <code class="inline">peered</code>) for one event or for a whole page of them, and one row of each for every different creator.</p></div>
 
     </div>
 
@@ -259,7 +269,7 @@ Bonfire
       <h1 class="signature" translate="no">all_day?(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L35" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L41" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -269,6 +279,28 @@ Bonfire
   <section class="docstring">
 
 <p>Whether the event lasts whole days, in its own time zone (<code class="inline">time_span.timezone</code>, else UTC): it starts at midnight and ends at midnight, or the last minute of a day, or has no end (<code class="inline">DatesTimes.all_day?/2</code>). Reads the event's <code class="inline">time_span</code> as loaded; it loads nothing, so an event with none loaded is not all day. An event with no start is not all day.</p>
+  </section>
+</section>
+<section class="detail" id="ics_preloads/0">
+
+  <div class="detail-header">
+    <a href="#ics_preloads/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ics_preloads()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What <a href="#to_ics/2"><code class="inline">to_ics/2</code></a> reads of an event, for the callers to preload: the card's data (<code class="inline">Bonfire.Gatherings.Web.Preview.EventLive.preloads/0</code>) and the creator (<code class="inline">created.creator</code> with their <code class="inline">profile</code>, <code class="inline">shared_user</code>, which tells a person from an organisation in their URL, and <code class="inline">character.peered</code>) for the organizer. Cost: the preload is batched, so it adds the same 6 queries (<code class="inline">created</code>, <code class="inline">creator</code>, <code class="inline">profile</code>, <code class="inline">shared_user</code>, <code class="inline">character</code>, <code class="inline">peered</code>) for one event or for a whole page of them, and one row of each for every different creator.</p>
   </section>
 </section>
 <section class="detail" id="links/2">
@@ -283,7 +315,7 @@ Bonfire
       <h1 class="signature" translate="no">links(event, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L46" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L52" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -305,7 +337,7 @@ Bonfire
       <h1 class="signature" translate="no">menu_options(context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L92" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L98" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -329,7 +361,7 @@ Bonfire
       <h1 class="signature" translate="no">menu_providers(context \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L62" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L68" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -351,7 +383,7 @@ Bonfire
       <h1 class="signature" translate="no">move_to_top(provider_id, context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L102" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L108" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -373,7 +405,7 @@ Bonfire
       <h1 class="signature" translate="no">provider_name(map)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L168" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L174" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -395,7 +427,7 @@ Bonfire
       <h1 class="signature" translate="no">providers()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L55" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L61" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -443,7 +475,7 @@ Bonfire
       <h1 class="signature" translate="no">subscribe_links(url, name, context \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L130" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L136" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -467,7 +499,7 @@ Bonfire
       <h1 class="signature" translate="no">to_ics(events, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L300" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/calendar.ex#L306" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -476,7 +508,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>An event, or a list of events, as an iCalendar file (RFC 5545): a <code class="inline">VCALENDAR</code> (<code class="inline">METHOD:PUBLISH</code>) with a <code class="inline">VEVENT</code> for each event that has a start, so the same function serves the file of one event and a calendar to subscribe to. Returns the file as a binary.</p><p>Each <code class="inline">VEVENT</code> has a <code class="inline">UID</code> that stays the same (the event's id at this instance's host), a <code class="inline">DTSTAMP</code> (when the event was made, so the file only changes when the event does), <code class="inline">DTSTART</code> and <code class="inline">DTEND</code> in UTC, <code class="inline">SUMMARY</code>, <code class="inline">DESCRIPTION</code> as plain text, <code class="inline">LOCATION</code> (as in <a href="#links/1"><code class="inline">links/1</code></a>), <code class="inline">GEO</code> when the place has coordinates, and <code class="inline">URL</code>. An all-day event has dates instead, with the day after the last as <code class="inline">DTEND</code>. An event with no end has no <code class="inline">DTEND</code> (RFC 5545 reads it as an instant, or for dates as one day), where <a href="#links/1"><code class="inline">links/1</code></a> adds a default length.</p><p>Limitations: times are always UTC (no <code class="inline">VTIMEZONE</code>), which is right for one-off events but would show recurring events at the wrong hour across a daylight saving change. The <code class="inline">ical</code> library ends lines with <code class="inline">\n</code> rather than CRLF and doesn't fold lines over 75 octets, as the RFC says; most calendar apps take it anyway. It also escapes <code class="inline">,</code> and <code class="inline">;</code> in <code class="inline">URL</code>. Reads the same loaded data as <a href="#links/1"><code class="inline">links/1</code></a>.</p><p>Options, for a calendar to subscribe to: <code class="inline">name</code> is the calendar's name (<code class="inline">X-WR-CALNAME</code>, which most apps show for the subscription; text only, <code class="inline">, ;</code> and <code class="inline">\\</code> are escaped), and <code class="inline">refresh</code> (<code class="inline">true</code>) adds how often to fetch it again (<code class="inline">REFRESH-INTERVAL</code> and <code class="inline">X-PUBLISHED-TTL</code>), from <code class="inline">[Bonfire.Gatherings.Calendar, :refresh_interval]</code> (6 hours by default). This is only a hint: apps decide for themselves (Google fetches about daily whatever it says, Thunderbird every 30 minutes). Without options the file has neither, as for one event.</p>
+<p>An event, or a list of events, as an iCalendar file (RFC 5545): a <code class="inline">VCALENDAR</code> (<code class="inline">METHOD:PUBLISH</code>) with a <code class="inline">VEVENT</code> for each event that has a start, so the same function serves the file of one event and a calendar to subscribe to. Returns the file as a binary.</p><p>Each <code class="inline">VEVENT</code> has a <code class="inline">UID</code> that stays the same: the event's canonical URI (<code class="inline">URIs.canonical_url/1</code>: the origin's URL for a remote event, ours for a local one), so the same federated event has the same UID from every instance. It has an <code class="inline">ORGANIZER</code> as iTIP requires of a published event (RFC 5546 section 3.2.1) and no <code class="inline">ATTENDEE</code>: the creator's profile URL (their own for a remote creator) with their name as <code class="inline">CN</code>, the URL alone for a creator with no name, and none for an event whose creator is not loaded (<a href="#ics_preloads/0"><code class="inline">ics_preloads/0</code></a>, which costs 6 batched queries). It also has a <code class="inline">DTSTAMP</code> (when the event was made, so the file only changes when the event does), <code class="inline">DTSTART</code> and <code class="inline">DTEND</code> in UTC, <code class="inline">SUMMARY</code>, <code class="inline">DESCRIPTION</code> as plain text, <code class="inline">LOCATION</code> (as in <a href="#links/1"><code class="inline">links/1</code></a>), <code class="inline">GEO</code> when the place has coordinates, and <code class="inline">URL</code>. An all-day event has dates instead, with the day after the last as <code class="inline">DTEND</code>. An event with no end has no <code class="inline">DTEND</code> (RFC 5545 reads it as an instant, or for dates as one day), where <a href="#links/1"><code class="inline">links/1</code></a> adds a default length.</p><p>Limitations: the UID changed from the earlier <code class="inline">&lt;id&gt;@&lt;host&gt;</code>, so calendars already subscribed replace each event once, and importing an older download again duplicates it. The organizer is a profile URL rather than a mailto address, so an app that wants an email to reply to has none. Times are always UTC (no <code class="inline">VTIMEZONE</code>), which is right for one-off events but would show recurring events at the wrong hour across a daylight saving change. The <code class="inline">ical</code> library ends lines with CRLF and folds them at 75 octets, without splitting a UTF-8 character (always on, with no option to turn it off). It also escapes <code class="inline">,</code> and <code class="inline">;</code> in <code class="inline">URL</code>. Reads the same loaded data as <a href="#links/1"><code class="inline">links/1</code></a>.</p><p>Options, for a calendar to subscribe to: <code class="inline">name</code> is the calendar's name (<code class="inline">NAME</code> from RFC 7986, and <code class="inline">X-WR-CALNAME</code>, which most apps show for the subscription; text only, <code class="inline">, ;</code> and <code class="inline">\\</code> are escaped), and <code class="inline">refresh</code> (<code class="inline">true</code>) adds how often to fetch it again (<code class="inline">REFRESH-INTERVAL</code> and <code class="inline">X-PUBLISHED-TTL</code>), from <code class="inline">[Bonfire.Gatherings.Calendar, :refresh_interval]</code> (6 hours by default). This is only a hint: apps decide for themselves (Google fetches about daily whatever it says, Thunderbird every 30 minutes). Without options the file has neither, as for one event.</p>
   </section>
 </section>
 
