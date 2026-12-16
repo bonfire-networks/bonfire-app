@@ -69,25 +69,25 @@ Bonfire.Common.Config.LoadExtensionsConfig.load_configs([Bonfire.RuntimeConfig])
 secret_fallback =
   if config_env() == :prod, do: nil, else: System.get_env("MIX_QUIET") || System.get_env("CI")
 
+# EnvSecrets.env_or_file("SECRET_KEY_BASE") || System.get_env("MIX_QUIET") ||
+#   System.get_env("CI") ||
 secret_key_base =
-  # EnvSecrets.env_or_file("SECRET_KEY_BASE") || System.get_env("MIX_QUIET") ||
-  #   System.get_env("CI") ||
   EnvSecrets.env_or_file("SECRET_KEY_BASE") || secret_fallback ||
     raise """
     environment variable SECRET_KEY_BASE is missing.
     You can generate one by calling: mix phx.gen.secret
     """
 
+# EnvSecrets.env_or_file("SIGNING_SALT") || System.get_env("MIX_QUIET") || System.get_env("CI") ||
 signing_salt =
-  # EnvSecrets.env_or_file("SIGNING_SALT") || System.get_env("MIX_QUIET") || System.get_env("CI") ||
   EnvSecrets.env_or_file("SIGNING_SALT") || secret_fallback ||
     raise """
     environment variable SIGNING_SALT is missing.
     """
 
+# EnvSecrets.env_or_file("ENCRYPTION_SALT") || System.get_env("MIX_QUIET") ||
+#   System.get_env("CI") ||
 encryption_salt =
-  # EnvSecrets.env_or_file("ENCRYPTION_SALT") || System.get_env("MIX_QUIET") ||
-  #   System.get_env("CI") ||
   EnvSecrets.env_or_file("ENCRYPTION_SALT") || secret_fallback ||
     raise """
     environment variable ENCRYPTION_SALT is missing.
@@ -350,9 +350,7 @@ oban_rescue_after =
 
 # finished jobs are kept this many hours, at least 72 (or 74 to be safe): a unique job only stays unique while its row exists, and payment gateways resend a notification for up to 3 days
 oban_prune_after =
-  to_timeout(
-    hour: max(String.to_integer(System.get_env("OBAN_PRUNE_AFTER_HOURS", "74")), 74)
-  )
+  to_timeout(hour: max(String.to_integer(System.get_env("OBAN_PRUNE_AFTER_HOURS", "74")), 74))
 
 # Set OBAN_TESTING=inline to run jobs synchronously on insert (useful for e2e tests — makes federation between servers effectively instant so tests don't need to poll and wait).
 # Set to "manual" to disable automatic job execution entirely (useful for unit tests).
@@ -440,8 +438,18 @@ config :bonfire, Oban,
            []
          end ++
          if Bonfire.Common.Extend.extension_enabled?(:bonfire_gatherings) do
-           # events that ended long ago leave the search index
-           [{"@daily", Bonfire.Gatherings.Workers.UnindexEnded, max_attempts: 1}]
+           [
+             # events that ended long ago leave the search index
+             {"@daily", Bonfire.Gatherings.Workers.UnindexEnded, max_attempts: 1},
+             # and the day's ended events leave the upcoming events embed
+             {"@daily", Bonfire.Gatherings.Workers.BustUpcomingEmbed, max_attempts: 1}
+           ]
+         else
+           []
+         end ++
+         if Bonfire.Common.Extend.extension_enabled?(:bonfire_social) do
+           # restarts the wake-up of the links kept in sync (`Bonfire.Social.Import.SubscriptionsTick`) if its chain was lost
+           [{"@daily", Bonfire.Social.Import.SubscriptionsTick, max_attempts: 1}]
          else
            []
          end ++
@@ -451,12 +459,6 @@ config :bonfire, Oban,
          else
            []
          end}
-    # ++
-    # if Bonfire.Common.Extend.module_enabled?(Bonfire.Social.TrendingLinksCacheWorker) do
-    #   [{"@hourly", Bonfire.Social.TrendingLinksCacheWorker, max_attempts: 1}]
-    # else
-    #   []
-    # end
   ]
 
 config :activity_pub, :oban_queues,

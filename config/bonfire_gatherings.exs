@@ -13,6 +13,18 @@ config :bonfire_gatherings, Bonfire.Gatherings.Events,
   # how wide the map's view can be, in degrees of longitude, before it takes the soonest events that have a place instead of those in the box
   map_wide_longitude: 180
 
+config :bonfire_gatherings, Bonfire.Gatherings.Web.Preview.EventLive,
+  # the hosts (and their subdomains) whose participation link is the event's own page rather than a place to book, so the card says "See more event details" instead of "Register on their site"
+  event_page_hosts: ["facebook.com", "fb.me"]
+
+config :bonfire_gatherings, Bonfire.Gatherings.Import.ICal,
+  # the hosts (and their subdomains) whose image links expire, so "Download event images" is ticked by default for a calendar with an image on one: a link kept to it would break later. Facebook's image links expire
+  expiring_image_hosts: ["fbcdn.net"]
+
+config :bonfire_gatherings, Bonfire.Gatherings.Import.Eventbrite,
+  # the most pages of an Eventbrite organiser's events read when importing (50 events a page), a stop for an answer that never ends
+  max_pages: 100
+
 config :bonfire_gatherings, Bonfire.Gatherings.Calendar,
   # how long an event with no end lasts in the "Add to calendar" links of the web calendars, which need an end (its ICS file has none)
   default_duration: to_timeout(hour: 1),
@@ -39,7 +51,8 @@ config :bonfire_gatherings, Bonfire.Gatherings.Calendar,
     %{
       id: :outlook_com,
       name: "Outlook.com",
-      url: "https://outlook.live.com/calendar/deeplink/compose?path=/calendar/action/compose&rru=addevent",
+      url:
+        "https://outlook.live.com/calendar/deeplink/compose?path=/calendar/action/compose&rru=addevent",
       format: :outlook,
       subscribe: :outlook,
       group: "Outlook"
@@ -47,12 +60,19 @@ config :bonfire_gatherings, Bonfire.Gatherings.Calendar,
     %{
       id: :outlook_work,
       name: "Work or school",
-      url: "https://outlook.cloud.microsoft/calendar/deeplink/compose?path=/calendar/action/compose&rru=addevent",
+      url:
+        "https://outlook.cloud.microsoft/calendar/deeplink/compose?path=/calendar/action/compose&rru=addevent",
       format: :outlook,
       subscribe: :outlook,
       group: "Outlook"
     },
-    %{id: :outlook_desktop, name: "Desktop app", format: :ics, subscribe: :webcal, group: "Outlook"},
+    %{
+      id: :outlook_desktop,
+      name: "Desktop app",
+      format: :ics,
+      subscribe: :webcal,
+      group: "Outlook"
+    },
     %{id: :yahoo, name: "Yahoo", url: "https://calendar.yahoo.com/?v=60", format: :yahoo},
     %{id: :aol, name: "AOL", url: "https://calendar.aol.com/?v=60", format: :yahoo}
   ]

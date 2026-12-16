@@ -7,6 +7,10 @@ config :bonfire_common,
 config :bonfire_social,
   enabled: true
 
+config :bonfire_social, Bonfire.Social.Import.Subscriptions,
+  # the shortest time between two fetches of a link kept in sync (`Bonfire.Social.Import.Subscriptions`): a shorter interval, as a feed's own or one picked, is raised to it, and it is how often the wake-up (`Bonfire.Social.Import.SubscriptionsTick`) can run
+  min_interval: to_timeout(hour: 1)
+
 config :bonfire,
   verb_families: [
     reply: [:reply, :respond, :annotate],

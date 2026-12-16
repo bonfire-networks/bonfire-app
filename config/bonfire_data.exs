@@ -1193,6 +1193,14 @@ config :bonfire_gatherings, Bonfire.Gatherings.Event,
        unquote_splicing(common.([:going_count, :interested_count]))
      end)
 
+# a link kept in sync: its owner, when it is next due, and what it holds (see `Bonfire.Social.Import.Subscriptions`)
+config :bonfire_social, Bonfire.Social.Import.Subscription,
+  code:
+    (quote do
+       unquote_splicing(common.([:created, :extra_info]))
+       has_one(:time_span, Bonfire.Data.Time.TimeSpan, foreign_key: :id)
+     end)
+
 # the answers to an event are edges, with the same mixins as a like
 for rsvp <- [
       Bonfire.Gatherings.RSVP.Going,
