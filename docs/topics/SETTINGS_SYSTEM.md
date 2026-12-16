@@ -141,7 +141,7 @@ A read site can say a key is not a setting with `declare: false` in its options 
 
 ### The registry
 
-`Bonfire.Common.ConfigSettingsRegistry` puts every read site and declaration together, one entry per key normalised with `Config.keys_tree/1` (otp_app first). It is built at boot (a child of `Bonfire.Application`), or on first use when it isn't (mix tasks, a failed boot build), and kept in a `:persistent_term`. `declared/0`, `undeclared/0`, `locate/1`, `categories/0` and `warnings/0` read it; declaration strings are translated when read.
+`Bonfire.Common.ConfigSettingsRegistry` puts every read site and declaration together, one entry per key normalised with `Config.keys_tree/1` (otp_app first). It is built at boot (a child of `Bonfire.Application`), or on first use when it isn't (mix tasks, a failed boot build), and kept in a `:persistent_term`. `declared/0`, `undeclared/0`, `locate/1`, `category/1` and `warnings/0` read it; declaration strings are translated when read.
 
 ```bash
 just mix bonfire.settings.gaps          # counts of declared, opted-out and undeclared keys, and warnings
