@@ -5,7 +5,7 @@ Registry for configuration and settings keys: every read site of `Bonfire.Common
 
 Keys are normalised with `Bonfire.Common.Config.keys_tree/1` (otp_app first), as reads and writes resolve them, so `[:ui, :theme, :accent]` and `[:bonfire, :ui, :theme, :accent]` are one entry. A key is a setting (rather than config) when it is declared or read with `Settings.get`, whichever macro reads it elsewhere.
 
-Built at boot (a child in `Bonfire.Application`), or on first use when it isn't (mix tasks, a failed boot build, see `cached_data/0`), and kept in a `:persistent_term`. Declaration strings (`l("...")`) are kept untranslated, and translated when read (`declared/0`, `locate/1`, `categories/0`, `format_registry/0`), so they come back in the reader's language rather than in that of whoever built the registry.
+Built at boot (a child in `Bonfire.Application`), or on first use when it isn't (mix tasks, a failed boot build, see `cached_data/0`), and kept in a `:persistent_term`. Declaration strings (`l("...")`) are kept untranslated, and translated when read (`declared/0`, `locate/1`, `category/1`, `format_registry/0`), so they come back in the reader's language rather than in that of whoever built the registry.
 
 # `any_declared?`
 
@@ -18,10 +18,6 @@ The apps that declare at least one setting that may be stored at `scope` and tha
 # `cached_data`
 
 Access the cached data, or re-populate if not available
-
-# `categories`
-
-The declared settings categories, by name, translated.
 
 # `category`
 
@@ -76,6 +72,10 @@ The declaration of a key (with the otp_app first, as `Bonfire.Common.Config.keys
 
 The declared keys (settings and config), each with its entry, the declaration translated.
 
+# `declared_categories`
+
+The declared settings categories by name, untranslated (`category/1` translates one).
+
 # `env_defaults`
 
 The declared keys (with the otp_app first) that a read site gives an environment variable with `default_from_env:`, as `{keys, var}`. Secrets and patterns with a `:*` segment are left out: a secret is read from the variable where it is used, and a pattern has no single value to give.
@@ -98,7 +98,7 @@ The declared settings of an extension (the app whose modules declare them) that 
 
 # `in_category`
 
-The declared settings of a category that may be stored at `scope` (`:user`, `:account` or `:instance`, as `Bonfire.Common.Settings.scope_allowed?/2` decides), for a settings page to render: `{keys, declaration, access}`, the declaration translated and holding the read site's default as `default:` (`nil` when read sites disagree or give none), sorted by `name:` (the code-fallback order, until a stored order exists). Keys with a `:*` segment are left out: they have no single value to show.
+The declared settings of a category that may be stored at `scope` (`:user`, `:account` or `:instance`, as `Bonfire.Common.Settings.scope_allowed?/2` decides), for a settings page to render: `{keys, declaration, access}`, the declaration translated and holding the read site's default as `default:` (`nil` when read sites disagree or give none), sorted by `order:`, then `name:` (see `order_key/2`). Keys with a `:*` segment are left out: they have no single value to show.
 
 `access` is what the viewer may do with the row: `:edit`, or `:read` to show it without a control. At `:instance` scope a row is `:edit` when the viewer holds one of its key's `access:` `edit:` verbs (`:configure` when it names none), `:read` when they hold its `read:` verb, and left out otherwise; at the other scopes every row is `:edit`, since `access:` applies at instance scope only. Options, as for `search/3`:
 
@@ -109,7 +109,7 @@ The declared settings of a category that may be stored at `scope` (`:user`, `:ac
 
 # `in_page`
 
-A settings page: the category's own rows and, under it, the categories below it as sections, nested as deep as the tree goes. Each is `%{slug, name, description, rows, sections}`, `rows` as `in_category/3` gives them (access included), `name` and `description` translated, in the order of the tree.
+A settings page: the category's own rows and, under it, the categories below it as sections, nested as deep as the tree goes. Each is `%{slug, name, description, rows, sections}`, `rows` as `in_category/3` gives them (access included), `name` and `description` translated. Sections are sorted as rows are (see `order_key/2`).
 
 A category declared with `page: true` has a page of its own, so its section is only `%{slug, name, description, page: true}`, to link to that page, with no rows. A section with no rows at the scope (or none the viewer may read) is left out, unless a section under it has some. Same options as `in_category/3`; `data:` is the registry's data (`prepare_data_for_cache/1`) to read the tree, categories and settings from instead of the cached one.
 
@@ -126,9 +126,13 @@ Who may open an instance settings tab declared with `Bonfire.Common.Settings.dec
 
 The slugs of the instance settings tabs declared with `Bonfire.Common.Settings.declare_instance_tab/2`.
 
+# `link_page?`
+
+Whether a category links to a hand-written tab (`link:`) instead of having a generated page.
+
 # `localise`
 
-Translates a declaration's display strings (`name:`, `description:`, `keywords:`), kept untranslated in the registry, with `Bonfire.Common.Localise.Gettext.Helpers.localise_tree/3` and the gettext domain of the module that declared them (`declared_in:`).
+Translates a declaration's display strings (`name:`, `description:`, `keywords:`, a `badge:`'s `label:`, and the texts of `labels:`), kept untranslated in the registry, with `Bonfire.Common.Localise.Gettext.Helpers.localise_tree/3` and the gettext domain of the module that declared them (`declared_in:`).
 
 # `locate`
 
@@ -136,7 +140,26 @@ The entry of a key (normalised with `Bonfire.Common.Config.keys_tree/1`): where 
 
 # `nav_categories`
 
-The categories a settings nav links to at `scope`, in three levels: a root with no keys of its own is a heading, `%{slug, name, kind: :heading, pages: [...]}` over its children; a page is `%{slug, name, kind: :page, sub_pages: [...]}` (a child of a heading, or a category under the last heading, "Other", `%{slug: :other, kind: :heading, ...}`, which holds a parentless category with keys of its own, a category whose `parent:` nobody declares and a category that only keys name); a category below a page declared with `page: true` is a sub-page link under it, `%{slug, name, kind: :sub, page: true}`. Each level is sorted by translated name. A page with no rows at the scope in its subtree is left out, and a heading with no pages left. Checks the scope only, as `category_has_rows?/3` does; the page itself leaves out the rows a viewer may not read. Same options as `in_page/3`.
+The categories a settings nav links to at `scope`, in three levels: a root with no keys of its own is a heading, `%{slug, name, kind: :heading, pages: [...]}` over its children; a page is `%{slug, name, kind: :page, sub_pages: [...]}` (a child of a heading, or a category under the last heading, "Other", `%{slug: :other, kind: :heading, ...}`, which holds a parentless category with keys of its own, a category whose `parent:` nobody declares and a category that only keys name); a category below a page declared with `page: true` is a sub-page link under it, `%{slug, name, kind: :sub, page: true}`. Each level is sorted by `order_key/2`. A page with no rows at the scope in its subtree is left out, unless it is a link page (`link:`) whose `scopes:` hold the scope, and a heading with no pages left. Checks the scope only, as `category_has_rows?/3` does; the page itself leaves out the rows a viewer may not read. Same options as `in_page/3`.
+
+# `order_key`
+
+Sort key of the settings nav, sections and rows: those with an `order:` first, then the others by translated name.
+
+    iex> Enum.sort_by([{nil, "b"}, {2, "z"}, {nil, "a"}, {1, "y"}], fn {o, n} -> Bonfire.Common.ConfigSettingsRegistry.order_key(o, n) end)
+    [{1, "y"}, {2, "z"}, {nil, "a"}, {nil, "b"}]
+
+# `page_of`
+
+The page a category shows on: itself if it is a root, right under a root, or declared `page: true`, else the nearest such category above it. `nil` with no way up to a root.
+
+    iex> tree = %{look: %{path: [:look]}, identity: %{path: [:look, :identity]}, identity_name: %{path: [:look, :identity, :identity_name]}}
+    iex> Bonfire.Common.ConfigSettingsRegistry.page_of(:identity_name, tree, %{})
+    :identity
+    iex> Bonfire.Common.ConfigSettingsRegistry.page_of(:identity, tree, %{})
+    :identity
+    iex> Bonfire.Common.ConfigSettingsRegistry.page_of(:identity_name, tree, %{identity_name: [page: true]})
+    :identity_name
 
 # `populate`
 
@@ -175,6 +198,15 @@ The settings keys declared secret at a read site (`Settings.get(keys, default, t
 # `settings`
 
 Get all settings keys and their metadata
+
+# `shown_to?`
+
+Whether an `if: {Module, :fun}` holds for the viewer's `context`. Anything but `true` hides what it is declared on, as does a crash, a disabled module or a missing function. No `if:` always shows.
+
+    iex> Bonfire.Common.ConfigSettingsRegistry.shown_to?(nil, %{})
+    true
+    iex> Bonfire.Common.ConfigSettingsRegistry.shown_to?({Bonfire.Common.NoSuchModule, :shown?}, %{})
+    false
 
 # `start_link`
 

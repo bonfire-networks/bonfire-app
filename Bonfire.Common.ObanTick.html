@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
+
+
+    <title>Bonfire.Common.ObanTick — Bonfire v1.1.3-community-alpha.10</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.10
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-behaviour" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />ObanTick</span> <small>behaviour</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.ObanTick.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/oban_tick.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>An Oban worker that wakes itself up when there is something to do next, instead of running on a fixed schedule.</p><p>A worker does <code class="inline">use Bonfire.Common.ObanTick</code> and gives two callbacks:</p><ul><li><code class="inline">run_due/0</code>: does what is due now.</li><li><code class="inline">next_tick_at/0</code>: when to run next (a <a href="https://elixir.hexdocs.pm/DateTime.html"><code class="inline">DateTime</code></a>), or nil when there is nothing to wait for.</li></ul><p>After each run the worker schedules its next tick at <code class="inline">next_tick_at/0</code>. There is one tick per worker: a scheduled tick is moved, not added to (Oban <code class="inline">unique</code> with <code class="inline">replace</code>). When something is set up or changed that is due sooner than the tick (eg. a new subscription), <a href="#reschedule/2"><code class="inline">reschedule/2</code></a> moves the tick earlier. It never moves one later.</p><p>Limitations: a tick chain that is lost (the job discarded or deleted, or the queue cleared) stays lost until the worker is run again, so also run the worker from <a href="https://oban.hexdocs.pm/2.24.3/Oban.Plugins.Cron.html"><code class="inline">Oban.Plugins.Cron</code></a> once a day, which restarts it; the tick is at best as exact as the <code class="inline">queue</code> it runs in. Alternative: when the rhythm is fixed, a plain <a href="https://oban.hexdocs.pm/2.24.3/Oban.Plugins.Cron.html"><code class="inline">Oban.Plugins.Cron</code></a> entry, which needs no tick.</p><p>Options of <code class="inline">use</code>: <code class="inline">queue</code> (default <code class="inline">:scheduled</code>).</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-callbacks summary">
+  <h3>
+    <a href="#callbacks">Callbacks</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:next_tick_at/0" data-no-tooltip="" translate="no">next_tick_at()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>When to run next, or nil when there is nothing to wait for. Called after each run.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:run_due/0" data-no-tooltip="" translate="no">run_due()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Does what is due now. Its result is ignored.</p></div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reschedule/2" data-no-tooltip="" translate="no">reschedule(worker, at)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Makes sure the worker has a tick at <code class="inline">at</code> or sooner: makes one when there is none, moves a later one to <code class="inline">at</code>, and leaves a sooner one where it is. Returns <code class="inline">:ok</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#run/1" data-no-tooltip="" translate="no">run(worker)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Runs the worker's <code class="inline">run_due/0</code>, then schedules its next tick (see <a href="#reschedule/2"><code class="inline">reschedule/2</code></a>) at its <code class="inline">next_tick_at/0</code>, if it gives one.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="callbacks" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#callbacks">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Callbacks</span>
+    </h2>
+
+    <div class="callbacks-list">
+<section class="detail" id="c:next_tick_at/0">
+
+  <div class="detail-header">
+    <a href="#c:next_tick_at/0" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">next_tick_at()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/oban_tick.ex#L22" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> next_tick_at() :: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil</pre>
+
+      </div>
+
+<p>When to run next, or nil when there is nothing to wait for. Called after each run.</p>
+  </section>
+</section>
+<section class="detail" id="c:run_due/0">
+
+  <div class="detail-header">
+    <a href="#c:run_due/0" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">run_due()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/oban_tick.ex#L19" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> run_due() :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()</pre>
+
+      </div>
+
+<p>Does what is due now. Its result is ignored.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="reschedule/2">
+
+  <div class="detail-header">
+    <a href="#reschedule/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reschedule(worker, at)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/oban_tick.ex#L57" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Makes sure the worker has a tick at <code class="inline">at</code> or sooner: makes one when there is none, moves a later one to <code class="inline">at</code>, and leaves a sooner one where it is. Returns <code class="inline">:ok</code>.</p><p>Limitation: it reads the waiting tick and then writes, so two calls at the same moment may both write; the worker's <code class="inline">unique</code> still leaves one tick, at the time of the last write.</p>
+  </section>
+</section>
+<section class="detail" id="run/1">
+
+  <div class="detail-header">
+    <a href="#run/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">run(worker)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/oban_tick.ex#L41" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Runs the worker's <code class="inline">run_due/0</code>, then schedules its next tick (see <a href="#reschedule/2"><code class="inline">reschedule/2</code></a>) at its <code class="inline">next_tick_at/0</code>, if it gives one.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

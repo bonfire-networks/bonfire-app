@@ -3,7 +3,7 @@
 
 Where the viewer is, for things like the "nearby" feed filter.
 
-In order: the user's location setting (`[Bonfire.Geolocate, :location]`, per user, cascading from the instance), then the profile's own `location` text. The setting holds coordinates as `"lat,long"` rounded to about 100 m (3 decimals), or, when set by hand for the weather widget, a place name to geocode. The profile's location is only read, never written; a location detected by the browser is saved to the setting only.
+In order: the user's location setting (`[Bonfire.Geolocate, :location]`, per user), then the profile's own `location` text. The setting holds coordinates as `"lat,long"` rounded to about 100 m (3 decimals), or, when set by hand for the weather widget, a place name to geocode. The profile's location is only read, never written; a location detected by the browser is saved to the setting only.
 
 Geocoding a place name calls an outside service (`Bonfire.Geolocate.Geocode`), so it only happens when the setting has no coordinates, and callers should keep the result rather than call this on each render or query.
 

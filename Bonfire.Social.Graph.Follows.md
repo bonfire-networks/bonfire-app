@@ -281,6 +281,10 @@ Checks the follow relationship status between a subject and an object.
 
 Which of these objects a subject follows, as their ids, in one query (a batch `following?/2`). Requests still waiting are not follows, so are not in it. No boundary check, as in `following?/2`: whose follow it is is the question asked.
 
+# `follower_ids`
+
+Which of these subjects follow an object, as their ids, in one query: `followed_ids/2` from the other side, for "Follow back" in a list of people. Requests still waiting are not follows, and there is no boundary check, as there.
+
 # `following?`
 
 Checks if a subject is following an object.
@@ -487,6 +491,10 @@ Boolean indicating if a follow request exists.
 
     iex> Bonfire.Social.Graph.Follows.requested?(user, profile)
     true
+
+# `requested_ids`
+
+Which of these objects a subject has asked to follow, as their ids, in one query: the requests `followed_ids/2` leaves out. Ignored ones are included, as asking again would make a new request and notification. No boundary check, as there.
 
 # `schema_module`
 

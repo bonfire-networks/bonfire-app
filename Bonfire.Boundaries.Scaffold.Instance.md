@@ -35,6 +35,8 @@ The verbs a config grant entry (`Bonfire.Boundaries.Grants.grants/0`) gives: a l
 
 # `upsert_acls`
 
+Inserts the built-in ACLs and their names, leaving any that already exist as they are.
+
 # `upsert_circles`
 
 Inserts or updates circles in the database.

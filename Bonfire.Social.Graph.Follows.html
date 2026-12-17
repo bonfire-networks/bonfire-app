@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.9">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
 
 
-    <title>Bonfire.Social.Graph.Follows — Bonfire v1.1.3-community-alpha.9</title>
+    <title>Bonfire.Social.Graph.Follows — Bonfire v1.1.3-community-alpha.10</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-1D1E5597.js"></script>
+    <script defer src="dist/sidebar_items-A582F996.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.9
+          v1.1.3-community-alpha.10
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Social.<wbr />Graph.<wbr />Follows</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.9)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
 
     </h1>
 
@@ -355,6 +355,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#follower_ids/2" data-no-tooltip="" translate="no">follower_ids(object, subjects)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Which of these subjects follow an object, as their ids, in one query: <a href="#followed_ids/2"><code class="inline">followed_ids/2</code></a> from the other side, for &quot;Follow back&quot; in a list of people. Requests still waiting are not follows, and there is no boundary check, as there.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#following?/2" data-no-tooltip="" translate="no">following?(subject, object)</a>
 
       </div>
@@ -525,6 +535,16 @@ Opts: <code class="inline">page:</code> (default 1), <code class="inline">page_s
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#requested_ids/2" data-no-tooltip="" translate="no">requested_ids(subject, objects)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Which of these objects a subject has asked to follow, as their ids, in one query: the requests <a href="#followed_ids/2"><code class="inline">followed_ids/2</code></a> leaves out. Ignored ones are included, as asking again would make a new request and notification. No boundary check, as there.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#schema_module/0" data-no-tooltip="" translate="no">schema_module()</a>
 
       </div>
@@ -665,7 +685,7 @@ Opts: <code class="inline">page:</code> (default 1), <code class="inline">page_s
       <h1 class="signature" translate="no">all_followed_outboxes(user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1187" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1219" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -764,7 +784,7 @@ Opts: <code class="inline">page:</code> (default 1), <code class="inline">page_s
       <h1 class="signature" translate="no">ap_publish_activity(subject, arg2, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1465" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1497" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -787,7 +807,7 @@ Opts: <code class="inline">page:</code> (default 1), <code class="inline">page_s
       <h1 class="signature" translate="no">ap_receive_activity(follower, activity, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1546" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1578" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -837,7 +857,7 @@ Opts: <code class="inline">page:</code> (default 1), <code class="inline">page_s
       <h1 class="signature" translate="no">count_followed(subject, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1122" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1154" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1086,6 +1106,28 @@ a remote actor, it will instead send a request to follow.</p><h2 id="follow/3-pa
 <p>Which of these objects a subject follows, as their ids, in one query (a batch <a href="#following?/2"><code class="inline">following?/2</code></a>). Requests still waiting are not follows, so are not in it. No boundary check, as in <a href="#following?/2"><code class="inline">following?/2</code></a>: whose follow it is is the question asked.</p>
   </section>
 </section>
+<section class="detail" id="follower_ids/2">
+
+  <div class="detail-header">
+    <a href="#follower_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">follower_ids(object, subjects)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1124" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Which of these subjects follow an object, as their ids, in one query: <a href="#followed_ids/2"><code class="inline">followed_ids/2</code></a> from the other side, for &quot;Follow back&quot; in a list of people. Requests still waiting are not follows, and there is no boundary check, as there.</p>
+  </section>
+</section>
 <section class="detail" id="following?/2">
 
   <div class="detail-header">
@@ -1215,7 +1257,7 @@ a remote actor, it will instead send a request to follow.</p><h2 id="follow/3-pa
       <h1 class="signature" translate="no">list_followed(user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1306" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1338" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1240,7 +1282,7 @@ a remote actor, it will instead send a request to follow.</p><h2 id="follow/3-pa
       <h1 class="signature" translate="no">list_followers(user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1368" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1400" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1265,7 +1307,7 @@ a remote actor, it will instead send a request to follow.</p><h2 id="follow/3-pa
       <h1 class="signature" translate="no">list_my_followed(current_user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1282" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1314" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1290,7 +1332,7 @@ a remote actor, it will instead send a request to follow.</p><h2 id="follow/3-pa
       <h1 class="signature" translate="no">list_my_followers(current_user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1344" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1376" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1412,7 +1454,7 @@ Opts: <code class="inline">page:</code> (default 1), <code class="inline">page_s
       <h1 class="signature" translate="no">query(filters, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1255" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1287" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1495,6 +1537,28 @@ Opts: <code class="inline">page:</code> (default 1), <code class="inline">page_s
 
 <p>Checks if a follow request has been made.</p><h2 id="requested?/2-parameters" class="section-heading"><a href="#requested?/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">subject</code>: The subject (requester)</li><li><code class="inline">object</code>: The object (requested)</li></ul><h2 id="requested?/2-returns" class="section-heading"><a href="#requested?/2-returns" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Returns</span></h2><p>Boolean indicating if a follow request exists.</p><h2 id="requested?/2-examples" class="section-heading"><a href="#requested?/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Social.Graph.Follows</span><span class="o">.</span><span class="n">requested?</span><span class="p" data-group-id="group-1">(</span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="n">profile</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="no">true</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="requested_ids/2">
+
+  <div class="detail-header">
+    <a href="#requested_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">requested_ids(subject, objects)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social_graph/blob/main/lib/follows.ex#L1142" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Which of these objects a subject has asked to follow, as their ids, in one query: the requests <a href="#followed_ids/2"><code class="inline">followed_ids/2</code></a> leaves out. Ignored ones are included, as asking again would make a new request and notification. No boundary check, as there.</p>
   </section>
 </section>
 <section class="detail" id="schema_module/0">

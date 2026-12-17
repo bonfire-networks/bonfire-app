@@ -37,7 +37,7 @@ Declares a setting where it is read: the first argument is the declaration, then
       [:ui, :theme, :accent], nil, context
     )
 
-One read site per key declares it; the other reads stay `get/3`. The declaration is metadata (`name:`, `description:`, `category:`, `keywords:`, `placeholder:` for a text, `upload:` for an image, see `Bonfire.UI.Common.DeclaredSettingLive.upload/1`) plus two rules that `set/2`, `put/3` and `put_raw/3` apply to every write of the key:
+One read site per key declares it; the other reads stay `get/3`. The declaration is metadata (`name:`, `description:`, `category:`, `keywords:`, `placeholder:` for a text, `upload:` for an image, see `Bonfire.UI.Common.DeclaredSettingLive.upload/1`, `order:` for its place among its category's rows, `badge: [value: v, label: l("text")]` for a badge shown while the value is `v` (not a tuple, whose `l/1` the registry can't read), `if: {Module, :fun}`, called with the viewer's context (and the scope shown, as `:settings_scope`), to hide the row from its page and search: it does not refuse a write) plus two rules that `set/2`, `put/3` and `put_raw/3` apply to every write of the key:
 
   * `type:` - the value type, which a write is cast to and checked against (see `Bonfire.Common.Settings.ValueType`), with `min:` and `max:` where the type takes them. A literal type that isn't one is a compile error. Not to be confused with the read option `type: :secret`, which stays an option of the read.
   * `scopes:` - the scopes the key may be stored at (eg. `[:instance]`, or `[:user, :instance]` for a member setting whose instance value is the default); a write at another scope is refused. `:user` also allows the account scope.
@@ -58,6 +58,10 @@ Declares a setting that has no static read site (keys built at runtime), with th
 *macro* 
 
 Declares a settings category, the placement that declarations name with `category:`: `declare_settings_category(:identity, name: l("Identity"), description: l("..."))`. Call it in the module body. `parent:` names the category it sits under (`declare_settings_category(:thread_sorting, name: l("Sorting"), parent: :discussions)`), which makes the categories a tree (`Bonfire.Common.ConfigSettingsRegistry.category_tree/0`); a category with no `parent:` is a root. A category that declarations name but nobody declares gets a label made from its name (see `Bonfire.Common.ConfigSettingsRegistry.category/1`).
+
+`order:` places it among its siblings (lower first, then those without one, by name). Below a page, a category is a headed section of that page unless it is `page: true`. `icon:` is drawn for a root only.
+
+A hand-written tab joins the nav as a link page, declared in the module that renders it: `declare_settings_category(:you_profile, name: l("Profile"), parent: :you, link: "/settings/user/profile", scopes: [:user], order: 1)`. Its slug must differ from the tab's, so that the tab's route still wins. `scopes:` is needed, as it has no keys to show it by; `access:` is as in `declare_instance_tab/2`, and `if:` as for a key.
 
 # `delete`
 

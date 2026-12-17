@@ -11,7 +11,7 @@ The ids, among `media_ids`, of the media that already have a hold with the peer 
 
 # `mark_pending`
 
-Marks, in memory only, each row (or each of a list of them) that is to be stored here and is not yet, so that a page shows it as a link to its origin (see `pending?/1`): it needs a file, was made after this instance recorded its cutoff, and the presets keep it here in the `scope` of the object it is shown with. A nil or unknown scope marks nothing.
+Marks, in memory only, each row (or each of a list of them) that is to be stored here and is not yet, so that a page shows it as a link to its origin (see `pending?/1`): it needs a file, was made after this instance recorded its cutoff, and the presets keep it here in the `scope` of the object it is shown with. A nil or unknown scope marks nothing, and so does a row that carries `stays_link_key/0` (its saver chose to keep it as a link).
 
 # `needs_file?`
 
@@ -38,6 +38,10 @@ Queues a job for each Media row in `uploaded_media` (a row, or a list of them, p
 # `queue_local`
 
 Queues the local job (`Bonfire.Files.RemoteMediaWorker`) that stores the file of one row here, whatever the presets say, and returns the inserted job. For a row a provider did not keep (`Bonfire.Files.Fasp.check_hold/1`, after a rejection): `queue/2` would send such a row back to the provider, since the presets still give it to one. It checks nothing: the row's fallback knob (`RemoteMediaPresets.fallback/1`) and whether it needs a file are for the caller; the worker stores nothing for a row that is not a link to a remote file. Alternative: `queue/2` for rows the presets keep here.
+
+# `stays_link_key`
+
+The metadata key a row carries (set to `true`, saved with the row) when whoever saved it chose to keep it as a link to its origin: `mark_pending/2` leaves such a row alone, so a page loads the file from its origin whatever the presets say. Limit: it stops only the marking of a page, not `queue/2` or `queue_local/2`, which the caller doesn't call for such a row.
 
 ---
 

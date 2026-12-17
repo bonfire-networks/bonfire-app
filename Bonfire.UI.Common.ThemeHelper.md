@@ -91,6 +91,10 @@ Each icon weight's override stylesheet, as a JSON object of weight to static pat
 The `<link>` tag for the current scope's icon-weight override stylesheet.
 Included by `include_assets/2` next to the base `icons.css`.
 
+# `normalize_preference`
+
+A stored theme mode as an atom (settings can hold it as a string).
+
 # `own_theme_preference`
 
 The theme mode explicitly chosen by the given scope alone (a user or account),
@@ -186,6 +190,10 @@ Handles special cases:
 - Light/dark preference → fixed
 - System preference → follows device settings client-side (dark as no-JS fallback)
 - Custom theme → fixed dark/base theme, custom colours applied via inline styles in `root.html.heex`
+
+# `theme_names`
+
+The light and dark theme names a scope uses, each one that exists: what the page falls back to, and what the theme picker draws.
 
 # `ui_preset`
 

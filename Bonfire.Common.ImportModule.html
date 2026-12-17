@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.9">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
 
 
-    <title>Bonfire.Common.ImportModule — Bonfire v1.1.3-community-alpha.9</title>
+    <title>Bonfire.Common.ImportModule — Bonfire v1.1.3-community-alpha.10</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-1D1E5597.js"></script>
+    <script defer src="dist/sidebar_items-A582F996.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.9
+          v1.1.3-community-alpha.10
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Common.<wbr />ImportModule</span> <small>behaviour</small>
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.9)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
 
     </h1>
 
@@ -181,7 +181,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>What <code class="inline">stage/1</code> returns, held by the caller (eg. in a LiveView's assigns) until the import, and saved in its <code class="inline">dir</code> when the import is queued so the job preparing it can read it back. <code class="inline">summary</code> says what importing will do before it's started (eg. what's left out, what's already imported), as <code class="inline">%{key:, reason:}</code> lines.</p></div>
+        <div class="summary-synopsis"><p>What <code class="inline">stage/1</code> returns (and <code class="inline">stage_link/2</code>, as one staged from a link), held by the caller (eg. in a LiveView's assigns) until the import, and saved in its <code class="inline">dir</code> when the import is queued so the job preparing it can read it back. <code class="inline">summary</code> says what importing will do before it's started (eg. what's left out, what's already imported), as <code class="inline">%{key:, reason:}</code> lines. <code class="inline">name</code> is what it was staged from, when the source can say (eg. a calendar's title, a page's title, an organiser's name): a kept link is listed under it, and a source with none leaves the key out.</p></div>
 
     </div>
 
@@ -190,6 +190,16 @@ Bonfire
   <h3>
     <a href="#callbacks">Callbacks</a>
   </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:detect_link/2" data-no-tooltip="" translate="no">detect_link(link, unfurled)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Source role, optional: says whether this source can read a link someone pasted (see <a href="Bonfire.Common.Import.html#detect_link/2"><code class="inline">Bonfire.Common.Import.detect_link/2</code></a>). Returns nil when it can't, <code class="inline">{score, link_to_stage}</code> when it can (score: an integer, higher is better, as the best match is offered first), or a list of those when the link offers several (eg. a page embedding several calendars). <code class="inline">link_to_stage</code> is the link to give <a href="Bonfire.Common.Import.html#stage_archive/3"><code class="inline">Bonfire.Common.Import.stage_archive/3</code></a> for this source: the pasted link itself, or another one found in it (eg. the feed a page links).</p></div>
+
+    </div>
 
     <div class="summary-row">
       <div class="summary-signature">
@@ -271,6 +281,26 @@ Bonfire
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:stage_link/2" data-no-tooltip="" translate="no">stage_link(link, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Source role, optional: stages from what a person typed in the link field, for a source whose data isn't one file at one URL (eg. a venue's API, asked twice and with a client name the link only holds in its path). Without it, <a href="Bonfire.Common.Import.html#stage_archive/3"><code class="inline">Bonfire.Common.Import.stage_archive/3</code></a> fetches the link as a file and gives it to <code class="inline">stage/1</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#c:sync_gone/3" data-no-tooltip="" translate="no">sync_gone(subscription, staged, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Source role, optional: after a kept link is fetched again (<a href="Bonfire.Social.Import.Subscriptions.html#sync/1"><code class="inline">Bonfire.Social.Import.Subscriptions.sync/1</code></a>), hides what the link no longer lists and shows again what it lists again. <code class="inline">staged</code> is the fresh staging of the link, <code class="inline">opts</code> has <code class="inline">current_user:</code> (the subscription's owner). Returns <code class="inline">{:ok, hidden_count}</code>.</p></div>
+
+    </div>
+
 </div>
 <div class="summary-functions summary">
   <h3>
@@ -347,7 +377,7 @@ Bonfire
       <h1 class="signature" translate="no">job()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L50" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L51" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -381,7 +411,7 @@ Bonfire
       <h1 class="signature" translate="no">materialized()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L61" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L62" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -463,12 +493,13 @@ Bonfire
   :dir =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(),
   :items =&gt; [<a href="#t:item/0">item</a>()],
   optional(:summary) =&gt; [%{key: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>(), reason: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()}],
+  optional(:name) =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(),
   optional(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">atom</a>()) =&gt; <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()
 }</pre>
 
       </div>
 
-<p>What <code class="inline">stage/1</code> returns, held by the caller (eg. in a LiveView's assigns) until the import, and saved in its <code class="inline">dir</code> when the import is queued so the job preparing it can read it back. <code class="inline">summary</code> says what importing will do before it's started (eg. what's left out, what's already imported), as <code class="inline">%{key:, reason:}</code> lines.</p>
+<p>What <code class="inline">stage/1</code> returns (and <code class="inline">stage_link/2</code>, as one staged from a link), held by the caller (eg. in a LiveView's assigns) until the import, and saved in its <code class="inline">dir</code> when the import is queued so the job preparing it can read it back. <code class="inline">summary</code> says what importing will do before it's started (eg. what's left out, what's already imported), as <code class="inline">%{key:, reason:}</code> lines. <code class="inline">name</code> is what it was staged from, when the source can say (eg. a calendar's title, a page's title, an organiser's name): a kept link is listed under it, and a source with none leaves the key out.</p>
   </section>
 </section>
 
@@ -484,6 +515,37 @@ Bonfire
     </h2>
 
     <div class="callbacks-list">
+<section class="detail" id="c:detect_link/2">
+
+  <div class="detail-header">
+    <a href="#c:detect_link/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">detect_link(link, unfurled)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L118" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> detect_link(link :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), unfurled :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()) ::
+  nil | {<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">integer</a>(), <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()} | [{<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">integer</a>(), <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()}]</pre>
+
+      </div>
+
+<p>Source role, optional: says whether this source can read a link someone pasted (see <a href="Bonfire.Common.Import.html#detect_link/2"><code class="inline">Bonfire.Common.Import.detect_link/2</code></a>). Returns nil when it can't, <code class="inline">{score, link_to_stage}</code> when it can (score: an integer, higher is better, as the best match is offered first), or a list of those when the link offers several (eg. a page embedding several calendars). <code class="inline">link_to_stage</code> is the link to give <a href="Bonfire.Common.Import.html#stage_archive/3"><code class="inline">Bonfire.Common.Import.stage_archive/3</code></a> for this source: the pasted link itself, or another one found in it (eg. the feed a page links).</p><p><code class="inline">link</code> is the pasted link, as it is fetched (eg. <code class="inline">webcal://</code> as <code class="inline">https://</code>). <code class="inline">unfurled</code> is what unfurl read from it, a map holding, as far as the link gave them: <code class="inline">content_type</code> (without parameters, lowercased), <code class="inline">json_ld</code>, <code class="inline">feeds</code> (<code class="inline">%{type:, href:, title:}</code> of the page's <code class="inline">&lt;link rel=&quot;alternate&quot;&gt;</code>), <code class="inline">embeds</code> (its <code class="inline">&lt;iframe src&gt;</code>), <code class="inline">links</code> (its <code class="inline">&lt;a href&gt;</code>, absolute), <code class="inline">rel_me</code>, <code class="inline">oembed</code>, <code class="inline">other</code> (its meta tags, with a <code class="inline">&quot;title&quot;</code>), plus <code class="inline">url</code>, <code class="inline">body_path</code> (the downloaded file) and <code class="inline">headers</code> (the response's).</p><p>Limitations: the link is fetched once for all sources, so a source decides from <code class="inline">link</code> and <code class="inline">unfurled</code> only, and fetches anything else when it stages. A source without this callback is never offered for a pasted link, only through the type dropdown.</p>
+  </section>
+</section>
 <section class="detail" id="c:import_op_label/1">
 
   <div class="detail-header">
@@ -496,7 +558,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L85" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L86" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -526,7 +588,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L88" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L89" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -556,7 +618,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L82" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L83" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -586,7 +648,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L69" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L70" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -616,7 +678,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L72" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L73" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -646,7 +708,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L78" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L79" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -677,7 +739,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L91" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L92" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -708,7 +770,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L75" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L76" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -724,6 +786,68 @@ Bonfire
       </div>
 
 <p>Source role: checks the input and lists what it offers.</p>
+  </section>
+</section>
+<section class="detail" id="c:stage_link/2">
+
+  <div class="detail-header">
+    <a href="#c:stage_link/2" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">stage_link(link, opts)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L108" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> stage_link(link :: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(), opts :: <a href="https://elixir.hexdocs.pm/Keyword.html#t:t/0">Keyword.t</a>()) ::
+  {:ok, <a href="#t:staged/0">staged</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+<p>Source role, optional: stages from what a person typed in the link field, for a source whose data isn't one file at one URL (eg. a venue's API, asked twice and with a client name the link only holds in its path). Without it, <a href="Bonfire.Common.Import.html#stage_archive/3"><code class="inline">Bonfire.Common.Import.stage_archive/3</code></a> fetches the link as a file and gives it to <code class="inline">stage/1</code>.</p><p><code class="inline">opts</code> are the extra fields the link form gave for this source (eg. <code class="inline">booking_site:</code>), kept with a kept link so a sync stages again with them. Returns the staged import as <code class="inline">stage/1</code> does, plus <code class="inline">link</code> (the normalised link a sync fetches again with this callback). Limitation: it has no <code class="inline">ETag</code>/<code class="inline">Last-Modified</code>, a sync always stages again.</p>
+  </section>
+</section>
+<section class="detail" id="c:sync_gone/3">
+
+  <div class="detail-header">
+    <a href="#c:sync_gone/3" class="detail-link" data-no-tooltip="" aria-label="Link to this callback">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sync_gone(subscription, staged, opts)</h1>
+
+        <span class="note">(optional)</span>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L100" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@callback</span> sync_gone(subscription :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>(), <a href="#t:staged/0">staged</a>(), opts :: <a href="https://elixir.hexdocs.pm/Keyword.html#t:t/0">Keyword.t</a>()) ::
+  {:ok, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">non_neg_integer</a>()} | {:error, <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()}</pre>
+
+      </div>
+
+<p>Source role, optional: after a kept link is fetched again (<a href="Bonfire.Social.Import.Subscriptions.html#sync/1"><code class="inline">Bonfire.Social.Import.Subscriptions.sync/1</code></a>), hides what the link no longer lists and shows again what it lists again. <code class="inline">staged</code> is the fresh staging of the link, <code class="inline">opts</code> has <code class="inline">current_user:</code> (the subscription's owner). Returns <code class="inline">{:ok, hidden_count}</code>.</p><p>Limitation: a source without it hides nothing; its new items are still imported. To change what is already imported, a source reads <code class="inline">sync: true</code> in the <code class="inline">opts</code> of <code class="inline">materialize/3</code> and queues its own jobs for them.</p>
   </section>
 </section>
 
@@ -749,7 +873,7 @@ Bonfire
       <h1 class="signature" translate="no">modules()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L105" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L135" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
+
+
+    <title>Bonfire.Gatherings.Import.WebPage — Bonfire v1.1.3-community-alpha.10</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.10
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Gatherings.<wbr />Import.<wbr />WebPage</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
+
+    </h1>
+
+<a href="Bonfire.Gatherings.Import.WebPage.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/web_page.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>A web page that describes its events with schema.org JSON-LD (<code class="inline">Event</code>, <code class="inline">MusicEvent</code>, <code class="inline">TheaterEvent</code>…) as an import source: each event on the page comes in as an event.</p><p>It is staged from the page's link, which is unfurled as any link in a post is (<a href="Bonfire.Files.Media.html#unfurl/2"><code class="inline">Bonfire.Files.Media.unfurl/2</code></a>), and the <code class="inline">Event</code> items of its <code class="inline">json_ld</code> are the events. The staged events are the ones <a href="Bonfire.Gatherings.Import.ICal.html"><code class="inline">Bonfire.Gatherings.Import.ICal</code></a> imports, with the same job, the same rules for what is left out, and the same sync, so only staging is here.</p><p>Limitations: only what the page's JSON-LD says is read (a page that lists events only in its text has none), and a page that builds its JSON-LD with JavaScript isn't read. Alternative for a calendar that has an iCal feed: <a href="Bonfire.Gatherings.Import.ICal.html"><code class="inline">Bonfire.Gatherings.Import.ICal</code></a>.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#author_for/2" data-no-tooltip="" translate="no">author_for(link, event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The user a page's event belongs to, when the page can be matched to one, else <code class="inline">nil</code> (the caller's fallback applies: the importer, or the service actor for a link in a post).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#detect_link/2" data-no-tooltip="" translate="no">detect_link(link, unfurled)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Claims a pasted link whose page holds at least one schema.org <code class="inline">Event</code> in its JSON-LD (score 50, below a calendar feed, which has an end, a place and recurrence the JSON-LD may lack).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#event_attrs/2" data-no-tooltip="" translate="no">event_attrs(event, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The attrs for <a href="Bonfire.Gatherings.Events.html#create/1"><code class="inline">Bonfire.Gatherings.Events.create/1</code></a> from one JSON-LD event, with where it came from: <code class="inline">{:ok, %{attrs:, url:, uid:, image:, version:, ends_at:, recurring?:}}</code>, as <a href="Bonfire.Gatherings.Import.ICal.html#event_attrs/2"><code class="inline">Bonfire.Gatherings.Import.ICal.event_attrs/2</code></a> gives for a <code class="inline">VEVENT</code>, or <code class="inline">{:skip, reason}</code> with <code class="inline">:no_start</code> (an event needs a start), <code class="inline">:cancelled</code> (its <code class="inline">eventStatus</code>) or <code class="inline">:past</code> (it ended more than <code class="inline">past_days</code> days before <code class="inline">now</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#event_from_link/3" data-no-tooltip="" translate="no">event_from_link(arg1, link, meta)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The event for a link to an event page shared in a post, from the metadata unfurl got for the page (<code class="inline">meta</code>): <code class="inline">{:ok, event}</code> when its JSON-LD holds exactly one event with a start that isn't cancelled or long past, else <code class="inline">nil</code> (the link stays a link preview).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#events_in/1" data-no-tooltip="" translate="no">events_in(item)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The <code class="inline">Event</code> items (and the schema.org subtypes of it that are something one goes to, eg. <code class="inline">MusicEvent</code>) in the JSON-LD of a page, as unfurl keeps it in the page's metadata (<code class="inline">json_ld</code>, or the metadata of a saved link, with string keys): a list of items, or one, with items that may be inside a <code class="inline">@graph</code>, or in the <code class="inline">itemListElement</code> of an <code class="inline">ItemList</code> (a <code class="inline">ListItem</code>'s <code class="inline">item</code>, or an element that is itself an event).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#materialize/3" data-no-tooltip="" translate="no">materialize(staged, keys, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.ImportModule.html#c:materialize/3"><code class="inline">Bonfire.Common.ImportModule.materialize/3</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#stage_link/2" data-no-tooltip="" translate="no">stage_link(link, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Stages the events in the JSON-LD of the page at <code class="inline">link</code>, as one item <code class="inline">:events</code>. An event that has no start, is cancelled, or ended more than the instance's <code class="inline">past_days</code> ago is left out and said so.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sync_gone/3" data-no-tooltip="" translate="no">sync_gone(subscription, staged, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Callback implementation for <a href="Bonfire.Common.ImportModule.html#c:sync_gone/3"><code class="inline">Bonfire.Common.ImportModule.sync_gone/3</code></a>.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="author_for/2">
+
+  <div class="detail-header">
+    <a href="#author_for/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">author_for(link, event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/web_page.ex#L127" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The user a page's event belongs to, when the page can be matched to one, else <code class="inline">nil</code> (the caller's fallback applies: the importer, or the service actor for a link in a post).</p><p>In this order: an actor already known here by the event's <code class="inline">organizer</code> link (its <code class="inline">url</code>, or one of its <code class="inline">sameAs</code>), found by lookup only (<a href="Bonfire.Me.Users.html#by_canonical_uri/1"><code class="inline">Bonfire.Me.Users.by_canonical_uri/1</code></a>), so a page can't make this instance fetch an address; else a user with a verified link on the page's host (<a href="Bonfire.Social.Graph.Aliases.html#users_with_verified_link_on_host/1"><code class="inline">Bonfire.Social.Graph.Aliases.users_with_verified_link_on_host/1</code></a>). Only verified matches count: a link a user only wrote on their profile doesn't.</p><p>Limitations: an organizer that is a local profile address isn't matched by its link; when several users have a verified link on the host, the first found is the author; the host's links are read with no index.</p>
+  </section>
+</section>
+<section class="detail" id="detect_link/2">
+
+  <div class="detail-header">
+    <a href="#detect_link/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">detect_link(link, unfurled)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/web_page.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Claims a pasted link whose page holds at least one schema.org <code class="inline">Event</code> in its JSON-LD (score 50, below a calendar feed, which has an end, a place and recurrence the JSON-LD may lack).</p><p>Limitation: only the pasted page is read, not the pages it links to.</p>
+  </section>
+</section>
+<section class="detail" id="event_attrs/2">
+
+    <span id="event_attrs/1"></span>
+
+  <div class="detail-header">
+    <a href="#event_attrs/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">event_attrs(event, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/web_page.ex#L266" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The attrs for <a href="Bonfire.Gatherings.Events.html#create/1"><code class="inline">Bonfire.Gatherings.Events.create/1</code></a> from one JSON-LD event, with where it came from: <code class="inline">{:ok, %{attrs:, url:, uid:, image:, version:, ends_at:, recurring?:}}</code>, as <a href="Bonfire.Gatherings.Import.ICal.html#event_attrs/2"><code class="inline">Bonfire.Gatherings.Import.ICal.event_attrs/2</code></a> gives for a <code class="inline">VEVENT</code>, or <code class="inline">{:skip, reason}</code> with <code class="inline">:no_start</code> (an event needs a start), <code class="inline">:cancelled</code> (its <code class="inline">eventStatus</code>) or <code class="inline">:past</code> (it ended more than <code class="inline">past_days</code> days before <code class="inline">now</code>).</p><p>Options: <code class="inline">now</code> (a <a href="https://elixir.hexdocs.pm/DateTime.html"><code class="inline">DateTime</code></a>, default the current time) and <code class="inline">past_days</code> (default 15).</p><p><code class="inline">name</code> is the name, <code class="inline">description</code> the body, <code class="inline">startDate</code> and <code class="inline">endDate</code> the time (an end that isn't after the start is no end), <code class="inline">location</code> the place (its name, then its address, as text), <code class="inline">url</code> the event's link, kept as its canonical link, and <code class="inline">offers</code>' first <code class="inline">url</code> (else <code class="inline">url</code>) its participation link. <code class="inline">image</code> is the first image link. Limitations: times are taken in the offset they give, or as UTC when they give none, and no time zone is kept; an event with no <code class="inline">url</code> has no link to be found again by, so importing it twice duplicates it; the description is used as given, not converted from HTML or Markdown. Alternative for a calendar with a feed: <a href="Bonfire.Gatherings.Import.ICal.html"><code class="inline">Bonfire.Gatherings.Import.ICal</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="event_from_link/3">
+
+  <div class="detail-header">
+    <a href="#event_from_link/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">event_from_link(arg1, link, meta)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/web_page.ex#L98" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The event for a link to an event page shared in a post, from the metadata unfurl got for the page (<code class="inline">meta</code>): <code class="inline">{:ok, event}</code> when its JSON-LD holds exactly one event with a start that isn't cancelled or long past, else <code class="inline">nil</code> (the link stays a link preview).</p><p>The event is found by its link (kept as its canonical link) so a second post of the link reuses it, else made as the instance's service actor, not the poster (<code class="inline">current_user</code> is not the author), public as the page is, with no RSVP box (it is marked <code class="inline">made_from_link</code> in its <code class="inline">info</code>). Its ticket link stays as its participation link.</p><p>Limitations: the page's image isn't attached; an event made here is published to the service actor's own feed as well as the public ones; a page with several events is not one (import it instead).</p>
+  </section>
+</section>
+<section class="detail" id="events_in/1">
+
+  <div class="detail-header">
+    <a href="#events_in/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">events_in(item)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/web_page.ex#L232" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The <code class="inline">Event</code> items (and the schema.org subtypes of it that are something one goes to, eg. <code class="inline">MusicEvent</code>) in the JSON-LD of a page, as unfurl keeps it in the page's metadata (<code class="inline">json_ld</code>, or the metadata of a saved link, with string keys): a list of items, or one, with items that may be inside a <code class="inline">@graph</code>, or in the <code class="inline">itemListElement</code> of an <code class="inline">ItemList</code> (a <code class="inline">ListItem</code>'s <code class="inline">item</code>, or an element that is itself an event).</p><p>Limitations: an <code class="inline">ItemList</code> often holds only the featured events of a page, not all of them; an item that a <code class="inline">ListItem</code> gives only as a link isn't followed;an <code class="inline">EventSeries</code>, which holds no date of its own, is not an event here; a type given as a link (<code class="inline">https://schema.org/Event</code>) isn't matched. Alternative for any structured data: none.</p>
+  </section>
+</section>
+<section class="detail" id="materialize/3">
+
+  <div class="detail-header">
+    <a href="#materialize/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">materialize(staged, keys, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/web_page.ex#L215" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.ImportModule.html#c:materialize/3"><code class="inline">Bonfire.Common.ImportModule.materialize/3</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="stage_link/2">
+
+    <span id="stage_link/1"></span>
+
+  <div class="detail-header">
+    <a href="#stage_link/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">stage_link(link, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/web_page.ex#L47" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Stages the events in the JSON-LD of the page at <code class="inline">link</code>, as one item <code class="inline">:events</code>. An event that has no start, is cancelled, or ended more than the instance's <code class="inline">past_days</code> ago is left out and said so.</p><p>Option <code class="inline">unfurled:</code> (what <a href="Bonfire.Common.Import.html#detect_link/2"><code class="inline">Bonfire.Common.Import.detect_link/2</code></a> unfurled for the link) is used instead of fetching and unfurling the page again.</p><p>The staged <code class="inline">name</code> is the page's title (its <code class="inline">&lt;title&gt;</code>, else its <code class="inline">og:title</code>), when it has one.</p><p>Limitations: a page with no event is an error, not an empty import; the link is fetched as a link in a post is, so a page that refuses it, or an ActivityPub object, has no events here.</p>
+  </section>
+</section>
+<section class="detail" id="sync_gone/3">
+
+  <div class="detail-header">
+    <a href="#sync_gone/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sync_gone(subscription, staged, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/web_page.ex#L217" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Callback implementation for <a href="Bonfire.Common.ImportModule.html#c:sync_gone/3"><code class="inline">Bonfire.Common.ImportModule.sync_gone/3</code></a>.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

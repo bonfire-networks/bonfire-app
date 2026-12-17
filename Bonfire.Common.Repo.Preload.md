@@ -16,9 +16,11 @@ Conditionally preloads associations based on provided options.
 
 ## Options
 
-  * `:prune` - when the preload list is a deliberate superset across possible schemas, pass `prune: true` to fit it to the actual schema(s) upfront via reflection (invalid entries are dropped quietly instead of raising)
+  * `:prune` - when the preload list is a deliberate superset across possible schemas, pass `prune: true` to fit it to the actual schema(s) upfront via reflection (entries that are undefined, or point at a schema whose table is missing, are dropped quietly instead of raising)
   * `:skip_err` - only warn (instead of `err`, which raises in test env) when a batch preload
-    raises and gets recovered
+    raises and gets recovered, or when the upfront walk drops an undefined entry without `prune: true`
+
+Assocs to a schema whose table is missing (see `Bonfire.Common.Repo.MissingTables`) are always dropped. The preload tree is walked upfront only when `prune: true` is given or some table is missing; otherwise the batch is tried as it is, and recovered if it fails. Without `prune: true`, an undefined entry found by the upfront walk is reported as a bug at the call site. Limitation: found by reflection, so entries that can't be resolved to a schema (queries, functions, through-assocs) are kept.
   * `:follow_pointers` - set false to avoid following pointers
   * `:with_cache` - cache preload results (only with `follow_pointers: false`)
 

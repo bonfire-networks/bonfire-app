@@ -101,6 +101,12 @@ Lists the grants permitted to see.
 
 # `list_q`
 
+# `remove_allowed`
+
+Removes what an ACL allows the subjects to do with the verbs, leaving what it denies them, so it never widens access.
+
+Requires `current_user:` (who may change the ACL) or `skip_boundary_check: true` for system paths, and returns `{:error, :not_permitted}` otherwise.
+
 # `remove_role`
 
 Adds grants to an ACL based on a role.

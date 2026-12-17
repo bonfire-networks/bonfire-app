@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
+
+
+    <title>Bonfire.Gatherings.Import.ICal — Bonfire v1.1.3-community-alpha.10</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.10
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Gatherings.<wbr />Import.<wbr />ICal</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
+
+    </h1>
+
+<a href="Bonfire.Gatherings.Import.ICal.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>An iCalendar file (<code class="inline">.ics</code>) as an import source, and the op that imports one of its events as an event.</p><p>A file can hold one event (as a Facebook export does) or a whole calendar with hundreds. Staging parses it with <a href="https://ical.hexdocs.pm/3.2.2/ICal.html#from_binary/1"><code class="inline">ICal.from_binary/1</code></a>, so a broken file is an error rather than an empty import, and writes each event it will import to its own file in the staged dir (<code class="inline">events/&lt;n&gt;.term</code>) with an index of them (<code class="inline">events_index.term</code>), so materializing and each job read only what they need.</p><p>Limitations: the file is read whole into memory, an event that changes one occurrence of a recurring event (a <code class="inline">RECURRENCE-ID</code>) comes in as an event of its own, and a start with no time zone (a floating time) is taken as UTC.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#already_imported/2" data-no-tooltip="" translate="no">already_imported(index, creator_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Which of the staged events (the index of <code class="inline">staged</code>, a list of maps with <code class="inline">n</code>, <code class="inline">url</code> and <code class="inline">uid</code>) are already here, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a> of their <code class="inline">n</code>: one query for the links (<a href="Bonfire.Federate.ActivityPub.Peered.html#list_by_canonical_uris/1"><code class="inline">Bonfire.Federate.ActivityPub.Peered.list_by_canonical_uris/1</code></a>), and one for the UIDs of the events with no link.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#calendar_name/1" data-no-tooltip="" translate="no">calendar_name(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The calendar's own name, from its <code class="inline">X-WR-CALNAME</code>, with <code class="inline">\,</code>, <code class="inline">\;</code>, <code class="inline">\n</code> and <code class="inline">\\</code> unescaped, or nil. Read from the file's text, as the parser doesn't keep it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#detect_link/2" data-no-tooltip="" translate="no">detect_link(link, unfurled)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Claims a Meetup group's link (<code class="inline">meetup.com/&lt;group&gt;/</code> or <code class="inline">/&lt;group&gt;/events/</code>, score 95: its feed has the end times the page's JSON-LD lacks), a pasted link that is a calendar (a <code class="inline">text/calendar</code> answer, score 100), a page that links calendar feeds (<code class="inline">&lt;link rel=&quot;alternate&quot; type=&quot;text/calendar&quot;&gt;</code>, 90 each), or that is or embeds a Google Calendar, which is read through its public iCal address (80 each calendar, as one embed can show several).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#event_attrs/2" data-no-tooltip="" translate="no">event_attrs(event, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The attrs for <a href="Bonfire.Gatherings.Events.html#create/1"><code class="inline">Bonfire.Gatherings.Events.create/1</code></a> from one <a href="https://ical.hexdocs.pm/3.2.2/ICal.Event.html"><code class="inline">ICal.Event</code></a>, with where it came from: <code class="inline">{:ok, %{attrs:, url:, uid:, image:, ends_at:, recurring?:}}</code>, or <code class="inline">{:skip, :no_start}</code> (an event needs a start) or <code class="inline">{:skip, :past}</code> (it ended more than <code class="inline">past_days</code> days before <code class="inline">now</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#materialize/3" data-no-tooltip="" translate="no">materialize(staged, keys, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>One job per staged event, for the importer: <code class="inline">identifiers</code> are the event's link or UID, and each job's <code class="inline">n</code> says which staged event it imports.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#perform_import/3" data-no-tooltip="" translate="no">perform_import(binary, identifier, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates one staged event as an event of the importer (<code class="inline">opts[:current_user]</code>), with <a href="Bonfire.Gatherings.Events.html#create/1"><code class="inline">Bonfire.Gatherings.Events.create/1</code></a> and no boundary, so the importer's default event preset applies.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#refresh_minutes/1" data-no-tooltip="" translate="no">refresh_minutes(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How often the calendar says it changes, in whole minutes (rounded up), from its <code class="inline">REFRESH-INTERVAL</code> (RFC 7986) or else <code class="inline">X-PUBLISHED-TTL</code>, or nil. Read from the file's text, as the parser doesn't keep either.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#stage/1" data-no-tooltip="" translate="no">stage(path)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Parses the <code class="inline">.ics</code> file at <code class="inline">path</code> and lists the events it would import, as one item <code class="inline">:events</code>, with a summary of the events it leaves out (no start, ended before the days kept by <a href="Bonfire.Gatherings.CalendarFeed.html#past_days/1"><code class="inline">Bonfire.Gatherings.CalendarFeed.past_days/1</code></a>, at the instance's value) and of the recurring ones, which come in as their next date only.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#stage_events/2" data-no-tooltip="" translate="no">stage_events(results, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Stages events that are already in the shape <a href="#event_attrs/2"><code class="inline">event_attrs/2</code></a> gives (a list of <code class="inline">{:ok, event}</code> or <code class="inline">{:skip, reason}</code>), the way <a href="#stage/1"><code class="inline">stage/1</code></a> does after parsing a file: each event to its own file in a new staged dir, with the index, the <code class="inline">:events</code> item and the summary. For another source of events that comes in as these jobs (eg. <a href="Bonfire.Gatherings.Import.Spektrix.html"><code class="inline">Bonfire.Gatherings.Import.Spektrix</code></a>), whose own <a href="#materialize/3"><code class="inline">materialize/3</code></a> is this module's.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sync_gone/3" data-no-tooltip="" translate="no">sync_gone(subscription, arg2, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>After a kept link is fetched again: hides the events of that link (as <a href="#synced_events/2"><code class="inline">synced_events/2</code></a> finds them) that start later than now and that the feed no longer lists, and shows again those it lists again that were hidden. Returns <code class="inline">{:ok, hidden}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#synced_events/2" data-no-tooltip="" translate="no">synced_events(link, creator_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The events of the person (<code class="inline">creator_id</code>) that came in from the feed at <code class="inline">link</code> with a sync or a kept link, as a map from the event's link (or its UID, when it has none) to <code class="inline">%{id:, version:, begins_at:, hidden?:}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#update_staged_events/2" data-no-tooltip="" translate="no">update_staged_events(dir, fun)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Rewrites every event staged in <code class="inline">dir</code> with <code class="inline">fun</code> (staged event in, staged event out), and the version kept in the index with it, for a source whose events depend on what the person asked at import (eg. <a href="Bonfire.Gatherings.Import.Spektrix.html"><code class="inline">Bonfire.Gatherings.Import.Spektrix</code></a>'s booking link). <code class="inline">dir</code> must be one staging made.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="already_imported/2">
+
+  <div class="detail-header">
+    <a href="#already_imported/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">already_imported(index, creator_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L586" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Which of the staged events (the index of <code class="inline">staged</code>, a list of maps with <code class="inline">n</code>, <code class="inline">url</code> and <code class="inline">uid</code>) are already here, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a> of their <code class="inline">n</code>: one query for the links (<a href="Bonfire.Federate.ActivityPub.Peered.html#list_by_canonical_uris/1"><code class="inline">Bonfire.Federate.ActivityPub.Peered.list_by_canonical_uris/1</code></a>), and one for the UIDs of the events with no link.</p><p>With <code class="inline">creator_id</code>, only that person's events count for the UIDs, since a UID is only known to be unique within one calendar's owner; with nil, anyone's do, so only call it that way with events that have a link (staging does, as it doesn't know who imports, and a UID count would tell the importer about other people's events). Limitation: there is no index on the UID, so the lookup is narrowed by creator, and a link is found whoever imported it.</p>
+  </section>
+</section>
+<section class="detail" id="calendar_name/1">
+
+  <div class="detail-header">
+    <a href="#calendar_name/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">calendar_name(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L124" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The calendar's own name, from its <code class="inline">X-WR-CALNAME</code>, with <code class="inline">\,</code>, <code class="inline">\;</code>, <code class="inline">\n</code> and <code class="inline">\\</code> unescaped, or nil. Read from the file's text, as the parser doesn't keep it.</p><p>Limitation: only the first <code class="inline">X-WR-CALNAME</code> of the file is read (a file of several calendars has the first's), and its parameters and any folded continuation line are not.</p>
+  </section>
+</section>
+<section class="detail" id="detect_link/2">
+
+  <div class="detail-header">
+    <a href="#detect_link/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">detect_link(link, unfurled)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L44" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Claims a Meetup group's link (<code class="inline">meetup.com/&lt;group&gt;/</code> or <code class="inline">/&lt;group&gt;/events/</code>, score 95: its feed has the end times the page's JSON-LD lacks), a pasted link that is a calendar (a <code class="inline">text/calendar</code> answer, score 100), a page that links calendar feeds (<code class="inline">&lt;link rel=&quot;alternate&quot; type=&quot;text/calendar&quot;&gt;</code>, 90 each), or that is or embeds a Google Calendar, which is read through its public iCal address (80 each calendar, as one embed can show several).</p><p>Limitations: a Meetup group's feed is assumed from its address, not read from the page (it links none), so a private group or one with no feed fails when the feed is staged; only a <code class="inline">text/calendar</code> answer counts as a calendar file (a feed served as <code class="inline">text/plain</code> isn't recognised: choose the type by hand); a Google Calendar must be public for its iCal address to answer; a Google Calendar is read from the pasted link and the page's iframes and links.</p>
+  </section>
+</section>
+<section class="detail" id="event_attrs/2">
+
+    <span id="event_attrs/1"></span>
+
+  <div class="detail-header">
+    <a href="#event_attrs/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">event_attrs(event, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L785" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The attrs for <a href="Bonfire.Gatherings.Events.html#create/1"><code class="inline">Bonfire.Gatherings.Events.create/1</code></a> from one <a href="https://ical.hexdocs.pm/3.2.2/ICal.Event.html"><code class="inline">ICal.Event</code></a>, with where it came from: <code class="inline">{:ok, %{attrs:, url:, uid:, image:, ends_at:, recurring?:}}</code>, or <code class="inline">{:skip, :no_start}</code> (an event needs a start) or <code class="inline">{:skip, :past}</code> (it ended more than <code class="inline">past_days</code> days before <code class="inline">now</code>).</p><p>Options: <code class="inline">now</code> (a <a href="https://elixir.hexdocs.pm/DateTime.html"><code class="inline">DateTime</code></a>, default the current time) and <code class="inline">past_days</code> (default 15).</p><p>A recurring event (<code class="inline">RRULE</code>) is its first occurrence that hasn't ended, with the same length, and <code class="inline">recurring?: true</code>; none left is <code class="inline">{:skip, :past}</code>. A <code class="inline">DTEND</code> equal to the start is no end. <code class="inline">LOCATION</code> is the place (<code class="inline">Events.create/1</code> makes a link there the online address), <code class="inline">URL</code> the event's link and, only when there is none, <code class="inline">UID</code> is kept to find the event again. An all-day event starts at midnight UTC. <code class="inline">image</code> is the first <code class="inline">ATTACH</code> that is an image link.</p><p>Limitations: only the first occurrence is imported, not the series, and times with no time zone are taken as UTC. Alternative for a whole series: none yet.</p>
+  </section>
+</section>
+<section class="detail" id="materialize/3">
+
+  <div class="detail-header">
+    <a href="#materialize/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">materialize(staged, keys, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L228" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>One job per staged event, for the importer: <code class="inline">identifiers</code> are the event's link or UID, and each job's <code class="inline">n</code> says which staged event it imports.</p><p>Events that ended before the days kept by the importer's own <code class="inline">past_days</code> setting (staging used the instance's) are left out, and said so in <code class="inline">skipped</code>. Limitation: the same days apply to every event of the import.</p>
+  </section>
+</section>
+<section class="detail" id="perform_import/3">
+
+  <div class="detail-header">
+    <a href="#perform_import/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">perform_import(binary, identifier, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L303" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates one staged event as an event of the importer (<code class="inline">opts[:current_user]</code>), with <a href="Bonfire.Gatherings.Events.html#create/1"><code class="inline">Bonfire.Gatherings.Events.create/1</code></a> and no boundary, so the importer's default event preset applies.</p><p>Limitation: it reads the event staged in the dir the job names, which must be one staging made.</p>
+  </section>
+</section>
+<section class="detail" id="refresh_minutes/1">
+
+  <div class="detail-header">
+    <a href="#refresh_minutes/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">refresh_minutes(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L647" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How often the calendar says it changes, in whole minutes (rounded up), from its <code class="inline">REFRESH-INTERVAL</code> (RFC 7986) or else <code class="inline">X-PUBLISHED-TTL</code>, or nil. Read from the file's text, as the parser doesn't keep either.</p><p>Limitation: only a duration of weeks, days, hours, minutes and seconds (eg. <code class="inline">PT1H</code>) is read.</p>
+  </section>
+</section>
+<section class="detail" id="stage/1">
+
+  <div class="detail-header">
+    <a href="#stage/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">stage(path)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L103" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Parses the <code class="inline">.ics</code> file at <code class="inline">path</code> and lists the events it would import, as one item <code class="inline">:events</code>, with a summary of the events it leaves out (no start, ended before the days kept by <a href="Bonfire.Gatherings.CalendarFeed.html#past_days/1"><code class="inline">Bonfire.Gatherings.CalendarFeed.past_days/1</code></a>, at the instance's value) and of the recurring ones, which come in as their next date only.</p><p>Limitations: a file that isn't a calendar is an error; the days kept are the instance's here, and the importer's own when the events are queued. Alternative for a calendar that is kept up to date: none yet, each import is a one-off.</p>
+  </section>
+</section>
+<section class="detail" id="stage_events/2">
+
+  <div class="detail-header">
+    <a href="#stage_events/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">stage_events(results, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L144" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Stages events that are already in the shape <a href="#event_attrs/2"><code class="inline">event_attrs/2</code></a> gives (a list of <code class="inline">{:ok, event}</code> or <code class="inline">{:skip, reason}</code>), the way <a href="#stage/1"><code class="inline">stage/1</code></a> does after parsing a file: each event to its own file in a new staged dir, with the index, the <code class="inline">:events</code> item and the summary. For another source of events that comes in as these jobs (eg. <a href="Bonfire.Gatherings.Import.Spektrix.html"><code class="inline">Bonfire.Gatherings.Import.Spektrix</code></a>), whose own <a href="#materialize/3"><code class="inline">materialize/3</code></a> is this module's.</p><p>The &quot;Download event images&quot; option is offered when an event has an image, ticked when one is on a host in <code class="inline">expiring_image_hosts</code> (this module's config, subdomains included; only the staged image's own host is looked at, not where it redirects), or when <a href="Bonfire.Files.RemoteMediaPresets.html"><code class="inline">Bonfire.Files.RemoteMediaPresets</code></a> keeps a copy of public images (<code class="inline">:local_cache</code> or <code class="inline">:fasp_cache</code>; a FASP can't take an imported image, so the copy is stored here). Ticked, each image is queued on the remote media queue after its event is made; unticked, it stays a link to its origin. Limitation: the presets are asked once, at staging, for a JPEG image, not per image.</p><p>Options: <code class="inline">source</code> (the module that staged them, kept in the staged map), <code class="inline">refresh_minutes</code> and <code class="inline">name</code> (what the staged events come from, eg. the calendar's title; kept as <code class="inline">name</code> in the staged map when it isn't blank, else the map has no <code class="inline">name</code>). A skip reason other than <code class="inline">:no_start</code>, <code class="inline">:past</code> and <code class="inline">:cancelled</code> has no summary line. Limitation: an event is found again by its <code class="inline">url</code> (kept as its canonical link) or else its <code class="inline">uid</code> (kept in its <code class="inline">extra_info</code>).</p>
+  </section>
+</section>
+<section class="detail" id="sync_gone/3">
+
+  <div class="detail-header">
+    <a href="#sync_gone/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sync_gone(subscription, arg2, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L499" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>After a kept link is fetched again: hides the events of that link (as <a href="#synced_events/2"><code class="inline">synced_events/2</code></a> finds them) that start later than now and that the feed no longer lists, and shows again those it lists again that were hidden. Returns <code class="inline">{:ok, hidden}</code>.</p><p>A past event that left the feed isn't hidden (a feed often lists only what is coming), and a feed that lists no events hides nothing, as more likely broken than emptied. Limitation: an event is only found while it still has the record of its feed (<code class="inline">imported_from</code>).</p>
+  </section>
+</section>
+<section class="detail" id="synced_events/2">
+
+  <div class="detail-header">
+    <a href="#synced_events/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">synced_events(link, creator_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L471" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The events of the person (<code class="inline">creator_id</code>) that came in from the feed at <code class="inline">link</code> with a sync or a kept link, as a map from the event's link (or its UID, when it has none) to <code class="inline">%{id:, version:, begins_at:, hidden?:}</code>.</p><p>Limitations: an event imported before the link was kept isn't in it (it has no record of the feed); a lookup of a JSON field narrowed by the creator, with no index.</p>
+  </section>
+</section>
+<section class="detail" id="update_staged_events/2">
+
+  <div class="detail-header">
+    <a href="#update_staged_events/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">update_staged_events(dir, fun)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/import/ical.ex#L205" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Rewrites every event staged in <code class="inline">dir</code> with <code class="inline">fun</code> (staged event in, staged event out), and the version kept in the index with it, for a source whose events depend on what the person asked at import (eg. <a href="Bonfire.Gatherings.Import.Spektrix.html"><code class="inline">Bonfire.Gatherings.Import.Spektrix</code></a>'s booking link). <code class="inline">dir</code> must be one staging made.</p><p>Limitations: the events are rewritten in place, so <code class="inline">fun</code> must give the same result when run again on its own output; the event's other index fields (<code class="inline">url</code>, <code class="inline">uid</code>, <code class="inline">ends_at</code>) aren't changed by it.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

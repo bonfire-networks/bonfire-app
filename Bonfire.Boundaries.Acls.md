@@ -236,6 +236,10 @@ Lists ACLs for a specific user with grant counts (how many rules ).
     iex> Bonfire.Boundaries.Acls.list_my_with_counts(user)
     [%{acl: %Acl{}, grants_count: 5}, %{acl: %Acl{}, grants_count: 2}]
 
+# `list_object_custom_acls`
+
+All of `object`'s own (custom) ACLs. There should be one at most, but some objects were left with two, so what takes access away has to cover them all.
+
 # `list_q`
 
 # `may_attach?`

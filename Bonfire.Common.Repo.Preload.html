@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.9">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
 
 
-    <title>Bonfire.Common.Repo.Preload — Bonfire v1.1.3-community-alpha.9</title>
+    <title>Bonfire.Common.Repo.Preload — Bonfire v1.1.3-community-alpha.10</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-1D1E5597.js"></script>
+    <script defer src="dist/sidebar_items-A582F996.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.9
+          v1.1.3-community-alpha.10
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Common.<wbr />Repo.<wbr />Preload</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.9)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
 
     </h1>
 
@@ -236,7 +236,7 @@ Both are merged into one <a href="#maybe_preloads_per_nested_schema/4"><code cla
       <h1 class="signature" translate="no">maybe_follow_pointer_schemas(objects, path, preload_nested \\ [], opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L671" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L720" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -263,7 +263,7 @@ Both are merged into one <a href="#maybe_preloads_per_nested_schema/4"><code cla
       <h1 class="signature" translate="no">maybe_preload(obj, preloads, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L72" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L74" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -272,8 +272,8 @@ Both are merged into one <a href="#maybe_preloads_per_nested_schema/4"><code cla
 
   <section class="docstring">
 
-<p>Conditionally preloads associations based on provided options.</p><h2 id="maybe_preload/3-options" class="section-heading"><a href="#maybe_preload/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:prune</code> - when the preload list is a deliberate superset across possible schemas, pass <code class="inline">prune: true</code> to fit it to the actual schema(s) upfront via reflection (invalid entries are dropped quietly instead of raising)</li><li><code class="inline">:skip_err</code> - only warn (instead of <code class="inline">err</code>, which raises in test env) when a batch preload
-raises and gets recovered</li><li><code class="inline">:follow_pointers</code> - set false to avoid following pointers</li><li><code class="inline">:with_cache</code> - cache preload results (only with <code class="inline">follow_pointers: false</code>)</li></ul><h2 id="maybe_preload/3-examples" class="section-heading"><a href="#maybe_preload/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_preload</span><span class="p" data-group-id="group-1">(</span><span class="n">some_struct</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="ss">:assoc1</span><span class="p">,</span><span class="w"> </span><span class="ss">:assoc2</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+<p>Conditionally preloads associations based on provided options.</p><h2 id="maybe_preload/3-options" class="section-heading"><a href="#maybe_preload/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><code class="inline">:prune</code> - when the preload list is a deliberate superset across possible schemas, pass <code class="inline">prune: true</code> to fit it to the actual schema(s) upfront via reflection (entries that are undefined, or point at a schema whose table is missing, are dropped quietly instead of raising)</li><li><code class="inline">:skip_err</code> - only warn (instead of <code class="inline">err</code>, which raises in test env) when a batch preload
+raises and gets recovered, or when the upfront walk drops an undefined entry without <code class="inline">prune: true</code></li></ul><p>Assocs to a schema whose table is missing (see <a href="Bonfire.Common.Repo.MissingTables.html"><code class="inline">Bonfire.Common.Repo.MissingTables</code></a>) are always dropped. The preload tree is walked upfront only when <code class="inline">prune: true</code> is given or some table is missing; otherwise the batch is tried as it is, and recovered if it fails. Without <code class="inline">prune: true</code>, an undefined entry found by the upfront walk is reported as a bug at the call site. Limitation: found by reflection, so entries that can't be resolved to a schema (queries, functions, through-assocs) are kept.</p><ul><li><code class="inline">:follow_pointers</code> - set false to avoid following pointers</li><li><code class="inline">:with_cache</code> - cache preload results (only with <code class="inline">follow_pointers: false</code>)</li></ul><h2 id="maybe_preload/3-examples" class="section-heading"><a href="#maybe_preload/3-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_preload</span><span class="p" data-group-id="group-1">(</span><span class="n">some_struct</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="ss">:assoc1</span><span class="p">,</span><span class="w"> </span><span class="ss">:assoc2</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="p" data-group-id="group-3">%{</span><span class="n">...</span><span class="p" data-group-id="group-3">}</span><span class="w">
 
 </span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_preload</span><span class="p" data-group-id="group-4">(</span><span class="p" data-group-id="group-5">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">some_struct</span><span class="p" data-group-id="group-5">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="ss">:assoc1</span><span class="p">,</span><span class="w"> </span><span class="ss">:assoc2</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-4">)</span><span class="w">
@@ -290,7 +290,7 @@ raises and gets recovered</li><li><code class="inline">:follow_pointers</code> -
       <h1 class="signature" translate="no">maybe_preload_in_opts(opts, key, preloads)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L134" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L136" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -318,7 +318,7 @@ raises and gets recovered</li><li><code class="inline">:follow_pointers</code> -
       <h1 class="signature" translate="no">maybe_preloads_per_nested_schema(objects, path, preloads, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L437" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L486" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -343,7 +343,7 @@ raises and gets recovered</li><li><code class="inline">:follow_pointers</code> -
       <h1 class="signature" translate="no">maybe_preloads_per_schema(object, schema_and_or_preloads, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L583" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/preload.ex#L632" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

@@ -140,6 +140,12 @@ Initiates a move operation for migrating a local user to another instance.
 
 # `query_module`
 
+# `rel_me_urls`
+
+The addresses of a user's profile that a page's rel=me link must point to, for the link to count as verified for them.
+
+Limitation: only the local profile addresses, not other places the user may put on their page (eg. a handle on another instance).
+
 # `remove`
 
 Removes an alias relationship between a user and a target.
@@ -149,6 +155,18 @@ Removes an alias relationship between a user and a target.
     iex> Bonfire.Social.Graph.Aliases.remove(user, target)
 
 # `schema_module`
+
+# `users_with_verified_link_on_host`
+
+The users who have a link on `host` (or a subdomain of it, or its `www.` form) among their aliases that is verified for them: the link media's metadata lists the user under `rel_me.verified` (the page links back to their profile, see `add/3`) or `verified` (they signed in with the provider), see `verified_for?/2`.
+
+Reads the metadata of every link media aliased that lists someone, with no index on it, so use it for an occasional lookup, not in a feed. Limitation: a link verified before the lists existed (stored as `true`) counts for nobody. Returns users, or `[]` when there is none or `bonfire_files` isn't there.
+
+# `verified_for?`
+
+Whether a link media's `metadata` says the link is verified for `user`: the user's id is listed under `rel_me.verified` (the page links back to their profile, see `add/3`) or `verified` (they signed in with the provider).
+
+Limitations: a link verified before the lists existed (stored as `true`) is verified for nobody, and a listed user stays listed even if the page stops linking back. Use `users_with_verified_link_on_host/1` to find users from a host instead.
 
 ---
 

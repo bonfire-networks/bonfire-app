@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.9">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
 
 
-    <title>Bonfire.Boundaries.Circles.LiveHandler — Bonfire v1.1.3-community-alpha.9</title>
+    <title>Bonfire.Boundaries.Circles.LiveHandler — Bonfire v1.1.3-community-alpha.10</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-1D1E5597.js"></script>
+    <script defer src="dist/sidebar_items-A582F996.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.9
+          v1.1.3-community-alpha.10
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Boundaries.<wbr />Circles.<wbr />LiveHandler</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.9)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
 
     </h1>
 
@@ -179,6 +179,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#drop_member/2" data-no-tooltip="" translate="no">drop_member(socket, id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Takes someone who was removed out of a circle members list. The circle page's <code class="inline">inline</code> list keeps their row, to offer Undo in it, until the next removal.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#handle_event/3" data-no-tooltip="" translate="no">handle_event(binary, params, socket)</a>
 
       </div>
@@ -213,9 +223,29 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#members_changed/1" data-no-tooltip="" translate="no">members_changed(socket)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>After a members list loaded, gained or lost someone. On the circle page's <code class="inline">inline</code> list, loads how the viewer and the new members follow each other (three queries for all of them), and tells the page its count and whether Follow all has anyone left to follow. On the silenced or the ghosted list, loads which members are in both, so are blocked (one query for all of them). Any other list is returned as is.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#my_circles_paginated/2" data-no-tooltip="" translate="no">my_circles_paginated(scope, attrs \\ nil)</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#newest_members_first/1" data-no-tooltip="" translate="no">newest_members_first(members)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Members in the order <code class="inline">Circles.list_members/2</code> gives them, newest first. Someone just added has no entry id yet, so comes before the rest.</p></div>
 
     </div>
 
@@ -287,7 +317,7 @@ Bonfire
       <h1 class="signature" translate="no">add_member(subject, socket)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L690" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L704" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -309,7 +339,7 @@ Bonfire
       <h1 class="signature" translate="no">allowlist_opts(current_user, assigns)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L776" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L790" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -331,7 +361,7 @@ Bonfire
       <h1 class="signature" translate="no">block_scope(scope, socket)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L750" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L764" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -353,7 +383,7 @@ Bonfire
       <h1 class="signature" translate="no">check_may_block_in_scope(scope, socket)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L759" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L773" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -375,7 +405,7 @@ Bonfire
       <h1 class="signature" translate="no">circle_create(attrs, socket)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L434" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L448" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -385,6 +415,28 @@ Bonfire
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="drop_member/2">
+
+  <div class="detail-header">
+    <a href="#drop_member/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">drop_member(socket, id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L814" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Takes someone who was removed out of a circle members list. The circle page's <code class="inline">inline</code> list keeps their row, to offer Undo in it, until the next removal.</p>
   </section>
 </section>
 <section class="detail" id="handle_event/3">
@@ -443,7 +495,7 @@ Bonfire
       <h1 class="signature" translate="no">load_manager(socket, circle_id \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L315" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L328" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -465,7 +517,7 @@ Bonfire
       <h1 class="signature" translate="no">maybe_redirect_to(socket, path, arg3)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L1149" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L1265" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -475,6 +527,28 @@ Bonfire
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="members_changed/1">
+
+  <div class="detail-header">
+    <a href="#members_changed/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">members_changed(socket)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L826" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>After a members list loaded, gained or lost someone. On the circle page's <code class="inline">inline</code> list, loads how the viewer and the new members follow each other (three queries for all of them), and tells the page its count and whether Follow all has anyone left to follow. On the silenced or the ghosted list, loads which members are in both, so are blocked (one query for all of them). Any other list is returned as is.</p>
   </section>
 </section>
 <section class="detail" id="my_circles_paginated/2">
@@ -489,7 +563,7 @@ Bonfire
       <h1 class="signature" translate="no">my_circles_paginated(scope, attrs \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L426" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L440" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -499,6 +573,28 @@ Bonfire
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="newest_members_first/1">
+
+  <div class="detail-header">
+    <a href="#newest_members_first/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">newest_members_first(members)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L862" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Members in the order <code class="inline">Circles.list_members/2</code> gives them, newest first. Someone just added has no entry id yet, so comes before the rest.</p>
   </section>
 </section>
 <section class="detail" id="put_member/3">
@@ -511,7 +607,7 @@ Bonfire
       <h1 class="signature" translate="no">put_member(socket, id, subject)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L783" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L797" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -533,7 +629,7 @@ Bonfire
       <h1 class="signature" translate="no">remove_from_circle_tuples(ids, previous_circles)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L1116" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L1232" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -555,7 +651,7 @@ Bonfire
       <h1 class="signature" translate="no">set_circles_tuples(field, circles, socket)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L1002" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L1118" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -577,7 +673,7 @@ Bonfire
       <h1 class="signature" translate="no">show_manager_create(socket)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L304" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_boundaries/blob/main/lib/web/live_handlers/circles_live_handler.ex#L317" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

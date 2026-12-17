@@ -1,4 +1,4 @@
-# Bonfire v1.1.3-community-alpha.9 - Table of Contents
+# Bonfire v1.1.3-community-alpha.10 - Table of Contents
 
 ## Pages
 
@@ -398,6 +398,7 @@ profile pages, so that sharing a profile to X, Mastodon, Slack, etc. shows the
 person's name, bio and picture instead of the generic instance defaults.
   - [Bonfire.UI.Me.Routes](Bonfire.UI.Me.Routes.md)
   - [Bonfire.UI.Me.RuntimeConfig](Bonfire.UI.Me.RuntimeConfig.md)
+  - [Bonfire.UI.Me.SettingsNavConditions](Bonfire.UI.Me.SettingsNavConditions.md): The viewer checks that link pages name with `if:` (see `Bonfire.Common.Settings.declare_settings_category/2`), the ones the hand-written settings sidebars put in each link's `:if`. The registry holds data only, so a declaration names one of these and `Bonfire.UI.Me.SettingsViewLive.nav_items/3` calls it with the viewer's context. Each returns a boolean: anything else hides the link.
   - [Bonfire.UI.Me.SettingsSearch.LiveHandler](Bonfire.UI.Me.SettingsSearch.LiveHandler.md): Searching settings as you type: the sidebar's search form sends `Bonfire.UI.Me.SettingsSearch:search` on change, and the settings page it is on patches to the results for the term.
   - [Bonfire.UI.Me.Sudo](Bonfire.UI.Me.Sudo.md): Conn-side sudo proof: read and stamp the session's factors map, and check an action's requirement against it. The domain logic lives in `Bonfire.Me.SensitiveActions`.
   - [Bonfire.UI.Messages.Routes](Bonfire.UI.Messages.Routes.md)
@@ -805,6 +806,7 @@ It periodically checks the memory consumption.
   - [Bonfire.Common.Needles.Tables.Queries](Bonfire.Common.Needles.Tables.Queries.md): Queries for `Bonfire.Common.Needles.Tables`
   - [Bonfire.Common.ObanHelpers](Bonfire.Common.ObanHelpers.md)
   - [Bonfire.Common.ObanPresets](Bonfire.Common.ObanPresets.md): Runtime, admin-switchable throughput presets for the Oban background queues (#1638).
+  - [Bonfire.Common.ObanTick](Bonfire.Common.ObanTick.md): An Oban worker that wakes itself up when there is something to do next, instead of running on a fixed schedule.
   - [Bonfire.Common.Opts](Bonfire.Common.Opts.md): Helpers to handle functions' `opts` parameter (usually a `Keyword` list)
   - [Bonfire.Common.Overload](Bonfire.Common.Overload.md): A shared "instance overloaded" signal: one sampler GenServer computes a load level from cheap signals and stores/publishes it, so shedding consumers (the AP 429 plug, the browser fail-whale, etc) all read ONE source of truth and thresholds tune in one place.
   - [Bonfire.Common.PubSub](Bonfire.Common.PubSub.md): Pub/sub helpers for subscribing and broadcasting to topics
@@ -820,6 +822,8 @@ Back by a global cache of known query_modules to be queried by their schema, or 
   - [Bonfire.Common.Repo](Bonfire.Common.Repo.md): Main Ecto Repo.
   - [Bonfire.Common.Repo.Delete](Bonfire.Common.Repo.Delete.md): Helpers for deleting Ecto data
   - [Bonfire.Common.Repo.Filter](Bonfire.Common.Repo.Filter.md): `query_filter` brings convenience and shortens the boilterplate of ecto queries
+  - [Bonfire.Common.Repo.MissingTables](Bonfire.Common.Repo.MissingTables.md): Finds the schemas whose table is missing from the database, for example because the migrations of an extension failed at boot (boot logs a failed migration and carries on).
+
   - [Bonfire.Common.Repo.Preload](Bonfire.Common.Repo.Preload.md): Helpers for preloading Ecto struct associations
 
   - [Bonfire.Common.Repo.Utils](Bonfire.Common.Repo.Utils.md): Helper functions for changesets
@@ -1092,6 +1096,10 @@ Context for `Bonfire.Data.ActivityPub.Peered`
   - [Bonfire.Gatherings.EventPresets](Bonfire.Gatherings.EventPresets.md): The presets the event composer offers (`event_presets` in `:bonfire_gatherings` config), each bundling who can see the event (a post boundary preset) with who can attend it (a slug of the `membership` dimension).
   - [Bonfire.Gatherings.Events](Bonfire.Gatherings.Events.md): Creating, reading and listing native events (`Bonfire.Gatherings.Event`).
   - [Bonfire.Gatherings.Fake](Bonfire.Gatherings.Fake.md)
+  - [Bonfire.Gatherings.Import.Eventbrite](Bonfire.Gatherings.Import.Eventbrite.md): An Eventbrite organiser as an import source: each of its upcoming events comes in as an event.
+  - [Bonfire.Gatherings.Import.ICal](Bonfire.Gatherings.Import.ICal.md): An iCalendar file (`.ics`) as an import source, and the op that imports one of its events as an event.
+  - [Bonfire.Gatherings.Import.Spektrix](Bonfire.Gatherings.Import.Spektrix.md): A venue that sells its tickets with Spektrix as an import source: each showing (an "instance" of one of its events, as a cinema shows a film many times) comes in as an event.
+  - [Bonfire.Gatherings.Import.WebPage](Bonfire.Gatherings.Import.WebPage.md): A web page that describes its events with schema.org JSON-LD (`Event`, `MusicEvent`, `TheaterEvent`…) as an import source: each event on the page comes in as an event.
   - [Bonfire.Gatherings.Integration](Bonfire.Gatherings.Integration.md)
   - [Bonfire.Gatherings.LiveHandler](Bonfire.Gatherings.LiveHandler.md): `create_event` from the composer, as `Bonfire.Poll.LiveHandler` handles `create_poll`.
   - [Bonfire.Gatherings.RSVP.Going](Bonfire.Gatherings.RSVP.Going.md): The answer "going" to an event: a `Needle.Virtual` with an `Edge` (the person as subject, the event as object), as `Bonfire.Data.Social.Like` is. Its count per event comes from the edge total view.
@@ -1413,6 +1421,12 @@ An extension for [Bonfire](https://bonfire.cafe/) that handles
   - [Bonfire.Social.Graph.Follows.LiveHandler](Bonfire.Social.Graph.Follows.LiveHandler.md)
   - [Bonfire.Social.Graph.Integration](Bonfire.Social.Graph.Integration.md)
   - [Bonfire.Social.Graph.RuntimeConfig](Bonfire.Social.Graph.RuntimeConfig.md)
+  - [Bonfire.Social.Graph.VerifiedLinksMigration](Bonfire.Social.Graph.VerifiedLinksMigration.md): Logic for the one-off backfill that gives the links verified before `Bonfire.Social.Graph.Aliases` listed the users they are verified for (stored as `true`) their list. Kept in `lib/` (rather than inline in the migration file) so it is unit-testable. The migration file delegates here.
+  - [Bonfire.Social.Import.Subscription](Bonfire.Social.Import.Subscription.md): A link kept in sync: a person's import of a file at a link, to be fetched again on a schedule (see `Bonfire.Social.Import.Subscriptions`). It is generic, for any import source that can be staged from a link.
+  - [Bonfire.Social.Import.SubscriptionSync](Bonfire.Social.Import.SubscriptionSync.md): The job that fetches one kept link again (`Bonfire.Social.Import.Subscriptions.sync/1`), queued by `Bonfire.Social.Import.SubscriptionsTick` for each subscription that is due, on the `import` queue.
+  - [Bonfire.Social.Import.Subscriptions](Bonfire.Social.Import.Subscriptions.md): The links people keep in sync (`Bonfire.Social.Import.Subscription`): saving one when an import from a link asks for it, and finding a person's.
+
+  - [Bonfire.Social.Import.SubscriptionsTick](Bonfire.Social.Import.SubscriptionsTick.md): Wakes up when a kept link is due to be fetched again (see `Bonfire.Common.ObanTick`): `run_due/0` queues one `Bonfire.Social.Import.SubscriptionSync` job for each subscription that is due, and the next tick is one smallest interval in use from then, so each sync is at most that late. Creating a subscription, or changing its interval, moves the tick earlier when the subscription is due sooner. Run daily by `Oban.Plugins.Cron` as well, which restarts the chain if it was lost.
   - [Bonfire.Social.ImportOps](Bonfire.Social.ImportOps.md): The import ops for what `bonfire_social` owns: follows, likes, boosts and bookmarks, in the op role of `Bonfire.Common.ImportModule`. `Bonfire.Common.Import`'s worker hands each queued job to `perform_import/3`.
 
   - [Bonfire.Social.Likes](Bonfire.Social.Likes.md): Mutate, query, and federate likes (indicating appreciation for an activity or object).

@@ -17,6 +17,10 @@ Changing an instance-wide block list takes `:block` on the instance, whatever th
 
 # `circle_create`
 
+# `drop_member`
+
+Takes someone who was removed out of a circle members list. The circle page's `inline` list keeps their row, to offer Undo in it, until the next removal.
+
 # `handle_event`
 
 # `handle_params`
@@ -27,7 +31,15 @@ Loads the circles manager, optionally opening a specific editable circle.
 
 # `maybe_redirect_to`
 
+# `members_changed`
+
+After a members list loaded, gained or lost someone. On the circle page's `inline` list, loads how the viewer and the new members follow each other (three queries for all of them), and tells the page its count and whether Follow all has anyone left to follow. On the silenced or the ghosted list, loads which members are in both, so are blocked (one query for all of them). Any other list is returned as is.
+
 # `my_circles_paginated`
+
+# `newest_members_first`
+
+Members in the order `Circles.list_members/2` gives them, newest first. Someone just added has no entry id yet, so comes before the rest.
 
 # `put_member`
 

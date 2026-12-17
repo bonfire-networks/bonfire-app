@@ -25,7 +25,7 @@ Keeps the scope's saved custom-theme overrides: they only apply when the `:custo
 
 ## "put_custom_theme_token"
 
-Saves one allow-listed custom-theme token, applies the updated theme immediately, and optionally closes the shared colour-picker modal.
+Saves one allow-listed custom-theme token, and applies the updated theme immediately.
 
 ## "reset_custom_theme_token"
 

@@ -64,6 +64,12 @@ Fetches the QuoteAuthorization for a quote post using fresh data.
 
 Lists visible quote posts in pages, with their authors preloaded.
 
+# `made_by_service_actor?`
+
+Whether the (loaded) `quoted_object` was created by the instance's service actor, which approves every quote request to what it made (eg. an event made from a link to a web page, which has no person to ask).
+
+Limitation: reads `created` as loaded (`check_quote_permission/3` loads it), and is false when the service actor module isn't there.
+
 # `process_quote`
 
 # `process_quotes`

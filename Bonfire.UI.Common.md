@@ -351,6 +351,10 @@ For a composer that publishes a body with its uploads (a post, event, page, poll
 
 # `maybe_push_event`
 
+# `maybe_send_context`
+
+As `maybe_assign_context/2`, for a stateful component whose saved setting is also drawn by the page around it: `assign_global/2` only reaches the component's own context, as `live_handler_via_module` isn't set on the socket its handler gets. Setting it there makes every component's `assign_global/2` redraw the page, which then passes components their old props back (eg. a thread's layout).
+
 # `maybe_send_update`
 
 # `maybe_set_go_after`
