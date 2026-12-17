@@ -108,6 +108,12 @@ config :bonfire,
        version when version in [nil, ""] -> nil
        version -> version
      end),
+  # the image tag the operator follows (eg. `latest-beta`, as set in the Co-op Cloud recipe), for the update notice: see Bonfire.Common.ReleaseCheck.release_stage/0
+  release_tag:
+    (case System.get_env("APP_VERSION") do
+       tag when tag in [nil, ""] -> nil
+       tag -> tag
+     end),
   ap_base_path: System.get_env("AP_BASE_PATH", "/pub"),
   # github_app_client_id: System.get_env("GITHUB_APP_CLIENT_ID", "Iv1.8d612e6e5a2149c9"),
   github_token: EnvSecrets.env_or_file("GITHUB_TOKEN"),

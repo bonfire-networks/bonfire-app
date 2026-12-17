@@ -84,6 +84,8 @@ MAIL_FROM=[from@yourdomain.net]
 
 > You can also choose what version of Bonfire to use, by default `APP_VERSION=latest` means it will run the latest stable release (eg. 1.0.0), but if you're conformable testing newer features and improvements (and reporting issues and feedback, please!), you can set `APP_VERSION=latest-rc` for the latest release candidate, or `APP_VERSION=latest-beta`, or even `APP_VERSION=latest-alpha` for the most bleeding edge (and probably most buggy) version
 >
+> The footer tells you about new releases at the stage your `APP_VERSION` follows. See [update notice](#update-notice).
+>
 > You can also choose a flavour (social is default) by setting e.g. `APP_FLAVOUR=community`
 
 3. `abra app deploy YOUR_APP_DOMAIN_NAME`
@@ -738,6 +740,22 @@ You can run `just secrets` to generate some for you.
 - `RELEASE_COOKIE`
 - `POSTGRES_PASSWORD`
 - `SONIC_PASSWORD`
+
+### Update notice
+
+The footer shows "New version available" when a newer release is out at the stability stage you run: alpha, beta, rc or stable (least stable first). It offers your stage and the more stable ones. For example, a beta instance sees new betas, release candidates and stable releases, but no alphas. The app checks [Bonfire's GitHub releases](https://github.com/bonfire-networks/bonfire-app/releases) about twice a day.
+
+- `APP_VERSION` sets your stage when it is one of the tags `latest` (stable), `latest-rc`, `latest-beta` or `latest-alpha`. The Co-op Cloud recipe uses the same variable to pick the image. When it is not set, or is a pinned version (eg. `1.1.2`), the app uses the suffix of the version it runs (`1.2.0-beta.3` is beta, `1.2.0` is stable). That can be wrong: each release also gets the tags of the less stable stages (a stable release is also `latest-beta`), so an instance that follows `latest-beta` can run a stable version, and is then offered only stable releases until it runs a beta again. With Docker or bare-metal, set `APP_VERSION` to the tag you follow to avoid that.
+
+A distribution that versions its flavour separately from Bonfire can check its own releases in place of Bonfire's. In the flavour's config:
+
+```elixir
+config :bonfire, :flavour_overrides,
+  version: true,
+  version_check_url: "https://example.org/VERSION"
+```
+
+The URL gives the latest version of the distribution as plain text (eg. `0.3.0`). The app compares it with the version in the flavour's `mix.exs`, and the stage rule above applies. With `version: true` and no `version_check_url`, the footer shows no update notice.
 
 ### Further information on config
 
