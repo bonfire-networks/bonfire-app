@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -273,6 +273,16 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#can_exceed_max_per_account?/2" data-no-tooltip="" translate="no">can_exceed_max_per_account?(account, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether <code class="inline">account</code> may have more user profiles than <code class="inline">max_per_account</code>: when the account is an instance admin, or when one of its profiles may <code class="inline">:invite</code> on the instance (instance moderators may by default, and so may anyone with a custom instance role that grants it). The signed-in profile (<code class="inline">opts[:current_user]</code>) is checked before the account's other profiles.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#changeset/4" data-no-tooltip="" translate="no">changeset(name, user \\ %User{}, params, extra)</a>
 
       </div>
@@ -303,7 +313,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
 
       </div>
 
-        <div class="summary-synopsis"><p>Throws if <code class="inline">account</code> is already at its <code class="inline">max_per_account</code> cap of user profiles, unless <code class="inline">opts[:skip_max_per_account]</code> is set. Returns the list of the account's existing user ids (so callers can reuse it, e.g. for <code class="inline">check_active!</code>).</p></div>
+        <div class="summary-synopsis"><p>Throws if <code class="inline">account</code> is already at its <code class="inline">max_per_account</code> cap of user profiles, unless <code class="inline">opts[:skip_max_per_account]</code> is set or <a href="#can_exceed_max_per_account?/2"><code class="inline">can_exceed_max_per_account?/2</code></a> says the account may have more (pass <code class="inline">current_user:</code> and <code class="inline">account_users:</code> in <code class="inline">opts</code> for it). Returns the list of the account's existing user ids (so callers can reuse it, e.g. for <code class="inline">check_active!</code>).</p></div>
 
     </div>
 
@@ -891,7 +901,7 @@ indexing (<a href="#maybe_index_user/1"><code class="inline">maybe_index_user/1<
       <h1 class="signature" translate="no">ap_receive_activity(creator, activity, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1124" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1150" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -989,7 +999,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">by_ap_id(ap_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1112" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1138" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1011,7 +1021,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">by_ap_id!(ap_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1118" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1144" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1172,6 +1182,30 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
 </span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Bonfire.Data.Identity.User</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span></code></pre>
   </section>
 </section>
+<section class="detail" id="can_exceed_max_per_account?/2">
+
+    <span id="can_exceed_max_per_account?/1"></span>
+
+  <div class="detail-header">
+    <a href="#can_exceed_max_per_account?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can_exceed_max_per_account?(account, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L366" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether <code class="inline">account</code> may have more user profiles than <code class="inline">max_per_account</code>: when the account is an instance admin, or when one of its profiles may <code class="inline">:invite</code> on the instance (instance moderators may by default, and so may anyone with a custom instance role that grants it). The signed-in profile (<code class="inline">opts[:current_user]</code>) is checked before the account's other profiles.</p><p>It costs one query for the admin flag when <code class="inline">account</code> doesn't have <code class="inline">instance_admin</code> loaded, then one <code class="inline">can?</code> check per profile in the worst case, so ask only when the account is at its cap, as <a href="#check_max_per_account!/2"><code class="inline">check_max_per_account!/2</code></a> does. Pass the account's profiles as <code class="inline">opts[:account_users]</code> when they are already loaded, else they are fetched. It does not cover other reasons to skip the cap (eg. an admin moving a profile into someone else's account): for those pass <code class="inline">skip_max_per_account: true</code> to <a href="#check_max_per_account!/2"><code class="inline">check_max_per_account!/2</code></a>.</p>
+  </section>
+</section>
 <section class="detail" id="changeset/4">
 
     <span id="changeset/3"></span>
@@ -1184,7 +1218,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">changeset(name, user \\ %User{}, params, extra)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1235" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1261" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1199,7 +1233,11 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
   name :: <a href="#t:changeset_name/0">changeset_name</a>(),
   user :: Bonfire.Data.Identity.User.t(),
   params :: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>(),
-  extra :: Bonfire.Data.Identity.Account.t() | :remote | :no_account
+  extra ::
+    Bonfire.Data.Identity.Account.t()
+    | %{current_account: Bonfire.Data.Identity.Account.t()}
+    | :remote
+    | :no_account
 ) :: <a href="https://ecto.hexdocs.pm/3.15.0/Ecto.Changeset.html#t:t/0">Ecto.Changeset.t</a>()</pre>
 
       </div>
@@ -1276,7 +1314,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
 
   <section class="docstring">
 
-<p>Throws if <code class="inline">account</code> is already at its <code class="inline">max_per_account</code> cap of user profiles, unless <code class="inline">opts[:skip_max_per_account]</code> is set. Returns the list of the account's existing user ids (so callers can reuse it, e.g. for <code class="inline">check_active!</code>).</p>
+<p>Throws if <code class="inline">account</code> is already at its <code class="inline">max_per_account</code> cap of user profiles, unless <code class="inline">opts[:skip_max_per_account]</code> is set or <a href="#can_exceed_max_per_account?/2"><code class="inline">can_exceed_max_per_account?/2</code></a> says the account may have more (pass <code class="inline">current_user:</code> and <code class="inline">account_users:</code> in <code class="inline">opts</code> for it). Returns the list of the account's existing user ids (so callers can reuse it, e.g. for <code class="inline">check_active!</code>).</p>
   </section>
 </section>
 <section class="detail" id="check_not_last_admin/1">
@@ -1289,7 +1327,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">check_not_last_admin(users)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L964" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L990" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1311,7 +1349,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">clear_cache()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1487" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1520" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1335,7 +1373,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">count(show \\ :local)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1451" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1484" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1359,7 +1397,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">create(params_or_changeset, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L562" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L586" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1383,7 +1421,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">create_remote(params, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1135" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1161" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1405,7 +1443,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">enqueue_delete(user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1020" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1046" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1472,7 +1510,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">flatten(user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L552" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L576" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1494,7 +1532,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">format_actor(user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1180" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1206" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1586,7 +1624,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">get_only_in_account(account)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L981" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1007" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1610,7 +1648,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">get_or_create_for_account(account, name, handle_candidates, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1512" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1545" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1632,7 +1670,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">get_or_create_for_external_author(email, name, handle_candidates)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1503" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1536" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1658,7 +1696,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">get_or_create_service_character(service_character_id, service_character_username, bio \\ nil, name \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1576" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1609" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1682,7 +1720,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">get_or_create_service_user(service_character_username, data \\ %{summary: nil, website: nil, location: nil})</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1563" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1596" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1752,7 +1790,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">indexing_object_format(u, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1368" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1401" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1796,7 +1834,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">is_first_user?()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1470" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1503" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1818,7 +1856,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">list(opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L534" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L558" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1842,7 +1880,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">list_admins(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L486" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L510" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1866,7 +1904,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">list_admins_and_moderators(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L514" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L538" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1888,7 +1926,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">list_boundarised_query(opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L527" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L551" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1912,7 +1950,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">list_declared_moderators(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L796" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L822" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1936,7 +1974,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">list_instance_wide(verb, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L511" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L535" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1961,7 +1999,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">list_moderators(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L496" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L520" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1986,7 +2024,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">list_paginated(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L542" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L566" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2008,7 +2046,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">list_visible_moderators(viewer)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L814" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L840" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2054,7 +2092,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">make_admin(user_or_username, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L722" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L748" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2078,7 +2116,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">make_moderator(user_or_username, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L758" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L784" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2102,7 +2140,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">make_user(attrs, account, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1491" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1524" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2126,7 +2164,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">maybe_count(show \\ :local)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1453" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1486" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2150,7 +2188,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">maybe_index_user(object, previous \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1393" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1426" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2172,7 +2210,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">moderators_visible?(viewer)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L819" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L845" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2218,7 +2256,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">put_privacy_settings(user, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1429" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1462" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2263,7 +2301,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">remove_from_admin_circle(user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L951" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L977" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2287,7 +2325,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">revoke_admin(user_or_username, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L897" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L923" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2311,7 +2349,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">revoke_moderator(user_or_username, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L862" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L888" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2357,7 +2395,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">search(search, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L459" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L483" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2380,7 +2418,7 @@ a remote one is fetched over webfinger when ActivityPub is enabled. Used by Mast
       <h1 class="signature" translate="no">search_index_for(user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1409" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1442" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2406,7 +2444,7 @@ indexing (<a href="#maybe_index_user/1"><code class="inline">maybe_index_user/1<
       <h1 class="signature" translate="no">search_query(search, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L483" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L507" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2431,7 +2469,7 @@ indexing (<a href="#maybe_index_user/1"><code class="inline">maybe_index_user/1<
       <h1 class="signature" translate="no">transfer_to_account(user, target_account, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L381" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L405" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2455,7 +2493,7 @@ indexing (<a href="#maybe_index_user/1"><code class="inline">maybe_index_user/1<
       <h1 class="signature" translate="no">update(user, params, extra \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L993" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1019" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2477,7 +2515,7 @@ indexing (<a href="#maybe_index_user/1"><code class="inline">maybe_index_user/1<
       <h1 class="signature" translate="no">update_local_actor(user, params)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1207" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1233" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2499,7 +2537,7 @@ indexing (<a href="#maybe_index_user/1"><code class="inline">maybe_index_user/1<
       <h1 class="signature" translate="no">update_remote_actor(user, params)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1160" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_me/blob/main/lib/users/users.ex#L1186" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

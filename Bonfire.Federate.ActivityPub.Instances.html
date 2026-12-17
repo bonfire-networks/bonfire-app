@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -141,6 +141,16 @@ Context for <a href="Bonfire.Data.ActivityPub.Peer.html"><code class="inline">Bo
         <a href="#add_to_allowlist/2" data-no-tooltip="" translate="no">add_to_allowlist(host_or_peer, opts \\ [])</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#blocked_domains/3" data-no-tooltip="" translate="no">blocked_domains(domains, block_types, scope)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Which of <code class="inline">domains</code> are already blocked in every way of <code class="inline">block_types</code> (eg. <code class="inline">[:ghost, :silence]</code>), as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a> of the domains: for the whole instance with <code class="inline">scope :instance_wide</code>, else by <code class="inline">scope</code> (a user) themselves. The batch form of <a href="#instance_blocked?/3"><code class="inline">instance_blocked?/3</code></a>, so a big block list can leave out what is already done: one query for the domains' instance circles, then one per block type for which of them a block circle holds.</p></div>
 
     </div>
 
@@ -386,7 +396,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p></div>
       <h1 class="signature" translate="no">add_to_allowlist(host_or_peer, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L314" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L352" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -396,6 +406,28 @@ Returns a map of %{peer_id =&gt; datetime}.</p></div>
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="blocked_domains/3">
+
+  <div class="detail-header">
+    <a href="#blocked_domains/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">blocked_domains(domains, block_types, scope)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L59" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Which of <code class="inline">domains</code> are already blocked in every way of <code class="inline">block_types</code> (eg. <code class="inline">[:ghost, :silence]</code>), as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a> of the domains: for the whole instance with <code class="inline">scope :instance_wide</code>, else by <code class="inline">scope</code> (a user) themselves. The batch form of <a href="#instance_blocked?/3"><code class="inline">instance_blocked?/3</code></a>, so a big block list can leave out what is already done: one query for the domains' instance circles, then one per block type for which of them a block circle holds.</p><p>Limitations: a domain matches its instance's <code class="inline">display_hostname</code> as given (so <code class="inline">www.</code> or letter case can differ); a domain with no instance circle yet counts as not blocked; for a user, only their own blocks count, not the instance's.</p>
   </section>
 </section>
 <section class="detail" id="count/0">
@@ -430,7 +462,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p></div>
       <h1 class="signature" translate="no">count_instances_followed_by_local()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L402" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L440" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -452,7 +484,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p></div>
       <h1 class="signature" translate="no">count_instances_following_local()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L395" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L433" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -474,7 +506,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p></div>
       <h1 class="signature" translate="no">count_users_by_peer_ids(peer_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L428" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L466" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -497,7 +529,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">federated_follows_query(direction)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L374" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L412" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -521,7 +553,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">get(id_or_canonical_uri)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L68" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L106" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -543,7 +575,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">get_by_domain(canonical_uri)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L109" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L147" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -565,7 +597,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">get_by_id(id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L88" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L126" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -587,7 +619,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">get_instance_circle(host)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L233" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L271" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -609,7 +641,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">get_instance_circles(hosts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L251" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L289" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -631,7 +663,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">get_or_create(canonical_uri)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L160" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L198" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -653,7 +685,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">get_or_create_instance_circle(host)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L216" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L254" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -677,7 +709,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">instance_allowlisted?(host_or_uri, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L271" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L309" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -703,7 +735,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">instance_blocked?(peered, block_type \\ :any, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L339" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L377" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -725,7 +757,7 @@ Returns a map of %{peer_id =&gt; count}.</p>
       <h1 class="signature" translate="no">last_activity_by_peer_ids(peer_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L444" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L482" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -772,7 +804,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p>
       <h1 class="signature" translate="no">list_allowlist(scope \\ :instance_wide)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L336" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L374" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -794,7 +826,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p>
       <h1 class="signature" translate="no">list_by_domains(canonical_uris)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L92" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -816,7 +848,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p>
       <h1 class="signature" translate="no">list_instances_followed_by_local()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L417" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L455" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -838,7 +870,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p>
       <h1 class="signature" translate="no">list_instances_following_local()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L409" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L447" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -860,7 +892,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p>
       <h1 class="signature" translate="no">list_paginated(opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L59" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L97" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -882,7 +914,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p>
       <h1 class="signature" translate="no">list_query()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L63" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L101" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -928,7 +960,7 @@ Returns a map of %{peer_id =&gt; datetime}.</p>
       <h1 class="signature" translate="no">remove_from_allowlist(host_or_peer, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L325" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/peer/instances.ex#L363" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

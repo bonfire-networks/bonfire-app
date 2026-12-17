@@ -424,6 +424,26 @@ Provides pagination options for ordering.
     > order_pagination_opts(:like_count, :desc)
     # returns pagination options for ordering by number of likes in descending order
 
+# `origin_scope`
+
+The one origin a keep-rule value stands for: `:local`, `:remote` or `:any`, or `nil` when it names none (so the filter is not applied).
+
+The value is what `FeedFilters` casts it to, a list (`[:local]`), but one atom or a string works too. Both origins together are `:any`.
+
+## Examples
+
+    iex> origin_scope([:local])
+    :local
+
+    iex> origin_scope("remote")
+    :remote
+
+    iex> origin_scope([:local, :remote])
+    :any
+
+    iex> origin_scope([:foo])
+    nil
+
 # `popularity_weights`
 
 # `prepare_subject_and_creator`
@@ -570,6 +590,12 @@ The slug is what the verb registry and every per-verb setting are keyed by, whil
 
     iex> verb_slug(%{verb: %{verb: "Create"}})
     :create
+
+# `where_origin`
+
+Keeps the rows of a (sub)query whose `field` on the named binding `as` points at a character of the given origin: `:local` has no `Peered` row, `:remote` has one, `:any` keeps every row. It is the "has / has no `Peered`" part the keep rules share.
+
+Limit: a row whose `field` is `nil` counts as local, as nothing proves it is remote. `as` has to be a named binding of the query it is applied to, as the `Peered` probe is a subquery correlated to it.
 
 ---
 

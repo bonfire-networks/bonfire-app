@@ -62,6 +62,17 @@ Converts Mastodon cursor params to keyword list format for Bonfire queries.
     iex> build_pagination_opts(%{}, 40)
     [limit: 40]
 
+# `cursor!`
+
+Check a cursor that a Mastodon client sent as `max_id`, `min_id` or `since_id`, before it reaches a query.
+
+Returns the cursor unchanged when it is an ID from this instance (a UID) or a cursor we encoded for a Link header (base64 of an Erlang term, starting with `g3`, URL-encoded or not). Anything else, such as an ID copied from another Mastodon server, is logged as a notice and raises `Bonfire.Fail` `:bad_request`, which the API answers as a JSON 400.
+
+Limitations: it does not check that a UID belongs to the list being paged, so such a cursor answers a page, maybe an empty one. It checks only the `g3` prefix of an encoded cursor, not that it decodes; the feed path does that in `build_feed_params/3`.
+
+    iex> cursor!("max_id", "01KQF70CN3DVTXVN6VWWPZ1B1J")
+    "01KQF70CN3DVTXVN6VWWPZ1B1J"
+
 # `encode_cursor`
 
 Encode a plain ID as a cursor with a given field map.
@@ -79,11 +90,13 @@ Works with both keyword list opts and map opts.
 
 ## Examples
 
-    iex> maybe_add_cursor([limit: 20], %{"max_id" => "abc"}, "max_id", :after)
-    [after: "abc", limit: 20]
+The cursor goes through `cursor!/2`, so a value that is not one of ours raises a 400.
 
-    iex> maybe_add_cursor(%{limit: 20}, %{"max_id" => "abc"}, "max_id", :after)
-    %{limit: 20, after: "abc"}
+    iex> maybe_add_cursor([limit: 20], %{"max_id" => "01KQF70CN3DVTXVN6VWWPZ1B1J"}, "max_id", :after)
+    [after: "01KQF70CN3DVTXVN6VWWPZ1B1J", limit: 20]
+
+    iex> maybe_add_cursor(%{limit: 20}, %{"max_id" => "01KQF70CN3DVTXVN6VWWPZ1B1J"}, "max_id", :after)
+    %{limit: 20, after: "01KQF70CN3DVTXVN6VWWPZ1B1J"}
 
 # `validate_limit`
 

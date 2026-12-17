@@ -31,6 +31,8 @@ Prepares a thread or reply for federation with ActivityPub.
 - `object_or_thread_or_reply_to_id`: The object, thread, or reply ID
 - `key`: The key to use for preparation (`:thread_id` or `:reply_to_id`, default is `:thread_id`)
 
+Limitations: when the AP row of a remote object was pruned, the id is found from the object we hold (its `Peered` canonical URI), at the cost of loading it. It returns nil for an id that is not held, and for a local object that never federated.
+
 ## Examples
 
     iex> ap_prepare("thread_123")

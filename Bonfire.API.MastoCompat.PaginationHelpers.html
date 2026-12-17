@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -177,6 +177,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#cursor!/2" data-no-tooltip="" translate="no">cursor!(param, cursor)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Check a cursor that a Mastodon client sent as <code class="inline">max_id</code>, <code class="inline">min_id</code> or <code class="inline">since_id</code>, before it reaches a query.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#encode_cursor/2" data-no-tooltip="" translate="no">encode_cursor(id, cursor_map)</a>
 
       </div>
@@ -231,7 +241,7 @@ Bonfire
       <h1 class="signature" translate="no">add_link_headers(conn, params, page_info, items, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L127" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L158" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -256,7 +266,7 @@ using the page_info cursors from GraphQL responses.</p><h2 id="add_link_headers/
       <h1 class="signature" translate="no">add_simple_link_headers(conn, params, page_info, items)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L183" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L214" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -280,7 +290,7 @@ using the page_info cursors from GraphQL responses.</p><h2 id="add_link_headers/
       <h1 class="signature" translate="no">build_feed_params(params, filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L312" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L343" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -303,7 +313,7 @@ using the page_info cursors from GraphQL responses.</p><h2 id="add_link_headers/
       <h1 class="signature" translate="no">build_pagination_opts(params, limit)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L72" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L74" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -319,6 +329,29 @@ using the page_info cursors from GraphQL responses.</p><h2 id="add_link_headers/
 </span><span class="p" data-group-id="group-6">[</span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p" data-group-id="group-6">]</span></code></pre>
   </section>
 </section>
+<section class="detail" id="cursor!/2">
+
+  <div class="detail-header">
+    <a href="#cursor!/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cursor!(param, cursor)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L126" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Check a cursor that a Mastodon client sent as <code class="inline">max_id</code>, <code class="inline">min_id</code> or <code class="inline">since_id</code>, before it reaches a query.</p><p>Returns the cursor unchanged when it is an ID from this instance (a UID) or a cursor we encoded for a Link header (base64 of an Erlang term, starting with <code class="inline">g3</code>, URL-encoded or not). Anything else, such as an ID copied from another Mastodon server, is logged as a notice and raises <code class="inline"><a href="Bonfire.Fail.html">Bonfire.Fail</a> :bad_request</code>, which the API answers as a JSON 400.</p><p>Limitations: it does not check that a UID belongs to the list being paged, so such a cursor answers a page, maybe an empty one. It checks only the <code class="inline">g3</code> prefix of an encoded cursor, not that it decodes; the feed path does that in <a href="#build_feed_params/3"><code class="inline">build_feed_params/3</code></a>.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">cursor!</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;max_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;01KQF70CN3DVTXVN6VWWPZ1B1J&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;01KQF70CN3DVTXVN6VWWPZ1B1J&quot;</span></code></pre>
+  </section>
+</section>
 <section class="detail" id="encode_cursor/2">
 
   <div class="detail-header">
@@ -329,7 +362,7 @@ using the page_info cursors from GraphQL responses.</p><h2 id="add_link_headers/
       <h1 class="signature" translate="no">encode_cursor(id, cursor_map)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L258" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L289" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -352,7 +385,7 @@ using the page_info cursors from GraphQL responses.</p><h2 id="add_link_headers/
       <h1 class="signature" translate="no">maybe_add_cursor(opts, params, param_name, cursor_key)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L92" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L96" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -361,11 +394,11 @@ using the page_info cursors from GraphQL responses.</p><h2 id="add_link_headers/
 
   <section class="docstring">
 
-<p>Add cursor to opts if present in params.</p><p>Works with both keyword list opts and map opts.</p><h2 id="maybe_add_cursor/4-examples" class="section-heading"><a href="#maybe_add_cursor/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_add_cursor</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="s">&quot;max_id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;max_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">:after</span><span class="p" data-group-id="group-1">)</span><span class="w">
-</span><span class="p" data-group-id="group-4">[</span><span class="ss">after</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p" data-group-id="group-4">]</span><span class="w">
+<p>Add cursor to opts if present in params.</p><p>Works with both keyword list opts and map opts.</p><h2 id="maybe_add_cursor/4-examples" class="section-heading"><a href="#maybe_add_cursor/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>The cursor goes through <a href="#cursor!/2"><code class="inline">cursor!/2</code></a>, so a value that is not one of ours raises a 400.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">maybe_add_cursor</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%{</span><span class="s">&quot;max_id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;01KQF70CN3DVTXVN6VWWPZ1B1J&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;max_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">:after</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">[</span><span class="ss">after</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;01KQF70CN3DVTXVN6VWWPZ1B1J&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p" data-group-id="group-4">]</span><span class="w">
 
-</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_add_cursor</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">%{</span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="s">&quot;max_id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;max_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">:after</span><span class="p" data-group-id="group-5">)</span><span class="w">
-</span><span class="p" data-group-id="group-8">%{</span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="ss">after</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="p" data-group-id="group-8">}</span></code></pre>
+</span><span class="gp unselectable">iex&gt; </span><span class="n">maybe_add_cursor</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">%{</span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-7">%{</span><span class="s">&quot;max_id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;01KQF70CN3DVTXVN6VWWPZ1B1J&quot;</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;max_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">:after</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="p" data-group-id="group-8">%{</span><span class="ss">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="ss">after</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;01KQF70CN3DVTXVN6VWWPZ1B1J&quot;</span><span class="p" data-group-id="group-8">}</span></code></pre>
   </section>
 </section>
 <section class="detail" id="validate_limit/2">
@@ -380,7 +413,7 @@ using the page_info cursors from GraphQL responses.</p><h2 id="add_link_headers/
       <h1 class="signature" translate="no">validate_limit(limit, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L35" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_api_graphql/blob/main/lib/rest/masto_compat/pagination_helpers.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

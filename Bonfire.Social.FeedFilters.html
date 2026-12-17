@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -205,6 +205,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#known_time_zone/1" data-no-tooltip="" translate="no">known_time_zone(time_zone)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p><code class="inline">time_zone</code> when the time zone database (Tzdata) knows it, else <code class="inline">&quot;Etc/UTC&quot;</code>, so a day is then a UTC day rather than an error. Postgres has zone data of its own, so a zone that passes here may still be unknown to it: convert to the zone in Elixir, not with <code class="inline">AT TIME ZONE</code> in a query.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#normalise_instance_domain/1" data-no-tooltip="" translate="no">normalise_instance_domain(domain)</a>
 
       </div>
@@ -265,7 +275,7 @@ Bonfire
       <h1 class="signature" translate="no">t()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L15" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L20" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -278,14 +288,16 @@ Bonfire
 
           <pre translate="no"><span class="attribute">@type</span> t() :: %Bonfire.Social.FeedFilters{
   activity_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
-  creators: Bonfire.Social.FeedFilters.StringList.t() | nil,
+  creators: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   dedup_by_like_or_boost: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>() | nil,
   dedup_by_thread: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>() | nil,
   dedup_replies_by_parent: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>() | nil,
   exclude_activity_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_category_contexts: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>() | nil,
-  exclude_creators: Bonfire.Social.FeedFilters.StringList.t() | nil,
+  exclude_creators: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
+  exclude_followed_by: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_group_activities: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>() | nil,
+  exclude_interacted: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_media_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_notification_categories:
     Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
@@ -296,12 +308,11 @@ Bonfire
   exclude_subject_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_subjects: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_tags: Bonfire.Social.FeedFilters.StringList.t() | nil,
+  exclude_threads: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   feed_ids: Bonfire.Social.FeedFilters.StringList.t() | nil,
   feed_name: Bonfire.Social.FeedFilters.Atom.t() | nil,
   happening_from: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil,
   happening_until: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil,
-  id_after: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
-  id_before: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
   in_groups: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   media_has_file: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>() | nil,
   media_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
@@ -310,7 +321,7 @@ Bonfire
     Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   object_categories: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   object_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
-  objects: Bonfire.Social.FeedFilters.StringList.t() | nil,
+  objects: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   origin: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   reply_to_creators: Bonfire.Social.FeedFilters.StringList.t() | nil,
   request_status: [:pending | :accepted | :ignored] | nil,
@@ -336,15 +347,17 @@ Bonfire
   subjects: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   tags: Bonfire.Social.FeedFilters.StringOrGroupsList.t() | nil,
   time_limit: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">integer</a>() | nil,
+  time_limit_before: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">integer</a>() | nil,
   time_span:
     (:upcoming | :current | :past | :past_and_current | :current_and_upcoming)
     | nil,
+  visibility: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   within_bounds: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>() | nil
 }</pre>
 
       </div>
 
-<h2 id="t:t/0-fields" class="section-heading"><a href="#t:t/0-fields" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Fields</span></h2><ul><li><p><code class="inline">feed_name</code> (<code class="inline">Bonfire.Social.FeedFilters.Atom.t() | nil</code>)</p></li><li><p><code class="inline">feed_ids</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">activity_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_activity_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">subjects</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_subjects</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">subject_circles</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_subject_circles</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">subject_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_subject_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_group_activities</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">exclude_category_contexts</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">notification_categories</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_notification_categories</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">subject_known_since_days</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">request_status</code> (<code class="inline">list(:pending | :accepted | :ignored) | nil</code>)</p></li><li><p><code class="inline">objects</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_objects</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">object_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_object_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">object_categories</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">creators</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_creators</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">reply_to_creators</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_reply_to_creators</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">origin</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">time_limit</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">time_span</code> (<code class="inline">(:upcoming | :current | :past | :past_and_current | :current_and_upcoming) | nil</code>)</p></li><li><p><code class="inline">happening_from</code> (<code class="inline">DateTime.t() | nil</code>)</p></li><li><p><code class="inline">happening_until</code> (<code class="inline">DateTime.t() | nil</code>)</p></li><li><p><code class="inline">sort_order</code> (<code class="inline">(:asc | :desc) | nil</code>)</p></li><li><code class="inline">sort_by</code> (<code class="inline">(nil | false | :date_created | :reply_count | :boost_count | :like_count | :latest_reply | :popularity_score | :object_count | :last_used | :starts_at | :upcoming_first) | nil</code>)</li><li><p><code class="inline">show_objects_only_once</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">dedup_by_like_or_boost</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">dedup_by_thread</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">dedup_replies_by_parent</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">id_before</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">id_after</code> (<code class="inline">String.t() | nil</code>)</p></li><li><p><code class="inline">in_groups</code> (<code class="inline">Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">media_types</code> (<code class="inline">Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_media_types</code> (<code class="inline">Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">media_has_file</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">nearby</code> (<code class="inline">map() | nil</code>)</p></li><li><p><code class="inline">within_bounds</code> (<code class="inline">map() | nil</code>)</p></li><li><p><code class="inline">tags</code> (<code class="inline">Bonfire.Social.FeedFilters.StringOrGroupsList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_tags</code> (<code class="inline">Bonfire.Social.FeedFilters.StringList.t() | nil</code>)</p></li></ul>
+<h2 id="t:t/0-fields" class="section-heading"><a href="#t:t/0-fields" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Fields</span></h2><ul><li><p><code class="inline">feed_name</code> (<code class="inline">Bonfire.Social.FeedFilters.Atom.t() | nil</code>)</p></li><li><p><code class="inline">feed_ids</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">activity_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_activity_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">subjects</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_subjects</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">subject_circles</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_subject_circles</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">subject_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_subject_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_group_activities</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">exclude_category_contexts</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">notification_categories</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_notification_categories</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">subject_known_since_days</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">request_status</code> (<code class="inline">list(:pending | :accepted | :ignored) | nil</code>)</p></li><li><p><code class="inline">objects</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_objects</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">object_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_object_types</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">object_categories</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">creators</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_creators</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">reply_to_creators</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_reply_to_creators</code> (<code class="inline">StringList.t() | nil</code>)</p></li><li><p><code class="inline">origin</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_interacted</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_threads</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_followed_by</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">visibility</code> (<code class="inline">AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">time_limit</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">time_limit_before</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">time_span</code> (<code class="inline">(:upcoming | :current | :past | :past_and_current | :current_and_upcoming) | nil</code>)</p></li><li><p><code class="inline">happening_from</code> (<code class="inline">DateTime.t() | nil</code>)</p></li><li><p><code class="inline">happening_until</code> (<code class="inline">DateTime.t() | nil</code>)</p></li><li><p><code class="inline">sort_order</code> (<code class="inline">(:asc | :desc) | nil</code>)</p></li><li><code class="inline">sort_by</code> (<code class="inline">(nil | false | :date_created | :reply_count | :boost_count | :like_count | :latest_reply | :popularity_score | :object_count | :last_used | :starts_at | :upcoming_first) | nil</code>)</li><li><p><code class="inline">show_objects_only_once</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">dedup_by_like_or_boost</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">dedup_by_thread</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">dedup_replies_by_parent</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">in_groups</code> (<code class="inline">Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">media_types</code> (<code class="inline">Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_media_types</code> (<code class="inline">Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil</code>)</p></li><li><p><code class="inline">media_has_file</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">nearby</code> (<code class="inline">map() | nil</code>)</p></li><li><p><code class="inline">within_bounds</code> (<code class="inline">map() | nil</code>)</p></li><li><p><code class="inline">tags</code> (<code class="inline">Bonfire.Social.FeedFilters.StringOrGroupsList.t() | nil</code>)</p></li><li><p><code class="inline">exclude_tags</code> (<code class="inline">Bonfire.Social.FeedFilters.StringList.t() | nil</code>)</p></li></ul>
   </section>
 </section>
 
@@ -372,7 +385,7 @@ Bonfire
       <h1 class="signature" translate="no">changeset(filters \\ %__MODULE__{}, attrs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L141" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L173" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -442,7 +455,7 @@ Bonfire
       <h1 class="signature" translate="no">happening_dates(from_date, until_date, time_zone \\ &quot;Etc/UTC&quot;)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L362" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L395" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -471,7 +484,7 @@ Bonfire
       <h1 class="signature" translate="no">happening_presets()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L257" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L294" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -497,7 +510,7 @@ Bonfire
       <h1 class="signature" translate="no">happening_range(preset, now \\ DateTime.utc_now(), time_zone \\ &quot;Etc/UTC&quot;)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L298" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L335" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -533,6 +546,35 @@ Bonfire
 </span><span class="p" data-group-id="group-4">%{</span><span class="ss">happening_from</span><span class="p">:</span><span class="w"> </span><span class="ld">~U[2026-11-25 00:00:00Z]</span><span class="p">,</span><span class="w"> </span><span class="ss">happening_until</span><span class="p">:</span><span class="w"> </span><span class="ld">~U[2026-11-26 00:00:00Z]</span><span class="p" data-group-id="group-4">}</span></code></pre>
   </section>
 </section>
+<section class="detail" id="known_time_zone/1">
+
+  <div class="detail-header">
+    <a href="#known_time_zone/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">known_time_zone(time_zone)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L423" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p><code class="inline">time_zone</code> when the time zone database (Tzdata) knows it, else <code class="inline">&quot;Etc/UTC&quot;</code>, so a day is then a UTC day rather than an error. Postgres has zone data of its own, so a zone that passes here may still be unknown to it: convert to the zone in Elixir, not with <code class="inline">AT TIME ZONE</code> in a query.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">known_time_zone</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Europe/Rome&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Europe/Rome&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">known_time_zone</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Not/A_Zone&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Etc/UTC&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">known_time_zone</span><span class="p" data-group-id="group-3">(</span><span class="no">nil</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;Etc/UTC&quot;</span></code></pre>
+  </section>
+</section>
 <section class="detail" id="normalise_instance_domain/1">
 
   <div class="detail-header">
@@ -543,7 +585,7 @@ Bonfire
       <h1 class="signature" translate="no">normalise_instance_domain(domain)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L231" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L268" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -592,7 +634,7 @@ Bonfire
       <h1 class="signature" translate="no">supported_filters()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L132" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L154" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -614,7 +656,7 @@ Bonfire
       <h1 class="signature" translate="no">validate(attrs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L191" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/feeds/feed_filters.ex#L228" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

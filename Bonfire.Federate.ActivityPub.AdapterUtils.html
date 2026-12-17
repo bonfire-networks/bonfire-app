@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -275,6 +275,16 @@ from the cache. Returns true if any of the following holds</p></div>
       </div>
 
         <div class="summary-synopsis"><p>An incoming object's <code class="inline">interactionPolicy</code> as <code class="inline">to_circles</code> entries granting or denying single verbs, <code class="inline">{circle, verbs: [verb: true | false]}</code>, per policy key</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ap_object_for_federation/1" data-no-tooltip="" translate="no">ap_object_for_federation(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The AP object of a Bonfire object (a struct or an id) for federating an activity about it, found among the AP lib's rows or else, when <a href="ActivityPub.Pruner.html"><code class="inline">ActivityPub.Pruner</code></a> deleted the row of a remote object we still hold, fetched again from its AP id (kept as the <code class="inline">Peered</code> canonical URI).</p></div>
 
     </div>
 
@@ -548,14 +558,6 @@ from the cache. Returns true if any of the following holds</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#get_in_reply_to/1" data-no-tooltip="" translate="no">get_in_reply_to(comment)</a>
-
-      </div>
-
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-signature">
         <a href="#get_local_actor_by_ap_id/1" data-no-tooltip="" translate="no">get_local_actor_by_ap_id(ap_id)</a>
 
       </div>
@@ -572,9 +574,11 @@ from the cache. Returns true if any of the following holds</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#get_object_ap_id/1" data-no-tooltip="" translate="no">get_object_ap_id(arg1)</a>
+        <a href="#get_object_ap_id/1" data-no-tooltip="" translate="no">get_object_ap_id(object)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The ActivityPub id of a Bonfire object or character, even once the AP lib's row for a remote one was pruned (<a href="ActivityPub.Pruner.html"><code class="inline">ActivityPub.Pruner</code></a>).</p></div>
 
     </div>
 
@@ -657,6 +661,8 @@ from the cache. Returns true if any of the following holds</p></div>
         <a href="#get_pointer_id_by_ap_id/1" data-no-tooltip="" translate="no">get_pointer_id_by_ap_id(ap_id)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The Bonfire id of what an AP id stands for: an object, a local actor, or an object whose AP row was pruned (found through <a href="#pointer_id_from_ap_object/1"><code class="inline">pointer_id_from_ap_object/1</code></a>). Returns <code class="inline">nil</code> when there is none.</p></div>
 
     </div>
 
@@ -1187,6 +1193,16 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#undone_pointable/3" data-no-tooltip="" translate="no">undone_pointable(user, ap_id, verb)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The liked or boosted object an incoming <code class="inline">Undo</code> names by its AP id: from the AP lib's row, else (once <a href="ActivityPub.Pruner.html"><code class="inline">ActivityPub.Pruner</code></a> deleted it) through the <code class="inline">Peered</code> row of our own copy.</p></div>
+
+    </div>
+
 </div>
 
   </section>
@@ -1211,7 +1227,7 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
       <h1 class="signature" translate="no">activity_character(actor)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3519" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3631" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1281,7 +1297,7 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
       <h1 class="signature" translate="no">add_to_circle_by_uri(uri, circle, current_user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3687" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3799" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1303,7 +1319,7 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
       <h1 class="signature" translate="no">addressed_author_followers_circle_ids(activity)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3295" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3407" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1327,7 +1343,7 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
       <h1 class="signature" translate="no">addressed_to_author_followers?(activity, actor_data \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3310" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3422" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1445,7 +1461,7 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
       <h1 class="signature" translate="no">allow_service_character_fallback()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3517" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3629" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1558,7 +1574,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">ap_incoming_interaction_policy_to_verb_grants(activity, interaction_policy)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3214" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3326" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1568,6 +1584,28 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
   <section class="docstring">
 
 <p>An incoming object's <code class="inline">interactionPolicy</code> as <code class="inline">to_circles</code> entries granting or denying single verbs, <code class="inline">{circle, verbs: [verb: true | false]}</code>, per policy key:</p><ol><li>key absent: nothing, the object's own boundary decides;</li><li><code class="inline">automaticApproval</code> lists a circle (Public, the author's followers, who the author follows): its verbs, and only those, for that circle;</li><li>only the author listed, and nobody else under <code class="inline">manualApproval</code>: its verbs denied to local users (on a private object that includes its recipients, as the author asked);</li><li>only the author listed, others under <code class="inline">manualApproval</code>: nothing, the defaults apply (quoting and following send requests, and other activities may be accepted or rejected by the remote author).</li></ol><p>What the object's boundary already gives, or already withholds, is dropped when it's cast (<a href="Bonfire.Boundaries.Acls.html#prepare_cast/3"><code class="inline">Bonfire.Boundaries.Acls.prepare_cast/3</code></a>), so only what changes someone's permissions is kept.</p>
+  </section>
+</section>
+<section class="detail" id="ap_object_for_federation/1">
+
+  <div class="detail-header">
+    <a href="#ap_object_for_federation/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ap_object_for_federation(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2943" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The AP object of a Bonfire object (a struct or an id) for federating an activity about it, found among the AP lib's rows or else, when <a href="ActivityPub.Pruner.html"><code class="inline">ActivityPub.Pruner</code></a> deleted the row of a remote object we still hold, fetched again from its AP id (kept as the <code class="inline">Peered</code> canonical URI).</p><p>Limitations: the refetch is a network request to the object's origin, so it fails (as <code class="inline">{:error, :not_found}</code>) when that is gone or unreachable, and nothing is federated then; a local object that never federated has no AP id, so is not found either.</p>
   </section>
 </section>
 <section class="detail" id="ap_object_web_url/1">
@@ -1580,7 +1618,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">ap_object_web_url(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3005" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3117" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1630,7 +1668,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">ap_prepare_outgoing_interaction_policy(subject, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3340" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3452" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1700,7 +1738,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">character_id_from_actor(actor)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3498" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3610" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1810,7 +1848,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">create_author_object(map)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2982" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3094" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2016,7 +2054,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">get_author(author)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3020" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3132" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2252,7 +2290,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">get_followers(actor_or_character, purpose_or_current_actor \\ nil, preload \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3471" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3583" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2274,29 +2312,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">get_followers(actor, purpose_or_current_actor, preload, extra_opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3484" class="icon-action" rel="help nofollow" aria-label="View Source">
-          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
-        </a>
-
-    </div>
-  </div>
-
-  <section class="docstring">
-
-
-  </section>
-</section>
-<section class="detail" id="get_in_reply_to/1">
-
-  <div class="detail-header">
-    <a href="#get_in_reply_to/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
-      <i class="ri-link-m" aria-hidden="true"></i>
-    </a>
-    <div class="heading-with-actions">
-      <h1 class="signature" translate="no">get_in_reply_to(comment)</h1>
-
-
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2812" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3596" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2363,10 +2379,10 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">get_object_ap_id(arg1)</h1>
+      <h1 class="signature" translate="no">get_object_ap_id(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2828" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2836" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2375,7 +2391,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
 
   <section class="docstring">
 
-
+<p>The ActivityPub id of a Bonfire object or character, even once the AP lib's row for a remote one was pruned (<a href="ActivityPub.Pruner.html"><code class="inline">ActivityPub.Pruner</code></a>).</p><p>Tries, in order: its row in the AP lib (<code class="inline">pointer_id</code>), its loaded <code class="inline">peered</code> canonical URI (a remote object's AP id, which Bonfire keeps), its AP actor (only for a character: a local one has no row until it federates), then its <code class="inline">Peered</code> row looked up. Pass it loaded, with <code class="inline">peered</code> preloaded where the caller has it: then a pruned remote object costs no more queries than a held one.</p><p>Returns the id, or <code class="inline">{:error, _}</code> when there is none (eg. a local post that never federated). Limitations: a remote object whose AP id differs from its canonical URI (none known) gets the URI. Only what is loaded and present counts as known (a loaded <code class="inline">Character</code>, a loaded <code class="inline">Peered</code>): a <code class="inline">nil</code> or missing field can come from a struct that was never preloaded, so when the AP row misses, whether it is a character and its <code class="inline">Peered</code> URI are each looked up (an <code class="inline">exists?</code> query and a <code class="inline">Peered</code> query), unless loaded.</p>
   </section>
 </section>
 <section class="detail" id="get_object_ap_id!/1">
@@ -2388,7 +2404,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">get_object_ap_id!(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2848" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2879" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2434,7 +2450,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">get_or_create_placeholder(url, opener_id \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2907" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3000" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2460,7 +2476,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">get_or_create_service_character(service_character_id \\ service_character_id(), service_character_username \\ service_character_username())</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3100" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3212" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2602,7 +2618,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">get_pointer_id_by_ap_id(ap_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2967" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3072" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2611,7 +2627,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
 
   <section class="docstring">
 
-
+<p>The Bonfire id of what an AP id stands for: an object, a local actor, or an object whose AP row was pruned (found through <a href="#pointer_id_from_ap_object/1"><code class="inline">pointer_id_from_ap_object/1</code></a>). Returns <code class="inline">nil</code> when there is none.</p><p>Limitations: a pruned object is found only if Bonfire holds it with a <code class="inline">Peered</code> canonical URI.</p>
   </section>
 </section>
 <section class="detail" id="group_announce_target/1">
@@ -2712,7 +2728,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">incoming_actor_data(activity)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3266" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3378" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2736,7 +2752,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">incoming_boundary_circles(activity, object, is_public? \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3130" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3242" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2758,7 +2774,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">incoming_circles_by_url(actor_data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3280" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3392" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3052,7 +3068,7 @@ allowlist checks where a false positive would bypass federation restrictions.</p
       <h1 class="signature" translate="no">maybe_attach_property_value(key, url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3056" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3168" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3074,7 +3090,7 @@ allowlist checks where a false positive would bypass federation restrictions.</p
       <h1 class="signature" translate="no">maybe_create_banner_object(url, actor)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3028" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3140" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3096,7 +3112,7 @@ allowlist checks where a false positive would bypass federation restrictions.</p
       <h1 class="signature" translate="no">maybe_create_icon_object(url, actor)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3076" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3188" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3118,7 +3134,7 @@ allowlist checks where a false positive would bypass federation restrictions.</p
       <h1 class="signature" translate="no">maybe_create_image_object(url, actor)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3034" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3146" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3162,7 +3178,7 @@ allowlist checks where a false positive would bypass federation restrictions.</p
       <h1 class="signature" translate="no">maybe_format_image_object_from_path(url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3040" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3152" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3300,7 +3316,7 @@ gets the local defaults rather than an opt-out it never asked for.</p>
       <h1 class="signature" translate="no">moderators_if_service_character(recipients)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3195" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3307" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3369,7 +3385,7 @@ map, so multiple <a href="#local_actor_ids/2"><code class="inline">local_actor_i
       <h1 class="signature" translate="no">placeholder_id(url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2934" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3034" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3391,7 +3407,7 @@ map, so multiple <a href="#local_actor_ids/2"><code class="inline">local_actor_i
       <h1 class="signature" translate="no">pointer_id_from_ap_object(uri)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2881" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2912" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3499,7 +3515,7 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
       <h1 class="signature" translate="no">public_in_cc_only?(activity, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3173" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3285" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3639,7 +3655,7 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
       <h1 class="signature" translate="no">recipients_boundary_circles(recipients, activity, is_public?, interaction_policy \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3145" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3257" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3685,7 +3701,7 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
       <h1 class="signature" translate="no">resolve_uri(uri, current_user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3612" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3724" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3778,7 +3794,7 @@ Actor URLs and webfinger handles are fetched remotely.</p><p>Pass the circle the
       <h1 class="signature" translate="no">service_character_among?(recipients)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3183" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3295" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3800,7 +3816,7 @@ Actor URLs and webfinger handles are fetched remotely.</p><p>Pass the circle the
       <h1 class="signature" translate="no">service_character_bio()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3126" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3238" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3844,7 +3860,7 @@ Actor URLs and webfinger handles are fetched remotely.</p><p>Pass the circle the
       <h1 class="signature" translate="no">service_character_name()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3113" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3225" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3890,7 +3906,7 @@ Actor URLs and webfinger handles are fetched remotely.</p><p>Pass the circle the
       <h1 class="signature" translate="no">set_list_follow_opts(purpose_or_current_actor, preload \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3501" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3613" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3934,7 +3950,7 @@ Actor URLs and webfinger handles are fetched remotely.</p><p>Pass the circle the
       <h1 class="signature" translate="no">thread_opener_id(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2920" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3017" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3943,7 +3959,29 @@ Actor URLs and webfinger handles are fetched remotely.</p><p>Pass the circle the
 
   <section class="docstring">
 
-<p>The local id of the post that opens the thread an incoming object's <code class="inline">context</code> names, if we hold it: as the context's collection gave it when it was fetched for this object (<a href="ActivityPub.Federator.Fetcher.html#context_opener/1"><code class="inline">ActivityPub.Federator.Fetcher.context_opener/1</code></a>), or the context itself when it is a post, as with Lemmy.</p>
+<p>The local id of the post that opens the thread an incoming object's <code class="inline">context</code> names, if we hold it: as the context's collection gave it when it was fetched for this object (<a href="ActivityPub.Federator.Fetcher.html#context_opener/1"><code class="inline">ActivityPub.Federator.Fetcher.context_opener/1</code></a>), or the context itself when it is a post, as with Lemmy.</p><p>Limitations: an opener whose AP row was pruned is found only if we hold it with a <code class="inline">Peered</code> canonical URI (<a href="#pointer_id_from_ap_object/1"><code class="inline">pointer_id_from_ap_object/1</code></a>); nil otherwise.</p>
+  </section>
+</section>
+<section class="detail" id="undone_pointable/3">
+
+  <div class="detail-header">
+    <a href="#undone_pointable/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">undone_pointable(user, ap_id, verb)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L2979" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The liked or boosted object an incoming <code class="inline">Undo</code> names by its AP id: from the AP lib's row, else (once <a href="ActivityPub.Pruner.html"><code class="inline">ActivityPub.Pruner</code></a> deleted it) through the <code class="inline">Peered</code> row of our own copy.</p><p>Limitations: <code class="inline">verb</code> is only used for the boundary check on the AP-row path, the <code class="inline">Peered</code> path loads without one (an <code class="inline">Undo</code> only takes back an edge that exists); returns <code class="inline">{:error, :not_found}</code> for an object we hold no copy of.</p>
   </section>
 </section>
 

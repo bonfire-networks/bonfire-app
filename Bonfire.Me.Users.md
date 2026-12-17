@@ -101,6 +101,12 @@ Gets a user by username, raising an error if not found.
     > Bonfire.Me.Users.by_username!("username")
     %Bonfire.Data.Identity.User{}
 
+# `can_exceed_max_per_account?`
+
+Whether `account` may have more user profiles than `max_per_account`: when the account is an instance admin, or when one of its profiles may `:invite` on the instance (instance moderators may by default, and so may anyone with a custom instance role that grants it). The signed-in profile (`opts[:current_user]`) is checked before the account's other profiles.
+
+It costs one query for the admin flag when `account` doesn't have `instance_admin` loaded, then one `can?` check per profile in the worst case, so ask only when the account is at its cap, as `check_max_per_account!/2` does. Pass the account's profiles as `opts[:account_users]` when they are already loaded, else they are fetched. It does not cover other reasons to skip the cap (eg. an admin moving a profile into someone else's account): for those pass `skip_max_per_account: true` to `check_max_per_account!/2`.
+
 # `changeset`
 
 ```elixir
@@ -108,7 +114,11 @@ Gets a user by username, raising an error if not found.
   name :: changeset_name(),
   user :: Bonfire.Data.Identity.User.t(),
   params :: map(),
-  extra :: Bonfire.Data.Identity.Account.t() | :remote | :no_account
+  extra ::
+    Bonfire.Data.Identity.Account.t()
+    | %{current_account: Bonfire.Data.Identity.Account.t()}
+    | :remote
+    | :no_account
 ) :: Ecto.Changeset.t()
 ```
 
@@ -128,7 +138,7 @@ Checks if users are active.
 
 # `check_max_per_account!`
 
-Throws if `account` is already at its `max_per_account` cap of user profiles, unless `opts[:skip_max_per_account]` is set. Returns the list of the account's existing user ids (so callers can reuse it, e.g. for `check_active!`).
+Throws if `account` is already at its `max_per_account` cap of user profiles, unless `opts[:skip_max_per_account]` is set or `can_exceed_max_per_account?/2` says the account may have more (pass `current_user:` and `account_users:` in `opts` for it). Returns the list of the account's existing user ids (so callers can reuse it, e.g. for `check_active!`).
 
 # `check_not_last_admin`
 

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
+
+
+    <title>Bonfire.Social.BulkDelete — Bonfire v1.1.3-community-alpha.10</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.10
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Social.<wbr />BulkDelete</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
+
+    </h1>
+
+<a href="Bonfire.Social.BulkDelete.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/bulk_delete.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Deletes many of a user's activities at once, selected with the same filters as a feed.</p><p><a href="#selection_filters/3"><code class="inline">selection_filters/3</code></a> is the only place that builds the filters, so a preview of them as a feed, <a href="#count/3"><code class="inline">count/3</code></a> and <a href="#page/4"><code class="inline">page/4</code></a> all agree on what gets deleted. <a href="#delete_activity/3"><code class="inline">delete_activity/3</code></a> deletes one selected activity through the checked function for its verb.</p><p>Two scopes exist. <code class="inline">:own</code>: the subject is the current user, and only verbs in the allowlist are selected. <code class="inline">:remote</code>: an instance admin prunes old remote posts that nobody local cares about, and nothing is sent to other instances.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#count/3" data-no-tooltip="" translate="no">count(scope, current_user, filters)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The number of activities <a href="#selection_filters/3"><code class="inline">selection_filters/3</code></a> selects, or <code class="inline">{:error, _}</code> if the filters are refused.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete_activity/3" data-no-tooltip="" translate="no">delete_activity(activity, current_user, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Deletes the object of one selected activity, checking that <code class="inline">current_user</code> may.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#enqueue/4" data-no-tooltip="" translate="no">enqueue(scope, current_user, filters, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Queues a <a href="Bonfire.Social.BulkDeleteWorker.html"><code class="inline">Bonfire.Social.BulkDeleteWorker</code></a> job that deletes what <a href="#selection_filters/3"><code class="inline">selection_filters/3</code></a> selects: <code class="inline">{:ok, job}</code>, or <code class="inline">{:error, _}</code> (and nothing queued) when the scope or the filters are refused, so the job never starts with filters it would have to drop.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#page/4" data-no-tooltip="" translate="no">page(scope, current_user, filters, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>One page of the activities to delete, oldest first: <code class="inline">{:ok, %{edges: rows, page_info: page_info}}</code>. Each row is a feed row, so its activity, with the verb and object preloaded, is <code class="inline">row.activity</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#remote_defaults/0" data-no-tooltip="" translate="no">remote_defaults()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The keep rules that <code class="inline">selection_filters(:remote, ...)</code> applies when <code class="inline">filters</code> leave a key out: <code class="inline">%{exclude_interacted: [:local], exclude_threads: [:local], exclude_followed_by: [:local]}</code>. An empty list (the editor's &quot;Nobody&quot;) is not left out: it switches that rule off. <code class="inline">visibility</code> is not here: it is always forced to <code class="inline">[:public]</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#remote_older_than_days/0" data-no-tooltip="" translate="no">remote_older_than_days()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The age in days that the <code class="inline">:remote</code> scope selects older than when <code class="inline">time_limit_before</code> is not given: config <code class="inline">[Bonfire.Social.BulkDelete, :remote_older_than_days]</code>, default 180 (6 months). Limitations: it is separate from the ActivityPub pruner's own <code class="inline">remote_post_retention_days</code>, so changing one does not change the other.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#selection_filters/3" data-no-tooltip="" translate="no">selection_filters(scope, current_user, filters)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Builds the filters that select what a bulk delete touches: <code class="inline">{:ok, %FeedFilters{}}</code>, or <code class="inline">{:error, _}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#stored_filters/1" data-no-tooltip="" translate="no">stored_filters(filters)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The filters as a job or a signed link stores them: what the user asked for, with nothing the filters default to. An empty list is dropped, except for the keys of <a href="#remote_defaults/0"><code class="inline">remote_defaults/0</code></a>, where it means &quot;off&quot; and dropping it would bring the default back. Limitations: for those keys <code class="inline">[]</code> is stored for the <code class="inline">:own</code> scope too, where it changes nothing.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="count/3">
+
+  <div class="detail-header">
+    <a href="#count/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">count(scope, current_user, filters)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/bulk_delete.ex#L124" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The number of activities <a href="#selection_filters/3"><code class="inline">selection_filters/3</code></a> selects, or <code class="inline">{:error, _}</code> if the filters are refused.</p><p>Limitations: it counts with <code class="inline">FeedLoader.count/2</code>, so it is as expensive as the feed query itself, and it counts activities, not distinct objects.</p>
+  </section>
+</section>
+<section class="detail" id="delete_activity/3">
+
+    <span id="delete_activity/2"></span>
+
+  <div class="detail-header">
+    <a href="#delete_activity/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete_activity(activity, current_user, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/bulk_delete.ex#L212" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Deletes the object of one selected activity, checking that <code class="inline">current_user</code> may.</p><p>Takes a row of <a href="#page/4"><code class="inline">page/4</code></a> (or the activity inside it). The <code class="inline">:scope</code> option (default <code class="inline">:own</code>) says whose activities are deleted: for <code class="inline">:own</code> the activity's subject must be <code class="inline">current_user</code>; for <code class="inline">:remote</code> it is not checked, as <a href="#selection_filters/3"><code class="inline">selection_filters/3</code></a> only selects other instances' posts, and <code class="inline">current_user</code> must be allowed to delete on the instance. <code class="inline">current_user</code> is required. Other <code class="inline">opts</code> (such as <code class="inline">skip_federation: true</code>) are passed to the delete. For a <code class="inline">:create</code> or <code class="inline">:reply</code> activity it calls <a href="Bonfire.Social.Objects.html#delete/2"><code class="inline">Bonfire.Social.Objects.delete/2</code></a>, which checks the <code class="inline">:delete</code> permission, and there is no way to skip that check.</p><p>Limitations: a verb with no entry here (anything but <code class="inline">:create</code> and <code class="inline">:reply</code>) returns <code class="inline">{:error, _}</code>, and the activity needs its <code class="inline">:verb</code> and <code class="inline">:object</code> loaded (as <a href="#page/4"><code class="inline">page/4</code></a> gives them). To delete an object outside a bulk run, call <a href="Bonfire.Social.Objects.html#delete/2"><code class="inline">Bonfire.Social.Objects.delete/2</code></a> directly.</p>
+  </section>
+</section>
+<section class="detail" id="enqueue/4">
+
+    <span id="enqueue/3"></span>
+
+  <div class="detail-header">
+    <a href="#enqueue/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">enqueue(scope, current_user, filters, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/bulk_delete.ex#L169" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Queues a <a href="Bonfire.Social.BulkDeleteWorker.html"><code class="inline">Bonfire.Social.BulkDeleteWorker</code></a> job that deletes what <a href="#selection_filters/3"><code class="inline">selection_filters/3</code></a> selects: <code class="inline">{:ok, job}</code>, or <code class="inline">{:error, _}</code> (and nothing queued) when the scope or the filters are refused, so the job never starts with filters it would have to drop.</p><p>Options: <code class="inline">:federate</code> (default <code class="inline">true</code>): when <code class="inline">false</code>, the deletions are not sent to other instances. It makes no difference for <code class="inline">:remote</code>, which never sends anything, as the posts are other instances' own.</p><p>Limitations: only <code class="inline">:own</code> and <code class="inline">:remote</code> are supported; the filters are stored in the job as given and checked again when it runs, so what is deleted is what matches then, not what matched now. The user is not asked to confirm: the caller must do that. To delete one object right away, use <a href="Bonfire.Social.Objects.html#delete/2"><code class="inline">Bonfire.Social.Objects.delete/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="page/4">
+
+    <span id="page/3"></span>
+
+  <div class="detail-header">
+    <a href="#page/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">page(scope, current_user, filters, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/bulk_delete.ex#L141" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>One page of the activities to delete, oldest first: <code class="inline">{:ok, %{edges: rows, page_info: page_info}}</code>. Each row is a feed row, so its activity, with the verb and object preloaded, is <code class="inline">row.activity</code>.</p><p>Options: <code class="inline">:limit</code> (the page size, default 100, or config <code class="inline">[Bonfire.Social.BulkDelete, :page_size]</code>) and <code class="inline">:after</code> (the <code class="inline">page_info.end_cursor</code> of the previous page, which is <code class="inline">nil</code> on the last page). Deleting the rows of a page does not disturb the cursor of the next, so a caller may delete as it pages.</p><p>Limitations: each page is read with the current user's permissions, so activities the user may not see are not paged. An alternative that shows the same rows newest first is the preview: <code class="inline">FeedLoader.feed_filtered(:custom, filters, current_user: user)</code> on <a href="#selection_filters/3"><code class="inline">selection_filters/3</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="remote_defaults/0">
+
+  <div class="detail-header">
+    <a href="#remote_defaults/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remote_defaults()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/bulk_delete.ex#L81" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The keep rules that <code class="inline">selection_filters(:remote, ...)</code> applies when <code class="inline">filters</code> leave a key out: <code class="inline">%{exclude_interacted: [:local], exclude_threads: [:local], exclude_followed_by: [:local]}</code>. An empty list (the editor's &quot;Nobody&quot;) is not left out: it switches that rule off. <code class="inline">visibility</code> is not here: it is always forced to <code class="inline">[:public]</code>.</p>
+  </section>
+</section>
+<section class="detail" id="remote_older_than_days/0">
+
+  <div class="detail-header">
+    <a href="#remote_older_than_days/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remote_older_than_days()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/bulk_delete.ex#L116" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The age in days that the <code class="inline">:remote</code> scope selects older than when <code class="inline">time_limit_before</code> is not given: config <code class="inline">[Bonfire.Social.BulkDelete, :remote_older_than_days]</code>, default 180 (6 months). Limitations: it is separate from the ActivityPub pruner's own <code class="inline">remote_post_retention_days</code>, so changing one does not change the other.</p>
+  </section>
+</section>
+<section class="detail" id="selection_filters/3">
+
+  <div class="detail-header">
+    <a href="#selection_filters/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">selection_filters(scope, current_user, filters)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/bulk_delete.ex#L41" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Builds the filters that select what a bulk delete touches: <code class="inline">{:ok, %FeedFilters{}}</code>, or <code class="inline">{:error, _}</code>.</p><p>For the <code class="inline">:own</code> scope the subject is forced to <code class="inline">current_user</code>, whatever <code class="inline">filters</code> say, and <code class="inline">activity_types</code> is intersected with the allowed verbs (<code class="inline">[:create, :reply]</code>, or all of them if none are asked for). A request for only other verbs, or filters that do not validate, is an error.</p><p>The feed's default exclusions are cleared, so that e.g. replies are selected too, but messages stay out.</p><p>For the <code class="inline">:remote</code> scope (old copies of other instances' posts), <code class="inline">current_user</code> must be allowed to delete on the instance (<code class="inline">can?(user, :delete, :instance)</code>, the check <code class="inline">Objects.delete/2</code> makes), else it is an error. The filters are then forced to <code class="inline">origin: [:remote]</code> (a submitted list of instances narrows it to them; a <code class="inline">:local</code> entry is an error, so the selection cannot widen to local posts), <code class="inline">activity_types: [:create]</code>, a remote object (<code class="inline">objects: [:remote]</code>, a second safety net judging the object's own <code class="inline">Peered</code> row, at the cost of one probe per row; a submitted <code class="inline">objects</code> is replaced), a remote creator (<code class="inline">creators: [:remote]</code>, a safety net: the object needs a <code class="inline">Created</code> row whose creator has a <code class="inline">Peered</code> row, so a local object that landed in a remote bucket, or one with no <code class="inline">Created</code> row, is never selected; a <code class="inline">creators</code> in <code class="inline">filters</code> is replaced, <code class="inline">exclude_creators</code> still narrows), <code class="inline">visibility: [:public]</code> (only the public buckets, so no DMs, followers-only or custom-boundary posts; a submitted <code class="inline">visibility</code> is replaced), and, as defaults only (see <a href="#remote_defaults/0"><code class="inline">remote_defaults/0</code></a>), the keep rules for what locals care about (<code class="inline">exclude_interacted</code>, <code class="inline">exclude_threads</code>, <code class="inline">exclude_followed_by</code>, each <code class="inline">[:local]</code>). A default applies when the key is absent from <code class="inline">filters</code>; a submitted value is kept, and an empty list switches that rule off. <code class="inline">time_limit_before</code> defaults to config <code class="inline">[Bonfire.Social.BulkDelete, :remote_older_than_days]</code> (180, see <a href="#remote_older_than_days/0"><code class="inline">remote_older_than_days/0</code></a>; separate from the ActivityPub pruner's own <code class="inline">remote_post_retention_days</code>) when not given. Other filters (object types, time range, hashtags, specific instances...) only narrow what is selected.</p><p>Limitations: switching a keep rule off widens what is deleted, up to a post a local person liked, took part in a thread of, or follows the author of, and the deletion cannot be undone. Still forced for <code class="inline">:remote</code>, whatever <code class="inline">filters</code> say: <code class="inline">origin</code> (remote only), <code class="inline">activity_types: [:create]</code>, <code class="inline">creators: [:remote]</code>, <code class="inline">objects: [:remote]</code> and <code class="inline">visibility: [:public]</code> (so custom-boundary posts cannot be pruned). Only <code class="inline">:own</code> and <code class="inline">:remote</code> are supported, and <code class="inline">current_user</code> must be a user (not just an id). A remote DM is never selected (it is written to its addressee's inbox only), and neither is a boost or a like (only <code class="inline">:create</code>). For the rows or the number selected, use <a href="#page/4"><code class="inline">page/4</code></a> or <a href="#count/3"><code class="inline">count/3</code></a> rather than loading with these filters directly, which would not set the sort and cursor that <a href="#page/4"><code class="inline">page/4</code></a> needs.</p>
+  </section>
+</section>
+<section class="detail" id="stored_filters/1">
+
+  <div class="detail-header">
+    <a href="#stored_filters/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">stored_filters(filters)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/bulk_delete.ex#L186" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The filters as a job or a signed link stores them: what the user asked for, with nothing the filters default to. An empty list is dropped, except for the keys of <a href="#remote_defaults/0"><code class="inline">remote_defaults/0</code></a>, where it means &quot;off&quot; and dropping it would bring the default back. Limitations: for those keys <code class="inline">[]</code> is stored for the <code class="inline">:own</code> scope too, where it changes nothing.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

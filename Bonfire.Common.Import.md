@@ -19,11 +19,19 @@ Limitation: it only reads what the page declares, so a fediverse page that doesn
 
 # `archive_source`
 
-The registered source for `type`, matched by name so a string from a form never becomes an atom. Nil when there's none.
+The registered source for `type`, matched by name so a string from a form never becomes an atom, else `Bonfire.Common.Import.CSVSource` for a CSV list type (see `csv_type/1`). Nil when there's none.
 
 # `archive_sources`
 
 The sources a whole file can be staged from, as `[key: module]`: every enabled module adopting `Bonfire.Common.ImportModule` that declares a key in `import_source/0` (eg. `:wordpress`), so an extension adds a source just by adopting the behaviour.
+
+# `csv_op`
+
+The import op that the rows of a CSV list type go to (eg. `"blocks_import"` for `:blocks`), or nil.
+
+# `csv_type`
+
+The CSV list type that `type` names (eg. `:blocks`), as an atom or the string a form sends, matched by name so a string never becomes an atom. Nil when it names none.
 
 # `detect_link`
 
@@ -63,11 +71,17 @@ Imports the picked items of a staged import into `scope` (a user): the source ma
 
 `only:` takes keys from `staged_items/1`, and anything not offered there as importable is refused. The staged dir comes from `staged` as the server kept it, never from the form. Other `opts` (the items' options, eg. `include_boosts:`) are passed on to the source. A person's import goes through `queue_import/4`, which runs this in a job.
 
+`scope: :instance_wide` imports for the whole instance instead: only the keys of `instance_wide_types/0` are taken, only jobs that block are queued, and only when `scope` (the user importing) may block for the instance; the jobs name no user. Its `keep_importing:` keeps the link for the instance (see `Bonfire.Social.Import.Subscriptions.subscribe/2`).
+
 Returns, for each item key, how many of its jobs were queued and how many failed to (`%{ok: n, error: n}`), what the source did itself (eg. `profile:`), what's left out (`skipped:`, the items that can't be imported then what the source left out) and anything that came in differently (`notes:`).
 
 # `instance_admin?`
 
 Whether `user` is an instance admin: allowed to configure the instance, as its settings pages check.
+
+# `instance_wide_types`
+
+The import types that can be imported for the whole instance (block lists), by someone who may block for the instance.
 
 # `link_only?`
 
@@ -123,7 +137,9 @@ Performs a queued import job: its op is done by the extension declaring it (see 
 
 Starts importing the picked items of a staged import into `user`'s account, in the background: saves `staged` in its dir and queues one job that prepares the import (see `perform/1`), which then queues the items' jobs. So a slow source (many authors' users to make, a live fetch) never holds up the person who clicked.
 
-`keys` are the picked items' keys, and `ticked` the values of the options ticked (see `Bonfire.Common.ImportModule.t:item/0`), both as the form sent them. `fields` is a map of the picker's text fields for this source, as the form sent them (string keys); only `"booking_site"` is read, blank values are left out, and the source takes each as an option of its name (eg. `booking_site:`). Limitation: the fields are a fixed list here, so another source's field needs a change to it. Returns `{:ok, job}`, or an error when nothing importable was picked.
+`keys` are the picked items' keys, and `ticked` the values of the options ticked (see `Bonfire.Common.ImportModule.t:item/0`), both as the form sent them. `fields` is a map of the picker's text fields for this source, as the form sent them (string keys); only `"booking_site"` and `"interval"` (how often a kept link is checked, in minutes) are read, blank values are left out, and the source takes each as an option of its name (eg. `booking_site:`). Limitation: the fields are a fixed list here, so another source's field needs a change to it. Returns `{:ok, job}`, or an error when nothing importable was picked.
+
+`opts`: `scope: :instance_wide` imports for the whole instance (see `import_staged/3`), checked here and again when the job runs, so a job queued by someone who may no longer block for the instance does nothing.
 
 # `stage_archive`
 

@@ -27,6 +27,20 @@ The second call in an ingest costs a map lookup rather than two writes: both hap
 
 Create an object without an activity
 
+# `save_edge_canonical_uri`
+
+Keeps the AP id of an incoming Like, Announce or Follow as the `Peered` canonical URI of the edge it made, so a later `Undo` that names it by its id alone (`undo_edge_by_ap_id/2`) can find the edge once the activity's AP row is pruned.
+
+Limitations: costs one `Peered` insert (plus a Peer get-or-create) per incoming Like, Announce or Follow; does nothing for other activity types, for a local activity, or when `edge` is not the Like/Boost/Follow it made (eg. a follow request); edges made before this was kept have no URI.
+
+# `undo_edge_by_ap_id`
+
+Takes back the Like, Announce or Follow that an incoming `Undo` names by its AP id alone, found by the `Peered` URI saved for its edge (`save_edge_canonical_uri/2`). Done only when the edge was made by the Undo's actor.
+
+A Follow of a group we host that made a membership is found through that membership, and undone as an embedded `Undo` of it is: the membership goes with the follow and the group tells its other members.
+
+Limitations: finds nothing (`{:error, :not_found}`, and the caller carries on as before) for an edge made before its URI was kept, and for a Follow of a group we host that made no membership (the person already followed, or joined first), as the URI is linked to one record only.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

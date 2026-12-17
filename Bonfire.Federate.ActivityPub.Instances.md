@@ -6,6 +6,12 @@ Context for `Bonfire.Data.ActivityPub.Peer`
 
 # `add_to_allowlist`
 
+# `blocked_domains`
+
+Which of `domains` are already blocked in every way of `block_types` (eg. `[:ghost, :silence]`), as a `MapSet` of the domains: for the whole instance with `scope` `:instance_wide`, else by `scope` (a user) themselves. The batch form of `instance_blocked?/3`, so a big block list can leave out what is already done: one query for the domains' instance circles, then one per block type for which of them a block circle holds.
+
+Limitations: a domain matches its instance's `display_hostname` as given (so `www.` or letter case can differ); a domain with no instance circle yet counts as not blocked; for a user, only their own blocks count, not the instance's.
+
 # `count`
 
 Counts all known federated instances.

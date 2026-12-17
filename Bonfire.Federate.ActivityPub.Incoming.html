@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -185,6 +185,26 @@ Bonfire
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#save_edge_canonical_uri/2" data-no-tooltip="" translate="no">save_edge_canonical_uri(activity, arg2)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Keeps the AP id of an incoming Like, Announce or Follow as the <code class="inline">Peered</code> canonical URI of the edge it made, so a later <code class="inline">Undo</code> that names it by its id alone (<a href="#undo_edge_by_ap_id/2"><code class="inline">undo_edge_by_ap_id/2</code></a>) can find the edge once the activity's AP row is pruned.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#undo_edge_by_ap_id/2" data-no-tooltip="" translate="no">undo_edge_by_ap_id(activity, undone_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Takes back the Like, Announce or Follow that an incoming <code class="inline">Undo</code> names by its AP id alone, found by the <code class="inline">Peered</code> URI saved for its edge (<a href="#save_edge_canonical_uri/2"><code class="inline">save_edge_canonical_uri/2</code></a>). Done only when the edge was made by the Undo's actor.</p></div>
+
+    </div>
+
 </div>
 
   </section>
@@ -211,7 +231,7 @@ Bonfire
       <h1 class="signature" translate="no">link_and_tag(ap_object, pointer_id, creator, tags, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1122" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1271" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -235,7 +255,7 @@ Bonfire
       <h1 class="signature" translate="no">link_ap_object(object, pointer_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1078" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1227" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -259,7 +279,7 @@ Bonfire
       <h1 class="signature" translate="no">no_federation_module_match(error, attrs \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1161" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1310" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -303,7 +323,7 @@ Bonfire
       <h1 class="signature" translate="no">receive_activity(activity, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L227" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L352" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -325,7 +345,7 @@ Bonfire
       <h1 class="signature" translate="no">receive_object(creator, object_uri)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L545" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L670" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -335,6 +355,50 @@ Bonfire
   <section class="docstring">
 
 <p>Create an object without an activity</p>
+  </section>
+</section>
+<section class="detail" id="save_edge_canonical_uri/2">
+
+  <div class="detail-header">
+    <a href="#save_edge_canonical_uri/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">save_edge_canonical_uri(activity, arg2)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L188" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Keeps the AP id of an incoming Like, Announce or Follow as the <code class="inline">Peered</code> canonical URI of the edge it made, so a later <code class="inline">Undo</code> that names it by its id alone (<a href="#undo_edge_by_ap_id/2"><code class="inline">undo_edge_by_ap_id/2</code></a>) can find the edge once the activity's AP row is pruned.</p><p>Limitations: costs one <code class="inline">Peered</code> insert (plus a Peer get-or-create) per incoming Like, Announce or Follow; does nothing for other activity types, for a local activity, or when <code class="inline">edge</code> is not the Like/Boost/Follow it made (eg. a follow request); edges made before this was kept have no URI.</p>
+  </section>
+</section>
+<section class="detail" id="undo_edge_by_ap_id/2">
+
+  <div class="detail-header">
+    <a href="#undo_edge_by_ap_id/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">undo_edge_by_ap_id(activity, undone_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L209" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Takes back the Like, Announce or Follow that an incoming <code class="inline">Undo</code> names by its AP id alone, found by the <code class="inline">Peered</code> URI saved for its edge (<a href="#save_edge_canonical_uri/2"><code class="inline">save_edge_canonical_uri/2</code></a>). Done only when the edge was made by the Undo's actor.</p><p>A Follow of a group we host that made a membership is found through that membership, and undone as an embedded <code class="inline">Undo</code> of it is: the membership goes with the follow and the group tells its other members.</p><p>Limitations: finds nothing (<code class="inline">{:error, :not_found}</code>, and the caller carries on as before) for an edge made before its URI was kept, and for a Follow of a group we host that made no membership (the person already followed, or joined first), as the URI is linked to one record only.</p>
   </section>
 </section>
 

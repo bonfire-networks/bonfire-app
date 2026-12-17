@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
+
+
+    <title>Bonfire.Common.ReleaseCheck — Bonfire v1.1.3-community-alpha.10</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+        <a href="https://bonfirenetworks.org" class="sidebar-projectImage">
+          <img src="assets/logo.png" alt="Bonfire" />
+        </a>
+
+      <div>
+        <a href="https://bonfirenetworks.org" class="sidebar-projectName" translate="no">
+Bonfire
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v1.1.3-community-alpha.10
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Bonfire</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">Bonfire.<wbr />Common.<wbr />ReleaseCheck</span> 
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
+
+    </h1>
+
+<a href="Bonfire.Common.ReleaseCheck.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/release_check.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Finds whether a newer release is out at the stability stage the instance's operator runs, for the update notice in the footer.</p><p>Stages, least stable first: alpha, beta, rc, stable. An instance is offered releases at its own stage or a more stable one, and only versions newer than the one it runs. The same tiers decide which <code class="inline">latest-*</code> Docker tags a release gets (<code class="inline">just release-tags</code>).</p><p>Releases come from the GitHub Releases of the app's <code class="inline">source_url</code> (in mix.exs) by default. A <code class="inline">source_url</code> that is not on github.com gives no releases, so no notice. A distribution that shows its own version (<code class="inline">config :bonfire, :flavour_overrides, version: true</code>) sets <code class="inline">version_check_url:</code> there too: a plain-text file holding its latest version, compared with the distribution's own version, so its instances only see its own releases.</p>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#available_update/0" data-no-tooltip="" translate="no">available_update()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The newest version the instance is offered, as a string, or nil when there is none.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#release_stage/0" data-no-tooltip="" translate="no">release_stage()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The stability stage the operator runs: <code class="inline">:alpha</code>, <code class="inline">:beta</code>, <code class="inline">:rc</code> or <code class="inline">:stable</code>.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="available_update/0">
+
+  <div class="detail-header">
+    <a href="#available_update/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">available_update()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/release_check.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The newest version the instance is offered, as a string, or nil when there is none.</p><p>A version is offered when it is newer than the running one and its stage is <a href="#release_stage/0"><code class="inline">release_stage/0</code></a> or more stable. Nil also when the check is turned off (<code class="inline">config :bonfire_common, Bonfire.Common.ReleaseCheck, enabled: false</code>, the default in tests), when the releases can't be fetched or parsed, and for a distribution that shows its own version but sets no <code class="inline">version_check_url</code> (Bonfire's releases are not its releases).</p><p>The answer is fetched with <a href="Bonfire.Common.HTTP.html#get_cached_body/2"><code class="inline">Bonfire.Common.HTTP.get_cached_body/2</code></a> and cached for 12 hours, so a call with a cold cache waits for the fetch. GitHub allows 60 unauthenticated requests an hour per IP address, and the cache keeps an instance at about 2 a day.</p>
+  </section>
+</section>
+<section class="detail" id="release_stage/0">
+
+  <div class="detail-header">
+    <a href="#release_stage/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">release_stage()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/release_check.ex#L20" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The stability stage the operator runs: <code class="inline">:alpha</code>, <code class="inline">:beta</code>, <code class="inline">:rc</code> or <code class="inline">:stable</code>.</p><p>It comes from the image tag the operator follows, the <code class="inline">release_tag</code> config (from the <code class="inline">APP_VERSION</code> env var, which the Co-op Cloud recipe also uses to pick the image): <code class="inline">latest</code> gives <code class="inline">:stable</code>, and <code class="inline">latest-rc</code>, <code class="inline">latest-beta</code> or <code class="inline">latest-alpha</code> give that stage. Any other value, such as a pinned version (<code class="inline">1.1.2</code>) or <code class="inline">latest-unstable</code>, is ignored. Then the stage is inferred from the running version: a <code class="inline">-rc</code>, <code class="inline">-beta</code> or <code class="inline">-alpha</code> suffix gives that stage, no suffix gives <code class="inline">:stable</code>.</p><p>The inferred stage can be wrong. The <code class="inline">latest-*</code> tags are cumulative (a stable release is also tagged <code class="inline">latest-beta</code>), so an operator who follows <code class="inline">latest-beta</code> while it points at a stable runs a version without a suffix, and is taken to run stable until the next beta. Set <code class="inline">APP_VERSION</code> to the tag you follow to avoid that. A Docker or bare-metal install that does not set it always gets the inferred stage.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Bonfire.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

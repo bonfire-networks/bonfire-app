@@ -719,6 +719,7 @@ or listing available extensions and their metadata.
   - [Bonfire.Common.HTTP.SSRF](Bonfire.Common.HTTP.SSRF.md): Tesla middleware (and, with `attach/1`, a `Req` plugin) that refuses requests to private, loopback and other reserved addresses (Server-Side Request Forgery), using `ReqSSRF.check/2`. If a redirect middleware is added to the client, plug this after it, so every hop is checked.
   - [Bonfire.Common.HTTP.TestServer](Bonfire.Common.HTTP.TestServer.md): A real HTTP server on loopback, for testing code that makes its own requests (through Req, hackney, Finch…) which `Tesla.Mock` can't intercept, e.g. proving that a URL was or wasn't fetched.
   - [Bonfire.Common.Import](Bonfire.Common.Import.md): Importing data into Bonfire: the framework that extensions hook into with `Bonfire.Common.ImportModule`.
+  - [Bonfire.Common.Import.CSVSource](Bonfire.Common.Import.CSVSource.md): Stages a CSV list (follows, blocks, ghosts, silences, bookmarks, circles, likes or boosts, see `Bonfire.Common.Import.csv_type/1`), uploaded or from a link, so what it holds is shown before anything is imported, as for any other source of `Bonfire.Common.ImportModule`.
   - [Bonfire.Common.Import.Zip](Bonfire.Common.Import.Zip.md): Reading an uploaded zip for an import source (see `Bonfire.Common.ImportModule`), safely: the zip comes from the person uploading it, so every entry name is checked, and the whole sized, before anything is read, and only the entries a source asks for are ever read or extracted.
   - [Bonfire.Common.ImportModule](Bonfire.Common.ImportModule.md): How an extension hooks into importing (see `Bonfire.Common.Import`), in one or both of two roles. Every callback is optional.
   - [Bonfire.Common.Localise](Bonfire.Common.Localise.md): Various helpers for localisation
@@ -819,6 +820,7 @@ Back by a global cache of known query_modules to be queried by their schema, or 
 
   - [Bonfire.Common.ReindexModule](Bonfire.Common.ReindexModule.md): A global registry of modules that can (re)index a type of object into the search index
 (e.g. users, posts), used to backfill the index after enabling search or switching adapters.
+  - [Bonfire.Common.ReleaseCheck](Bonfire.Common.ReleaseCheck.md): Finds whether a newer release is out at the stability stage the instance's operator runs, for the update notice in the footer.
   - [Bonfire.Common.Repo](Bonfire.Common.Repo.md): Main Ecto Repo.
   - [Bonfire.Common.Repo.Delete](Bonfire.Common.Repo.Delete.md): Helpers for deleting Ecto data
   - [Bonfire.Common.Repo.Filter](Bonfire.Common.Repo.Filter.md): `query_filter` brings convenience and shortens the boilterplate of ecto queries
@@ -1227,6 +1229,7 @@ Uses `Phoenix.Swoosh` with a shared MJML template.
   - [Bonfire.Me.SensitiveActions.ChangeEmail](Bonfire.Me.SensitiveActions.ChangeEmail.md): Changing the account's email address after recent verification, so a signed-in session that merely was left open or borrowed cannot swap the address (the first step of taking an account over by resetting its password). The `target_id` is the new address. The account's other sessions end once it is changed.
 
   - [Bonfire.Me.SensitiveActions.DeleteAccount](Bonfire.Me.SensitiveActions.DeleteAccount.md): Account deletion after explicit, recently verified confirmation, by either of
+  - [Bonfire.Me.SensitiveActions.DeleteData](Bonfire.Me.SensitiveActions.DeleteData.md): Deleting a selection of one's own data (eg. all events, or everything older than a year) after sudo verification, while keeping the profile, its followers and its settings.
   - [Bonfire.Me.SensitiveActions.DeleteUser](Bonfire.Me.SensitiveActions.DeleteUser.md): Profile deletion after sudo verification, by either of
   - [Bonfire.Me.SharedUsers](Bonfire.Me.SharedUsers.md): Enables multiple people to share one identity, by associating one User with many Accounts. Context for `Bonfire.Data.SharedUser`
   - [Bonfire.Me.Users](Bonfire.Me.Users.md): A User represents a visible identity within the system belonging to an Account (see `Bonfire.Me.Accounts`) and having a Profile (see `Bonfire.Me.Profiles`) and a Character identified by a username (see `Bonfire.Me.Characters`).
@@ -1387,6 +1390,8 @@ Prevents N+1 queries when loading feed activities in GraphQL.
   - [Bonfire.Social.Bookmarks.LiveHandler](Bonfire.Social.Bookmarks.LiveHandler.md)
   - [Bonfire.Social.Boosts](Bonfire.Social.Boosts.md): Mutate, query, and federate boosts (re-sharing an activity or object).
   - [Bonfire.Social.Boosts.LiveHandler](Bonfire.Social.Boosts.LiveHandler.md)
+  - [Bonfire.Social.BulkDelete](Bonfire.Social.BulkDelete.md): Deletes many of a user's activities at once, selected with the same filters as a feed.
+  - [Bonfire.Social.BulkDeleteWorker](Bonfire.Social.BulkDeleteWorker.md): Runs a bulk delete queued by `Bonfire.Social.BulkDelete.enqueue/4`, on the `deletion` queue.
   - [Bonfire.Social.DataMigrations.SeenToAccountBackfill](Bonfire.Social.DataMigrations.SeenToAccountBackfill.md): Shared backfill logic that maps user-subject Seen edges to the user's account (deleting on unique conflict). Seen is tracked per-account, so any edge whose `subject_id` is a user is a straggler.
   - [Bonfire.Social.Edges](Bonfire.Social.Edges.md): Shared helpers for modules that implemented Edges to mutate or query them, preload relevant associations, etc.
   - [Bonfire.Social.Fake](Bonfire.Social.Fake.md)
@@ -1571,8 +1576,7 @@ and handles incoming objects and activities
   - [ActivityPub.Object.CollectionMember](ActivityPub.Object.CollectionMember.md): Membership row backing `ActivityPub.GenericCollectionStore`: one per member of a lib-owned collection (e.g. an actor's `keyPackages`).
   - [ActivityPub.Object.MergePatch](ActivityPub.Object.MergePatch.md): JSON Merge Patch ([RFC 7396](https://www.rfc-editor.org/rfc/rfc7396)) on decoded JSON: `create_merge_patch/2` gives what changed from one document to another, and `merge_patch/2` applies it.
   - [ActivityPub.Observer](ActivityPub.Observer.md): A seam for watching AP documents exactly as they arrive from remote instances, before any normalisation or verification.
-  - [ActivityPub.Pruner](ActivityPub.Pruner.md): Prunes objects from the database.
-
+  - [ActivityPub.Pruner](ActivityPub.Pruner.md): Prunes old remote data from the database. Our own (local) Tombstones and Deletes are kept, so an object of ours that was deleted still answers with its Tombstone.
   - [ActivityPub.Pruner.PruneDatabaseWorker](ActivityPub.Pruner.PruneDatabaseWorker.md): The worker to prune old data from the database.
 
   - [ActivityPub.Queries](ActivityPub.Queries.md): Contains queries for Object.

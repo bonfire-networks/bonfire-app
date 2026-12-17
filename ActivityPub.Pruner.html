@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Prunes objects from the database.</p>
+<p>Prunes old remote data from the database. Our own (local) Tombstones and Deletes are kept, so an object of ours that was deleted still answers with its Tombstone.</p><p><a href="#prune_all/1"><code class="inline">prune_all/1</code></a> runs, in order: <a href="#prune_objects/1"><code class="inline">prune_objects/1</code></a> (old remote objects, then the activities left pointing at nothing), <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>, <a href="#prune_stale_follow_requests/2"><code class="inline">prune_stale_follow_requests/2</code></a>, <a href="#prune_undos/2"><code class="inline">prune_undos/2</code></a>, <a href="#prune_removes/2"><code class="inline">prune_removes/2</code></a> and <a href="#prune_tombstones/2"><code class="inline">prune_tombstones/2</code></a>. <code class="inline">PruneDatabaseWorker</code> runs it.</p><p>Every delete runs in batches: each statement removes at most <code class="inline">batch_size</code> rows and commits on its own, and the loop stops when a batch comes back short. The size is the <code class="inline">batch_size:</code> option, else <code class="inline">config :activity_pub, :instance, prune_batch_size: n</code> (default 10000). One statement over a big table can run longer than the database's <code class="inline">statement_timeout</code>, which cancels it and rolls back all of it, so the table would only keep growing.</p><p>Limitations:</p><ul><li>A run that stops part way (an error, a restart, a timeout of one batch) keeps what its earlier batches pruned, and the next run continues from there.</li><li>Rows are not locked between batches: one stored or updated meanwhile is judged by the next batch, or the next run.</li><li>Each function logs how many rows it pruned. Pick a <code class="inline">batch_size</code> small enough that one batch finishes well within <code class="inline">statement_timeout</code>.</li></ul>
     </section>
 
 </div>
@@ -141,13 +141,17 @@ Bonfire
 
       </div>
 
+        <div class="summary-synopsis"><p>Runs all the prunes with <code class="inline">cutoff_days</code> as the retention of posts (and of the other kinds of rows when given), or the configured retentions when <code class="inline">nil</code>.</p></div>
+
     </div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#prune_deletes/1" data-no-tooltip="" translate="no">prune_deletes(cutoff_days)</a>
+        <a href="#prune_deletes/2" data-no-tooltip="" translate="no">prune_deletes(cutoff_days, opts \\ [])</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>Deletes, in batches, the remote Delete activities stored more than <code class="inline">cutoff_days</code> ago (default <code class="inline">[:instance, :remote_misc_retention_days]</code>, 10). Our own (local) Deletes are kept, as the record of what we deleted. Returns the number deleted. Option <code class="inline">:batch_size</code>: see the module doc.</p></div>
 
     </div>
 
@@ -157,45 +161,57 @@ Bonfire
 
       </div>
 
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-signature">
-        <a href="#prune_orphaned_activities/0" data-no-tooltip="" translate="no">prune_orphaned_activities()</a>
-
-      </div>
+        <div class="summary-synopsis"><p>Deletes the remote objects that were last stored more than <code class="inline">:remote_post_retention_days</code> ago (option, else <code class="inline">[:instance, :remote_post_retention_days]</code>, default 30), in batches. Local objects, and those whose actor is on this instance, are kept. Returns the number of objects deleted.</p></div>
 
     </div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#prune_removes/1" data-no-tooltip="" translate="no">prune_removes(cutoff_days)</a>
+        <a href="#prune_orphaned_activities/1" data-no-tooltip="" translate="no">prune_orphaned_activities(opts \\ [])</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>Deletes, in batches, the remote activities whose <code class="inline">object</code> (a single id, or a list of ids) is neither stored as an object nor as an activity any more, ie. what <a href="#prune_objects/1"><code class="inline">prune_objects/1</code></a> left pointing at nothing. Returns the number of activities deleted.</p></div>
 
     </div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#prune_stale_follow_requests/1" data-no-tooltip="" translate="no">prune_stale_follow_requests(cutoff_days)</a>
+        <a href="#prune_removes/2" data-no-tooltip="" translate="no">prune_removes(cutoff_days, opts \\ [])</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>Deletes, in batches, the Remove activities stored more than <code class="inline">cutoff_days</code> ago (as <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>). Returns the number deleted.</p></div>
 
     </div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#prune_tombstones/1" data-no-tooltip="" translate="no">prune_tombstones(cutoff_days)</a>
+        <a href="#prune_stale_follow_requests/2" data-no-tooltip="" translate="no">prune_stale_follow_requests(cutoff_days, opts \\ [])</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>Deletes, in batches, the rejected Follow requests stored more than <code class="inline">cutoff_days</code> ago (as <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>). Returns the number deleted.</p></div>
 
     </div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#prune_undos/1" data-no-tooltip="" translate="no">prune_undos(cutoff_days)</a>
+        <a href="#prune_tombstones/2" data-no-tooltip="" translate="no">prune_tombstones(cutoff_days, opts \\ [])</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>Deletes, in batches, the remote Tombstones stored more than <code class="inline">cutoff_days</code> ago (as <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>). Our own (local) Tombstones are kept, so an object of ours that was deleted keeps answering with its Tombstone rather than as unknown. Returns the number deleted.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#prune_undos/2" data-no-tooltip="" translate="no">prune_undos(cutoff_days, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Deletes, in batches, the Undo activities stored more than <code class="inline">cutoff_days</code> ago (as <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>). Returns the number deleted.</p></div>
 
     </div>
 
@@ -233,7 +249,7 @@ Bonfire
       <h1 class="signature" translate="no">prune_all(cutoff_days \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L21" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -242,20 +258,22 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>Runs all the prunes with <code class="inline">cutoff_days</code> as the retention of posts (and of the other kinds of rows when given), or the configured retentions when <code class="inline">nil</code>.</p><p>See <a href="#prune_objects/1"><code class="inline">prune_objects/1</code></a>, <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>, <a href="#prune_stale_follow_requests/2"><code class="inline">prune_stale_follow_requests/2</code></a>, <a href="#prune_undos/2"><code class="inline">prune_undos/2</code></a>, <a href="#prune_removes/2"><code class="inline">prune_removes/2</code></a> and <a href="#prune_tombstones/2"><code class="inline">prune_tombstones/2</code></a>. Each deletes in batches, and a failure in one stops the run: what earlier batches and earlier prunes deleted stays deleted.</p>
   </section>
 </section>
-<section class="detail" id="prune_deletes/1">
+<section class="detail" id="prune_deletes/2">
+
+    <span id="prune_deletes/1"></span>
 
   <div class="detail-header">
-    <a href="#prune_deletes/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#prune_deletes/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">prune_deletes(cutoff_days)</h1>
+      <h1 class="signature" translate="no">prune_deletes(cutoff_days, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L168" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L211" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -264,7 +282,7 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>Deletes, in batches, the remote Delete activities stored more than <code class="inline">cutoff_days</code> ago (default <code class="inline">[:instance, :remote_misc_retention_days]</code>, 10). Our own (local) Deletes are kept, as the record of what we deleted. Returns the number deleted. Option <code class="inline">:batch_size</code>: see the module doc.</p>
   </section>
 </section>
 <section class="detail" id="prune_objects/1">
@@ -279,7 +297,7 @@ Bonfire
       <h1 class="signature" translate="no">prune_objects(options \\ [prune_orphaned_activities: true, keep_threads: false, keep_non_public: false])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L36" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L63" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -288,20 +306,22 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>Deletes the remote objects that were last stored more than <code class="inline">:remote_post_retention_days</code> ago (option, else <code class="inline">[:instance, :remote_post_retention_days]</code>, default 30), in batches. Local objects, and those whose actor is on this instance, are kept. Returns the number of objects deleted.</p><p>Options:</p><ul><li><code class="inline">:keep_threads</code>: delete a thread (the rows sharing a <code class="inline">context</code>) only when its newest row is old and none of its rows is local.</li><li><code class="inline">:keep_non_public</code>: keep non-public posts. Without <code class="inline">:keep_threads</code> only rows addressed (<code class="inline">to</code> or <code class="inline">cc</code>) to the public collection are deleted. With it, a thread holding a non-public Create is kept whole.</li><li><code class="inline">:prune_orphaned_activities</code>: afterwards also run <a href="#prune_orphaned_activities/1"><code class="inline">prune_orphaned_activities/1</code></a>.</li><li><code class="inline">:batch_size</code>: rows per statement, see the module doc.</li></ul><p>A run interrupted part way keeps what earlier batches deleted. Limitation: with <code class="inline">:keep_threads</code>, each batch re-evaluates the thread grouping over the table, so it is slower per batch than the plain path.</p>
   </section>
 </section>
-<section class="detail" id="prune_orphaned_activities/0">
+<section class="detail" id="prune_orphaned_activities/1">
+
+    <span id="prune_orphaned_activities/0"></span>
 
   <div class="detail-header">
-    <a href="#prune_orphaned_activities/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#prune_orphaned_activities/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">prune_orphaned_activities()</h1>
+      <h1 class="signature" translate="no">prune_orphaned_activities(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L132" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L166" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -310,20 +330,22 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>Deletes, in batches, the remote activities whose <code class="inline">object</code> (a single id, or a list of ids) is neither stored as an object nor as an activity any more, ie. what <a href="#prune_objects/1"><code class="inline">prune_objects/1</code></a> left pointing at nothing. Returns the number of activities deleted.</p><p>Option <code class="inline">:batch_size</code>: rows per statement. Limitation: the two shapes of <code class="inline">object</code> (a string, a list) are two passes, so a run interrupted between them leaves the second for the next run. Each batch runs the joins again, so it is slow on a big table.</p>
   </section>
 </section>
-<section class="detail" id="prune_removes/1">
+<section class="detail" id="prune_removes/2">
+
+    <span id="prune_removes/1"></span>
 
   <div class="detail-header">
-    <a href="#prune_removes/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#prune_removes/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">prune_removes(cutoff_days)</h1>
+      <h1 class="signature" translate="no">prune_removes(cutoff_days, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L189" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L234" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -332,20 +354,22 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>Deletes, in batches, the Remove activities stored more than <code class="inline">cutoff_days</code> ago (as <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>). Returns the number deleted.</p>
   </section>
 </section>
-<section class="detail" id="prune_stale_follow_requests/1">
+<section class="detail" id="prune_stale_follow_requests/2">
+
+    <span id="prune_stale_follow_requests/1"></span>
 
   <div class="detail-header">
-    <a href="#prune_stale_follow_requests/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#prune_stale_follow_requests/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">prune_stale_follow_requests(cutoff_days)</h1>
+      <h1 class="signature" translate="no">prune_stale_follow_requests(cutoff_days, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L199" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L244" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -354,20 +378,22 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>Deletes, in batches, the rejected Follow requests stored more than <code class="inline">cutoff_days</code> ago (as <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>). Returns the number deleted.</p>
   </section>
 </section>
-<section class="detail" id="prune_tombstones/1">
+<section class="detail" id="prune_tombstones/2">
+
+    <span id="prune_tombstones/1"></span>
 
   <div class="detail-header">
-    <a href="#prune_tombstones/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#prune_tombstones/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">prune_tombstones(cutoff_days)</h1>
+      <h1 class="signature" translate="no">prune_tombstones(cutoff_days, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L211" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L256" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -376,20 +402,22 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>Deletes, in batches, the remote Tombstones stored more than <code class="inline">cutoff_days</code> ago (as <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>). Our own (local) Tombstones are kept, so an object of ours that was deleted keeps answering with its Tombstone rather than as unknown. Returns the number deleted.</p>
   </section>
 </section>
-<section class="detail" id="prune_undos/1">
+<section class="detail" id="prune_undos/2">
+
+    <span id="prune_undos/1"></span>
 
   <div class="detail-header">
-    <a href="#prune_undos/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#prune_undos/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">prune_undos(cutoff_days)</h1>
+      <h1 class="signature" translate="no">prune_undos(cutoff_days, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L179" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L224" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -398,7 +426,7 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>Deletes, in batches, the Undo activities stored more than <code class="inline">cutoff_days</code> ago (as <a href="#prune_deletes/2"><code class="inline">prune_deletes/2</code></a>). Returns the number deleted.</p>
   </section>
 </section>
 <section class="detail" id="remove_embedded_objects/0">
@@ -411,7 +439,7 @@ Bonfire
       <h1 class="signature" translate="no">remove_embedded_objects()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L221" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L267" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

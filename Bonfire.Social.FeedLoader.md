@@ -9,7 +9,11 @@ Entrypoint for `Bonfire.Social.Feeds` and `Bonfire.Social.FeedActivities`, and `
 
 # `count`
 
-Returns the count of items in a feed based on given filters and options.
+Returns the number of distinct activities a feed with the given filters and options selects.
+
+It builds the query as `feed_filtered/3` does (the same base, filters and boundaries, but no pagination), so the count matches the rows the feed pages through.
+
+Limitations: pass filters already prepared by `prepare_filters_and_opts/3` if they carry `object_types` or default exclusions, as `feed_filtered/3` does itself. It is as expensive as the feed query, as there is no cached count. It counts activities, not distinct objects.
 
 ## Examples
 
@@ -302,10 +306,10 @@ Gets an aliased feed's filters by name, with optional parameters.
 ## Examples
 
     # 1: Retrieve a preset feed without parameters
-    iex> {:ok, %{feed_name: :local}} = preset_feed_filters(:local, [])
+    iex> {:ok, %{origin: :local}} = preset_feed_filters(:local, [])
 
     # 1: Retrieve a preset feed without parameters
-    iex> {:ok, %{feed_name: :local}} =preset_feed_filters(:local, [])
+    iex> {:ok, %{origin: :local}} =preset_feed_filters(:local, [])
 
     # 2: Retrieve a preset feed with parameters
     iex> {:ok, %{subjects: ["alice"]}} = preset_feed_filters(:user_activities, [by: "alice"])

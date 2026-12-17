@@ -1,5 +1,5 @@
 # `ActivityPub.Pruner.PruneDatabaseWorker`
-[🔗](https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L241)
+[🔗](https://github.com/bonfire-networks/activity_pub/blob/main/lib/pruner.ex#L324)
 
 The worker to prune old data from the database.
 

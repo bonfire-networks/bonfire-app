@@ -6,14 +6,16 @@
 ```elixir
 @type t() :: %Bonfire.Social.FeedFilters{
   activity_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
-  creators: Bonfire.Social.FeedFilters.StringList.t() | nil,
+  creators: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   dedup_by_like_or_boost: boolean() | nil,
   dedup_by_thread: boolean() | nil,
   dedup_replies_by_parent: boolean() | nil,
   exclude_activity_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_category_contexts: boolean() | nil,
-  exclude_creators: Bonfire.Social.FeedFilters.StringList.t() | nil,
+  exclude_creators: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
+  exclude_followed_by: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_group_activities: boolean() | nil,
+  exclude_interacted: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_media_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_notification_categories:
     Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
@@ -24,12 +26,11 @@
   exclude_subject_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_subjects: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   exclude_tags: Bonfire.Social.FeedFilters.StringList.t() | nil,
+  exclude_threads: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   feed_ids: Bonfire.Social.FeedFilters.StringList.t() | nil,
   feed_name: Bonfire.Social.FeedFilters.Atom.t() | nil,
   happening_from: DateTime.t() | nil,
   happening_until: DateTime.t() | nil,
-  id_after: String.t() | nil,
-  id_before: String.t() | nil,
   in_groups: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   media_has_file: boolean() | nil,
   media_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
@@ -38,7 +39,7 @@
     Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   object_categories: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   object_types: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
-  objects: Bonfire.Social.FeedFilters.StringList.t() | nil,
+  objects: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   origin: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   reply_to_creators: Bonfire.Social.FeedFilters.StringList.t() | nil,
   request_status: [:pending | :accepted | :ignored] | nil,
@@ -64,9 +65,11 @@
   subjects: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   tags: Bonfire.Social.FeedFilters.StringOrGroupsList.t() | nil,
   time_limit: integer() | nil,
+  time_limit_before: integer() | nil,
   time_span:
     (:upcoming | :current | :past | :past_and_current | :current_and_upcoming)
     | nil,
+  visibility: Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil,
   within_bounds: map() | nil
 }
 ```
@@ -89,17 +92,22 @@
 - `exclude_notification_categories` (`AtomOrStringList.t() | nil`)
 - `subject_known_since_days` (`integer() | nil`)
 - `request_status` (`list(:pending | :accepted | :ignored) | nil`)
-- `objects` (`StringList.t() | nil`)
+- `objects` (`AtomOrStringList.t() | nil`)
 - `exclude_objects` (`StringList.t() | nil`)
 - `object_types` (`AtomOrStringList.t() | nil`)
 - `exclude_object_types` (`AtomOrStringList.t() | nil`)
 - `object_categories` (`AtomOrStringList.t() | nil`)
-- `creators` (`StringList.t() | nil`)
-- `exclude_creators` (`StringList.t() | nil`)
+- `creators` (`AtomOrStringList.t() | nil`)
+- `exclude_creators` (`AtomOrStringList.t() | nil`)
 - `reply_to_creators` (`StringList.t() | nil`)
 - `exclude_reply_to_creators` (`StringList.t() | nil`)
 - `origin` (`AtomOrStringList.t() | nil`)
+- `exclude_interacted` (`AtomOrStringList.t() | nil`)
+- `exclude_threads` (`AtomOrStringList.t() | nil`)
+- `exclude_followed_by` (`AtomOrStringList.t() | nil`)
+- `visibility` (`AtomOrStringList.t() | nil`)
 - `time_limit` (`integer() | nil`)
+- `time_limit_before` (`integer() | nil`)
 - `time_span` (`(:upcoming | :current | :past | :past_and_current | :current_and_upcoming) | nil`)
 - `happening_from` (`DateTime.t() | nil`)
 - `happening_until` (`DateTime.t() | nil`)
@@ -121,8 +129,6 @@
 - `dedup_by_like_or_boost` (`boolean() | nil`)
 - `dedup_by_thread` (`boolean() | nil`)
 - `dedup_replies_by_parent` (`boolean() | nil`)
-- `id_before` (`String.t() | nil`)
-- `id_after` (`String.t() | nil`)
 - `in_groups` (`Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil`)
 - `media_types` (`Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil`)
 - `exclude_media_types` (`Bonfire.Social.FeedFilters.AtomOrStringList.t() | nil`)
@@ -202,6 +208,19 @@ On a Sunday, this weekend is the one ending that day:
 
     iex> happening_range(:today, ~U[2026-11-25 15:00:00Z], "Not/A_Zone")
     %{happening_from: ~U[2026-11-25 00:00:00Z], happening_until: ~U[2026-11-26 00:00:00Z]}
+
+# `known_time_zone`
+
+`time_zone` when the time zone database (Tzdata) knows it, else `"Etc/UTC"`, so a day is then a UTC day rather than an error. Postgres has zone data of its own, so a zone that passes here may still be unknown to it: convert to the zone in Elixir, not with `AT TIME ZONE` in a query.
+
+    iex> known_time_zone("Europe/Rome")
+    "Europe/Rome"
+
+    iex> known_time_zone("Not/A_Zone")
+    "Etc/UTC"
+
+    iex> known_time_zone(nil)
+    "Etc/UTC"
 
 # `normalise_instance_domain`
 

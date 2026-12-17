@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -257,7 +257,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Source role: turns the picked items of a staged import into jobs (see <a href="#t:materialized/0"><code class="inline">materialized/0</code></a>), in the job preparing the import. <code class="inline">opts</code> has <code class="inline">current_user:</code> (who's importing) and each of the picked items' options as <code class="inline">key: true | false</code> (see <a href="#t:item/0"><code class="inline">item/0</code></a>).</p></div>
+        <div class="summary-synopsis"><p>Source role: turns the picked items of a staged import into jobs (see <a href="#t:materialized/0"><code class="inline">materialized/0</code></a>), in the job preparing the import. <code class="inline">opts</code> has <code class="inline">current_user:</code> (who's importing) and each of the picked items' options as <code class="inline">key: true | false</code> (see <a href="#t:item/0"><code class="inline">item/0</code></a>). A sync of a kept link adds <code class="inline">sync: true</code>, and an import for the whole instance adds <code class="inline">scope: :instance_wide</code> (its jobs then block for the instance, not for <code class="inline">current_user</code>).</p></div>
 
     </div>
 
@@ -364,7 +364,7 @@ Bonfire
 
       </div>
 
-<p>One thing a source offers. <code class="inline">key</code> is an atom for an importable item, since it maps to an import type, and the file name for one that can't be imported. <code class="inline">detail</code> replaces the count in its label when given.</p><p><code class="inline">options</code> are choices about how the item is imported, shown as checkboxes under it: each ticked one reaches <code class="inline">materialize/3</code> as <code class="inline">key: true</code> in its opts, and each unticked one as <code class="inline">key: false</code>. An option with <code class="inline">admin_only?: true</code> is only offered to, and only honoured for, an instance admin.</p>
+<p>One thing a source offers. <code class="inline">key</code> is an atom for an importable item, since it maps to an import type, and the file name for one that can't be imported. <code class="inline">detail</code> replaces the count in its label when given.</p><p><code class="inline">options</code> are choices about how the item is imported, shown as checkboxes under it: each ticked one reaches <code class="inline">materialize/3</code> as <code class="inline">key: true</code> in its opts, and each unticked one as <code class="inline">key: false</code>. An option with <code class="inline">admin_only?: true</code> is only offered to, and only honoured for, an instance admin. An option with an <code class="inline">interval</code> key (minutes, or nil for the picker's default) also has a dropdown of how often, as the option to keep a link in sync has.</p>
   </section>
 </section>
 <section class="detail" id="t:job/0">
@@ -377,7 +377,7 @@ Bonfire
       <h1 class="signature" translate="no">job()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L51" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L52" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -411,7 +411,7 @@ Bonfire
       <h1 class="signature" translate="no">materialized()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L62" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L63" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -459,7 +459,8 @@ Bonfire
   :key =&gt; <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">atom</a>(),
   :label =&gt; <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>(),
   :default =&gt; <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>(),
-  optional(:admin_only?) =&gt; <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>()
+  optional(:admin_only?) =&gt; <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>(),
+  optional(:interval) =&gt; <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">pos_integer</a>() | nil
 }</pre>
 
       </div>
@@ -477,7 +478,7 @@ Bonfire
       <h1 class="signature" translate="no">staged()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L39" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -527,7 +528,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L118" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L119" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -558,7 +559,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L86" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L87" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -588,7 +589,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L89" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L90" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -618,7 +619,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L83" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L84" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -648,7 +649,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L70" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L71" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -678,7 +679,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L73" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L74" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -708,7 +709,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L79" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L80" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -724,7 +725,7 @@ Bonfire
 
       </div>
 
-<p>Source role: turns the picked items of a staged import into jobs (see <a href="#t:materialized/0"><code class="inline">materialized/0</code></a>), in the job preparing the import. <code class="inline">opts</code> has <code class="inline">current_user:</code> (who's importing) and each of the picked items' options as <code class="inline">key: true | false</code> (see <a href="#t:item/0"><code class="inline">item/0</code></a>).</p>
+<p>Source role: turns the picked items of a staged import into jobs (see <a href="#t:materialized/0"><code class="inline">materialized/0</code></a>), in the job preparing the import. <code class="inline">opts</code> has <code class="inline">current_user:</code> (who's importing) and each of the picked items' options as <code class="inline">key: true | false</code> (see <a href="#t:item/0"><code class="inline">item/0</code></a>). A sync of a kept link adds <code class="inline">sync: true</code>, and an import for the whole instance adds <code class="inline">scope: :instance_wide</code> (its jobs then block for the instance, not for <code class="inline">current_user</code>).</p>
   </section>
 </section>
 <section class="detail" id="c:perform_import/3">
@@ -739,7 +740,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L92" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -770,7 +771,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L76" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L77" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -800,7 +801,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L108" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L109" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -831,7 +832,7 @@ Bonfire
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L100" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L101" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -873,7 +874,7 @@ Bonfire
       <h1 class="signature" translate="no">modules()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L135" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/modularity/extension_behaviours/import_module.ex#L136" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

@@ -35,7 +35,7 @@ Like `get/3`, cached by URL for 12 hours unless `expire:` or `expire_hr:` says o
 
 # `get_cached_body`
 
-Like `get_body/3`, cached, but returns the body or `nil` (a failed fetch is cached for a short time only, as an error tuple). `request_options:` are passed on to the request, as in `get_cached/2`.
+Like `get_body/3`, cached, but returns the body or `nil` (a failed fetch is cached for a short time only, as an error tuple). `request_options:` are passed on to the request, as in `get_cached/2`, and `headers:` are sent with it (eg. a `user-agent`, which some APIs require). The cache key is the URL alone, so two calls for the same URL with different headers share one cached body: pass a `cache_key:` when the headers change the answer.
 
 # `get_stream`
 

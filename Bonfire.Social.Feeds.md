@@ -313,6 +313,10 @@ Generates a list of notification feed IDs based on mentions and replies.
     > Bonfire.Social.Feeds.notifications_feeds_of_this(me, "local", [], nil)
     # List of notification feed IDs for local boundary
 
+# `origin_feed_ids`
+
+The bucket ids that an `origin` filter value reads under `feed_origin_strategy: :addressed`: a signed-in viewer reads all the buckets of the origin (legacy ids included), a guest only its public one. `nil` when the origin is not `:local` or `:remote` (eg. instances), as those are not told by a bucket.
+
 # `schema_module`
 
 # `subscription_topics`
@@ -363,6 +367,12 @@ The one place both publishing paths ask (the Act's `to_notify_of_this/6`, and `f
 Callers that only want somewhere to write rows take `notifications_feeds_of_this/5`;
 this exists because whoever is going to notify these people needs the people, and resolving them
 once here is cheaper than turning feed ids back into users later.
+
+# `visibility_feed_ids`
+
+The bucket feed ids that a `visibility` filter value (an atom, a string or a list of them) stands for: `:public` is `[:guest, :local_public, :remote_public]`, `:local_instance_only` its one bucket (it has no `feed_names/1` clause, so it is resolved as a single named feed), `:custom_boundaries` is `[:local_custom, :remote_custom]`. A list is the union.
+
+Limit: an unknown value stands for no bucket, so a query on only it matches nothing. `FeedFilters` validation rejects those first.
 
 # `widget_origin_filters`
 

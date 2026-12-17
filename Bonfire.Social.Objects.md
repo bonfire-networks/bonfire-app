@@ -222,6 +222,12 @@ Builds the scoped caretaker traversal for `care_closures/1`. The recursive union
 
 # `query_maybe_time_limit`
 
+# `query_maybe_time_limit_before`
+
+Keeps only the activities published before `x_days` ago, by activity id, the counterpart of `query_maybe_time_limit/2`. Both together select the window between the two. `nil` (or anything that is not a number of days) leaves the query as it is.
+
+Limitations: as `query_maybe_time_limit/2`, it goes by when the activity was created (its id), not when its object was published or edited, and the cutoff has the same 12 hours of leeway, here towards older.
+
 # `read`
 
 Reads an object by its ID.

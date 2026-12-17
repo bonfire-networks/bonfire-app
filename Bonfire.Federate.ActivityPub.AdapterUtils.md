@@ -80,6 +80,12 @@ An incoming object's `interactionPolicy` as `to_circles` entries granting or den
 
 What the object's boundary already gives, or already withholds, is dropped when it's cast (`Bonfire.Boundaries.Acls.prepare_cast/3`), so only what changes someone's permissions is kept.
 
+# `ap_object_for_federation`
+
+The AP object of a Bonfire object (a struct or an id) for federating an activity about it, found among the AP lib's rows or else, when `ActivityPub.Pruner` deleted the row of a remote object we still hold, fetched again from its AP id (kept as the `Peered` canonical URI).
+
+Limitations: the refetch is a network request to the object's origin, so it fails (as `{:error, :not_found}`) when that is gone or unreachable, and nothing is federated then; a local object that never federated has no AP id, so is not found either.
+
 # `ap_object_web_url`
 
 Returns the web page URL of an AP object from its `url`, which can be a string, a Link, or a list of either. Prefers a Link with `mediaType` `text/html`, then the first URL.
@@ -198,13 +204,17 @@ without :ok / :error tuple
 
 # `get_followers`
 
-# `get_in_reply_to`
-
 # `get_local_actor_by_ap_id`
 
 # `get_local_character_by_ap_id`
 
 # `get_object_ap_id`
+
+The ActivityPub id of a Bonfire object or character, even once the AP lib's row for a remote one was pruned (`ActivityPub.Pruner`).
+
+Tries, in order: its row in the AP lib (`pointer_id`), its loaded `peered` canonical URI (a remote object's AP id, which Bonfire keeps), its AP actor (only for a character: a local one has no row until it federates), then its `Peered` row looked up. Pass it loaded, with `peered` preloaded where the caller has it: then a pruned remote object costs no more queries than a held one.
+
+Returns the id, or `{:error, _}` when there is none (eg. a local post that never federated). Limitations: a remote object whose AP id differs from its canonical URI (none known) gets the URI. Only what is loaded and present counts as known (a loaded `Character`, a loaded `Peered`): a `nil` or missing field can come from a struct that was never preloaded, so when the AP row misses, whether it is a character and its `Peered` URI are each looked up (an `exists?` query and a `Peered` query), unless loaded.
 
 # `get_object_ap_id!`
 
@@ -229,6 +239,10 @@ A placeholder for a remote object we know of by its URL but couldn't fetch, so t
 # `get_pointable_by_peered_ap_id`
 
 # `get_pointer_id_by_ap_id`
+
+The Bonfire id of what an AP id stands for: an object, a local actor, or an object whose AP row was pruned (found through `pointer_id_from_ap_object/1`). Returns `nil` when there is none.
+
+Limitations: a pruned object is found only if Bonfire holds it with a `Peered` canonical URI.
 
 # `group_announce_target`
 
@@ -509,6 +523,14 @@ Whether the instance's federation bot is among `recipients` (characters or ids; 
 # `thread_opener_id`
 
 The local id of the post that opens the thread an incoming object's `context` names, if we hold it: as the context's collection gave it when it was fetched for this object (`ActivityPub.Federator.Fetcher.context_opener/1`), or the context itself when it is a post, as with Lemmy.
+
+Limitations: an opener whose AP row was pruned is found only if we hold it with a `Peered` canonical URI (`pointer_id_from_ap_object/1`); nil otherwise.
+
+# `undone_pointable`
+
+The liked or boosted object an incoming `Undo` names by its AP id: from the AP lib's row, else (once `ActivityPub.Pruner` deleted it) through the `Peered` row of our own copy.
+
+Limitations: `verb` is only used for the boundary check on the AP-row path, the `Peered` path loads without one (an `Undo` only takes back an edge that exists); returns `{:error, :not_found}` for an object we hold no copy of.
 
 ---
 

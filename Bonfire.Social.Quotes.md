@@ -88,6 +88,12 @@ A query of the ids of who quoted `quoted`: the creators of the posts `Tagged` wi
 
 # `quote_verb_id`
 
+# `quoted_object_by_ap_id`
+
+The Bonfire object (with `peered` loaded) that the AP id of a quoted object stands for, found from its AP row or, once `ActivityPub.Pruner` deleted that, from its `Peered` canonical URI. Returns `{:ok, object}` or `{:error, :not_found}`.
+
+Limitations: only finds objects Bonfire holds (a remote one it never ingested is not fetched), and loads without a boundary check, so it is for activities already addressed to us.
+
 # `reject`
 
 Rejects a quote request.

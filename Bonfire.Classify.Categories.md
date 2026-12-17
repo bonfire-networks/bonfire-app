@@ -218,6 +218,10 @@ With `settings?: true` (the group's settings were asked for) an instance admin g
 
 Returns deduplicated outbox feed IDs for a category and its subcategories.
 
+# `group_of_members_circle`
+
+The id of the group whose members circle is `circle_id`, or `nil` when it is the members circle of none.
+
 # `group_of_object`
 
 The group an object was published in, or `nil`.

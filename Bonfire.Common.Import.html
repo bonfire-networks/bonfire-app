@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-A582F996.js"></script>
+    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -161,7 +161,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The registered source for <code class="inline">type</code>, matched by name so a string from a form never becomes an atom. Nil when there's none.</p></div>
+        <div class="summary-synopsis"><p>The registered source for <code class="inline">type</code>, matched by name so a string from a form never becomes an atom, else <a href="Bonfire.Common.Import.CSVSource.html"><code class="inline">Bonfire.Common.Import.CSVSource</code></a> for a CSV list type (see <a href="#csv_type/1"><code class="inline">csv_type/1</code></a>). Nil when there's none.</p></div>
 
     </div>
 
@@ -172,6 +172,26 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>The sources a whole file can be staged from, as <code class="inline">[key: module]</code>: every enabled module adopting <a href="Bonfire.Common.ImportModule.html"><code class="inline">Bonfire.Common.ImportModule</code></a> that declares a key in <code class="inline">import_source/0</code> (eg. <code class="inline">:wordpress</code>), so an extension adds a source just by adopting the behaviour.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#csv_op/1" data-no-tooltip="" translate="no">csv_op(type)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The import op that the rows of a CSV list type go to (eg. <code class="inline">&quot;blocks_import&quot;</code> for <code class="inline">:blocks</code>), or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#csv_type/1" data-no-tooltip="" translate="no">csv_type(type)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The CSV list type that <code class="inline">type</code> names (eg. <code class="inline">:blocks</code>), as an atom or the string a form sends, matched by name so a string never becomes an atom. Nil when it names none.</p></div>
 
     </div>
 
@@ -232,6 +252,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>Whether <code class="inline">user</code> is an instance admin: allowed to configure the instance, as its settings pages check.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#instance_wide_types/0" data-no-tooltip="" translate="no">instance_wide_types()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The import types that can be imported for the whole instance (block lists), by someone who may block for the instance.</p></div>
 
     </div>
 
@@ -337,7 +367,7 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#queue_import/5" data-no-tooltip="" translate="no">queue_import(user, staged, keys, ticked \\ [], fields \\ %{})</a>
+        <a href="#queue_import/6" data-no-tooltip="" translate="no">queue_import(user, staged, keys, ticked \\ [], fields \\ %{}, opts \\ [])</a>
 
       </div>
 
@@ -449,7 +479,7 @@ Bonfire
       <h1 class="signature" translate="no">activitypub_kind(unfurled)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L304" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L328" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -471,7 +501,7 @@ Bonfire
       <h1 class="signature" translate="no">activitypub_link(unfurled)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L337" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L361" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -493,7 +523,7 @@ Bonfire
       <h1 class="signature" translate="no">archive_source(type)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L503" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L527" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -502,7 +532,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The registered source for <code class="inline">type</code>, matched by name so a string from a form never becomes an atom. Nil when there's none.</p>
+<p>The registered source for <code class="inline">type</code>, matched by name so a string from a form never becomes an atom, else <a href="Bonfire.Common.Import.CSVSource.html"><code class="inline">Bonfire.Common.Import.CSVSource</code></a> for a CSV list type (see <a href="#csv_type/1"><code class="inline">csv_type/1</code></a>). Nil when there's none.</p>
   </section>
 </section>
 <section class="detail" id="archive_sources/0">
@@ -515,7 +545,7 @@ Bonfire
       <h1 class="signature" translate="no">archive_sources()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L487" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L511" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -525,6 +555,50 @@ Bonfire
   <section class="docstring">
 
 <p>The sources a whole file can be staged from, as <code class="inline">[key: module]</code>: every enabled module adopting <a href="Bonfire.Common.ImportModule.html"><code class="inline">Bonfire.Common.ImportModule</code></a> that declares a key in <code class="inline">import_source/0</code> (eg. <code class="inline">:wordpress</code>), so an extension adds a source just by adopting the behaviour.</p>
+  </section>
+</section>
+<section class="detail" id="csv_op/1">
+
+  <div class="detail-header">
+    <a href="#csv_op/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">csv_op(type)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L549" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The import op that the rows of a CSV list type go to (eg. <code class="inline">&quot;blocks_import&quot;</code> for <code class="inline">:blocks</code>), or nil.</p>
+  </section>
+</section>
+<section class="detail" id="csv_type/1">
+
+  <div class="detail-header">
+    <a href="#csv_type/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">csv_type(type)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L540" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The CSV list type that <code class="inline">type</code> names (eg. <code class="inline">:blocks</code>), as an atom or the string a form sends, matched by name so a string never becomes an atom. Nil when it names none.</p>
   </section>
 </section>
 <section class="detail" id="detect_link/2">
@@ -539,7 +613,7 @@ Bonfire
       <h1 class="signature" translate="no">detect_link(link, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L293" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L317" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -565,7 +639,7 @@ Bonfire
       <h1 class="signature" translate="no">enqueue_many(op, scope, identifiers, extra_args \\ %{}, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L856" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L975" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -587,7 +661,7 @@ Bonfire
       <h1 class="signature" translate="no">handle_error(op, identifier, error)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L1038" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L1159" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -609,7 +683,7 @@ Bonfire
       <h1 class="signature" translate="no">import_from_csv_file(type, scope, path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L56" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L64" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -631,7 +705,7 @@ Bonfire
       <h1 class="signature" translate="no">import_staged(scope, staged, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L661" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L723" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -640,7 +714,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Imports the picked items of a staged import into <code class="inline">scope</code> (a user): the source materializes them as jobs (see <code class="inline">Bonfire.Common.ImportModule.materialize/3</code>), which are queued here.</p><p><code class="inline">only:</code> takes keys from <a href="#staged_items/1"><code class="inline">staged_items/1</code></a>, and anything not offered there as importable is refused. The staged dir comes from <code class="inline">staged</code> as the server kept it, never from the form. Other <code class="inline">opts</code> (the items' options, eg. <code class="inline">include_boosts:</code>) are passed on to the source. A person's import goes through <a href="#queue_import/4"><code class="inline">queue_import/4</code></a>, which runs this in a job.</p><p>Returns, for each item key, how many of its jobs were queued and how many failed to (<code class="inline">%{ok: n, error: n}</code>), what the source did itself (eg. <code class="inline">profile:</code>), what's left out (<code class="inline">skipped:</code>, the items that can't be imported then what the source left out) and anything that came in differently (<code class="inline">notes:</code>).</p>
+<p>Imports the picked items of a staged import into <code class="inline">scope</code> (a user): the source materializes them as jobs (see <code class="inline">Bonfire.Common.ImportModule.materialize/3</code>), which are queued here.</p><p><code class="inline">only:</code> takes keys from <a href="#staged_items/1"><code class="inline">staged_items/1</code></a>, and anything not offered there as importable is refused. The staged dir comes from <code class="inline">staged</code> as the server kept it, never from the form. Other <code class="inline">opts</code> (the items' options, eg. <code class="inline">include_boosts:</code>) are passed on to the source. A person's import goes through <a href="#queue_import/4"><code class="inline">queue_import/4</code></a>, which runs this in a job.</p><p><code class="inline">scope: :instance_wide</code> imports for the whole instance instead: only the keys of <a href="#instance_wide_types/0"><code class="inline">instance_wide_types/0</code></a> are taken, only jobs that block are queued, and only when <code class="inline">scope</code> (the user importing) may block for the instance; the jobs name no user. Its <code class="inline">keep_importing:</code> keeps the link for the instance (see <a href="Bonfire.Social.Import.Subscriptions.html#subscribe/2"><code class="inline">Bonfire.Social.Import.Subscriptions.subscribe/2</code></a>).</p><p>Returns, for each item key, how many of its jobs were queued and how many failed to (<code class="inline">%{ok: n, error: n}</code>), what the source did itself (eg. <code class="inline">profile:</code>), what's left out (<code class="inline">skipped:</code>, the items that can't be imported then what the source left out) and anything that came in differently (<code class="inline">notes:</code>).</p>
   </section>
 </section>
 <section class="detail" id="instance_admin?/1">
@@ -653,7 +727,7 @@ Bonfire
       <h1 class="signature" translate="no">instance_admin?(user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L565" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L609" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -663,6 +737,28 @@ Bonfire
   <section class="docstring">
 
 <p>Whether <code class="inline">user</code> is an instance admin: allowed to configure the instance, as its settings pages check.</p>
+  </section>
+</section>
+<section class="detail" id="instance_wide_types/0">
+
+  <div class="detail-header">
+    <a href="#instance_wide_types/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">instance_wide_types()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The import types that can be imported for the whole instance (block lists), by someone who may block for the instance.</p>
   </section>
 </section>
 <section class="detail" id="link_only?/1">
@@ -675,7 +771,7 @@ Bonfire
       <h1 class="signature" translate="no">link_only?(type)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L178" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L196" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -697,7 +793,7 @@ Bonfire
       <h1 class="signature" translate="no">list_op(key)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L549" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L593" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -719,7 +815,7 @@ Bonfire
       <h1 class="signature" translate="no">make_staging_dir()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L644" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L704" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -741,7 +837,7 @@ Bonfire
       <h1 class="signature" translate="no">offered_options(item, user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L558" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L602" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -763,7 +859,7 @@ Bonfire
       <h1 class="signature" translate="no">op_handler(op)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L513" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L557" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -785,7 +881,7 @@ Bonfire
       <h1 class="signature" translate="no">op_label(op)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L532" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L576" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -807,7 +903,7 @@ Bonfire
       <h1 class="signature" translate="no">op_phrase(op)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L536" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L580" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -829,7 +925,7 @@ Bonfire
       <h1 class="signature" translate="no">parse_list(csv, with_header)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L810" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L929" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -851,7 +947,7 @@ Bonfire
       <h1 class="signature" translate="no">parse_pairs(csv, with_header)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L818" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L937" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -873,7 +969,7 @@ Bonfire
       <h1 class="signature" translate="no">perform(map)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L926" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L1045" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -889,21 +985,23 @@ Bonfire
 </span><span class="ss">:ok</span></code></pre>
   </section>
 </section>
-<section class="detail" id="queue_import/5">
+<section class="detail" id="queue_import/6">
 
     <span id="queue_import/3"></span>
 
     <span id="queue_import/4"></span>
 
+    <span id="queue_import/5"></span>
+
   <div class="detail-header">
-    <a href="#queue_import/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#queue_import/6" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">queue_import(user, staged, keys, ticked \\ [], fields \\ %{})</h1>
+      <h1 class="signature" translate="no">queue_import(user, staged, keys, ticked \\ [], fields \\ %{}, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L585" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L631" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -912,7 +1010,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Starts importing the picked items of a staged import into <code class="inline">user</code>'s account, in the background: saves <code class="inline">staged</code> in its dir and queues one job that prepares the import (see <a href="#perform/1"><code class="inline">perform/1</code></a>), which then queues the items' jobs. So a slow source (many authors' users to make, a live fetch) never holds up the person who clicked.</p><p><code class="inline">keys</code> are the picked items' keys, and <code class="inline">ticked</code> the values of the options ticked (see <code class="inline">Bonfire.Common.ImportModule.t:item/0</code>), both as the form sent them. <code class="inline">fields</code> is a map of the picker's text fields for this source, as the form sent them (string keys); only <code class="inline">&quot;booking_site&quot;</code> is read, blank values are left out, and the source takes each as an option of its name (eg. <code class="inline">booking_site:</code>). Limitation: the fields are a fixed list here, so another source's field needs a change to it. Returns <code class="inline">{:ok, job}</code>, or an error when nothing importable was picked.</p>
+<p>Starts importing the picked items of a staged import into <code class="inline">user</code>'s account, in the background: saves <code class="inline">staged</code> in its dir and queues one job that prepares the import (see <a href="#perform/1"><code class="inline">perform/1</code></a>), which then queues the items' jobs. So a slow source (many authors' users to make, a live fetch) never holds up the person who clicked.</p><p><code class="inline">keys</code> are the picked items' keys, and <code class="inline">ticked</code> the values of the options ticked (see <code class="inline">Bonfire.Common.ImportModule.t:item/0</code>), both as the form sent them. <code class="inline">fields</code> is a map of the picker's text fields for this source, as the form sent them (string keys); only <code class="inline">&quot;booking_site&quot;</code> and <code class="inline">&quot;interval&quot;</code> (how often a kept link is checked, in minutes) are read, blank values are left out, and the source takes each as an option of its name (eg. <code class="inline">booking_site:</code>). Limitation: the fields are a fixed list here, so another source's field needs a change to it. Returns <code class="inline">{:ok, job}</code>, or an error when nothing importable was picked.</p><p><code class="inline">opts</code>: <code class="inline">scope: :instance_wide</code> imports for the whole instance (see <a href="#import_staged/3"><code class="inline">import_staged/3</code></a>), checked here and again when the job runs, so a job queued by someone who may no longer block for the instance does nothing.</p>
   </section>
 </section>
 <section class="detail" id="stage_archive/1">
@@ -925,7 +1023,7 @@ Bonfire
       <h1 class="signature" translate="no">stage_archive(zip_path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L66" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L74" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -949,7 +1047,7 @@ Bonfire
       <h1 class="signature" translate="no">stage_archive(type, path_or_link, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L79" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L87" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -973,7 +1071,7 @@ Bonfire
       <h1 class="signature" translate="no">stage_detected(link, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L360" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L384" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -997,7 +1095,7 @@ Bonfire
       <h1 class="signature" translate="no">stage_link_or_detect(link, type, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L108" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1019,7 +1117,7 @@ Bonfire
       <h1 class="signature" translate="no">staged_dir(map)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L641" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L701" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1041,7 +1139,7 @@ Bonfire
       <h1 class="signature" translate="no">staged_dir?(dir)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L1014" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L1135" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1063,7 +1161,7 @@ Bonfire
       <h1 class="signature" translate="no">staged_items(map)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L552" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L596" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1085,7 +1183,7 @@ Bonfire
       <h1 class="signature" translate="no">staged_summary(staged)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L555" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/import/import.ex#L599" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

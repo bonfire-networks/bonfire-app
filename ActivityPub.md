@@ -232,6 +232,10 @@ Unlike `accept/2`, it records no state on the object answered: that may be a rem
 
 # `unannounce`
 
+Generates and federates an Undo of an Announce.
+
+Limitations: the `Announce` is looked up by the `actor` given, so an `Undo` only ever takes back a boost of that actor (callers pass the verified actor of the `Undo`, never the one named inside it); only the latest of a repeated boost is deleted. When no `Announce` row is held, an incoming `Undo` (given as `incoming_activity` in `opts`) is still stored and handed to the adapter, since `ActivityPub.Pruner` deletes remote `Announce` rows while the host keeps the boost itself; a local unannounce with no `Announce` row is refused, as our own rows are never pruned.
+
 # `unblock`
 
 # `undelete`
@@ -252,7 +256,13 @@ Withdraws a report: an `Undo` of the stored `Flag`, from the actor who sent it a
 
 Generates and federates an Unfollow activity.
 
+Limitations: the `Follow` is looked up by the `actor` and `object` given, so an `Undo` only ever takes back a follow of that actor (callers pass the verified actor of the `Undo`, never the one named inside it). When the `Follow` row is not held, an incoming `Undo` (given as `incoming_activity` in `opts`) is still stored and handed to the adapter, since `ActivityPub.Pruner` deletes remote `Follow` rows while the host keeps the follow itself; a local unfollow of a follow with no row is not done (our own rows are never pruned) and returns the basic `Follow` data, as before.
+
 # `unlike`
+
+Generates and federates an Undo of a Like.
+
+Limitations: the `Like` is looked up by the `actor` given, so an `Undo` only ever takes back a like of that actor (callers pass the verified actor of the `Undo`, never the one named inside it). When no `Like` row is held, an incoming `Undo` (given as `incoming_activity` in `opts`) is still stored and handed to the adapter, since `ActivityPub.Pruner` deletes remote `Like` rows while the host keeps the like itself; a local unlike with no `Like` row is refused, as our own rows are never pruned.
 
 # `unlock`
 
