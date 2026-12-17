@@ -377,9 +377,11 @@ config :bonfire_common, Bonfire.Common.ObanPresets,
       :federator_incoming_unverified,
       :federator_outgoing,
       :remote_fetcher,
-      :remote_media
+      :remote_media,
+      # deleting one's profile, account or some of one's data, shown next to the deliveries it causes
+      :deletion
     ],
-    import: [:import, :deletion, :video_transcode, :fetch_open_science]
+    import: [:import, :video_transcode, :fetch_open_science]
   ]
 
 config :bonfire, Oban,

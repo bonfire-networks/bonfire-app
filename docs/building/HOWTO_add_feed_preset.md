@@ -67,7 +67,8 @@ The `FeedFilters` struct accepts various filtering options:
 
 ### Common Filter Options
 
-- **`feed_name`**: Internal identifier for the feed (typically matches the preset key)
+- **`feed_name`**: Internal identifier for the feed (typically matches the preset key). The bucket presets (`explore`, `local`, `remote`, `public`, `local_instance_only`, `custom_boundaries`) do not set it: they select their slice with `visibility`
+- **`visibility`**: Select the boundary buckets to read: `:public`, `:local_instance_only`, `:custom_boundaries`, or a list of them. It combines with `origin` into one filter on the feed ids
 - **`activity_types`**: Include only these activity types (e.g., `[:create, :like, :boost]`)
 - **`exclude_activity_types`**: Exclude these activity types
 - **`object_types`**: Filter by object type (e.g., `[:post]`, `["Event"]`)

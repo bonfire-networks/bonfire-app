@@ -7,6 +7,12 @@ config :bonfire_common,
 config :bonfire_social,
   enabled: true
 
+# how many activities a bulk delete (or prune) job loads and deletes per page
+config :bonfire_social, Bonfire.Social.BulkDelete,
+  page_size: 100,
+  # a remote prune selects posts older than this many days unless told otherwise
+  remote_older_than_days: 180
+
 config :bonfire_social, Bonfire.Social.Import.Subscriptions,
   # the shortest time between two fetches of a link kept in sync (`Bonfire.Social.Import.Subscriptions`): a shorter interval, as a feed's own or one picked, is raised to it, and it is how often the wake-up (`Bonfire.Social.Import.SubscriptionsTick`) can run
   min_interval: to_timeout(hour: 1)

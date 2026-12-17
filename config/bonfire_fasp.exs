@@ -7,7 +7,9 @@ config :fasp_ex,
   # nil: the adapter of `config :tesla, :adapter`, the one `Bonfire.Common.HTTP` uses (Finch, or `Tesla.Mock` in tests)
   tesla_adapter: nil,
   # the same telemetry and SSRF protection as `Bonfire.Common.HTTP.Connection`: FASP base URLs come from admins and remote servers
-  tesla_middleware: [Tesla.Middleware.Telemetry, Bonfire.Common.HTTP.SSRF]
+  tesla_middleware: [Tesla.Middleware.Telemetry, Bonfire.Common.HTTP.SSRF],
+  # the module that gives the details of each capability, shown before it is enabled (`Fasp.Client.Capabilities.details/2`)
+  capabilities: %{"rms" => Fasp.Media.Capability}
 
 config :bonfire_fasp,
   # who may register with us as their FASP, once the provider is enabled (an instance setting, so an admin can change it): `:closed` (nobody new), `:allowlist` (servers in the instance-wide allow-list) or `:open` (anyone)
