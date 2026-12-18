@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-732A2DEE.js"></script>
+    <script defer src="dist/sidebar_items-BB1BAADA.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -137,7 +137,27 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>All redirect URIs this instance may use as an OAuth client (across all configured providers).</p></div>
+        <div class="summary-synopsis"><p>All redirect URIs this instance may use as an OAuth client: one per configured sign-in provider, then each path in <code class="inline">config :bonfire_open_id, :client_redirect_paths</code> (e.g. the live account migration callback), prefixed with this instance's base URL.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#authorization_server_metadata/1" data-no-tooltip="" translate="no">authorization_server_metadata(server_url)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Reads a server's OAuth metadata (RFC 8414) from <code class="inline">/.well-known/oauth-authorization-server</code> on the origin of <code class="inline">server_url</code> (any URL on the server, e.g. an actor's), and returns it as <code class="inline">{:ok, map}</code>, with at least <code class="inline">authorization_endpoint</code> and <code class="inline">token_endpoint</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#authorize_url/3" data-no-tooltip="" translate="no">authorize_url(config, state, code_challenge \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The authorize URL to send a user to (RFC 6749 §4.1.1), from a config map: <code class="inline">authorize_uri</code>, <code class="inline">redirect_uri</code>, <code class="inline">scope</code>, <code class="inline">response_type</code> (default <code class="inline">&quot;code&quot;</code>) and <code class="inline">client_id</code> (default this instance's client document URL, <a href="#cimd_client_id/0"><code class="inline">cimd_client_id/0</code></a>), with the <code class="inline">state</code> given. With a <code class="inline">code_challenge</code> (from <a href="#pkce_pair/0"><code class="inline">pkce_pair/0</code></a>) it asks for PKCE with S256, and the caller keeps the verifier for <a href="#exchange_code/3"><code class="inline">exchange_code/3</code></a>.</p></div>
 
     </div>
 
@@ -175,6 +195,16 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#exchange_code/3" data-no-tooltip="" translate="no">exchange_code(token_uri, code, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Exchanges an authorization code for tokens at <code class="inline">token_uri</code> (RFC 6749 §4.1.3) and returns the token data, e.g. <code class="inline">{:ok, %{&quot;access_token&quot; =&gt; ...}}</code>. It signs nobody in: the caller does what it needs with the token.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#link_provider_alias/4" data-no-tooltip="" translate="no">link_provider_alias(current_user, provider, provider_config, params)</a>
 
       </div>
@@ -202,6 +232,16 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p></div>
         <a href="#open_id_connect_providers/0" data-no-tooltip="" translate="no">open_id_connect_providers()</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#pkce_pair/0" data-no-tooltip="" translate="no">pkce_pair()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A new PKCE pair (RFC 7636) as <code class="inline">{verifier, challenge}</code>, with the S256 method: the challenge goes in the authorize URL with <code class="inline">code_challenge_method=S256</code>, and the verifier, kept on this server, goes with the code exchange (<a href="#exchange_code/3"><code class="inline">exchange_code/3</code></a>'s <code class="inline">code_verifier:</code>). The verifier is 64 URL-safe characters, within the 43 to 128 that RFC 7636 allows. The plain method is not offered.</p></div>
 
     </div>
 
@@ -299,7 +339,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p></div>
       <h1 class="signature" translate="no">all_redirect_uris()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L35" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -308,7 +348,53 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p></div>
 
   <section class="docstring">
 
-<p>All redirect URIs this instance may use as an OAuth client (across all configured providers).</p>
+<p>All redirect URIs this instance may use as an OAuth client: one per configured sign-in provider, then each path in <code class="inline">config :bonfire_open_id, :client_redirect_paths</code> (e.g. the live account migration callback), prefixed with this instance's base URL.</p><p>The paths must be on this instance (relative, starting with <code class="inline">/</code>). A server that checks redirect URIs against the client document refuses any route not listed here.</p>
+  </section>
+</section>
+<section class="detail" id="authorization_server_metadata/1">
+
+  <div class="detail-header">
+    <a href="#authorization_server_metadata/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">authorization_server_metadata(server_url)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L59" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Reads a server's OAuth metadata (RFC 8414) from <code class="inline">/.well-known/oauth-authorization-server</code> on the origin of <code class="inline">server_url</code> (any URL on the server, e.g. an actor's), and returns it as <code class="inline">{:ok, map}</code>, with at least <code class="inline">authorization_endpoint</code> and <code class="inline">token_endpoint</code>.</p><p>The server's address usually comes from a user, so the private-address check is on: a server on a private address is refused with <code class="inline">{:error, {:ssrf, reason}}</code> and never called. Metadata whose <code class="inline">issuer</code> is not that origin is refused (RFC 8414 §3.3), as is metadata missing either endpoint.</p><p>It reads only that document: not OpenID Connect discovery (<code class="inline">/.well-known/openid-configuration</code>, see <a href="#discovery_document_uri/1"><code class="inline">discovery_document_uri/1</code></a>), not endpoints an ActivityPub actor declares, and not an issuer with a path (whose metadata RFC 8414 puts at <code class="inline">/.well-known/oauth-authorization-server/&lt;path&gt;</code>).</p>
+  </section>
+</section>
+<section class="detail" id="authorize_url/3">
+
+    <span id="authorize_url/2"></span>
+
+  <div class="detail-header">
+    <a href="#authorize_url/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">authorize_url(config, state, code_challenge \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L90" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The authorize URL to send a user to (RFC 6749 §4.1.1), from a config map: <code class="inline">authorize_uri</code>, <code class="inline">redirect_uri</code>, <code class="inline">scope</code>, <code class="inline">response_type</code> (default <code class="inline">&quot;code&quot;</code>) and <code class="inline">client_id</code> (default this instance's client document URL, <a href="#cimd_client_id/0"><code class="inline">cimd_client_id/0</code></a>), with the <code class="inline">state</code> given. With a <code class="inline">code_challenge</code> (from <a href="#pkce_pair/0"><code class="inline">pkce_pair/0</code></a>) it asks for PKCE with S256, and the caller keeps the verifier for <a href="#exchange_code/3"><code class="inline">exchange_code/3</code></a>.</p><p>It doesn't check that the server supports what it asks for (a client document URL as <code class="inline">client_id</code>, PKCE): read that from <a href="#authorization_server_metadata/1"><code class="inline">authorization_server_metadata/1</code></a> when it matters.</p>
   </section>
 </section>
 <section class="detail" id="cimd_client_id/0">
@@ -344,7 +430,7 @@ Used as <code class="inline">client_id</code> when this instance acts as an OAut
       <h1 class="signature" translate="no">cimd_document()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L46" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L176" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -380,6 +466,30 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
 </span><span class="s">&quot;https://provider.example/.well-known/openid-configuration&quot;</span></code></pre>
   </section>
 </section>
+<section class="detail" id="exchange_code/3">
+
+    <span id="exchange_code/2"></span>
+
+  <div class="detail-header">
+    <a href="#exchange_code/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">exchange_code(token_uri, code, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L123" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Exchanges an authorization code for tokens at <code class="inline">token_uri</code> (RFC 6749 §4.1.3) and returns the token data, e.g. <code class="inline">{:ok, %{&quot;access_token&quot; =&gt; ...}}</code>. It signs nobody in: the caller does what it needs with the token.</p><p>Options:</p><ul><li><code class="inline">redirect_uri:</code> the redirect URI the authorize request used. Most servers require it.</li><li><code class="inline">client_id:</code> defaults to this instance's client document URL (<a href="#cimd_client_id/0"><code class="inline">cimd_client_id/0</code></a>), as a public client. A server that doesn't accept client document URLs needs a <code class="inline">client_id</code> it issued.</li><li><code class="inline">client_secret:</code> sent in the request body when given. HTTP Basic authentication (<code class="inline">client_secret_basic</code>) is not supported, so a server that requires it refuses the exchange.</li><li><code class="inline">code_verifier:</code> the PKCE verifier (RFC 7636) from <a href="#pkce_pair/0"><code class="inline">pkce_pair/0</code></a>, when the authorize URL carried its challenge.</li><li><code class="inline">scope:</code>, and <code class="inline">grant_type:</code> (default <code class="inline">&quot;authorization_code&quot;</code>).</li><li><code class="inline">ssrf_check:</code> on by default, so a token endpoint on a private address is refused with <code class="inline">{:error, {:ssrf, reason}}</code> and never called. Pass <code class="inline">false</code> only for an endpoint the admin configured, never for one from a user or a remote server.</li></ul><p>A JSON or a form-encoded answer is read. An answer with no <code class="inline">access_token</code> comes back as <code class="inline">{:error, answer}</code>, e.g. <code class="inline">{:error, %{&quot;error&quot; =&gt; &quot;invalid_grant&quot;}}</code>, and a failed request as <code class="inline">{:error, reason}</code>. It doesn't refresh tokens.</p>
+  </section>
+</section>
 <section class="detail" id="link_provider_alias/4">
 
   <div class="detail-header">
@@ -390,7 +500,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">link_provider_alias(current_user, provider, provider_config, params)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L145" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L275" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -412,7 +522,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">link_provider_token(current_user, provider, provider_token)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L117" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L247" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -434,7 +544,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">oauth2_providers()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L71" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L201" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -456,7 +566,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">open_id_connect_providers()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L64" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L194" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -466,6 +576,28 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="pkce_pair/0">
+
+  <div class="detail-header">
+    <a href="#pkce_pair/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">pkce_pair()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L167" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A new PKCE pair (RFC 7636) as <code class="inline">{verifier, challenge}</code>, with the S256 method: the challenge goes in the authorize URL with <code class="inline">code_challenge_method=S256</code>, and the verifier, kept on this server, goes with the code exchange (<a href="#exchange_code/3"><code class="inline">exchange_code/3</code></a>'s <code class="inline">code_verifier:</code>). The verifier is 64 URL-safe characters, within the 43 to 128 that RFC 7636 allows. The plain method is not offered.</p>
   </section>
 </section>
 <section class="detail" id="provider_config/1">
@@ -478,7 +610,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">provider_config(provider)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L97" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L227" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -500,7 +632,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">providers()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L86" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L216" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -524,7 +656,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">providers_authorization_urls(source \\ :login)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L103" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L233" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -548,7 +680,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">providers_for(source \\ :login)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L90" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L220" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -570,7 +702,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">providers_storing_tokens()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L137" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L267" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -592,7 +724,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">scrub_stored_provider_tokens(repo)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L160" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L290" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -614,7 +746,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">trusted_oauth2_email_providers()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L80" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L210" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -636,7 +768,7 @@ Served at <code class="inline">/.well-known/oauth-client</code>.</p>
       <h1 class="signature" translate="no">user_external_url(params, provider_config)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L181" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_open_id/blob/main/lib/client/client.ex#L311" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
