@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-BB1BAADA.js"></script>
+    <script defer src="dist/sidebar_items-0DADCF94.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Provides functions to create default boundary fixtures for the instance, for users, and for other actors.</p><p>⚠️ The row-building itself lives in <code class="inline">Scaffold.Users</code>, which is a misnomer: nothing in it is specific to users, it turns a config map of circles/ACLs/grants/controlleds into rows for whatever caretaker it is handed. <code class="inline">create_missing_block_boundaries/1</code> below feeds it a Category. Extracting that into its own module is worth doing the next time something else needs it, rather than now.</p>
+<p>Provides functions to create default boundary fixtures for the instance, for users, and for other actors.</p><p>⚠️ The row-building itself lives in <code class="inline">Scaffold.Users</code>, which is a misnomer: nothing in it is specific to users, it turns a config map of circles/ACLs/grants/controlleds into rows for whatever caretaker it is handed. <a href="#create_missing_boundaries_by_stereotype/3"><code class="inline">create_missing_boundaries_by_stereotype/3</code></a> below feeds it a Category or a remote author. Extracting that into its own module is worth doing the next time something else needs it, rather than now.</p>
     </section>
 
 </div>
@@ -147,21 +147,21 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#create_missing_block_boundaries/3" data-no-tooltip="" translate="no">create_missing_block_boundaries(caretaker, stereotypes, opts \\ [])</a>
-
-      </div>
-
-        <div class="summary-synopsis"><p>Creates the boundaries an actor needs for ONE kind of block, if it does not have them yet.</p></div>
-
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-signature">
         <a href="#create_missing_boundaries/2" data-no-tooltip="" translate="no">create_missing_boundaries(user, opts \\ [])</a>
 
       </div>
 
         <div class="summary-synopsis"><p>See <a href="Bonfire.Boundaries.Scaffold.Users.html#create_missing_boundaries/2"><code class="inline">Bonfire.Boundaries.Scaffold.Users.create_missing_boundaries/2</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#create_missing_boundaries_by_stereotype/3" data-no-tooltip="" translate="no">create_missing_boundaries_by_stereotype(caretaker, stereotypes, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates the boundaries an actor needs for one use, if it does not have them yet, and returns the ACLs it created (<code class="inline">[]</code> when it had them all). On demand rather than up front, because most actors never need most of them, and scaffolding them all for every actor is rows nobody uses.</p></div>
 
     </div>
 
@@ -213,30 +213,6 @@ Bonfire
 <p>See <a href="Bonfire.Boundaries.Scaffold.Users.html#create_default_boundaries/2"><code class="inline">Bonfire.Boundaries.Scaffold.Users.create_default_boundaries/2</code></a>.</p>
   </section>
 </section>
-<section class="detail" id="create_missing_block_boundaries/3">
-
-    <span id="create_missing_block_boundaries/2"></span>
-
-  <div class="detail-header">
-    <a href="#create_missing_block_boundaries/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
-      <i class="ri-link-m" aria-hidden="true"></i>
-    </a>
-    <div class="heading-with-actions">
-      <h1 class="signature" translate="no">create_missing_block_boundaries(caretaker, stereotypes, opts \\ [])</h1>
-
-
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/scaffold/scaffold.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
-          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
-        </a>
-
-    </div>
-  </div>
-
-  <section class="docstring">
-
-<p>Creates the boundaries an actor needs for ONE kind of block, if it does not have them yet.</p><p>Users are scaffolded with all of these at signup. A Category (group or topic) is an actor with a character of its own and can be blocked like anyone else, but has never had them, so it gets them the first time somebody blocks it. On demand rather than up front, because most categories are never blocked by anyone and scaffolding all of it for all of them is rows on every group and topic ever created.</p><p><code class="inline">stereotypes</code> is what the act in hand actually uses, so a silence creates nothing a ban would need and the other way round. Each entry in <code class="inline">:block_boundaries_by_stereotype</code> carries its own complete wiring, so they compose without overlapping: <code class="inline">silence_me</code> is the reverse index kept on whatever is being silenced, while <code class="inline">ghost_them</code> and <code class="inline">silence_them</code> are the blocker's OWN lists, which a category needs once it blocks somebody itself, a member ban being exactly that.</p>
-  </section>
-</section>
 <section class="detail" id="create_missing_boundaries/2">
 
     <span id="create_missing_boundaries/1"></span>
@@ -259,6 +235,30 @@ Bonfire
   <section class="docstring">
 
 <p>See <a href="Bonfire.Boundaries.Scaffold.Users.html#create_missing_boundaries/2"><code class="inline">Bonfire.Boundaries.Scaffold.Users.create_missing_boundaries/2</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="create_missing_boundaries_by_stereotype/3">
+
+    <span id="create_missing_boundaries_by_stereotype/2"></span>
+
+  <div class="detail-header">
+    <a href="#create_missing_boundaries_by_stereotype/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">create_missing_boundaries_by_stereotype(caretaker, stereotypes, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/scaffold/scaffold.ex#L29" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates the boundaries an actor needs for one use, if it does not have them yet, and returns the ACLs it created (<code class="inline">[]</code> when it had them all). On demand rather than up front, because most actors never need most of them, and scaffolding them all for every actor is rows nobody uses.</p><p><code class="inline">stereotypes</code> are keys of a config map (<code class="inline">opts[:config_key]</code>) of circles, ACLs, grants and controlleds, one complete set per stereotype, so they compose without overlapping and each can be created alone:</p><ul><li><code class="inline">:block_boundaries_by_stereotype</code> (the default): ONE kind of block. Users are scaffolded with all of these at signup. A Category (group or topic) is an actor with a character of its own and can be blocked like anyone else, but gets them the first time somebody blocks it. <code class="inline">stereotypes</code> is what the act in hand actually uses, so a silence creates nothing a ban would need and the other way round: <code class="inline">silence_me</code> is the reverse index kept on whatever is being silenced, while <code class="inline">ghost_them</code> and <code class="inline">silence_them</code> are the blocker's OWN lists, which a category needs once it blocks somebody itself, a member ban being exactly that.</li><li><code class="inline">:actor_shared_boundaries_by_stereotype</code>: an ACL shared by the objects of one author that arrive from another instance with the same grants (eg. their followers-only posts), created with the first such object (<a href="Bonfire.Boundaries.Acls.html#prepare_cast/3"><code class="inline">Bonfire.Boundaries.Acls.prepare_cast/3</code></a>).</li></ul><p>A circle in an entry that the actor already has (eg. their followers) is used as it is, not duplicated. Doesn't return the ACLs that existed already: use <a href="Bonfire.Boundaries.html#find_caretaker_stereotypes/3"><code class="inline">Bonfire.Boundaries.find_caretaker_stereotypes/3</code></a> for those.</p>
   </section>
 </section>
 <section class="detail" id="insert/0">
