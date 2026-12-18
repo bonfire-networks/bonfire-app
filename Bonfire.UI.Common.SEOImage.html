@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-64F7A9FC.js"></script>
+    <script defer src="dist/sidebar_items-732A2DEE.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -153,6 +153,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#delete_remote_cards/1" data-no-tooltip="" translate="no">delete_remote_cards(opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Deletes the link-preview cards of remote posts, and returns how many it deleted. Instances made them before cards were limited to local posts.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#generate_path/6" data-no-tooltip="" translate="no">generate_path(id, author_id, title, body, author, image \\ nil)</a>
 
       </div>
@@ -215,7 +225,7 @@ Bonfire
       <h1 class="signature" translate="no">absolute_url(url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L30" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L35" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -237,7 +247,7 @@ Bonfire
       <h1 class="signature" translate="no">custom_instance_icon?(icon)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L42" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L47" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -247,6 +257,30 @@ Bonfire
   <section class="docstring">
 
 <p>Returns whether an instance icon is customized rather than one of Bonfire's bundled defaults.</p>
+  </section>
+</section>
+<section class="detail" id="delete_remote_cards/1">
+
+    <span id="delete_remote_cards/0"></span>
+
+  <div class="detail-header">
+    <a href="#delete_remote_cards/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete_remote_cards(opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L414" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Deletes the link-preview cards of remote posts, and returns how many it deleted. Instances made them before cards were limited to local posts.</p><p>It walks the card files (<code class="inline">data/uploads/*/og_previews/*.png</code>) and asks the database which of their post ids are remote, 5000 at a time, so its cost grows with the number of cards rather than of remote posts. Files whose name is not a post id are left alone. Safe to run again.</p><p>It runs inline, so a migration calling it waits until every card has been checked. Options: <code class="inline">:repo</code> (the repo to query, eg. a migration's own <code class="inline">repo()</code>; defaults to <a href="Bonfire.Common.Repo.html"><code class="inline">Bonfire.Common.Repo</code></a>).</p>
   </section>
 </section>
 <section class="detail" id="generate_path/6">
@@ -261,7 +295,7 @@ Bonfire
       <h1 class="signature" translate="no">generate_path(id, author_id, title, body, author, image \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L377" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L389" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -270,7 +304,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Returns the relative path of the generated link-preview card (Open Graph image) for a post, rendering it first if it does not exist yet.</p><p>Returns <code class="inline">nil</code> when the <code class="inline">Image</code> library is not part of the build (<code class="inline">WITH_IMAGE_VIX</code>, off in the default prod Docker images) or when rendering fails. The caller then has no post-specific image, so the page's <code class="inline">og:image</code> falls back to the instance icon.</p>
+<p>Returns the relative path of the generated link-preview card (Open Graph image) for a post, rendering it first if it does not exist yet.</p><p>Returns <code class="inline">nil</code> when the <code class="inline">Image</code> library is not part of the build (<code class="inline">WITH_IMAGE_VIX</code>, off in the default prod Docker images) or when rendering fails. The caller then has no post-specific image, so the page's <code class="inline">og:image</code> falls back to the instance icon.</p><p>Rendering runs during the request that first needs the card, so it is kept to once per card:</p><ul><li>concurrent first requests for the same card wait for one render and then use its file</li><li>a failed render is not retried for 5 minutes, so a crawler re-requesting the page does not pay for it each time</li><li>the file is written under a temporary name and then renamed, so nobody reads a partly written card</li></ul><p>Limits: the card is made once and kept, so editing the post does not change it (delete its file to have it made again). Only the caller decides which posts get a card (<a href="Bonfire.UI.Social.PostContentSEO.html"><code class="inline">Bonfire.UI.Social.PostContentSEO</code></a> makes them for local posts only).</p>
   </section>
 </section>
 <section class="detail" id="instance_icon_url/1">
@@ -285,7 +319,7 @@ Bonfire
       <h1 class="signature" translate="no">instance_icon_url(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L60" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L65" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -309,7 +343,7 @@ Bonfire
       <h1 class="signature" translate="no">maskable_icon_url(icon_url, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L169" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L174" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -333,7 +367,7 @@ Bonfire
       <h1 class="signature" translate="no">social_icon_url(icon, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L78" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/seo_image.ex#L83" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

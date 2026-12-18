@@ -24,7 +24,7 @@ The caller gives the parent link (`:parent`), what sits in the disclosure button
 * `summary_class` (`:any`) - Defaults to `nil`.
 * `list_class` (`:any`) - Defaults to `"sidebar-child-list"`.
 * `list_role` (`:string`) - The `data-role` of the list. Defaults to `"sidebar-topics"`.
-* `item_class` (`:any`) - Defaults to `"!block w-full min-w-0 !pl-11"`.
+* `item_class` (`:any`) - Defaults to `"!block w-full min-w-0 !pl-9 lg:!pl-11"`.
 ## Slots
 
 * `parent`

@@ -95,6 +95,14 @@ The ids of the events the search index finds for `term`, at most `search_limit` 
 
 Whether there is a search index to ask (else `search/2` returns nil and the page offers no search).
 
+# `start_days`
+
+The days of `month` on which events start, in `time_zone` (UTC when it is not a known zone), as `Date`s in order: the dots of the events page's calendar (`Bonfire.Gatherings.Web.WidgetEventsCalendarLive`).
+
+Counted through the feed loader as the list is (`list_by_feed/3`), with the list's own `filters` (its category or label `tags`, `nearby`, …), from the feed `feed_name` (`:custom`, or `:my` for My events), within the viewer's boundaries (`current_user`), so the day of an event they may not see gets no dot. Ended events count too. The list's side of now, dates and order are left out: the month replaces them.
+
+Not cached: a cached month kept the dots of events created, edited, deleted or hidden since, and deletes and boundary changes happen outside this module, so no cache key could be cleared on every write. It is one query per month shown, on the indexed `has_beginning`.
+
 # `tag_groups`
 
 The `tags` filter of a list of events by a category and/or a tag (a label), as the events page and its calendar feed (`Bonfire.Gatherings.CalendarFeed`) both use it: `{:ok, %{category: category, tag: tag, tags: groups}}`, where `groups` is a list of lists of ids (an event must be tagged with one of each list: the category and its direct subtopics, and the tag alone), or `[]` when there is neither.

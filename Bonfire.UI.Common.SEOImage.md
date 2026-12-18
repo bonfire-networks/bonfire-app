@@ -11,11 +11,26 @@ Note `generate_path/6` returns a bare relative path (no leading `/`), and can re
 
 Returns whether an instance icon is customized rather than one of Bonfire's bundled defaults.
 
+# `delete_remote_cards`
+
+Deletes the link-preview cards of remote posts, and returns how many it deleted. Instances made them before cards were limited to local posts.
+
+It walks the card files (`data/uploads/*/og_previews/*.png`) and asks the database which of their post ids are remote, 5000 at a time, so its cost grows with the number of cards rather than of remote posts. Files whose name is not a post id are left alone. Safe to run again.
+
+It runs inline, so a migration calling it waits until every card has been checked. Options: `:repo` (the repo to query, eg. a migration's own `repo()`; defaults to `Bonfire.Common.Repo`).
+
 # `generate_path`
 
 Returns the relative path of the generated link-preview card (Open Graph image) for a post, rendering it first if it does not exist yet.
 
 Returns `nil` when the `Image` library is not part of the build (`WITH_IMAGE_VIX`, off in the default prod Docker images) or when rendering fails. The caller then has no post-specific image, so the page's `og:image` falls back to the instance icon.
+
+Rendering runs during the request that first needs the card, so it is kept to once per card:
+- concurrent first requests for the same card wait for one render and then use its file
+- a failed render is not retried for 5 minutes, so a crawler re-requesting the page does not pay for it each time
+- the file is written under a temporary name and then renamed, so nobody reads a partly written card
+
+Limits: the card is made once and kept, so editing the post does not change it (delete its file to have it made again). Only the caller decides which posts get a card (`Bonfire.UI.Social.PostContentSEO` makes them for local posts only).
 
 # `instance_icon_url`
 
