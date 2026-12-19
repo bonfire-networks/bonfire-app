@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.10">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.12">
 
 
-    <title>Bonfire.Common.Errors — Bonfire v1.1.3-community-alpha.10</title>
+    <title>Bonfire.Common.Errors — Bonfire v1.1.3-community-alpha.12</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-0DADCF94.js"></script>
+    <script defer src="dist/sidebar_items-232246A5.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.10
+          v1.1.3-community-alpha.12
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Common.<wbr />Errors</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.10)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.12)</small>
 
     </h1>
 
@@ -173,6 +173,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#dsn_string/1" data-no-tooltip="" translate="no">dsn_string(dsn)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The DSN string from what <code class="inline">Sentry.Config.dsn/0</code> gives: Sentry parses the configured DSN into a <code class="inline">%Sentry.DSN{}</code>, which keeps the string as <code class="inline">original_dsn</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#error_msg/1" data-no-tooltip="" translate="no">error_msg(errors)</a>
 
       </div>
@@ -216,6 +226,8 @@ Bonfire
         <a href="#maybe_sentry_dsn/0" data-no-tooltip="" translate="no">maybe_sentry_dsn()</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The configured Sentry DSN as a string, or nil when Sentry is off or not set up. Every Sentry hook checks it.</p></div>
 
     </div>
 
@@ -281,7 +293,7 @@ Bonfire
       <h1 class="signature" translate="no">debug_banner(kind, errors, stacktrace, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L313" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L322" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -305,7 +317,7 @@ Bonfire
       <h1 class="signature" translate="no">debug_banner_with_trace(kind, exception, stacktrace, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L307" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L316" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -383,6 +395,32 @@ Bonfire
 </span><span class="c1"># Output: A debug message: nil</span></code></pre>
   </section>
 </section>
+<section class="detail" id="dsn_string/1">
+
+  <div class="detail-header">
+    <a href="#dsn_string/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">dsn_string(dsn)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L281" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The DSN string from what <code class="inline">Sentry.Config.dsn/0</code> gives: Sentry parses the configured DSN into a <code class="inline">%Sentry.DSN{}</code>, which keeps the string as <code class="inline">original_dsn</code>.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Errors</span><span class="o">.</span><span class="n">dsn_string</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">original_dsn</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://public@sentry.example.com/1&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;https://public@sentry.example.com/1&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Errors</span><span class="o">.</span><span class="n">dsn_string</span><span class="p" data-group-id="group-3">(</span><span class="no">nil</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
 <section class="detail" id="error_msg/1">
 
   <div class="detail-header">
@@ -426,7 +464,7 @@ Bonfire
       <h1 class="signature" translate="no">format_banner(kind, exception, stacktrace \\ [], opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L380" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L389" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -519,7 +557,7 @@ Bonfire
       <h1 class="signature" translate="no">maybe_sentry_dsn()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L265" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L266" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -528,7 +566,7 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>The configured Sentry DSN as a string, or nil when Sentry is off or not set up. Every Sentry hook checks it.</p>
   </section>
 </section>
 <section class="detail" id="mf_maybe_link_to_code/4">
@@ -543,7 +581,7 @@ Bonfire
       <h1 class="signature" translate="no">mf_maybe_link_to_code(text \\ nil, mod, fun, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L343" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L352" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -567,7 +605,7 @@ Bonfire
       <h1 class="signature" translate="no">module_maybe_link_to_code(text \\ nil, mod, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L353" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L362" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -615,7 +653,7 @@ Bonfire
       <h1 class="signature" translate="no">sentry_before_send(event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L283" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L292" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

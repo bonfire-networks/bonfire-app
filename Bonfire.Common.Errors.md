@@ -29,6 +29,16 @@ Logs a debug message with optional exception and stacktrace information.
     > debug_log("A debug message", nil, nil, :info)
     # Output: A debug message: nil
 
+# `dsn_string`
+
+The DSN string from what `Sentry.Config.dsn/0` gives: Sentry parses the configured DSN into a `%Sentry.DSN{}`, which keeps the string as `original_dsn`.
+
+    iex> Bonfire.Common.Errors.dsn_string(%{original_dsn: "https://public@sentry.example.com/1"})
+    "https://public@sentry.example.com/1"
+
+    iex> Bonfire.Common.Errors.dsn_string(nil)
+    nil
+
 # `error_msg`
 
 Turns various kinds of errors into an error message string. Used to format errors in a way that can be easily read by the user.
@@ -96,6 +106,8 @@ Applies `change_fn` if the first parameter is an `{:ok, val}` tuple, else return
     42
 
 # `maybe_sentry_dsn`
+
+The configured Sentry DSN as a string, or nil when Sentry is off or not set up. Every Sentry hook checks it.
 
 # `mf_maybe_link_to_code`
 

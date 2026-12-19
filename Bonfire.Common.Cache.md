@@ -176,6 +176,8 @@ Uses the MFA (module name/function name/arguments used) to generate the cache ke
   * `:cache_key` - Custom cache key to use (defaults to auto-generated key based on function and args)
   * `:expire` - Time in milliseconds until the cache entry expires (defaults to 21600000ms)
   * `:check_env` - When set to false, bypasses error-retry logic in dev environment (defaults to true)
+  * `:guard` - When true, an exception raised by the function is logged and reported, and becomes `{:error, exception}`, which the cache keeps for 5 minutes so the failing function is not run again on every call. Without it a raise reaches the caller. Use it for a function whose failure should not take the caller down (eg. a widget's query)
+  * `:fallback` - The value to give in place of any `{:error, _}` the function returned, raised (with `:guard`) or had cached. Without it the caller gets the error tuple. Note that it also replaces an error the function returns by design, so use it only where the caller has no use for the error
   * `:group` - Any term naming a group of entries, which `remove_group/2` makes unreachable all at once. The entries of a removed group are not deleted: they stay in memory until their TTL or a prune and count toward the cache's size cap meanwhile, so for large values or long TTLs use a short `:expire`, or `remove/2` for keys you know (see `remove_group/2` for the details and other alternatives)
 
 ## Examples

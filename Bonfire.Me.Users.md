@@ -261,7 +261,7 @@ Lists the instance's moderators: the members of the mod circle. `make_admin/1` a
 
 The instance's moderators that `viewer` (a user, a context, or `nil` for a visitor) may see, as the instance chose in `[Bonfire.Me.Users, :show_moderators_to]`: `:guests` (everyone, the default), `:users` (signed-in people only) or `:nobody`.
 
-Use this, not `list_declared_moderators/1`, wherever the list is shown to someone, including in APIs.
+Use this, not `list_declared_moderators/1`, wherever the list is shown to someone, including in APIs. `opts` go to `list_declared_moderators/1`, eg. the cache options.
 
 # `local_by_id_or_username`
 
