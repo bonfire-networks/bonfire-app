@@ -280,8 +280,10 @@ jobs:
     - name: Generate docs
       run: just docs
     # TODO: remove once instances older than Bonfire.Common.ReleaseCheck (which reads GitHub Releases) are rare: only their footer update notice reads this file
-    - name: Add version number
-      run: just --evaluate APP_VSN > ./docs/exdoc/VERSION
+    - name: Add version number (newest stable release)
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: just latest-stable-version "${{ github.repository }}" > ./docs/exdoc/VERSION
     - name: Deploy docs
       uses: peaceiris/actions-gh-pages@v4
       with:

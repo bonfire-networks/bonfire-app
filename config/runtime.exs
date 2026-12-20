@@ -610,6 +610,7 @@ if config_env() != :test do
         integrations: [
           oban: [
             capture_errors: true,
+            should_report_error_callback: &Bonfire.Common.Errors.sentry_report_oban_error?/2,
             cron: [enabled: true]
           ]
         ]

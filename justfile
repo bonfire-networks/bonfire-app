@@ -2027,6 +2027,14 @@ docker-build-env arch=ARCH:
 		echo "$name=${!name}"
 	done
 
+# Prints the version of the newest stable (not draft, not pre-release) GitHub Release of `repo` (`org/repo`), without the `v` of its tag, eg. `1.1.2`. Needs `gh`, with `GH_TOKEN` set in CI. Fails when gh fails or finds no stable release, so CI does not publish an empty version. CI publishes it as docs.bonfirenetworks.org/VERSION, which only instances older than `Bonfire.Common.ReleaseCheck` read; those can't filter by stage, so they are only told about stable releases. Example: `just latest-stable-version bonfire-networks/bonfire-app`
+latest-stable-version repo:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	version=$(gh release list --repo '{{repo}}' --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // "" | ltrimstr("v")')
+	[ -n "$version" ] || { echo "No stable release found in {{repo}}" >&2; exit 1; }
+	echo "$version"
+
 # Prints the Docker tags of a release as KEY=VALUE lines (CI appends them to $GITHUB_OUTPUT):
 # - tag_suffixes: the latest-* suffixes up to the stage of `version` (alpha < beta < rc < stable, from `-alpha`, `-beta` or `-rc` in it), highest first, after a `latest-<extra>` for each of `extra_suffixes`
 # - tags_by_flavour: JSON of each flavour in `flavour_release_stage` (JSON of each flavour to its highest stage, see .github/workflows/flavours.yaml) to its tag prefixes: the suffixes up to the lower of the version's stage and the flavour's, then `version` itself
