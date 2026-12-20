@@ -682,6 +682,21 @@ Bonfire publishes each actor's RSA public key in the standard `publicKey` proper
 
 The `keyId` used in signatures matches the `publicKey.id` field, using the `#main-key` fragment convention (compatible with Mastodon, Akkoma, GoToSocial, and others).
 
+#### Key stability and the instance bot
+
+An actor keeps the same RSA key for its whole life, as some servers keep the first key they fetch for an actor and accept no other, such as GoToSocial (where only their admin can clear a stored key, by expiring the keys of a domain).
+
+Signed fetches are made as the instance bot (`@Instance_Bot`, id `1NSTANCEB0TACT0RSACTS4M0DS`). If a server refuses its signatures because it holds an old key of it, an admin can replace the bot with one that server has never seen:
+
+```elixir
+config :bonfire_federate_activitypub,
+  service_character_id: "<a new UID>",
+  service_character_username: "<a new handle>",
+  service_character_ids: ["<the new UID>", "1NSTANCEB0TACT0RSACTS4M0DS", "1ACT1V1TYPVBREM0TESFETCHER"]
+```
+
+The new bot is made on first use after a restart. Earlier bots stay as accounts, and `service_character_ids` must list every one of them, the new one included: the list is what keeps a bot out of user lists and gives it a username-based actor URL. `1ACT1V1TYPVBREM0TESFETCHER` is `@Federation_Bot`, an earlier bot that stays as an account.
+
 #### Multiple keys (publicKey as list)
 
 Bonfire supports `publicKey` as either a single object or a list of key objects (as permitted by the ActivityPub spec). When multiple keys are present, Bonfire matches by `keyId` to select the correct key, falling back to attempting verification with the first key if no match is found.

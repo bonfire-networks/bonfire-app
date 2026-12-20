@@ -1,4 +1,4 @@
-# Bonfire v1.1.3-community-alpha.12 - Table of Contents
+# Bonfire v1.1.3-community-alpha.14 - Table of Contents
 
 ## Pages
 
@@ -1045,6 +1045,7 @@ An extension for [Bonfire](https://bonfire.cafe/) that handles
   - [Bonfire.Federate.ActivityPub.AdapterUtils](Bonfire.Federate.ActivityPub.AdapterUtils.md)
   - [Bonfire.Federate.ActivityPub.BoundariesMRF](Bonfire.Federate.ActivityPub.BoundariesMRF.md): Filter activities depending on their origin instance, actor, or other criteria
   - [Bonfire.Federate.ActivityPub.DataMigrations.DuplicateRemoteMedia](Bonfire.Federate.ActivityPub.DataMigrations.DuplicateRemoteMedia.md): Removes the copies of a remote media that each `Update` of it made before 27 October: PeerTube sends one each time a video gets views, and with no AP row for it each made another (on bonfire.cafe, 436 to 652 copies of each of 7 videos, all in feeds).
+  - [Bonfire.Federate.ActivityPub.DataMigrations.HalfFilledPlaceholders](Bonfire.Federate.ActivityPub.DataMigrations.HalfFilledPlaceholders.md): Makes placeholders that were readied to be filled, and whose post was then never created, placeholders again. Before the fill was undone on a raise (`Bonfire.Federate.ActivityPub.Incoming`), a creation that raised left the placeholder's pointer undeleted, with no row and no place in its thread. On bonfire.cafe (9 of them in December) every like and reply to such a post was then refused.
   - [Bonfire.Federate.ActivityPub.DataMigrations.OwnActorRemoteCopies](Bonfire.Federate.ActivityPub.DataMigrations.OwnActorRemoteCopies.md): Removes copies of our own actors stored as remote objects before 18 November: an actor of ours listed in full in a document from elsewhere (eg. a collection of moderators or subgroups) was stored as someone else's, with nothing of ours behind it, and its URL then found that copy rather than the actor. On bonfire.cafe, the `Bonfire_Networks` group's copy made every incoming `Join` to it fail ("no local group to act on"); `Federation_Bot` had one too.
   - [Bonfire.Federate.ActivityPub.FederationModules](Bonfire.Federate.ActivityPub.FederationModules.md): A automatically-generated global list of federation modules which can queried by activity and/or object type.
   - [Bonfire.Federate.ActivityPub.Import.Archive](Bonfire.Federate.ActivityPub.Import.Archive.md): An account archive zip as an import source (see `Bonfire.Common.ImportModule`): Bonfire's own export, or Mastodon's. One name table covers both, since their file names don't collide (`likes.csv` is Bonfire's, `likes.json` Mastodon's).

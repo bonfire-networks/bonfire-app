@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.12">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.14">
 
 
-    <title>Bonfire Federation Interoperability Guide — Bonfire v1.1.3-community-alpha.12</title>
+    <title>Bonfire Federation Interoperability Guide — Bonfire v1.1.3-community-alpha.14</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-232246A5.js"></script>
+    <script defer src="dist/sidebar_items-B9FB072D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.12
+          v1.1.3-community-alpha.14
         </div>
       </div>
     </div>
@@ -254,7 +254,10 @@ The remote followers of our users involved in that thread, i.e. the authors of t
     &quot;owner&quot;: &quot;https://instance/pub/actors/alice&quot;,
     &quot;publicKeyPem&quot;: &quot;-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----\n&quot;
   }
-}</code></pre><p>The <code class="inline">keyId</code> used in signatures matches the <code class="inline">publicKey.id</code> field, using the <code class="inline">#main-key</code> fragment convention (compatible with Mastodon, Akkoma, GoToSocial, and others).</p><h4>Multiple keys (publicKey as list)</h4><p>Bonfire supports <code class="inline">publicKey</code> as either a single object or a list of key objects (as permitted by the ActivityPub spec). When multiple keys are present, Bonfire matches by <code class="inline">keyId</code> to select the correct key, falling back to attempting verification with the first key if no match is found.</p><h3 id="signature-algorithms-ed25519-and-post-quantum-ml-dsa" class="section-heading"><a href="#signature-algorithms-ed25519-and-post-quantum-ml-dsa" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Signature algorithms (Ed25519 and post-quantum ML-DSA)</span></h3><p>RSA (<code class="inline">rsa-v1_5-sha256</code>) is what most servers verify, so it stays the default. RFC 9421 requests can also be signed and verified with Ed25519 and with the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87 (<a rel="nofollow" href="https://csrc.nist.gov/pubs/fips/204/final" title="FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)">FIPS 204</a>), using the <code class="inline">alg</code> names <code class="inline">ed25519</code>, <code class="inline">ml-dsa-44</code>, <code class="inline">ml-dsa-65</code> and <code class="inline">ml-dsa-87</code> from the IANA HTTP Signature Algorithms registry (<a rel="nofollow" href="https://c2sp.org/httpsig-pq" title="c2sp: ML-DSA for HTTP Message Signatures">c2sp httpsig-pq</a> for ML-DSA). Draft-cavage stays RSA only.</p><h4>Published keys</h4><p>Each actor publishes its other keys as <a rel="nofollow" href="https://w3id.org/fep/521a" title="FEP-521a: Representing actor's public keys">FEP-521a</a> <code class="inline">Multikey</code>s in <code class="inline">assertionMethod</code>, next to the RSA <code class="inline">publicKey</code>:</p><pre><code class="json">{
+}</code></pre><p>The <code class="inline">keyId</code> used in signatures matches the <code class="inline">publicKey.id</code> field, using the <code class="inline">#main-key</code> fragment convention (compatible with Mastodon, Akkoma, GoToSocial, and others).</p><h4>Key stability and the instance bot</h4><p>An actor keeps the same RSA key for its whole life, as some servers keep the first key they fetch for an actor and accept no other, such as GoToSocial (where only their admin can clear a stored key, by expiring the keys of a domain).</p><p>Signed fetches are made as the instance bot (<code class="inline">@Instance_Bot</code>, id <code class="inline">1NSTANCEB0TACT0RSACTS4M0DS</code>). If a server refuses its signatures because it holds an old key of it, an admin can replace the bot with one that server has never seen:</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:bonfire_federate_activitypub</span><span class="p">,</span><span class="w">
+  </span><span class="ss">service_character_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;a new UID&gt;&quot;</span><span class="p">,</span><span class="w">
+  </span><span class="ss">service_character_username</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;a new handle&gt;&quot;</span><span class="p">,</span><span class="w">
+  </span><span class="ss">service_character_ids</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="s">&quot;&lt;the new UID&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;1NSTANCEB0TACT0RSACTS4M0DS&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;1ACT1V1TYPVBREM0TESFETCHER&quot;</span><span class="p" data-group-id="group-1">]</span></code></pre><p>The new bot is made on first use after a restart. Earlier bots stay as accounts, and <code class="inline">service_character_ids</code> must list every one of them, the new one included: the list is what keeps a bot out of user lists and gives it a username-based actor URL. <code class="inline">1ACT1V1TYPVBREM0TESFETCHER</code> is <code class="inline">@Federation_Bot</code>, an earlier bot that stays as an account.</p><h4>Multiple keys (publicKey as list)</h4><p>Bonfire supports <code class="inline">publicKey</code> as either a single object or a list of key objects (as permitted by the ActivityPub spec). When multiple keys are present, Bonfire matches by <code class="inline">keyId</code> to select the correct key, falling back to attempting verification with the first key if no match is found.</p><h3 id="signature-algorithms-ed25519-and-post-quantum-ml-dsa" class="section-heading"><a href="#signature-algorithms-ed25519-and-post-quantum-ml-dsa" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Signature algorithms (Ed25519 and post-quantum ML-DSA)</span></h3><p>RSA (<code class="inline">rsa-v1_5-sha256</code>) is what most servers verify, so it stays the default. RFC 9421 requests can also be signed and verified with Ed25519 and with the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87 (<a rel="nofollow" href="https://csrc.nist.gov/pubs/fips/204/final" title="FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)">FIPS 204</a>), using the <code class="inline">alg</code> names <code class="inline">ed25519</code>, <code class="inline">ml-dsa-44</code>, <code class="inline">ml-dsa-65</code> and <code class="inline">ml-dsa-87</code> from the IANA HTTP Signature Algorithms registry (<a rel="nofollow" href="https://c2sp.org/httpsig-pq" title="c2sp: ML-DSA for HTTP Message Signatures">c2sp httpsig-pq</a> for ML-DSA). Draft-cavage stays RSA only.</p><h4>Published keys</h4><p>Each actor publishes its other keys as <a rel="nofollow" href="https://w3id.org/fep/521a" title="FEP-521a: Representing actor's public keys">FEP-521a</a> <code class="inline">Multikey</code>s in <code class="inline">assertionMethod</code>, next to the RSA <code class="inline">publicKey</code>:</p><pre><code class="json">{
   &quot;assertionMethod&quot;: [
     {
       &quot;id&quot;: &quot;https://instance/pub/actors/alice#ed25519-key&quot;,

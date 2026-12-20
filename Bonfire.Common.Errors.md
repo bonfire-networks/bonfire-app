@@ -54,6 +54,15 @@ Turns various kinds of errors into an error message string. Used to format error
     iex> error_msg(:some_other_error)
     ":some_other_error"
 
+# `fetch_refused_sentry_event`
+
+The Sentry message for a remote fetch given up because the remote refused it (the `[:activity_pub, :fetch, :refused]` telemetry event), as `{message, opts}` for `Sentry.capture_message/2`, or nil when it is not worth reporting.
+
+Only a refusal marked `signature_failed?` is reported: the remote could not verify our signature, which may be our bug (eg. our key or signing). Other refusals (a 403, a 401 naming no signature problem) are expected and give nil. Each host is one Sentry issue (`fingerprint`), so many hosts refusing at once shows as many issues, not one that only grows. Whether the refusal names a signature is guessed from the remote's message (see `ActivityPub.Federator.Fetcher.signature_refused?/1`), so a server that words it otherwise is not reported.
+
+    iex> Bonfire.Common.Errors.fetch_refused_sentry_event(%{signature_failed?: false, host: "example.local"})
+    nil
+
 # `format_banner`
 
 Normalizes and formats any throw/error/exit. The message is formatted and displayed in the same format as used by Elixir's CLI.
@@ -130,6 +139,21 @@ Replaces the error value in an error tuple with a new value.
 Sentry `before_send` callback that removes client IP addresses from every event, whichever integration captured it: `user.ip_address` (set by `Sentry.LiveViewHook`), `REMOTE_ADDR` (set by `Sentry.PlugContext`), and the proxy headers that carry the same address.
 
 It also drops `Bonfire.Fail` and `Bonfire.Fail.Auth` exceptions with a 4xx status (eg. not found or unauthorized), since these are expected outcomes rather than bugs.
+
+# `sentry_report_fetch_refused`
+
+Telemetry handler for `[:activity_pub, :fetch, :refused]`: sends the refusals `fetch_refused_sentry_event/1` picks to Sentry. Does nothing when Sentry is not loaded.
+
+# `sentry_report_oban_error?`
+
+Sentry's `should_report_error_callback` for the Oban integration: reports a failing job only on its last attempt, when Oban gives up on it. Earlier attempts are retried, and many of them then succeed.
+
+Sentry calls it with the worker and the job, not the error, so it can't tell one error from another. An expected failure should end the job with `{:cancel, reason}` instead, which Sentry does not report. A job that fails the same way on every attempt reaches Sentry once, after its last attempt.
+
+    iex> Bonfire.Common.Errors.sentry_report_oban_error?(SomeWorker, %{attempt: 1, max_attempts: 3})
+    false
+    iex> Bonfire.Common.Errors.sentry_report_oban_error?(SomeWorker, %{attempt: 3, max_attempts: 3})
+    true
 
 ---
 

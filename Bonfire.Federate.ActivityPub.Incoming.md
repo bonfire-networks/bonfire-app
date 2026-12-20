@@ -27,6 +27,10 @@ The second call in an ingest costs a map lookup rather than two writes: both hap
 
 Create an object without an activity
 
+# `restore_placeholder`
+
+Makes the placeholder `id` a placeholder again after the creation of its object failed: soft-deleted (which only hard-deletes a row of its `APActivity` type, of which it has none), and standing where it can in its thread without knowing it (as its own opener). Its object fills it when it next arrives. Doesn't check that `id` is a placeholder: on an object's pointer it hides the object.
+
 # `save_edge_canonical_uri`
 
 Keeps the AP id of an incoming Like, Announce or Follow as the `Peered` canonical URI of the edge it made, so a later `Undo` that names it by its id alone (`undo_edge_by_ap_id/2`) can find the edge once the activity's AP row is pruned.

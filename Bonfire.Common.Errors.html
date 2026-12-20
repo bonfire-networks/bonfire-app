@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.12">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.14">
 
 
-    <title>Bonfire.Common.Errors — Bonfire v1.1.3-community-alpha.12</title>
+    <title>Bonfire.Common.Errors — Bonfire v1.1.3-community-alpha.14</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-232246A5.js"></script>
+    <script defer src="dist/sidebar_items-B9FB072D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.12
+          v1.1.3-community-alpha.14
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Common.<wbr />Errors</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.12)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.14)</small>
 
     </h1>
 
@@ -193,6 +193,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#fetch_refused_sentry_event/1" data-no-tooltip="" translate="no">fetch_refused_sentry_event(metadata)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The Sentry message for a remote fetch given up because the remote refused it (the <code class="inline">[:activity_pub, :fetch, :refused]</code> telemetry event), as <code class="inline">{message, opts}</code> for <code class="inline">Sentry.capture_message/2</code>, or nil when it is not worth reporting.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#format_banner/4" data-no-tooltip="" translate="no">format_banner(kind, exception, stacktrace \\ [], opts \\ [])</a>
 
       </div>
@@ -267,6 +277,26 @@ Bonfire
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sentry_report_fetch_refused/4" data-no-tooltip="" translate="no">sentry_report_fetch_refused(event, measurements, metadata, config)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Telemetry handler for <code class="inline">[:activity_pub, :fetch, :refused]</code>: sends the refusals <a href="#fetch_refused_sentry_event/1"><code class="inline">fetch_refused_sentry_event/1</code></a> picks to Sentry. Does nothing when Sentry is not loaded.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sentry_report_oban_error?/2" data-no-tooltip="" translate="no">sentry_report_oban_error?(worker, map)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sentry's <code class="inline">should_report_error_callback</code> for the Oban integration: reports a failing job only on its last attempt, when Oban gives up on it. Earlier attempts are retried, and many of them then succeed.</p></div>
+
+    </div>
+
 </div>
 
   </section>
@@ -293,7 +323,7 @@ Bonfire
       <h1 class="signature" translate="no">debug_banner(kind, errors, stacktrace, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L322" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L367" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -317,7 +347,7 @@ Bonfire
       <h1 class="signature" translate="no">debug_banner_with_trace(kind, exception, stacktrace, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L316" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L361" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -450,6 +480,29 @@ Bonfire
 </span><span class="s">&quot;:some_other_error&quot;</span></code></pre>
   </section>
 </section>
+<section class="detail" id="fetch_refused_sentry_event/1">
+
+  <div class="detail-header">
+    <a href="#fetch_refused_sentry_event/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">fetch_refused_sentry_event(metadata)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L306" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The Sentry message for a remote fetch given up because the remote refused it (the <code class="inline">[:activity_pub, :fetch, :refused]</code> telemetry event), as <code class="inline">{message, opts}</code> for <code class="inline">Sentry.capture_message/2</code>, or nil when it is not worth reporting.</p><p>Only a refusal marked <code class="inline">signature_failed?</code> is reported: the remote could not verify our signature, which may be our bug (eg. our key or signing). Other refusals (a 403, a 401 naming no signature problem) are expected and give nil. Each host is one Sentry issue (<code class="inline">fingerprint</code>), so many hosts refusing at once shows as many issues, not one that only grows. Whether the refusal names a signature is guessed from the remote's message (see <a href="ActivityPub.Federator.Fetcher.html#signature_refused?/1"><code class="inline">ActivityPub.Federator.Fetcher.signature_refused?/1</code></a>), so a server that words it otherwise is not reported.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Errors</span><span class="o">.</span><span class="n">fetch_refused_sentry_event</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="ss">signature_failed?</span><span class="p">:</span><span class="w"> </span><span class="no">false</span><span class="p">,</span><span class="w"> </span><span class="ss">host</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;example.local&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
 <section class="detail" id="format_banner/4">
 
     <span id="format_banner/2"></span>
@@ -464,7 +517,7 @@ Bonfire
       <h1 class="signature" translate="no">format_banner(kind, exception, stacktrace \\ [], opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L389" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L434" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -581,7 +634,7 @@ Bonfire
       <h1 class="signature" translate="no">mf_maybe_link_to_code(text \\ nil, mod, fun, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L352" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L397" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -605,7 +658,7 @@ Bonfire
       <h1 class="signature" translate="no">module_maybe_link_to_code(text \\ nil, mod, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L362" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L407" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -653,7 +706,7 @@ Bonfire
       <h1 class="signature" translate="no">sentry_before_send(event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L292" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L337" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -663,6 +716,53 @@ Bonfire
   <section class="docstring">
 
 <p>Sentry <code class="inline">before_send</code> callback that removes client IP addresses from every event, whichever integration captured it: <code class="inline">user.ip_address</code> (set by <code class="inline">Sentry.LiveViewHook</code>), <code class="inline">REMOTE_ADDR</code> (set by <code class="inline">Sentry.PlugContext</code>), and the proxy headers that carry the same address.</p><p>It also drops <a href="Bonfire.Fail.html"><code class="inline">Bonfire.Fail</code></a> and <a href="Bonfire.Fail.Auth.html"><code class="inline">Bonfire.Fail.Auth</code></a> exceptions with a 4xx status (eg. not found or unauthorized), since these are expected outcomes rather than bugs.</p>
+  </section>
+</section>
+<section class="detail" id="sentry_report_fetch_refused/4">
+
+  <div class="detail-header">
+    <a href="#sentry_report_fetch_refused/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sentry_report_fetch_refused(event, measurements, metadata, config)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L322" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Telemetry handler for <code class="inline">[:activity_pub, :fetch, :refused]</code>: sends the refusals <a href="#fetch_refused_sentry_event/1"><code class="inline">fetch_refused_sentry_event/1</code></a> picks to Sentry. Does nothing when Sentry is not loaded.</p>
+  </section>
+</section>
+<section class="detail" id="sentry_report_oban_error?/2">
+
+  <div class="detail-header">
+    <a href="#sentry_report_oban_error?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sentry_report_oban_error?(worker, map)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/errors.ex#L295" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sentry's <code class="inline">should_report_error_callback</code> for the Oban integration: reports a failing job only on its last attempt, when Oban gives up on it. Earlier attempts are retried, and many of them then succeed.</p><p>Sentry calls it with the worker and the job, not the error, so it can't tell one error from another. An expected failure should end the job with <code class="inline">{:cancel, reason}</code> instead, which Sentry does not report. A job that fails the same way on every attempt reaches Sentry once, after its last attempt.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Errors</span><span class="o">.</span><span class="n">sentry_report_oban_error?</span><span class="p" data-group-id="group-1">(</span><span class="nc">SomeWorker</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-2">%{</span><span class="ss">attempt</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">max_attempts</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="no">false</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.Common.Errors</span><span class="o">.</span><span class="n">sentry_report_oban_error?</span><span class="p" data-group-id="group-3">(</span><span class="nc">SomeWorker</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="ss">attempt</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="ss">max_attempts</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="no">true</span></code></pre>
   </section>
 </section>
 

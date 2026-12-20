@@ -506,15 +506,25 @@ Overrides are PER PAIR, not wholesale: setting `…_APPLICATION_GROUP` leaves th
 
 # `service_character_among?`
 
-Whether the instance's federation bot is among `recipients` (characters or ids; anything else, such as a `{circle, verbs: …}` entry, is skipped).
+Whether one of the instance's bots (the current one or an earlier one, see `service_character_ids/0`) is among `recipients` (characters or ids; anything else, such as a `{circle, verbs: …}` entry, is skipped).
 
 # `service_character_bio`
 
 # `service_character_id`
 
+The id of the instance bot, which signs our fetches: `config :bonfire_federate_activitypub, :service_character_id`, else `1NSTANCEB0TACT0RSACTS4M0DS`.
+
+An admin replaces the bot by setting a new id (a UID) and handle (`service_character_username/0`), eg. when servers that keep the first key they fetched for an actor (GoToSocial) hold an old key of it: a new bot is an actor they have never seen, so they fetch its key. The bot is made on first use. Earlier bots stay accounts of ours, recognised through `service_character_ids/0`. An id that is not a UID is ignored, with an error logged.
+
+# `service_character_ids`
+
+The ids of every bot of ours, the current one and earlier ones, as listed in `config :bonfire_federate_activitypub, :service_character_ids` (an admin who replaces the bot adds the new id there). For the places that must recognise any bot, eg. to keep it out of user lists, or to give it a username-based actor URL (`Bonfire.Common.URIs`), where `service_character_id/0` is only the current one.
+
 # `service_character_name`
 
 # `service_character_username`
+
+The handle of the instance bot: `config :bonfire_federate_activitypub, :service_character_username`, else `Instance Bot`. Used when the bot is made, so changing it alone renames nothing: set a new `service_character_id/0` with it.
 
 # `set_list_follow_opts`
 

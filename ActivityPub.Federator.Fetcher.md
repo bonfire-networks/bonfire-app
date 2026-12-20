@@ -68,6 +68,30 @@ Fetch a list of objects within recursion limits. Used for reply_to/context, and 
 
 # `maybe_parse_header_url`
 
+# `refused?`
+
+Whether a fetch error is the remote refusing us (HTTP 401 or 403), as opposed to failing.
+
+Recognises the errors this module returns for those codes: `:needs_login`, `:forbidden`, or the message read from the response body. An error that was reshaped after leaving the fetcher (eg. wrapped in another tuple, or a body message rewritten) gives `false`.
+
+    iex> ActivityPub.Federator.Fetcher.refused?({:error, :needs_login})
+    true
+    iex> ActivityPub.Federator.Fetcher.refused?({:error, "Remote response with HTTP 403: blocked"})
+    true
+    iex> ActivityPub.Federator.Fetcher.refused?({:error, :network_error})
+    false
+
+# `signature_refused?`
+
+Whether a fetch error is a 401 whose message says the remote could not verify our signature (it names a signature, authentication, verification or key). That can mean the remote holds a stale copy of our key, or that our signing is broken, so a caller may want to report it where an ordinary refusal is expected.
+
+Reads the message from the response body, so a 401 with no body (`:needs_login`) gives `false`, as does a 403. The words are a guess at what servers send, not a standard: a server that words its message otherwise gives `false`.
+
+    iex> ActivityPub.Federator.Fetcher.signature_refused?({:error, "Remote response with HTTP 401: authentication NOT PASSED for public key"})
+    true
+    iex> ActivityPub.Federator.Fetcher.signature_refused?({:error, :needs_login})
+    false
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*
