@@ -236,15 +236,6 @@ config :mime, :extensions, Bonfire.Files.MimeTypes.unique_extension_for_mime()
 
 IO.puts("Mime types prepared")
 
-# `os_mon` is only started by an extension that lists it in its `extra_applications`
-if in_build?.(:article_ai) do
-  config :os_mon,
-    disk_space_check_interval: 60,
-    memory_check_interval: 15,
-    disk_almost_full_threshold: 0.85,
-    start_cpu_sup: false
-end
-
 if in_build?.(:wobserver) do
   config :wobserver,
     mode: :plug,

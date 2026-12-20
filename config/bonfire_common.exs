@@ -138,3 +138,16 @@ if Map.has_key?(Mix.Project.deps_paths(), :sql) do
 end
 
 config :rustler_precompiled, force_build_all: System.get_env("RUSTLER_BUILD_ALL") in ["true", "1"]
+
+# `os_mon` raises the OTP alarms that `Bonfire.Common.Telemetry.SystemMonitor` logs and emails: a disk at 85% or more (checked every 60 minutes), the memory used high (every 15 minutes). The CPU check is off, since `Bonfire.Common.Overload` watches the run queue instead
+config :os_mon,
+  disk_space_check_interval: 60,
+  memory_check_interval: 15,
+  disk_almost_full_threshold: 0.85,
+  start_cpu_sup: false
+
+# a watched disk sets a `disk_low` alarm (logged and emailed by `Bonfire.Common.Telemetry.SystemMonitor`) when its free space is under the smaller of `min_free_gb` and `min_free_percent` of its size; the disks watched are the ones holding `paths`
+config :bonfire_common, Bonfire.Common.Telemetry.DiskSpace,
+  min_free_gb: 10,
+  min_free_percent: 10,
+  paths: ["data/uploads", "/"]
