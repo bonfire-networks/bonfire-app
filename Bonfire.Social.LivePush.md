@@ -30,9 +30,13 @@ The live half of sending a direct message: everything `emit_live/3` does, plus w
 
 A DM has one more audience than a notification does, the messages list itself, so everyone in the conversation is told a thread has a new message even if they are looking at the list rather than the thread. Counters go to the inbox box rather than notifications, since that is the badge a DM moves.
 
+# `hide_deleted_live`
+
+Tells anyone who has the activity itself open that it's deleted. Not for one that only leaves a feed (eg. a group's submissions), as it would vanish while being read.
+
 # `hide_live`
 
-Tells everyone who has it open that an activity is gone.
+Tells the pages showing these feeds that an activity is gone from them. When it's deleted, its readers are told by `hide_deleted_live/1`.
 
 The payload carries `feed_ids` like `:new_activity` does, so a subscriber that tracks several feeds (the Mastodon streaming socket) can match the retraction to the right stream. Already-delivered notifications are not recalled, which is what the delivery job's existence check covers for the ones that haven't gone out yet.
 

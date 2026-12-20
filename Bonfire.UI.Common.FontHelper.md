@@ -16,6 +16,10 @@ when the stylesheet requests the same font.
 
 # `preload_hrefs_for_label`
 
+# `push_current_font`
+
+Pushes the font that applies to the current user (see `font_for/1`), eg. after their own choice was deleted.
+
 # `push_font`
 
 Pushes a `set_font` event so the `phx:set_font` listener in `root.html.heex` swaps the

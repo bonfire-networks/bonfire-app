@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.14">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.15">
 
 
-    <title>Bonfire.Social.LivePush — Bonfire v1.1.3-community-alpha.14</title>
+    <title>Bonfire.Social.LivePush — Bonfire v1.1.3-community-alpha.15</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-B9FB072D.js"></script>
+    <script defer src="dist/sidebar_items-45904BF9.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.14
+          v1.1.3-community-alpha.15
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Social.<wbr />LivePush</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.14)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.15)</small>
 
     </h1>
 
@@ -157,11 +157,21 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#hide_deleted_live/1" data-no-tooltip="" translate="no">hide_deleted_live(activity_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Tells anyone who has the activity itself open that it's deleted. Not for one that only leaves a feed (eg. a group's submissions), as it would vanish while being read.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#hide_live/2" data-no-tooltip="" translate="no">hide_live(feed_ids, activity_id)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Tells everyone who has it open that an activity is gone.</p></div>
+        <div class="summary-synopsis"><p>Tells the pages showing these feeds that an activity is gone from them. When it's deleted, its readers are told by <a href="#hide_deleted_live/1"><code class="inline">hide_deleted_live/1</code></a>.</p></div>
 
     </div>
 
@@ -256,7 +266,7 @@ built, a list of feed ids, or <code class="inline">true</code> to mean all of th
       <h1 class="signature" translate="no">emit_live_message(subject, object, users)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/live_push.ex#L140" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/live_push.ex#L137" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -266,6 +276,28 @@ built, a list of feed ids, or <code class="inline">true</code> to mean all of th
   <section class="docstring">
 
 <p>The live half of sending a direct message: everything <a href="#emit_live/3"><code class="inline">emit_live/3</code></a> does, plus what only messages need.</p><p>A DM has one more audience than a notification does, the messages list itself, so everyone in the conversation is told a thread has a new message even if they are looking at the list rather than the thread. Counters go to the inbox box rather than notifications, since that is the badge a DM moves.</p>
+  </section>
+</section>
+<section class="detail" id="hide_deleted_live/1">
+
+  <div class="detail-header">
+    <a href="#hide_deleted_live/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">hide_deleted_live(activity_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/live_push.ex#L130" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Tells anyone who has the activity itself open that it's deleted. Not for one that only leaves a feed (eg. a group's submissions), as it would vanish while being read.</p>
   </section>
 </section>
 <section class="detail" id="hide_live/2">
@@ -287,7 +319,7 @@ built, a list of feed ids, or <code class="inline">true</code> to mean all of th
 
   <section class="docstring">
 
-<p>Tells everyone who has it open that an activity is gone.</p><p>The payload carries <code class="inline">feed_ids</code> like <code class="inline">:new_activity</code> does, so a subscriber that tracks several feeds (the Mastodon streaming socket) can match the retraction to the right stream. Already-delivered notifications are not recalled, which is what the delivery job's existence check covers for the ones that haven't gone out yet.</p>
+<p>Tells the pages showing these feeds that an activity is gone from them. When it's deleted, its readers are told by <a href="#hide_deleted_live/1"><code class="inline">hide_deleted_live/1</code></a>.</p><p>The payload carries <code class="inline">feed_ids</code> like <code class="inline">:new_activity</code> does, so a subscriber that tracks several feeds (the Mastodon streaming socket) can match the retraction to the right stream. Already-delivered notifications are not recalled, which is what the delivery job's existence check covers for the ones that haven't gone out yet.</p>
   </section>
 </section>
 <section class="detail" id="increment_counters/2">
@@ -300,7 +332,7 @@ built, a list of feed ids, or <code class="inline">true</code> to mean all of th
       <h1 class="signature" translate="no">increment_counters(feed_ids, box)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/live_push.ex#L212" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/live_push.ex#L209" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -324,7 +356,7 @@ built, a list of feed ids, or <code class="inline">true</code> to mean all of th
       <h1 class="signature" translate="no">prepare_activity(activity, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/live_push.ex#L168" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/live_push.ex#L165" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

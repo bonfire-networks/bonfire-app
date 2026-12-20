@@ -218,6 +218,12 @@ With `settings?: true` (the group's settings were asked for) an instance admin g
 
 Returns deduplicated outbox feed IDs for a category and its subcategories.
 
+# `group_feed_ids_with_subtopics`
+
+The outbox feed ids of a group and its direct subtopics, as the group page scopes its feed. Takes the group (with `:character` preloaded, else its id stands in for its outbox) and opts with `current_user`, which decides the subtopics that are listed.
+
+Limits: one query for the subtopics, and depth 1 only (no topics of topics). When the caller already holds the subtopics (eg. the group page), call `group_feed_ids/2` with them instead, to skip that query.
+
 # `group_of_members_circle`
 
 The id of the group whose members circle is `circle_id`, or `nil` when it is the members circle of none.

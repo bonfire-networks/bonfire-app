@@ -317,7 +317,19 @@ Generates a list of notification feed IDs based on mentions and replies.
 
 The bucket ids that an `origin` filter value reads under `feed_origin_strategy: :addressed`: a signed-in viewer reads all the buckets of the origin (legacy ids included), a guest only its public one. `nil` when the origin is not `:local` or `:remote` (eg. instances), as those are not told by a bucket.
 
+# `require_subject`
+
+`:ok` unless the preset is about one character (it takes `by:`, eg. `user_activities`) and `opts[:subject_user]` is nil, then `{:error, :not_found}`. Use it before loading such a feed for a URL whose character is missing or resolved to none, as `FeedLoader` raises without one. Costs no query.
+
+Limits: it checks only that a character was given, not that the viewer may see it (`FeedLoader` does that with the feed's boundaries).
+
 # `schema_module`
+
+# `scope_to_subject_feeds`
+
+Scopes a preset that does not take `by:` (eg. `recent_discussions`) to the feeds `opts[:subject_user]`'s own page shows: for a group, its outbox and its subtopics' (`Bonfire.Classify.Categories.group_feed_ids_with_subtopics/2`, one extra query), else the character's outbox, put in `opts[:feed_ids]`. Without it such a preset ignores the character and serves the whole instance.
+
+Returns `opts` unchanged when there is no character, or when the preset takes `by:` (it scopes itself). Limits: only a group's subtopics are added, not other related feeds; a character with no outbox gets no `:feed_ids`, so its feed is not scoped. For a group feed the GraphQL API calls `group_feed_ids_with_subtopics/2` directly.
 
 # `subscription_topics`
 

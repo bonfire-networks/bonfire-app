@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.14">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.15">
 
 
-    <title>Bonfire.Common.Telemetry.SystemMonitor — Bonfire v1.1.3-community-alpha.14</title>
+    <title>Bonfire.Common.Telemetry.SystemMonitor — Bonfire v1.1.3-community-alpha.15</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-B9FB072D.js"></script>
+    <script defer src="dist/sidebar_items-45904BF9.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.14
+          v1.1.3-community-alpha.15
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Common.<wbr />Telemetry.<wbr />SystemMonitor</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.14)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.15)</small>
 
     </h1>
 
@@ -116,6 +116,10 @@ Bonfire
 
   </div>
 
+
+    <section id="moduledoc">
+<p>The handler of OTP's <code class="inline">:alarm_handler</code>, registered by <a href="Bonfire.Common.Telemetry.html#setup_system_monitor/0"><code class="inline">Bonfire.Common.Telemetry.setup_system_monitor/0</code></a>: each alarm set is logged as a warning and, in prod, emailed to the admins (see <a href="#send_alert/2"><code class="inline">send_alert/2</code></a>). Alarms come from <code class="inline">os_mon</code> (see <code class="inline">config :os_mon</code> for the thresholds; its <code class="inline">disk_almost_full</code> only for the disks <a href="Bonfire.Common.Telemetry.DiskSpace.html"><code class="inline">Bonfire.Common.Telemetry.DiskSpace</code></a> watches), from <a href="Bonfire.Common.Telemetry.DiskSpace.html"><code class="inline">Bonfire.Common.Telemetry.DiskSpace</code></a> (<code class="inline">disk_low</code>) and from <a href="Bonfire.Common.Overload.html"><code class="inline">Bonfire.Common.Overload</code></a>.</p>
+    </section>
 
 </div>
 
@@ -143,6 +147,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#get_alarms/0" data-no-tooltip="" translate="no">get_alarms()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The alarms set and not cleared, as <code class="inline">{alarm_id, description}</code>. Replaces <a href="https://www.erlang.org/doc/apps/sasl/alarm_handler.html#get_alarms/0"><code class="inline">:alarm_handler.get_alarms/0</code></a>, which asks OTP's default handler, gone once this one is in its place (it returns <code class="inline">{:error, :bad_module}</code> then).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#handle_alarm/2" data-no-tooltip="" translate="no">handle_alarm(alarm_name, alarm_description)</a>
 
       </div>
@@ -151,17 +165,11 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#handle_event/2" data-no-tooltip="" translate="no">handle_event(arg, state)</a>
+        <a href="#send_alert/2" data-no-tooltip="" translate="no">send_alert(alarm_name, alarm_description)</a>
 
       </div>
 
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-signature">
-        <a href="#init/1" data-no-tooltip="" translate="no">init(arg)</a>
-
-      </div>
+        <div class="summary-synopsis"><p>Emails an alert to the instance's admins (<a href="Bonfire.Me.Users.html#email_admins/3"><code class="inline">Bonfire.Me.Users.email_admins/3</code></a>), at their accounts' addresses. When that isn't possible (no admin with an email address, <a href="Bonfire.Me.html"><code class="inline">Bonfire.Me</code></a> not available, or the database failing, eg. on a full disk) it goes to the instance's sender address (<code class="inline">[Bonfire.Mailer, :reply_to]</code>, from <code class="inline">MAIL_FROM</code>) instead, which may be a mailbox nobody reads.</p></div>
 
     </div>
 
@@ -189,7 +197,7 @@ Bonfire
       <h1 class="signature" translate="no">format_percent(percent)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/telemetry/telemetry_system_monitor.ex#L92" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/telemetry/telemetry_system_monitor.ex#L156" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -199,6 +207,28 @@ Bonfire
   <section class="docstring">
 
 <p>Formats percent.</p>
+  </section>
+</section>
+<section class="detail" id="get_alarms/0">
+
+  <div class="detail-header">
+    <a href="#get_alarms/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_alarms()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/telemetry/telemetry_system_monitor.ex#L21" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The alarms set and not cleared, as <code class="inline">{alarm_id, description}</code>. Replaces <a href="https://www.erlang.org/doc/apps/sasl/alarm_handler.html#get_alarms/0"><code class="inline">:alarm_handler.get_alarms/0</code></a>, which asks OTP's default handler, gone once this one is in its place (it returns <code class="inline">{:error, :bad_module}</code> then).</p>
   </section>
 </section>
 <section class="detail" id="handle_alarm/2">
@@ -211,7 +241,7 @@ Bonfire
       <h1 class="signature" translate="no">handle_alarm(alarm_name, alarm_description)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/telemetry/telemetry_system_monitor.ex#L32" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/telemetry/telemetry_system_monitor.ex#L59" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -223,17 +253,17 @@ Bonfire
 
   </section>
 </section>
-<section class="detail" id="handle_event/2">
+<section class="detail" id="send_alert/2">
 
   <div class="detail-header">
-    <a href="#handle_event/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#send_alert/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">handle_event(arg, state)</h1>
+      <h1 class="signature" translate="no">send_alert(alarm_name, alarm_description)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/telemetry/telemetry_system_monitor.ex#L13" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/telemetry/telemetry_system_monitor.ex#L107" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -242,29 +272,7 @@ Bonfire
 
   <section class="docstring">
 
-
-  </section>
-</section>
-<section class="detail" id="init/1">
-
-  <div class="detail-header">
-    <a href="#init/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
-      <i class="ri-link-m" aria-hidden="true"></i>
-    </a>
-    <div class="heading-with-actions">
-      <h1 class="signature" translate="no">init(arg)</h1>
-
-
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/telemetry/telemetry_system_monitor.ex#L7" class="icon-action" rel="help nofollow" aria-label="View Source">
-          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
-        </a>
-
-    </div>
-  </div>
-
-  <section class="docstring">
-
-
+<p>Emails an alert to the instance's admins (<a href="Bonfire.Me.Users.html#email_admins/3"><code class="inline">Bonfire.Me.Users.email_admins/3</code></a>), at their accounts' addresses. When that isn't possible (no admin with an email address, <a href="Bonfire.Me.html"><code class="inline">Bonfire.Me</code></a> not available, or the database failing, eg. on a full disk) it goes to the instance's sender address (<code class="inline">[Bonfire.Mailer, :reply_to]</code>, from <code class="inline">MAIL_FROM</code>) instead, which may be a mailbox nobody reads.</p><p>Sends in the calling process: <a href="#handle_alarm/2"><code class="inline">handle_alarm/2</code></a> calls it from a task. Returns the addresses emailed.</p>
   </section>
 </section>
 

@@ -23,6 +23,12 @@ There are exactly TWO sanctioned ways to keep per-request/per-process context in
 
 # `setup_server_timing`
 
+# `setup_system_monitor`
+
+Puts `Bonfire.Common.Telemetry.SystemMonitor` in place of OTP's default handler of `:alarm_handler`, so the alarms set by `os_mon` (disk almost full, memory high), `Bonfire.Common.Telemetry.DiskSpace` (disk low, whose checks start here) and `Bonfire.Common.Overload` are logged and emailed. The alarms already set are handed over.
+
+Does nothing when `:alarm_handler` isn't running (`sasl` not started) or the monitor is already registered. The handler isn't supervised: if it raises, `:gen_event` removes it and alarms go unreported until the next start.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

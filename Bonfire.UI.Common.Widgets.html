@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.14">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.15">
 
 
-    <title>Bonfire.UI.Common.Widgets — Bonfire v1.1.3-community-alpha.14</title>
+    <title>Bonfire.UI.Common.Widgets — Bonfire v1.1.3-community-alpha.15</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-B9FB072D.js"></script>
+    <script defer src="dist/sidebar_items-45904BF9.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.14
+          v1.1.3-community-alpha.15
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />UI.<wbr />Common.<wbr />Widgets</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.14)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.15)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Every widget places can offer: the ones extensions declare (<code class="inline">declare_widget</code>, see <a href="Bonfire.UI.Common.WidgetModule.html"><code class="inline">Bonfire.UI.Common.WidgetModule</code></a>), and the custom ones admins write in instance settings.</p><p>A custom widget is stored at instance scope under <code class="inline">[Bonfire.UI.Common.Widgets, :custom, slug]</code> as <code class="inline">%{title:, text:, width:}</code>, and offered as <code class="inline">custom_&lt;slug&gt;</code>, rendered as markdown by <code class="inline">Bonfire.UI.Common.WidgetTextLive</code>. One without text isn't offered.</p>
+<p>Every widget places can offer: the ones extensions declare (<code class="inline">declare_widget</code>, see <a href="Bonfire.UI.Common.WidgetModule.html"><code class="inline">Bonfire.UI.Common.WidgetModule</code></a>), and the custom ones admins write in instance settings.</p><p>A custom widget is stored at instance scope under <code class="inline">[Bonfire.UI.Common.Widgets, :custom, slug]</code> as <code class="inline">%{title:, text:, width:}</code>, and offered as <code class="inline">custom_&lt;slug&gt;</code>, rendered as markdown by <code class="inline">Bonfire.UI.Common.WidgetTextLive</code>. One without text isn't offered. The slug is generated, so renaming a widget keeps its place and its embeds.</p>
     </section>
 
 </div>
@@ -177,11 +177,31 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#custom_name/2" data-no-tooltip="" translate="no">custom_name(title, text)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What a custom widget is called in lists: its title, else the start of its text.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#declared/0" data-no-tooltip="" translate="no">declared()</a>
 
       </div>
 
         <div class="summary-synopsis"><p>The widgets extensions declare.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete_custom/2" data-no-tooltip="" translate="no">delete_custom(slug, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Deletes a custom widget, so every place and embed loses it.</p></div>
 
     </div>
 
@@ -277,6 +297,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#save_custom/3" data-no-tooltip="" translate="no">save_custom(slug, attrs, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Saves a custom widget's <code class="inline">%{title:, text:, width:}</code> at instance scope: a new one when <code class="inline">slug</code> is nil. <code class="inline">opts</code> are <code class="inline">Settings.put/3</code>'s, which refuses anyone but an admin.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#save_order/3" data-no-tooltip="" translate="no">save_order(place, widgets, opts)</a>
 
       </div>
@@ -291,7 +321,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Widgets in the order a drop left them: <code class="inline">order</code> is the <code class="inline">Draggable</code> hook's <code class="inline">target_order</code>, matched by <code class="inline">key_fun</code>; unnamed ones go last.</p></div>
+        <div class="summary-synopsis"><p>Widgets in the order a drop left them: <code class="inline">order</code> is the <code class="inline">Draggable</code> hook's <code class="inline">target_order</code>, matched by <code class="inline">key_fun</code>.</p></div>
 
     </div>
 
@@ -319,7 +349,7 @@ Bonfire
       <h1 class="signature" translate="no">areas(place_module)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L187" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L228" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -341,7 +371,7 @@ Bonfire
       <h1 class="signature" translate="no">bust_embed(id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L299" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L353" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -363,7 +393,7 @@ Bonfire
       <h1 class="signature" translate="no">by_ids(ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L252" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L306" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -385,7 +415,7 @@ Bonfire
       <h1 class="signature" translate="no">custom()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L320" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L374" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -395,6 +425,32 @@ Bonfire
   <section class="docstring">
 
 <p>The custom widgets admins wrote, leaving out any without text. Instance settings are mirrored into config, so they're read from there.</p>
+  </section>
+</section>
+<section class="detail" id="custom_name/2">
+
+  <div class="detail-header">
+    <a href="#custom_name/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">custom_name(title, text)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L415" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What a custom widget is called in lists: its title, else the start of its text.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.UI.Common.Widgets</span><span class="o">.</span><span class="n">custom_name</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;Start here&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Read **the guide**&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;Start here&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.UI.Common.Widgets</span><span class="o">.</span><span class="n">custom_name</span><span class="p" data-group-id="group-2">(</span><span class="no">nil</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Read **the guide**</span><span class="se">\n</span><span class="se">\n</span><span class="s">Then say hello&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;Read the guide&quot;</span></code></pre>
   </section>
 </section>
 <section class="detail" id="declared/0">
@@ -407,7 +463,7 @@ Bonfire
       <h1 class="signature" translate="no">declared()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L317" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L371" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -417,6 +473,28 @@ Bonfire
   <section class="docstring">
 
 <p>The widgets extensions declare.</p>
+  </section>
+</section>
+<section class="detail" id="delete_custom/2">
+
+  <div class="detail-header">
+    <a href="#delete_custom/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete_custom(slug, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L396" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Deletes a custom widget, so every place and embed loses it.</p>
   </section>
 </section>
 <section class="detail" id="embed_snippet/2">
@@ -431,7 +509,7 @@ Bonfire
       <h1 class="signature" translate="no">embed_snippet(id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L286" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L340" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -454,7 +532,7 @@ Bonfire
       <h1 class="signature" translate="no">embed_tag(id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L278" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L332" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -477,7 +555,7 @@ Bonfire
       <h1 class="signature" translate="no">embeddable(id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L242" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L296" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -499,7 +577,7 @@ Bonfire
       <h1 class="signature" translate="no">for_place(place, context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L20" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L42" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -523,7 +601,7 @@ Bonfire
       <h1 class="signature" translate="no">offered(place, context, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L72" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L94" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -547,7 +625,7 @@ Bonfire
       <h1 class="signature" translate="no">offered_on_page(place_module, context, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L136" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L161" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -569,7 +647,7 @@ Bonfire
       <h1 class="signature" translate="no">order_key(arg)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L159" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L200" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -595,7 +673,7 @@ Bonfire
       <h1 class="signature" translate="no">place_assigns(place_module, user, removed \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L53" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -617,7 +695,7 @@ Bonfire
       <h1 class="signature" translate="no">registry()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L312" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L366" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -627,6 +705,28 @@ Bonfire
   <section class="docstring">
 
 <p>Every widget, declared and custom, as <code class="inline">declared_widget/0</code> maps.</p>
+  </section>
+</section>
+<section class="detail" id="save_custom/3">
+
+  <div class="detail-header">
+    <a href="#save_custom/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">save_custom(slug, attrs, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L385" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Saves a custom widget's <code class="inline">%{title:, text:, width:}</code> at instance scope: a new one when <code class="inline">slug</code> is nil. <code class="inline">opts</code> are <code class="inline">Settings.put/3</code>'s, which refuses anyone but an admin.</p>
   </section>
 </section>
 <section class="detail" id="save_order/3">
@@ -639,7 +739,7 @@ Bonfire
       <h1 class="signature" translate="no">save_order(place, widgets, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L150" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L191" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -661,7 +761,7 @@ Bonfire
       <h1 class="signature" translate="no">sort_dropped(widgets, order, key_fun)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L143" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/components/widgets/widgets.ex#L178" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -670,7 +770,11 @@ Bonfire
 
   <section class="docstring">
 
-<p>Widgets in the order a drop left them: <code class="inline">order</code> is the <code class="inline">Draggable</code> hook's <code class="inline">target_order</code>, matched by <code class="inline">key_fun</code>; unnamed ones go last.</p>
+<p>Widgets in the order a drop left them: <code class="inline">order</code> is the <code class="inline">Draggable</code> hook's <code class="inline">target_order</code>, matched by <code class="inline">key_fun</code>.</p><p>The page doesn't know about hidden widgets, so <code class="inline">order</code> doesn't name them: each stays right after the widget it followed (or first, if it followed none), so that showing it again puts it back there.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.UI.Common.Widgets</span><span class="o">.</span><span class="n">sort_dropped</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hidden&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p" data-group-id="group-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p" data-group-id="group-3">]</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="ni">&amp;1</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-4">[</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hidden&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p" data-group-id="group-4">]</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">Bonfire.UI.Common.Widgets</span><span class="o">.</span><span class="n">sort_dropped</span><span class="p" data-group-id="group-5">(</span><span class="p" data-group-id="group-6">[</span><span class="s">&quot;hidden&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p" data-group-id="group-6">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-7">[</span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p" data-group-id="group-7">]</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="ni">&amp;1</span><span class="p" data-group-id="group-5">)</span><span class="w">
+</span><span class="p" data-group-id="group-8">[</span><span class="s">&quot;hidden&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p" data-group-id="group-8">]</span></code></pre>
   </section>
 </section>
 

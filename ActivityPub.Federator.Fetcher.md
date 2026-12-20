@@ -12,7 +12,7 @@ Applies to fetching of both ancestor (reply-to) and child (reply) objects.
 
 # `cache_fetch_error`
 
-Remembers that fetching `id` just failed, where the checks before a fetch read it (`Object.get_cached(ap_id: id)`), so that the threads and collections naming it don't each fetch it again. Kept for `[:activity_pub, :fetch_error_cache_ttl]` (default a minute), short so that a later request, eg. joining a group whose collection could not be read when it was found, tries again; `false` or `0` caches no errors.
+Remembers that fetching `id` just failed, and why (`reason`, as the fetch gave it: `:not_found` for a 404 or 410, the refusal for a 403, `:network_error` for no answer, `:invalid_json`), as `{:error, {:remote_error, reason}}`, where the checks before a fetch read it (`Object.get_cached(ap_id: id)`), so that the threads and collections naming it don't each fetch it again. Kept for `[:activity_pub, :fetch_error_cache_ttl]` (default a minute), short so that a later request, eg. joining a group whose collection could not be read when it was found, tries again; `false` or `0` caches no errors.
 
 # `cached_or_handle_incoming`
 

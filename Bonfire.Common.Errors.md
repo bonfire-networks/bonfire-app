@@ -140,6 +140,21 @@ Sentry `before_send` callback that removes client IP addresses from every event,
 
 It also drops `Bonfire.Fail` and `Bonfire.Fail.Auth` exceptions with a 4xx status (eg. not found or unauthorized), since these are expected outcomes rather than bugs.
 
+# `sentry_capture`
+
+What `debug_log/5` sends to Sentry for a logged error, as `{function, args}` for the `Sentry` module, or nil when it sends nothing.
+
+- An exception (or `{:error, exception}`) goes to `Sentry.capture_exception/2`, with the stacktrace when there is one.
+- Any other error goes to `Sentry.capture_message/2`, titled with the log message when it is a string, else with the inspected error. The inspected error is in `extra` as `:error`, and the stacktrace is attached when there is one.
+- `extra` is the log message: as is when it is a map (eg. a failed job's id, queue, worker and args), else as `:message`.
+- A `:uri` in a map log message (eg. the page of a LiveView error) is the event's request URL. It replaces the URL of the process's request context, if one is set.
+- Nothing is sent (nil) for a failed job (a map log message with `:queue`, as `Bonfire.Common.Telemetry` logs it) of a queue the Federation Status page lists (`Bonfire.Common.ObanPresets.federation_queues/0`): the page shows it, and Sentry's Oban integration reports its last attempt. A job of any other queue is sent on every attempt.
+
+Limits: a title is grouped by Sentry as written, so a log message that inlines ids makes one issue per id; log a fixed message and put the ids in a map instead. A message containing `%s` is read by Sentry as an interpolation marker. An error logged outside a request (eg. in a job) has no URL unless its log message carries a `:uri`.
+
+    iex> Bonfire.Common.Errors.sentry_capture("Not found or permitted", nil, nil)
+    {:capture_message, ["Not found or permitted", [extra: %{error: "nil", message: "Not found or permitted"}]]}
+
 # `sentry_report_fetch_refused`
 
 Telemetry handler for `[:activity_pub, :fetch, :refused]`: sends the refusals `fetch_refused_sentry_event/1` picks to Sentry. Does nothing when Sentry is not loaded.

@@ -209,6 +209,10 @@ Finds the thread for a reply.
     iex> find_thread(%{thread_id: "456"}, user)
     {:ok, %{id: "456", ...}}
 
+# `ids_in_same_thread`
+
+The ids of everything in the thread that a post or message belongs to, itself included. Does not check boundaries, so only use it to narrow down something the user may already access.
+
 # `init_parent_replied`
 
 Initializes a parent replied record.

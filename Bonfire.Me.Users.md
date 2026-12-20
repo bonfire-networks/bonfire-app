@@ -156,6 +156,17 @@ Clears cached values for testing. Call this in test setup/teardown.
 
 Creates a remote user
 
+# `email_admins`
+
+Emails each admin at their account's address, for what whoever runs the instance has to know (eg. a system alert, a failed payment job). Not the instance's sender address (`MAIL_FROM`), which is often a mailbox nobody reads. Returns the addresses emailed, so `[]` when no admin has an email address.
+
+Opts: `html_body`, added to the plain text one.
+
+Limits: it reads the admins from the database, so it raises when the database can't be reached (eg. a full disk); a caller that must still be heard then needs its own fallback, as `Bonfire.Common.Telemetry.SystemMonitor.send_alert/2` has. It sends one email per admin, in the calling process, so a caller that mustn't wait should call it from a task. An admin's account with no email address (eg. made from the console) is skipped, with a warning.
+
+    iex> Bonfire.Me.Users.email_admins("Something needs an admin", "What happened")
+    ["admin@example.local"]
+
 # `enqueue_delete`
 
 # `federation_module`

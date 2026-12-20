@@ -1,6 +1,10 @@
 # `Bonfire.UI.Common.ComponentID`
 [🔗](https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/component_id.ex#L1)
 
+# `component_ids`
+
+The ids of the components saved for an object in this process. Doesn't warn when there are none, unlike `send_updates/4`.
+
 # `deterministic_id`
 
 # `handle_info`

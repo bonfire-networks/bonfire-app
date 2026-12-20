@@ -3,7 +3,7 @@
 
 Every widget places can offer: the ones extensions declare (`declare_widget`, see `Bonfire.UI.Common.WidgetModule`), and the custom ones admins write in instance settings.
 
-A custom widget is stored at instance scope under `[Bonfire.UI.Common.Widgets, :custom, slug]` as `%{title:, text:, width:}`, and offered as `custom_<slug>`, rendered as markdown by `Bonfire.UI.Common.WidgetTextLive`. One without text isn't offered.
+A custom widget is stored at instance scope under `[Bonfire.UI.Common.Widgets, :custom, slug]` as `%{title:, text:, width:}`, and offered as `custom_<slug>`, rendered as markdown by `Bonfire.UI.Common.WidgetTextLive`. One without text isn't offered. The slug is generated, so renaming a widget keeps its place and its embeds.
 
 # `areas`
 
@@ -21,9 +21,23 @@ The declared widgets with these `ids`, in that order, as `Bonfire.UI.Common.Widg
 
 The custom widgets admins wrote, leaving out any without text. Instance settings are mirrored into config, so they're read from there.
 
+# `custom_name`
+
+What a custom widget is called in lists: its title, else the start of its text.
+
+    iex> Bonfire.UI.Common.Widgets.custom_name("Start here", "Read **the guide**")
+    "Start here"
+
+    iex> Bonfire.UI.Common.Widgets.custom_name(nil, "Read **the guide**\n\nThen say hello")
+    "Read the guide"
+
 # `declared`
 
 The widgets extensions declare.
+
+# `delete_custom`
+
+Deletes a custom widget, so every place and embed loses it.
 
 # `embed_snippet`
 
@@ -79,13 +93,25 @@ With `scope: :instance`, the instance's defaults, for its settings (see `offered
 
 Every widget, declared and custom, as `declared_widget/0` maps.
 
+# `save_custom`
+
+Saves a custom widget's `%{title:, text:, width:}` at instance scope: a new one when `slug` is nil. `opts` are `Settings.put/3`'s, which refuses anyone but an admin.
+
 # `save_order`
 
 Saves a place's order, hidden widgets included so they keep their place.
 
 # `sort_dropped`
 
-Widgets in the order a drop left them: `order` is the `Draggable` hook's `target_order`, matched by `key_fun`; unnamed ones go last.
+Widgets in the order a drop left them: `order` is the `Draggable` hook's `target_order`, matched by `key_fun`.
+
+The page doesn't know about hidden widgets, so `order` doesn't name them: each stays right after the widget it followed (or first, if it followed none), so that showing it again puts it back there.
+
+    iex> Bonfire.UI.Common.Widgets.sort_dropped(["a", "hidden", "b", "c"], ["a", "c", "b"], & &1)
+    ["a", "hidden", "c", "b"]
+
+    iex> Bonfire.UI.Common.Widgets.sort_dropped(["hidden", "a", "b"], ["b", "a"], & &1)
+    ["hidden", "b", "a"]
 
 ---
 

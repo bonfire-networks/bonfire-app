@@ -17,6 +17,10 @@ Adds a note to the job's `meta["notes"]`, which Federation Status shows with the
 
 One UPDATE of the job's row. Does nothing without a job row (Oban's inline test mode, or a caller with no job).
 
+# `unwrap_remembered_error`
+
+A failed fetch that is still remembered (`ActivityPub.Federator.Fetcher.cache_fetch_error/2`) reaches a job as `{:error, {:remote_error, reason}}`: it is read as the fetch gave it (`{:error, reason}`), so that gone from its origin is cancelled and no answer is retried, as when it was fetched now.
+
 # `worker_args`
 
 ---

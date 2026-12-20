@@ -1,4 +1,4 @@
-# Bonfire v1.1.3-community-alpha.14 - API Reference
+# Bonfire v1.1.3-community-alpha.15 - API Reference
 
 ## Modules
 
@@ -125,6 +125,7 @@ These handle common patterns like Phoenix LiveView attribute conversion.
   - [Bonfire.UI.Common.LivePlugs.Csrf](Bonfire.UI.Common.LivePlugs.Csrf.md)
   - [Bonfire.UI.Common.LivePlugs.Helpers](Bonfire.UI.Common.LivePlugs.Helpers.md): Like a plug, but for a liveview
   - [Bonfire.UI.Common.LivePlugs.Locale](Bonfire.UI.Common.LivePlugs.Locale.md)
+  - [Bonfire.UI.Common.LivePlugs.RequireUidParams](Bonfire.UI.Common.LivePlugs.RequireUidParams.md): Answers 404 for a request whose path params are not IDs, before the view loads anything: no query, boundary check or render.
   - [Bonfire.UI.Common.LivePlugs.StaticChanged](Bonfire.UI.Common.LivePlugs.StaticChanged.md)
   - [Bonfire.UI.Common.LogStreamHandler](Bonfire.UI.Common.LogStreamHandler.md): An Erlang `:logger` handler that fans every (matching) log event out over `Bonfire.Common.PubSub` so the admin LiveDashboard logs page can stream logs in real time.
   - [Bonfire.UI.Common.LogStreamManager](Bonfire.UI.Common.LogStreamManager.md): Owns the lifecycle of `Bonfire.UI.Common.LogStreamHandler` and the live (shared) filter for
@@ -202,6 +203,7 @@ router — so including or excluding this extension needs no edit to the app rep
 
   - [Bonfire.UI.Groups](Bonfire.UI.Groups.md): 
 Pages and UI components for groups in Bonfire.
+  - [Bonfire.UI.Groups.GroupUpdates](Bonfire.UI.Groups.GroupUpdates.md): The group tiles and feed filters shared by the /groups page and its dashboard widget, so both show the same groups and posts.
   - [Bonfire.UI.Groups.LiveHandler](Bonfire.UI.Groups.LiveHandler.md)
   - [Bonfire.UI.Groups.Routes](Bonfire.UI.Groups.Routes.md)
   - [Bonfire.UI.Groups.RuntimeConfig](Bonfire.UI.Groups.RuntimeConfig.md)
@@ -697,12 +699,14 @@ recording ID cutoffs (`Bonfire.Common.Settings.IdCutoffs`), and one-off data rol
   - [Bonfire.Common.StartupTimer](Bonfire.Common.StartupTimer.md): Open the console without starting the app: `iex -S mix run --no-start` or `just imix run --no-start`
   - [Bonfire.Common.Swatches](Bonfire.Common.Swatches.md): A fixed set of named colours (Tailwind's 17 hues), for what has one colour out of a few rather than any colour: a topic, a group or a label.
   - [Bonfire.Common.Telemetry](Bonfire.Common.Telemetry.md): Boot-time wiring for logging/telemetry integrations (OTel, Sentry, Ecto/Oban/LiveView handlers), plus the span-end N+1 reporting handlers.
+  - [Bonfire.Common.Telemetry.DiskSpace](Bonfire.Common.Telemetry.DiskSpace.md): Watches the free space of the disks the instance uses, and sets a `{:disk_low, mount}` alarm on OTP's `:alarm_handler` when one has less than its minimum, which `Bonfire.Common.Telemetry.SystemMonitor` reports. The alarm is cleared once the disk has enough space again.
   - [Bonfire.Common.Telemetry.LoadTestCapture](Bonfire.Common.Telemetry.LoadTestCapture.md): On-demand, in-memory capture of ONLY slow DB queries, slow connection checkouts (pool wait), and slow HTTP requests. 
 For load testing without drowning in Bonfire's normal logs.
   - [Bonfire.Common.Telemetry.Metrics](Bonfire.Common.Telemetry.Metrics.md)
   - [Bonfire.Common.Telemetry.Storage](Bonfire.Common.Telemetry.Storage.md): Keeps a short in-memory history per metric, so LiveDashboard charts open with context.
   - [Bonfire.Common.Telemetry.StormRecorder](Bonfire.Common.Telemetry.StormRecorder.md): On-demand storm attribution recorder. Start it right before a load experiment (e.g. posting from a many-followers account), it snapshots system state every `interval_ms` into a bounded in-memory ring, auto-stops after its window, and `dump/1` prints a paste-able summary and returns the raw snapshots. Zero cost when not running: the telemetry handlers attach on `start` and DETACH on stop, nothing is measured between runs.
-  - [Bonfire.Common.Telemetry.SystemMonitor](Bonfire.Common.Telemetry.SystemMonitor.md)
+  - [Bonfire.Common.Telemetry.SystemMonitor](Bonfire.Common.Telemetry.SystemMonitor.md): The handler of OTP's `:alarm_handler`, registered by `Bonfire.Common.Telemetry.setup_system_monitor/0`: each alarm set is logged as a warning and, in prod, emailed to the admins (see `send_alert/2`). Alarms come from `os_mon` (see `config :os_mon` for the thresholds; its `disk_almost_full` only for the disks `Bonfire.Common.Telemetry.DiskSpace` watches), from `Bonfire.Common.Telemetry.DiskSpace` (`disk_low`) and from `Bonfire.Common.Overload`.
+
   - [Bonfire.Common.Test.Interactive](Bonfire.Common.Test.Interactive.md): This utility allows to get the same effect of using
 `fcwatch | mix test --stale --listen-on-stdin` to watch for
 code changes and run stale tests, but with more control and
