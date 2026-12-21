@@ -215,9 +215,10 @@ jobs:
         run: mix -v
       -
         name: Install mix tools
-        # outside the project: Mix loads mix.exs first, and without Hex it can't resolve hex deps
+        # outside the project: Mix loads mix.exs first, and without Hex it can't resolve hex deps. The copied .tool-versions lets mise resolve the pinned erlang/elixir there.
         working-directory: ${{ runner.temp }}
         run: |
+          cp "$GITHUB_WORKSPACE/.tool-versions" .
           mix local.hex --force
           mix local.rebar --force
       -
