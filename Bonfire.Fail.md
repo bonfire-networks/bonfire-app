@@ -61,13 +61,13 @@ Retrieves the error details for a given error term.
 ## Examples
 
     iex> Bonfire.Fail.get_error(:not_found)
-    {404, "%s Not Found."}
+    {404, "%s Not Found"}
 
     iex> Bonfire.Fail.get_error(404)
-    {:not_found, "%s Not Found."}
+    {:not_found, "%s Not Found"}
     
     iex> Bonfire.Fail.get_error("not_found")
-    {404, "%s Not Found."}
+    {404, "%s Not Found"}
 
 # `get_error_msg`
 
