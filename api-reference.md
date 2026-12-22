@@ -807,6 +807,7 @@ File management extension for Bonfire.
   - [Bonfire.Files.RemoteMediaPresets](Bonfire.Files.RemoteMediaPresets.md): Where the media of other servers is kept, as a consumer of `Bonfire.Common.Settings.Calm` (as `Bonfire.Common.ObanPresets` is).
   - [Bonfire.Files.RemoteMediaWorker](Bonfire.Files.RemoteMediaWorker.md): Stores the file of one remote attachment on its row (see `Bonfire.Files.cache_remote/2`). One job per row, in a queue of its own, so a slow origin holds no other work. A failed fetch is not tried again: the row stays a link to its origin.
 
+  - [Bonfire.Files.RemoteTestServers](Bonfire.Files.RemoteTestServers.md): Real local servers (`Bonfire.Common.HTTP.TestServer`) for the tests of what is fetched from a URL. Each is started for the test that calls it, allowlisted for the SSRF check in the calling process, and reports to the calling process what happened to it: `{tag, :hit}` for each request, and a count of what it sent when it ended, `{tag, :closed, sent}` when a write failed because the client closed the connection and `{tag, :finished, sent}` when it had nothing more to send. That is what shows how far a download got, and that a refusal closed the connection.
   - [Bonfire.Files.ResponsiveImage](Bonfire.Files.ResponsiveImage.md): Resizes images at compile time (when possible) or runtime
   - [Bonfire.Files.Routes](Bonfire.Files.Routes.md)
   - [Bonfire.Files.RuntimeConfig](Bonfire.Files.RuntimeConfig.md)
