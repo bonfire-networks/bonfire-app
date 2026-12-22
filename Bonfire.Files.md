@@ -180,6 +180,12 @@ These are skipped by `ap_publish_activity/1`, which only handles media we host.
 
 # `ap_receive_attachments`
 
+Media for the attachments of an incoming AS2 object: `attachments` is one or a list of them, and the second argument is the primary image (an attachment or its URL), or `true`/`false` to say whether `attachments` are primary images.
+
+Each file is kept as a link to its origin: nothing is downloaded here (a `Link` with no text is unfurled). Its type is its `mediaType`, else the one its extension gives. An `Image`, `Video` or `Audio` with neither is `image/*`, `video/*` or `audio/*`, and gets its real type if its file is stored here (see `cache_remote/2`).
+
+Limit: what a URL answers is only checked when the file is fetched, so a link whose file is never stored here (eg. public media that stays at its origin) keeps the kind the sender said, even if the URL is not such a file, and one refused at the fetch stays a link.
+
 # `ap_receive_local_attachment`
 
 Media for an AS2 attachment whose file we already hold, such as a picture inside an account archive: `path` is stored on our server, and the attachment gives what a remote one would (alt text, media type).
@@ -229,6 +235,10 @@ Refuses an image that declares more pixels than `:max_image_megapixels` allows: 
 The name of this instance's own storage, `"local"` or `"s3"`, as uploads use it (see `Bonfire.Files.CapsuleIntegration.Attacher.storages/2`). A storage name we don't know (eg. in an older URL) is this one.
 
 # `definition_module`
+
+The definition (uploader) for a file of the `media_type` in `file_info`, or `{:error, reason}` for a type no definition takes. `module` is used instead of the document definition, and when `file_info` has no `media_type`.
+
+`image/*`, `video/*` and `audio/*` are what a remote file has when only its kind is known (see `ap_receive_attachments/3`): they give the image, video and document definition, whose checks on the fetched file then decide whether it is taken, and what its type is. Limit: audio has no definition of its own, so a file of kind `audio/*` is stored if it is of any type the document definition takes (eg. a PDF).
 
 # `delete`
 

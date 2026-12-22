@@ -14,6 +14,12 @@ A proof or LD signature covers the exact bytes its signer produced, so on a copy
 
 # `fix_actor`
 
+Sets `actor` to the one author of the object we can vouch for, and keeps `attributedTo` as it was sent (copying `actor` into it when it is missing).
+
+The vouched author is `opts[:signed_by]` when the object names them (as `actor` or in `attributedTo`), else the first it names on the host of its `id`, and is moved to the front of an `attributedTo` list. With none, `actor` is the sent `actor` or first entry, for origin containment to refuse as it would.
+
+Only `actor` is checked: the other `attributedTo` entries may name anyone, from any server, so must not be shown as authors on their word alone.
+
 # `fix_addressing`
 
 # `fix_attachments`

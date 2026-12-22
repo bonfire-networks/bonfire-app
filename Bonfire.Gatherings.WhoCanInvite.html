@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-4E38FF73.js"></script>
+    <script defer src="dist/sidebar_items-7E95FC7D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Who may invite people to an event that only invited people may attend (membership <code class="inline">invite_only</code>), as the choice made when it was created. It is kept in the <code class="inline">info</code> map of the event's <code class="inline">extra_info</code> (<code class="inline">&quot;who_can_invite&quot;</code>), with the links, since it is one value that belongs to that event alone and is read only when someone invites.</p><p>The levels:</p><ul><li><code class="inline">&quot;organisers&quot;</code> - those who hold <code class="inline">:invite</code> on the event can invite (the organiser always does), and the people they invite do not get it</li><li><code class="inline">&quot;one_level&quot;</code> - the people invited by the organiser (or by someone who holds <code class="inline">:administer</code> or <code class="inline">:mediate</code> on the event) get <code class="inline">:invite</code>, and the people they invite do not (the default)</li><li><code class="inline">&quot;chain&quot;</code> - everyone invited gets <code class="inline">:invite</code></li></ul><p>The choice a person makes for events they create comes from the <code class="inline">[:bonfire_gatherings, :default_who_can_invite]</code> setting.</p>
+<p>Who may invite people to an event. It is set as <code class="inline">:invite</code> grants on the event's own ACL, so whether someone may is one <code class="inline">can?(person, :invite, event)</code>.</p><p>Invitations are offered only where the event is hosted, so nobody gets <code class="inline">:invite</code> on an event hosted elsewhere. On one hosted here that is not invite only, anyone who can see it may (<a href="#grant_viewers/1"><code class="inline">grant_viewers/1</code></a>). On one only invited people may attend (membership <code class="inline">invite_only</code>), it is the choice made when it was created, kept in the <code class="inline">info</code> map of the event's <code class="inline">extra_info</code> (<code class="inline">&quot;who_can_invite&quot;</code>), with the links, since it is one value that belongs to that event alone and is read only when someone invites.</p><p>Limitations: the grants are made when the event is created or received, so someone it is shown to only later gets none, and making it invite only later does not take back those made before.</p><p>The levels of an invite-only event:</p><ul><li><code class="inline">&quot;organisers&quot;</code> - those who hold <code class="inline">:invite</code> on the event can invite (the organiser always does), and the people they invite do not get it</li><li><code class="inline">&quot;one_level&quot;</code> - the people invited by the organiser (or by someone who holds <code class="inline">:administer</code> or <code class="inline">:mediate</code> on the event) get <code class="inline">:invite</code>, and the people they invite do not (the default)</li><li><code class="inline">&quot;chain&quot;</code> - everyone invited gets <code class="inline">:invite</code></li><li><code class="inline">&quot;anyone_who_can_see&quot;</code> - whoever can see the event gets <code class="inline">:invite</code>, invited or not, and so does everyone invited</li></ul><p>The choice a person makes for events they create comes from the <code class="inline">[:bonfire_gatherings, :default_who_can_invite]</code> setting.</p>
     </section>
 
 </div>
@@ -167,6 +167,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#grant_viewers/1" data-no-tooltip="" translate="no">grant_viewers(event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Gives <code class="inline">:invite</code> on the event's own ACL (made if it has none) to everyone its boundaries let read it now (people, and circles such as local or guest), and to its creator. An event hosted elsewhere is left alone (<code class="inline">:ok</code>), as invitations are offered only where an event is hosted. Returns <code class="inline">:ok</code>, or the first refusal. Safe to repeat.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#level?/1" data-no-tooltip="" translate="no">level?(level)</a>
 
       </div>
@@ -201,7 +211,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Sets an invite-only event made here up for invitations: keeps its level (<code class="inline">level</code>, else the creator's default), and gives its creator <code class="inline">:invite</code> on the event's own ACL, which is made if it has none, so the invitations grant from it. Returns <code class="inline">:ok</code>, or <code class="inline">{:error, reason}</code>; nothing is done for a creator on another instance, whose host takes care of its invitations.</p></div>
+        <div class="summary-synopsis"><p>Sets an invite-only event made here up for invitations: keeps its level (<code class="inline">level</code>, else the creator's default), and gives its creator <code class="inline">:invite</code> on the event's own ACL, which is made if it has none, so the invitations grant from it. With the level <code class="inline">anyone_who_can_see</code>, those who can see it get it too (<a href="#grant_viewers/1"><code class="inline">grant_viewers/1</code></a>). Returns <code class="inline">:ok</code>, or <code class="inline">{:error, reason}</code>; nothing is done for a creator on another instance, whose host takes care of its invitations.</p></div>
 
     </div>
 
@@ -239,7 +249,7 @@ Bonfire
       <h1 class="signature" translate="no">cast(level)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L34" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -261,7 +271,7 @@ Bonfire
       <h1 class="signature" translate="no">default(user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -283,7 +293,7 @@ Bonfire
       <h1 class="signature" translate="no">get(event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L71" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L78" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -293,6 +303,28 @@ Bonfire
   <section class="docstring">
 
 <p>The level the event has, or the default one if none was kept.</p>
+  </section>
+</section>
+<section class="detail" id="grant_viewers/1">
+
+  <div class="detail-header">
+    <a href="#grant_viewers/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">grant_viewers(event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L124" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Gives <code class="inline">:invite</code> on the event's own ACL (made if it has none) to everyone its boundaries let read it now (people, and circles such as local or guest), and to its creator. An event hosted elsewhere is left alone (<code class="inline">:ok</code>), as invitations are offered only where an event is hosted. Returns <code class="inline">:ok</code>, or the first refusal. Safe to repeat.</p><p>No permission is checked: for when the event is made or received, or a data migration. Someone it is shown to later gets nothing until it is called again, and nothing is taken back from someone who can no longer read it (they cannot invite, as <a href="Bonfire.Gatherings.RSVPs.html#invite/4"><code class="inline">Bonfire.Gatherings.RSVPs.invite/4</code></a> asks that they read it). Costs a query for who reads it, and a write for each of them.</p>
   </section>
 </section>
 <section class="detail" id="level?/1">
@@ -305,7 +337,7 @@ Bonfire
       <h1 class="signature" translate="no">level?(level)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -327,7 +359,7 @@ Bonfire
       <h1 class="signature" translate="no">levels()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L28" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L34" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -349,7 +381,7 @@ Bonfire
       <h1 class="signature" translate="no">put(event, level)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L109" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L151" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -373,7 +405,7 @@ Bonfire
       <h1 class="signature" translate="no">set_up(event, creator, level \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L84" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -382,7 +414,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Sets an invite-only event made here up for invitations: keeps its level (<code class="inline">level</code>, else the creator's default), and gives its creator <code class="inline">:invite</code> on the event's own ACL, which is made if it has none, so the invitations grant from it. Returns <code class="inline">:ok</code>, or <code class="inline">{:error, reason}</code>; nothing is done for a creator on another instance, whose host takes care of its invitations.</p>
+<p>Sets an invite-only event made here up for invitations: keeps its level (<code class="inline">level</code>, else the creator's default), and gives its creator <code class="inline">:invite</code> on the event's own ACL, which is made if it has none, so the invitations grant from it. With the level <code class="inline">anyone_who_can_see</code>, those who can see it get it too (<a href="#grant_viewers/1"><code class="inline">grant_viewers/1</code></a>). Returns <code class="inline">:ok</code>, or <code class="inline">{:error, reason}</code>; nothing is done for a creator on another instance, whose host takes care of its invitations.</p><p>For an event that is not invite only, call <a href="#grant_viewers/1"><code class="inline">grant_viewers/1</code></a> instead: it has no level to keep.</p>
   </section>
 </section>
 <section class="detail" id="setting_keys/0">
@@ -395,7 +427,7 @@ Bonfire
       <h1 class="signature" translate="no">setting_keys()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L25" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/who_can_invite.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

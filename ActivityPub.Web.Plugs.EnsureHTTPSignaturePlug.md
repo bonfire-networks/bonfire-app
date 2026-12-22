@@ -21,6 +21,10 @@ Whether a fetch needs a signature under `mode` (see `ActivityPub.Config.signed_f
 
 # `unauthorized`
 
+Refuses a request that needs a signature: 401 with a JSON `error`, and the `Accept-Signature` header (see `ActivityPub.Utils.error_json/3`), then halts.
+
+The body is JSON as Mastodon's is, because some software (eg. Friendica) first looks up a URL unsigned and only asks again signed when the refusal is JSON or a 404. Limitation: the body is JSON whatever the request accepts.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-4E38FF73.js"></script>
+    <script defer src="dist/sidebar_items-7E95FC7D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -181,7 +181,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Declines someone's request to attend the event, as its organiser (or someone who may moderate it): it is marked ignored and nothing is sent to the person, who may ask again. Returns <code class="inline">:not_for_events</code> for any request that is not to attend an event.</p></div>
+        <div class="summary-synopsis"><p>Declines someone's request to attend the event, as its organiser (or someone who may moderate it): it is marked ignored, and they may ask again. Someone here is told nothing; someone elsewhere gets a <code class="inline">Reject</code> of their <code class="inline">Join</code>. Returns <code class="inline">:not_for_events</code> for any request that is not to attend an event.</p></div>
 
     </div>
 
@@ -257,6 +257,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#record_invitation/3" data-no-tooltip="" translate="no">record_invitation(inviter, invitee, event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Records an invitation that came from elsewhere (an <code class="inline">Invite</code> already received, by <a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>) for one of our people, as <a href="#invite/4"><code class="inline">invite/4</code></a> does, with nothing federated. Returns what <a href="#invite/4"><code class="inline">invite/4</code></a> does.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#remove/2" data-no-tooltip="" translate="no">remove(user, event)</a>
 
       </div>
@@ -282,6 +292,26 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>The events (of those given, or their ids) the person has a request to attend waiting for the organiser, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a> of their ids, in one query. No person, or no events, is an empty set with no query.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#settle_remote_request/3" data-no-tooltip="" translate="no">settle_remote_request(person, event, accepted?)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Settles the person's request to attend an event hosted elsewhere with its host's answer, and tells their open pages. Accepted, a pending request goes, they are recorded as going, and are notified of it. Refused, a pending request goes, and so does a going recorded by an earlier acceptance. Nothing is federated back. Returns <code class="inline">{:ok, :skipped}</code> when there was nothing to settle.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#withdraw_request/3" data-no-tooltip="" translate="no">withdraw_request(user, event, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Takes back the person's pending request to attend an event hosted elsewhere: the request goes, and the <code class="inline">Join</code> sent for it is withdrawn from the event's host (<a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>), unless <code class="inline">skip_federation: true</code>. Their recorded answer, if any, stays. Returns <code class="inline">{:ok, :withdrawn}</code>, or <code class="inline">{:ok, nil}</code> when nothing was pending.</p></div>
 
     </div>
 
@@ -311,7 +341,7 @@ Bonfire
       <h1 class="signature" translate="no">accept_request(decider, request_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L298" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L452" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -335,7 +365,7 @@ Bonfire
       <h1 class="signature" translate="no">answer(user, event, answer, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L38" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L41" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -344,7 +374,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Records the person's answer to the event, in place of any earlier one.</p><p>Refused (<code class="inline">{:error, message}</code>) if the person cannot read the event, or may not <code class="inline">:join</code> it, whether it is hosted here or elsewhere (its membership grants that: <code class="inline">open</code> to everyone, <code class="inline">local:members</code> to people of this instance; for an event hosted elsewhere only when its host takes answers over ActivityPub). Answering the same again changes nothing; a different answer deletes the earlier edge and its activity, and inserts the new one, in one transaction. The event's creator is notified of the answer, unless they gave it.</p><p>The answer to an event hosted elsewhere is sent to its organiser alone (see <a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>), once it is stored. The answer to an event hosted here is not federated.</p><p>An event hosted here that people ask to attend (its membership grants <code class="inline">:request</code> and not <code class="inline">:join</code>) takes going as a request to the organiser, who accepts or declines it (<a href="#accept_request/3"><code class="inline">accept_request/3</code></a>, <a href="#decline_request/3"><code class="inline">decline_request/3</code></a>); the answer is recorded when they accept. Interested and not going need no approval, so they are recorded at once.</p><p>Returns <code class="inline">{:ok, answer}</code>, the answer's struct with its <code class="inline">edge</code>: the same whether the answer is new, or already given. Returns <code class="inline">{:ok, :requested}</code> when going was sent as a request to attend, which is also the answer when it was already pending.</p>
+<p>Records the person's answer to the event, in place of any earlier one.</p><p>Refused (<code class="inline">{:error, message}</code>) if the person cannot read the event, or may not <code class="inline">:join</code> it, whether it is hosted here or elsewhere (its membership grants that: <code class="inline">open</code> to everyone, <code class="inline">local:members</code> to people of this instance; for an event hosted elsewhere only when its host takes answers over ActivityPub). Answering the same again changes nothing; a different answer deletes the earlier edge and its activity, and inserts the new one, in one transaction. The event's creator is notified of the answer, unless they gave it.</p><p>The answer to an event hosted elsewhere is sent to its organiser alone (see <a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>), once it is stored. The answer to an event hosted here is not federated.</p><p>An event hosted here that people ask to attend (its membership grants <code class="inline">:request</code> and not <code class="inline">:join</code>) takes going as a request to the organiser, who accepts or declines it (<a href="#accept_request/3"><code class="inline">accept_request/3</code></a>, <a href="#decline_request/3"><code class="inline">decline_request/3</code></a>); the answer is recorded when they accept. Interested and not going need no approval, so they are recorded at once, and take away a request still pending.</p><p>Returns <code class="inline">{:ok, answer}</code>, the answer's struct with its <code class="inline">edge</code>: the same whether the answer is new, or already given. Returns <code class="inline">{:ok, :requested}</code> when going was sent as a request to attend, which is also the answer when it was already pending.</p><p>Once the event has ended (<a href="Bonfire.Gatherings.Events.html#ended?/2"><code class="inline">Bonfire.Gatherings.Events.ended?/2</code></a>), no answer is given, changed or withdrawn: <code class="inline">{:error, :event_ended}</code>. Its <code class="inline">time_span</code> is read from the database here (one query), whatever the event passed in has loaded, as that may be from before it ended or was moved. <a href="#answer_for/5"><code class="inline">answer_for/5</code></a>, the organiser's decision, is not limited by this.</p>
   </section>
 </section>
 <section class="detail" id="answer_for/5">
@@ -359,7 +389,7 @@ Bonfire
       <h1 class="signature" translate="no">answer_for(decider, person, event, answer, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L70" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L168" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -381,7 +411,7 @@ Bonfire
       <h1 class="signature" translate="no">counts(events)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L525" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L690" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -405,7 +435,7 @@ Bonfire
       <h1 class="signature" translate="no">decline_request(decider, request_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L331" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L485" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -414,7 +444,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Declines someone's request to attend the event, as its organiser (or someone who may moderate it): it is marked ignored and nothing is sent to the person, who may ask again. Returns <code class="inline">:not_for_events</code> for any request that is not to attend an event.</p>
+<p>Declines someone's request to attend the event, as its organiser (or someone who may moderate it): it is marked ignored, and they may ask again. Someone here is told nothing; someone elsewhere gets a <code class="inline">Reject</code> of their <code class="inline">Join</code>. Returns <code class="inline">:not_for_events</code> for any request that is not to attend an event.</p>
   </section>
 </section>
 <section class="detail" id="grants_invitation?/2">
@@ -427,7 +457,7 @@ Bonfire
       <h1 class="signature" translate="no">grants_invitation?(inviter, event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L137" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L272" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -451,7 +481,7 @@ Bonfire
       <h1 class="signature" translate="no">invite(inviter, invitee, event, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L104" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L204" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -460,7 +490,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Invites the person to the event, as <code class="inline">inviter</code>, and tells them. Returns <code class="inline">{:ok, invited}</code> (an <code class="inline">Invited</code> with its <code class="inline">edge</code>: the invited person is the edge's subject, and the inviter the subject of its activity), or <code class="inline">{:ok, answer}</code> with their answer when they have answered already, in which case nothing is done. Inviting again is the same one invitation.</p><p>The inviter must be able to read the event, and not be the invitee. Then it depends on the event:</p><ul><li>An event hosted here that only invited people may attend (membership <code class="inline">invite_only</code>): the inviter must hold <code class="inline">:invite</code> on it (its creator always does), or the invitation is refused. The invitee is granted <code class="inline">:see</code>, <code class="inline">:read</code> and <code class="inline">:join</code> on the event's own ACL, and <code class="inline">:invite</code> too as the event's <a href="Bonfire.Gatherings.WhoCanInvite.html"><code class="inline">Bonfire.Gatherings.WhoCanInvite</code></a> level says: not at all for <code class="inline">organisers</code>, only when the inviter is the organiser or holds <code class="inline">:administer</code> or <code class="inline">:mediate</code> on the event for <code class="inline">one_level</code>, always for <code class="inline">chain</code>.</li><li>Any other event: a nudge. It is recorded and told, and nothing is granted, as the invitee could read and answer already. Someone who cannot read the event is refused (an error naming them), as there is nothing to nudge them to.</li></ul><p>The person's answer replaces the invitation. It is not counted. A new invitation to someone on another instance is sent on, once stored (<a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>, verb <code class="inline">:invite</code>), unless <code class="inline">skip_federation: true</code>; one to a person here is not.</p>
+<p>Invites the person to the event, as <code class="inline">inviter</code>, and tells them. Returns <code class="inline">{:ok, invited}</code> (an <code class="inline">Invited</code> with its <code class="inline">edge</code>: the invited person is the edge's subject, and the inviter the subject of its activity), or <code class="inline">{:ok, answer}</code> with their answer when they have answered already, in which case nothing is done. Inviting again is the same one invitation.</p><p>The inviter must be able to read the event, hold <code class="inline">:invite</code> on it (<a href="Bonfire.Gatherings.WhoCanInvite.html"><code class="inline">Bonfire.Gatherings.WhoCanInvite</code></a> says who does; its creator always does), and not be the invitee. Then it depends on the event:</p><ul><li>An event hosted here that only invited people may attend (membership <code class="inline">invite_only</code>): the invitee is granted <code class="inline">:see</code>, <code class="inline">:read</code> and <code class="inline">:join</code> on the event's own ACL, and <code class="inline">:invite</code> too as the event's <a href="Bonfire.Gatherings.WhoCanInvite.html"><code class="inline">Bonfire.Gatherings.WhoCanInvite</code></a> level says: not at all for <code class="inline">organisers</code>, only when the inviter is the organiser or holds <code class="inline">:administer</code> or <code class="inline">:mediate</code> on the event for <code class="inline">one_level</code>, always for <code class="inline">chain</code> and <code class="inline">anyone_who_can_see</code>.</li><li>Any other event: a nudge. It is recorded and told, and nothing is granted, as the invitee could read and answer already. Someone who cannot read the event is refused (an error naming them), as there is nothing to nudge them to.</li></ul><p>The person's answer replaces the invitation. It is not counted. A new invitation to someone on another instance is sent on, once stored (<a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>, verb <code class="inline">:invite</code>), unless <code class="inline">skip_federation: true</code>; one to a person here is not.</p><p>Once the event has ended (<a href="Bonfire.Gatherings.Events.html#ended?/2"><code class="inline">Bonfire.Gatherings.Events.ended?/2</code></a>), nobody is invited: <code class="inline">{:error, :event_ended}</code>, and nothing is stored, told or sent.</p>
   </section>
 </section>
 <section class="detail" id="list_for_organiser/2">
@@ -473,7 +503,7 @@ Bonfire
       <h1 class="signature" translate="no">list_for_organiser(user, event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L554" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L719" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -495,7 +525,7 @@ Bonfire
       <h1 class="signature" translate="no">list_requests_for_organiser(user, event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L371" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L530" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -517,7 +547,7 @@ Bonfire
       <h1 class="signature" translate="no">my_answer(user, event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L504" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L669" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -539,7 +569,7 @@ Bonfire
       <h1 class="signature" translate="no">my_answers(user, events_or_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L509" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L674" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -561,7 +591,7 @@ Bonfire
       <h1 class="signature" translate="no">possible_answers()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L25" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -571,6 +601,28 @@ Bonfire
   <section class="docstring">
 
 <p>The schemas an edge between a person and an event can have (the answers, and the invitation): at most one of them per person and event.</p>
+  </section>
+</section>
+<section class="detail" id="record_invitation/3">
+
+  <div class="detail-header">
+    <a href="#record_invitation/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">record_invitation(inviter, invitee, event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L248" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Records an invitation that came from elsewhere (an <code class="inline">Invite</code> already received, by <a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>) for one of our people, as <a href="#invite/4"><code class="inline">invite/4</code></a> does, with nothing federated. Returns what <a href="#invite/4"><code class="inline">invite/4</code></a> does.</p><p>An invitation to an event hosted here is taken only from someone who may invite to it (else <code class="inline">{:error, :may_not_invite}</code>). For one hosted elsewhere, its host decides who may invite, so <code class="inline">:invite</code> is not required of the inviter here. It lets the invitee see, read and join the event here only when it comes from the event's organiser, and never invite others to it, as only its host offers invitations; from anyone else it is a nudge, which grants nothing and is refused if the invitee cannot already see the event.</p><p>Not for invitations made here: use <a href="#invite/4"><code class="inline">invite/4</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="remove/2">
@@ -583,7 +635,7 @@ Bonfire
       <h1 class="signature" translate="no">remove(user, event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L460" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L623" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -592,7 +644,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Takes the person's answer to the event back, so they have none (which is not the same as &quot;not going&quot;), and the organiser's notification of it goes too. Returns <code class="inline">{:ok, answer}</code> with the answer that was removed, or <code class="inline">{:ok, nil}</code> when there was none.</p><p>Only the person's own answer is touched, so no boundary is checked. Nothing is federated: this is for an answer that was itself received over ActivityPub, being withdrawn.</p>
+<p>Takes the person's answer to the event back, so they have none (which is not the same as &quot;not going&quot;), and the organiser's notification of it goes too. Returns <code class="inline">{:ok, answer}</code> with the answer that was removed, or <code class="inline">{:ok, nil}</code> when there was none.</p><p>Only the person's own answer is touched, so no boundary is checked. Nothing is federated: this is for an answer that was itself received over ActivityPub, being withdrawn. <code class="inline">{:error, :event_ended}</code> once the event has ended (going by the <code class="inline">time_span</code> in the database, read here), as the answer stays as history.</p>
   </section>
 </section>
 <section class="detail" id="requested?/2">
@@ -605,7 +657,7 @@ Bonfire
       <h1 class="signature" translate="no">requested?(person, event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L269" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L423" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -627,7 +679,7 @@ Bonfire
       <h1 class="signature" translate="no">requested_ids(person, events_or_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L275" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L429" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -637,6 +689,52 @@ Bonfire
   <section class="docstring">
 
 <p>The events (of those given, or their ids) the person has a request to attend waiting for the organiser, as a <a href="https://elixir.hexdocs.pm/MapSet.html"><code class="inline">MapSet</code></a> of their ids, in one query. No person, or no events, is an empty set with no query.</p>
+  </section>
+</section>
+<section class="detail" id="settle_remote_request/3">
+
+  <div class="detail-header">
+    <a href="#settle_remote_request/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">settle_remote_request(person, event, accepted?)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L118" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Settles the person's request to attend an event hosted elsewhere with its host's answer, and tells their open pages. Accepted, a pending request goes, they are recorded as going, and are notified of it. Refused, a pending request goes, and so does a going recorded by an earlier acceptance. Nothing is federated back. Returns <code class="inline">{:ok, :skipped}</code> when there was nothing to settle.</p><p>No permission is checked: only for an answer already known to come from the event's host (<a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>). For an event hosted here, the organiser decides with <a href="#accept_request/3"><code class="inline">accept_request/3</code></a> and <a href="#decline_request/3"><code class="inline">decline_request/3</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="withdraw_request/3">
+
+    <span id="withdraw_request/2"></span>
+
+  <div class="detail-header">
+    <a href="#withdraw_request/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">withdraw_request(user, event, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvps.ex#L94" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Takes back the person's pending request to attend an event hosted elsewhere: the request goes, and the <code class="inline">Join</code> sent for it is withdrawn from the event's host (<a href="Bonfire.Gatherings.RSVPs.Federation.html"><code class="inline">Bonfire.Gatherings.RSVPs.Federation</code></a>), unless <code class="inline">skip_federation: true</code>. Their recorded answer, if any, stays. Returns <code class="inline">{:ok, :withdrawn}</code>, or <code class="inline">{:ok, nil}</code> when nothing was pending.</p><p>Only the person's own request is touched, so no boundary is checked. For an event hosted here, nothing was sent, so pass <code class="inline">skip_federation: true</code> (as when someone elsewhere undoes their <code class="inline">Join</code>); the organiser declines a request with <a href="#decline_request/3"><code class="inline">decline_request/3</code></a> instead. <code class="inline">{:error, :event_ended}</code> once the event has ended, going by the <code class="inline">time_span</code> in the database. Costs two queries when nothing is pending.</p>
   </section>
 </section>
 

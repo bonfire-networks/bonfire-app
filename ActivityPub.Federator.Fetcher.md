@@ -22,7 +22,7 @@ The AP id of the post that opens the thread `context` names, as its collection g
 
 # `created_object`
 
-The object a stored `Create` is about, with the `Create`'s pointer (what the adapter made of it): what storing an object returns, as a standalone object is stored inside a virtual `Create` (`Transformer.handle_incoming/2`). Anything else is returned as it is.
+The object a stored `Create` is about, with the `Create`'s pointer (what the adapter made of it): what storing an object returns, as a standalone object is stored inside a virtual `Create` (`Transformer.handle_incoming/2`). A `Create` that only names its object by id (one we already held, eg. ingested while its own thread `context` was being fetched) is followed to the stored object. Anything else is returned as it is, as is a `Create` whose object we don't hold.
 
 # `enqueue_fetch`
 

@@ -1,5 +1,5 @@
 # `Bonfire.Gatherings.Reindex`
-[🔗](https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/reindex.ex#L1)
+[🔗](https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/migrations/reindex.ex#L1)
 
 (Re)indexes events into the search index, in batches, eg. those made before events were indexed.
 

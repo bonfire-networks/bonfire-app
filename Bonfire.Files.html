@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-4E38FF73.js"></script>
+    <script defer src="dist/sidebar_items-7E95FC7D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -232,6 +232,8 @@ with which you need to define what media types are accepted for these types of u
 
       </div>
 
+        <div class="summary-synopsis"><p>Media for the attachments of an incoming AS2 object: <code class="inline">attachments</code> is one or a list of them, and the second argument is the primary image (an attachment or its URL), or <code class="inline">true</code>/<code class="inline">false</code> to say whether <code class="inline">attachments</code> are primary images.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -343,6 +345,8 @@ with which you need to define what media types are accepted for these types of u
         <a href="#definition_module/2" data-no-tooltip="" translate="no">definition_module(module \\ nil, file_info)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The definition (uploader) for a file of the <code class="inline">media_type</code> in <code class="inline">file_info</code>, or <code class="inline">{:error, reason}</code> for a type no definition takes. <code class="inline">module</code> is used instead of the document definition, and when <code class="inline">file_info</code> has no <code class="inline">media_type</code>.</p></div>
 
     </div>
 
@@ -848,7 +852,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">all_allowed_media_types()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L715" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L726" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -870,7 +874,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">ap_image_object(url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2122" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2134" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -894,7 +898,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">ap_merge_media(object, media, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1910" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1921" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -916,7 +920,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">ap_publish_activity(medias)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1930" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1941" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -938,7 +942,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">ap_publish_link(medias)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2072" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2084" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -960,7 +964,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">ap_receive_attachments(creator, primary_image, attachments)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2210" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2229" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -969,7 +973,7 @@ the upload.</p></div>
 
   <section class="docstring">
 
-
+<p>Media for the attachments of an incoming AS2 object: <code class="inline">attachments</code> is one or a list of them, and the second argument is the primary image (an attachment or its URL), or <code class="inline">true</code>/<code class="inline">false</code> to say whether <code class="inline">attachments</code> are primary images.</p><p>Each file is kept as a link to its origin: nothing is downloaded here (a <code class="inline">Link</code> with no text is unfurled). Its type is its <code class="inline">mediaType</code>, else the one its extension gives. An <code class="inline">Image</code>, <code class="inline">Video</code> or <code class="inline">Audio</code> with neither is <code class="inline">image/*</code>, <code class="inline">video/*</code> or <code class="inline">audio/*</code>, and gets its real type if its file is stored here (see <a href="#cache_remote/2"><code class="inline">cache_remote/2</code></a>).</p><p>Limit: what a URL answers is only checked when the file is fetched, so a link whose file is never stored here (eg. public media that stays at its origin) keeps the kind the sender said, even if the URL is not such a file, and one refused at the fetch stays a link.</p>
   </section>
 </section>
 <section class="detail" id="ap_receive_local_attachment/3">
@@ -982,7 +986,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">ap_receive_local_attachment(creator_or_context, path, attachment)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2377" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2401" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1004,7 +1008,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">ap_receive_media(creator, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2187" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2199" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1026,7 +1030,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">ap_transform_url(urls, target_host, target_actor_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2128" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2140" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1118,7 +1122,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">cached_entrepot_storage_url(path, storage \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1229" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1240" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1144,7 +1148,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">cached_entrepot_url(locator, version \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1253" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1264" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1188,7 +1192,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">data_url(content, mime_type)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1431" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1442" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1210,7 +1214,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">default_storage_name()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1287" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1298" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1234,7 +1238,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">definition_module(module \\ nil, file_info)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L682" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L687" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1243,7 +1247,7 @@ the upload.</p></div>
 
   <section class="docstring">
 
-
+<p>The definition (uploader) for a file of the <code class="inline">media_type</code> in <code class="inline">file_info</code>, or <code class="inline">{:error, reason}</code> for a type no definition takes. <code class="inline">module</code> is used instead of the document definition, and when <code class="inline">file_info</code> has no <code class="inline">media_type</code>.</p><p><code class="inline">image/*</code>, <code class="inline">video/*</code> and <code class="inline">audio/*</code> are what a remote file has when only its kind is known (see <a href="#ap_receive_attachments/3"><code class="inline">ap_receive_attachments/3</code></a>): they give the image, video and document definition, whose checks on the fetched file then decide whether it is taken, and what its type is. Limit: audio has no definition of its own, so a file of kind <code class="inline">audio/*</code> is stored if it is of any type the document definition takes (eg. a PDF).</p>
   </section>
 </section>
 <section class="detail" id="delete/2">
@@ -1282,7 +1286,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">delete_files(module \\ nil, media, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L951" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L962" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1304,7 +1308,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">extract_metadata(path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1408" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1419" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1418,7 +1422,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">full_url(module, media, version \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1436" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1447" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1486,7 +1490,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">inline_url(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1464" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1475" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1508,7 +1512,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">is_research?(url, meta)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2580" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2604" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1530,7 +1534,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">link_attachment?(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2409" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2433" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1552,7 +1556,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">link_preview_type?(media_type)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2544" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2568" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1574,7 +1578,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">link_preview_types()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2538" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2562" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1596,7 +1600,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">link_text?(attachment)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2413" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2437" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1618,7 +1622,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">link_type(url, meta)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2506" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2530" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1644,7 +1648,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">local_path(module \\ nil, media, version \\ :default)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L841" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L852" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1666,7 +1670,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">maybe_apply_or_redirect_entrepot(storage, fun, id, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1369" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1380" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1692,7 +1696,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">maybe_cached_entrepot_url(locator, version \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1237" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1248" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1714,7 +1718,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">maybe_update_media_assoc(creator, object, changeset, attrs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L874" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L885" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1736,7 +1740,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">media_preloader()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1809" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1820" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1760,7 +1764,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">move_all_to_storage(dest_storage, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1701" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1712" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1784,7 +1788,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">move_to_storage(media, dest_storage, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1572" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1583" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1808,7 +1812,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">normalise_size(size, default \\ 8)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2478" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2502" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1830,7 +1834,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">origin_url_if_held(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1454" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1465" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1856,7 +1860,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">permanent_url(module, media, version \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1443" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1454" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1878,7 +1882,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">placeholder_retry_after()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1166" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1177" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1922,7 +1926,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">put_storage_locator(media, storage)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1475" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1486" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1944,7 +1948,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">redir_storage_names()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1131" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1142" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1966,7 +1970,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">redir_storages()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1116" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1127" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1988,7 +1992,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">redir_url(path, storage)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1095" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1106" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2012,7 +2016,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">redirect_entrepot_url(path, storage \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1081" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1092" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2040,7 +2044,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">remote_url(module \\ nil, media, version \\ :default, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L756" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L767" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2062,7 +2066,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">remote_url_fallback(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L828" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L839" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2088,7 +2092,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">save_url_as_media(creator, url, attrs \\ %{}, module \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2166" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2178" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2110,7 +2114,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">split_cover_image(files)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1784" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1795" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2132,7 +2136,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">split_media_by_type(files)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1825" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1836" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2154,7 +2158,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">split_primary_image(files)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1763" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1774" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2178,7 +2182,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">store_at(media, source_path, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1503" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1514" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2200,7 +2204,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">stored_versions_list(media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1995" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L2007" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2222,7 +2226,7 @@ the upload.</p></div>
       <h1 class="signature" translate="no">update_object_media(object, urls, make_media)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L909" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L920" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2272,7 +2276,7 @@ the upload.</p><p><code class="inline">attrs[:metadata]</code> may flag the file
       <h1 class="signature" translate="no">url_cache_ttl_enqueued()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1162" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L1173" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2316,7 +2320,7 @@ the upload.</p><p><code class="inline">attrs[:metadata]</code> may flag the file
       <h1 class="signature" translate="no">version_key(module, locator, version)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L815" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_files/blob/main/lib/files.ex#L826" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

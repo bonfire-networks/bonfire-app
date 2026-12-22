@@ -21,6 +21,7 @@ Welcome to the Bonfire user documentation! These guides are designed to help you
 - [Custom Feeds & Filters](./custom-feeds.md)
 - [Circles as Shared Lists](./shared-circles.md)
 - [Messaging](./messages.md)
+- [Events](./events.md)
 - [Search](./searching.md)
 - [Notifications](./notifications.md)
 - [Settings & Customizing your Experience](./settings-customisation.md)

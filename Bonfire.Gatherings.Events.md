@@ -33,6 +33,12 @@ Creates an event by running the `:create` epic configured in `Bonfire.Gatherings
 
 Options: `current_user`, `event_attrs` (`post_content`, `time_span`, optionally `primary_geolocation`), `boundary`, and `membership` (who may attend, a slug of the membership dimension, applied in the transaction that stores the event, so a refused one leaves no event, and before it is sent, as what it says of taking answers is read from it; without one, the creator's default event preset applies, and `false` applies nothing).
 
+# `ended?`
+
+Whether the event has ended at `now`, by the rule `list_past/1` uses: its end has passed, or with no end the day it starts is over, in the event's time zone (UTC when it has none, or one that is not known).
+
+Reads the event's loaded `time_span` and queries nothing, so preload it first: it raises on an association that is not loaded. An event with no time span has not ended. For a list of events from the database, filter with `list_past/1` or `list_upcoming/1` instead.
+
 # `federation_module`
 
 # `indexing_object_format`
@@ -84,6 +90,22 @@ The query behind `list_paginated/2`.
 # `read`
 
 Reads one event, checking that the viewer may read it.
+
+# `remote_membership_slug`
+
+The membership slug an event hosted elsewhere gets from what its host's document (the map of an AP `Event`) says of who may attend: `open`, `on_request` or `invite_only`, never nil.
+
+`joinMode` first (Mobilizon's: `free`, `restricted`, `external`; an absent one is read as `free`), else FEP-1cbd's `canAttend`; a value we do not know grants nothing (`invite_only`). Not for an event hosted here: what its membership is was chosen here (`Bonfire.Boundaries.Presets.membership_slug/1`).
+
+# `remote_organisers`
+
+The ActivityPub ids of those who organise an event hosted elsewhere, from its stored AP document and what is already held here (nothing is fetched):
+
+  * every actor in its `attributedTo`
+  * for one of those that is a group, also the people held as its moderators
+  * the actors held here that its FEP-8a8e `organizers` name by id. An entry with only a name and a page (as Lauti sends) is not one
+
+Empty for an event with no stored document. Limitation: it can only know what was stored, so an `attributedTo` that was reduced to one actor when the event arrived names only that one. Not for an event hosted here, whose organiser is its creator.
 
 # `schema_module`
 

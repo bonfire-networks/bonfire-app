@@ -1,5 +1,5 @@
 # `Bonfire.Gatherings.EventMembershipDataMigration`
-[🔗](https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/event_membership_data_migration.ex#L1)
+[🔗](https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/migrations/event_membership_data_migration.ex#L1)
 
 Gives the events made here before attendance had its own option the `open` membership, so people may still answer them: answering needs the `:join` verb, which only a membership grants.
 

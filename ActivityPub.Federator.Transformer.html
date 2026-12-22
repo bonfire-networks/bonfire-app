@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-4E38FF73.js"></script>
+    <script defer src="dist/sidebar_items-7E95FC7D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -156,9 +156,11 @@ and handles incoming objects and activities</p>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#fix_actor/1" data-no-tooltip="" translate="no">fix_actor(data)</a>
+        <a href="#fix_actor/2" data-no-tooltip="" translate="no">fix_actor(data, opts \\ [])</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>Sets <code class="inline">actor</code> to the one author of the object we can vouch for, and keeps <code class="inline">attributedTo</code> as it was sent (copying <code class="inline">actor</code> into it when it is missing).</p></div>
 
     </div>
 
@@ -461,7 +463,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">add_emoji_tags(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1141" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1183" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -483,7 +485,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">drop_stale_signatures(fixed, original)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L511" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L520" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -495,17 +497,19 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
 <p><code class="inline">fixed</code>, a copy we changed of <code class="inline">original</code>, without the <code class="inline">proof</code> and <code class="inline">signature</code> of <code class="inline">original</code> when the change touched anything they cover.</p><p>A proof or LD signature covers the exact bytes its signer produced, so on a copy we normalised it would no longer verify, and a broken one is refused where an absent one is accepted. A document left alone keeps them. Verification has already run on the document as received.</p>
   </section>
 </section>
-<section class="detail" id="fix_actor/1">
+<section class="detail" id="fix_actor/2">
+
+    <span id="fix_actor/1"></span>
 
   <div class="detail-header">
-    <a href="#fix_actor/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#fix_actor/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">fix_actor(data)</h1>
+      <h1 class="signature" translate="no">fix_actor(data, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L608" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L624" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -514,7 +518,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
 
   <section class="docstring">
 
-
+<p>Sets <code class="inline">actor</code> to the one author of the object we can vouch for, and keeps <code class="inline">attributedTo</code> as it was sent (copying <code class="inline">actor</code> into it when it is missing).</p><p>The vouched author is <code class="inline">opts[:signed_by]</code> when the object names them (as <code class="inline">actor</code> or in <code class="inline">attributedTo</code>), else the first it names on the host of its <code class="inline">id</code>, and is moved to the front of an <code class="inline">attributedTo</code> list. With none, <code class="inline">actor</code> is the sent <code class="inline">actor</code> or first entry, for origin containment to refuse as it would.</p><p>Only <code class="inline">actor</code> is checked: the other <code class="inline">attributedTo</code> entries may name anyone, from any server, so must not be shown as authors on their word alone.</p>
   </section>
 </section>
 <section class="detail" id="fix_addressing/1">
@@ -527,7 +531,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_addressing(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L536" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L545" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -549,7 +553,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_attachments(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L790" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L832" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -571,7 +575,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_context(object, options)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L745" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L787" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -593,7 +597,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_emoji(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L888" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L930" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -617,7 +621,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_in_reply_to(object, options \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L619" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L661" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -639,7 +643,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_language_maps(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L964" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1006" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -663,7 +667,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_object(object, options \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L471" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L480" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -685,7 +689,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_openness(data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L594" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L603" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -707,7 +711,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_other_object(object, options)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L519" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L528" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -731,7 +735,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_quote(object, options \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L644" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L686" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -753,7 +757,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_replies(data, options)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1159" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1201" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -775,7 +779,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_summary(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L525" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L534" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -797,7 +801,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_tag(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L935" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L977" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -819,7 +823,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">fix_url(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L864" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L906" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -843,7 +847,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">format_input(text, binary, options \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1117" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1159" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -865,7 +869,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">handle_each_object(data, objects, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L3056" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L3162" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -889,7 +893,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">handle_incoming(data, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1316" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1358" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -911,7 +915,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">maybe_handle_other_activity(data, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L3028" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L3134" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -933,7 +937,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">maybe_invalidate_reply_to_cache(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L316" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L325" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -955,7 +959,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">original_object(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L168" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L177" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1005,7 +1009,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">preserve_privacy_of_outgoing(other, target_instance_host \\ nil, target_actor_ids \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L350" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L359" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1027,7 +1031,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">relayed_activity_trust()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L2389" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L2492" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1049,7 +1053,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">replies(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1303" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1345" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1071,7 +1075,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p></div>
       <h1 class="signature" translate="no">set_replies(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1261" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1303" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1094,7 +1098,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p>
       <h1 class="signature" translate="no">take_emoji_tags(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1130" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L1172" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1116,7 +1120,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p>
       <h1 class="signature" translate="no">with_original_object(data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L185" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L194" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1138,7 +1142,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p>
       <h1 class="signature" translate="no">with_original_object(data, original)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L187" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L196" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1160,7 +1164,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p>
       <h1 class="signature" translate="no">with_stored_signed_object(data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L204" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L213" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1182,7 +1186,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p>
       <h1 class="signature" translate="no">wrapped_relay_data(data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L146" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L155" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1204,7 +1208,7 @@ Based on Mastodon's ActivityPub::NoteSerializer#replies.</p>
       <h1 class="signature" translate="no">wrapped_relay_data(arg1, data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L133" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/transformer.ex#L142" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

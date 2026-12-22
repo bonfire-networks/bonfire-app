@@ -44,6 +44,7 @@
   - [Managing your data on Bonfire](data-manage.md)
   - [Comments on your website (the Telling)](embedded-comments.md)
   - [Widgets on your website](embedded-widgets.md)
+  - [Events](events.md)
   - [Bonfire Extensions/Plugins](extensions.md)
   - [Federation modes and Archipelago](federation-modes-and-archipelago.md)
   - [Finding People &amp; Following](finding-following.md)
@@ -1099,6 +1100,7 @@ Context for `Bonfire.Data.ActivityPub.Peered`
   - [Bonfire.Gatherings.Event](Bonfire.Gatherings.Event.md): A native Event. A `Needle.Virtual` (a DB view over the shared pointers table, filtered by `table_id`) with no columns of its own: every field lives in a reusable mixin (`post_content` for name, summary and body, `time_span` for when, `primary_geolocation` for where, and so on), so deleting it through its pointer keeps it restorable.
   - [Bonfire.Gatherings.Event.Create](Bonfire.Gatherings.Event.Create.md): Builds the initial `Bonfire.Gatherings.Event` changeset for the event-creation epic and registers it for insertion via `Bonfire.Ecto.Acts.Work`.
   - [Bonfire.Gatherings.EventCategories](Bonfire.Gatherings.EventCategories.md): Deprecated, until how a native event holds an FEP-8a8e category is decided (possibly as topics in a scheme): until then the `/events` category chips filter by the hashtag of the same name.
+  - [Bonfire.Gatherings.EventInviteGrantDataMigration](Bonfire.Gatherings.EventInviteGrantDataMigration.md): Lets those who can see an event invite to it (`Bonfire.Gatherings.WhoCanInvite.grant_viewers/1`), for the events made or received before that was set on their boundary, without which nobody but the organiser may invite.
   - [Bonfire.Gatherings.EventMembershipDataMigration](Bonfire.Gatherings.EventMembershipDataMigration.md): Gives the events made here before attendance had its own option the `open` membership, so people may still answer them: answering needs the `:join` verb, which only a membership grants.
   - [Bonfire.Gatherings.EventPresets](Bonfire.Gatherings.EventPresets.md): The presets the event composer offers (`event_presets` in `:bonfire_gatherings` config), each bundling who can see the event (a post boundary preset) with who can attend it (a slug of the `membership` dimension).
   - [Bonfire.Gatherings.Events](Bonfire.Gatherings.Events.md): Creating, reading and listing native events (`Bonfire.Gatherings.Event`).
@@ -1116,9 +1118,10 @@ Context for `Bonfire.Data.ActivityPub.Peered`
   - [Bonfire.Gatherings.RSVPs](Bonfire.Gatherings.RSVPs.md): Answering an event (going, interested, not going): one answer per person and event, which a new answer replaces. The answers (`Bonfire.Gatherings.RSVP.Going`, `Interested` and `NotGoing`) are each an `Edge` from the person to the event, with the answer's own table id, and at most one per person and event (a unique index across the three). They are seen only by the person who gave them (the `mentions` boundary, as a like is), so the organiser's list reads them without a boundary check.
   - [Bonfire.Gatherings.RSVPs.Federation](Bonfire.Gatherings.RSVPs.Federation.md): Sends a local person's answer to an event hosted elsewhere, as the activity its host reads, to the event's organiser alone.
   - [Bonfire.Gatherings.Reindex](Bonfire.Gatherings.Reindex.md): (Re)indexes events into the search index, in batches, eg. those made before events were indexed.
+  - [Bonfire.Gatherings.RemoteEventMembershipDataMigration](Bonfire.Gatherings.RemoteEventMembershipDataMigration.md): Gives events hosted elsewhere the membership their host's document says, where ingest left them without one, or as invite only but still holding the public's grant to `:request`. Either way our people could ask to attend an event that takes no requests, as the boundary alone decides that.
   - [Bonfire.Gatherings.RuntimeConfig](Bonfire.Gatherings.RuntimeConfig.md)
   - [Bonfire.Gatherings.Web.Routes](Bonfire.Gatherings.Web.Routes.md)
-  - [Bonfire.Gatherings.WhoCanInvite](Bonfire.Gatherings.WhoCanInvite.md): Who may invite people to an event that only invited people may attend (membership `invite_only`), as the choice made when it was created. It is kept in the `info` map of the event's `extra_info` (`"who_can_invite"`), with the links, since it is one value that belongs to that event alone and is read only when someone invites.
+  - [Bonfire.Gatherings.WhoCanInvite](Bonfire.Gatherings.WhoCanInvite.md): Who may invite people to an event. It is set as `:invite` grants on the event's own ACL, so whether someone may is one `can?(person, :invite, event)`.
   - [Bonfire.Gatherings.Workers.BustUpcomingEmbed](Bonfire.Gatherings.Workers.BustUpcomingEmbed.md): Drops the saved copies of the upcoming events embed (`Bonfire.Gatherings.Web.WidgetUpcomingEventsLive`), so events that have ended since leave it. Run daily by `Oban.Plugins.Cron`: an event passing changes nothing that would bust them, unlike creating or editing one (`Bonfire.Gatherings.Events`), and a saved copy on disk has no expiry of its own.
 
   - [Bonfire.Gatherings.Workers.UnindexEnded](Bonfire.Gatherings.Workers.UnindexEnded.md): Takes out of the search index the events that ended longer ago than `[Bonfire.Gatherings.Events, :unindex_ended_after]` (a duration, 30 days by default), so the index holds upcoming and recent events. Run daily by `Oban.Plugins.Cron`.

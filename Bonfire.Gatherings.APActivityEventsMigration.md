@@ -1,5 +1,5 @@
 # `Bonfire.Gatherings.APActivityEventsMigration`
-[🔗](https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/apactivity_events_migration.ex#L1)
+[🔗](https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/migrations/apactivity_events_migration.ex#L1)
 
 The one-off conversion of events stored as APActivities (their AS2 `Event` json) into native `Bonfire.Gatherings.Event`s, run by a DataMigration. Kept in `lib/` (as `Bonfire.Articles.PostsToArticlesMigration` is) so it can be tested.
 

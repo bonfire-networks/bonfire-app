@@ -13,6 +13,8 @@ Act Options:
 
 An event only people invited may attend (`invite_only`) is let join by the people it is shown to (those mentioned or picked in its boundary), as the slug alone grants no one `:join`.
 
+On any other, whoever can see it may invite to it (`Bonfire.Gatherings.WhoCanInvite.grant_viewers/1`).
+
 # `run`
 
 ---

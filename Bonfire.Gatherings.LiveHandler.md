@@ -5,6 +5,10 @@
 
 # `handle_event`
 
+# `refresh_answered`
+
+Reloads the viewer's answer and the counts on an event's RSVP block, once the organiser elsewhere answered their request to attend. Three queries per block.
+
 # `refresh_lists`
 
 Reloads the counts and the organiser's lists on an event's RSVP block, after a request to attend is approved.

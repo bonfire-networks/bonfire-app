@@ -17,9 +17,11 @@ Refused (`{:error, message}`) if the person cannot read the event, or may not `:
 
 The answer to an event hosted elsewhere is sent to its organiser alone (see `Bonfire.Gatherings.RSVPs.Federation`), once it is stored. The answer to an event hosted here is not federated.
 
-An event hosted here that people ask to attend (its membership grants `:request` and not `:join`) takes going as a request to the organiser, who accepts or declines it (`accept_request/3`, `decline_request/3`); the answer is recorded when they accept. Interested and not going need no approval, so they are recorded at once.
+An event hosted here that people ask to attend (its membership grants `:request` and not `:join`) takes going as a request to the organiser, who accepts or declines it (`accept_request/3`, `decline_request/3`); the answer is recorded when they accept. Interested and not going need no approval, so they are recorded at once, and take away a request still pending.
 
 Returns `{:ok, answer}`, the answer's struct with its `edge`: the same whether the answer is new, or already given. Returns `{:ok, :requested}` when going was sent as a request to attend, which is also the answer when it was already pending.
+
+Once the event has ended (`Bonfire.Gatherings.Events.ended?/2`), no answer is given, changed or withdrawn: `{:error, :event_ended}`. Its `time_span` is read from the database here (one query), whatever the event passed in has loaded, as that may be from before it ended or was moved. `answer_for/5`, the organiser's decision, is not limited by this.
 
 # `answer_for`
 
@@ -35,7 +37,7 @@ Given a list of events, answers a map of their ids to such counts, still in one 
 
 # `decline_request`
 
-Declines someone's request to attend the event, as its organiser (or someone who may moderate it): it is marked ignored and nothing is sent to the person, who may ask again. Returns `:not_for_events` for any request that is not to attend an event.
+Declines someone's request to attend the event, as its organiser (or someone who may moderate it): it is marked ignored, and they may ask again. Someone here is told nothing; someone elsewhere gets a `Reject` of their `Join`. Returns `:not_for_events` for any request that is not to attend an event.
 
 # `grants_invitation?`
 
@@ -45,11 +47,13 @@ Whether an invitation from the person to the event grants the invitee access (th
 
 Invites the person to the event, as `inviter`, and tells them. Returns `{:ok, invited}` (an `Invited` with its `edge`: the invited person is the edge's subject, and the inviter the subject of its activity), or `{:ok, answer}` with their answer when they have answered already, in which case nothing is done. Inviting again is the same one invitation.
 
-The inviter must be able to read the event, and not be the invitee. Then it depends on the event:
-  * An event hosted here that only invited people may attend (membership `invite_only`): the inviter must hold `:invite` on it (its creator always does), or the invitation is refused. The invitee is granted `:see`, `:read` and `:join` on the event's own ACL, and `:invite` too as the event's `Bonfire.Gatherings.WhoCanInvite` level says: not at all for `organisers`, only when the inviter is the organiser or holds `:administer` or `:mediate` on the event for `one_level`, always for `chain`.
+The inviter must be able to read the event, hold `:invite` on it (`Bonfire.Gatherings.WhoCanInvite` says who does; its creator always does), and not be the invitee. Then it depends on the event:
+  * An event hosted here that only invited people may attend (membership `invite_only`): the invitee is granted `:see`, `:read` and `:join` on the event's own ACL, and `:invite` too as the event's `Bonfire.Gatherings.WhoCanInvite` level says: not at all for `organisers`, only when the inviter is the organiser or holds `:administer` or `:mediate` on the event for `one_level`, always for `chain` and `anyone_who_can_see`.
   * Any other event: a nudge. It is recorded and told, and nothing is granted, as the invitee could read and answer already. Someone who cannot read the event is refused (an error naming them), as there is nothing to nudge them to.
 
 The person's answer replaces the invitation. It is not counted. A new invitation to someone on another instance is sent on, once stored (`Bonfire.Gatherings.RSVPs.Federation`, verb `:invite`), unless `skip_federation: true`; one to a person here is not.
+
+Once the event has ended (`Bonfire.Gatherings.Events.ended?/2`), nobody is invited: `{:error, :event_ended}`, and nothing is stored, told or sent.
 
 # `list_for_organiser`
 
@@ -71,11 +75,19 @@ The person's answers to many events (or their ids) in one query, as `%{event_id 
 
 The schemas an edge between a person and an event can have (the answers, and the invitation): at most one of them per person and event.
 
+# `record_invitation`
+
+Records an invitation that came from elsewhere (an `Invite` already received, by `Bonfire.Gatherings.RSVPs.Federation`) for one of our people, as `invite/4` does, with nothing federated. Returns what `invite/4` does.
+
+An invitation to an event hosted here is taken only from someone who may invite to it (else `{:error, :may_not_invite}`). For one hosted elsewhere, its host decides who may invite, so `:invite` is not required of the inviter here. It lets the invitee see, read and join the event here only when it comes from the event's organiser, and never invite others to it, as only its host offers invitations; from anyone else it is a nudge, which grants nothing and is refused if the invitee cannot already see the event.
+
+Not for invitations made here: use `invite/4`.
+
 # `remove`
 
 Takes the person's answer to the event back, so they have none (which is not the same as "not going"), and the organiser's notification of it goes too. Returns `{:ok, answer}` with the answer that was removed, or `{:ok, nil}` when there was none.
 
-Only the person's own answer is touched, so no boundary is checked. Nothing is federated: this is for an answer that was itself received over ActivityPub, being withdrawn.
+Only the person's own answer is touched, so no boundary is checked. Nothing is federated: this is for an answer that was itself received over ActivityPub, being withdrawn. `{:error, :event_ended}` once the event has ended (going by the `time_span` in the database, read here), as the answer stays as history.
 
 # `requested?`
 
@@ -84,6 +96,18 @@ Whether the person has a request to attend the event that is waiting for the org
 # `requested_ids`
 
 The events (of those given, or their ids) the person has a request to attend waiting for the organiser, as a `MapSet` of their ids, in one query. No person, or no events, is an empty set with no query.
+
+# `settle_remote_request`
+
+Settles the person's request to attend an event hosted elsewhere with its host's answer, and tells their open pages. Accepted, a pending request goes, they are recorded as going, and are notified of it. Refused, a pending request goes, and so does a going recorded by an earlier acceptance. Nothing is federated back. Returns `{:ok, :skipped}` when there was nothing to settle.
+
+No permission is checked: only for an answer already known to come from the event's host (`Bonfire.Gatherings.RSVPs.Federation`). For an event hosted here, the organiser decides with `accept_request/3` and `decline_request/3`.
+
+# `withdraw_request`
+
+Takes back the person's pending request to attend an event hosted elsewhere: the request goes, and the `Join` sent for it is withdrawn from the event's host (`Bonfire.Gatherings.RSVPs.Federation`), unless `skip_federation: true`. Their recorded answer, if any, stays. Returns `{:ok, :withdrawn}`, or `{:ok, nil}` when nothing was pending.
+
+Only the person's own request is touched, so no boundary is checked. For an event hosted here, nothing was sent, so pass `skip_federation: true` (as when someone elsewhere undoes their `Join`); the organiser declines a request with `decline_request/3` instead. `{:error, :event_ended}` once the event has ended, going by the `time_span` in the database. Costs two queries when nothing is pending.
 
 ---
 

@@ -41,7 +41,7 @@ How a post reaches a group: nothing in `object` names the group, so `references?
 
 # `await`
 
-Calls `fun` until it gives something other than `nil`, `false` or `[]`, and gives that; or `nil` once `seconds:` (default 60) have passed. `every:` is the ms between calls (default 5000).
+Calls `fun` until it gives something other than `nil`, `false` or `[]`, and gives that; or `nil` once `seconds:` (default 60) have passed. `every:` is the ms between calls (default 5000). To poll a remote server, use `await_remote/2`.
 
     Interop.await(fn -> reply_in_context?(api, status_id, reply_ap_id) end, seconds: 600)
 
@@ -60,6 +60,10 @@ Filters: `type:` (eg. "Accept"), `from:` (actor ap_id), `about:` (an ap_id the a
 Polls until an ingested object has a LOCAL pointer, or the timeout passes. Returns the pointer id or nil.
 
 Storing the AP object and creating the Bonfire object are not the same step: the inbox stores and queues, and the local object appears when that job runs. So a live test that checks for a pointer the moment the activity lands is asking a question the server has not been given time to answer, and will report a bug that is not there.
+
+# `await_remote`
+
+`await/2` for a `fun` that asks a remote server: it is called every 10 seconds unless `every:` says otherwise. For what only reads our own database, use `await/2`, `await_incoming/2` or `await_pointer/2`.
 
 # `capture`
 

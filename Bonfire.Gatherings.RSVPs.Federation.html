@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-4E38FF73.js"></script>
+    <script defer src="dist/sidebar_items-7E95FC7D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Sends a local person's answer to an event hosted elsewhere, as the activity its host reads, to the event's organiser alone.</p><p><a href="Bonfire.Gatherings.RSVPs.html#answer/4"><code class="inline">Bonfire.Gatherings.RSVPs.answer/4</code></a> calls it with <code class="inline">federation_module: Bonfire.Gatherings.RSVPs.Federation</code>, for the answer's edge, the <code class="inline">:event</code> and the <code class="inline">:answer</code> (<code class="inline">:going</code>, <code class="inline">:interested</code> or <code class="inline">:not_going</code>). What goes out depends on how the event's host takes answers (its dialect, read from the event's own document and the host's cached software when the answer is sent):</p><ul><li><code class="inline">join</code>: going is a <code class="inline">Join</code> of the event. Interested is a <code class="inline">TentativeAccept</code>, only to a host whose software is known to read one, and nothing to any other. Not going withdraws the earlier answer, and sends nothing when there is none.</li><li><code class="inline">accept</code>: going is an <code class="inline">Accept</code>, interested a <code class="inline">TentativeAccept</code>, not going a <code class="inline">Reject</code>, each of the event. A change first withdraws the earlier answer.</li><li><code class="inline">none</code>: nothing.</li></ul><p>An earlier answer is withdrawn by a <code class="inline">Leave</code> when it was a <code class="inline">Join</code> and the host's software is known to read one, and by an <code class="inline">Undo</code> embedding it otherwise. The activity withdrawn is then deleted here, so each person has at most one live answer activity per event.</p><p>The software of a host is only read from what is already cached: nothing is fetched.</p><p><a href="Bonfire.Gatherings.RSVPs.html#invite/4"><code class="inline">Bonfire.Gatherings.RSVPs.invite/4</code></a> calls it with <code class="inline">federation_module: Bonfire.Gatherings.RSVPs.Federation</code> for a new invitation of a person elsewhere (also a nudge), with the <code class="inline">:event</code> and the <code class="inline">:invitee</code>. An <code class="inline">Invite</code> of the event goes from the inviter to the invitee alone, never to the inviter's followers.</p><p>It also receives the answers of people elsewhere to events hosted here (<a href="#ap_receive_activity/3"><code class="inline">ap_receive_activity/3</code></a>).</p>
+<p>Sends a local person's answer to an event hosted elsewhere, as the activity its host reads, to the event's organiser alone.</p><p><a href="Bonfire.Gatherings.RSVPs.html#answer/4"><code class="inline">Bonfire.Gatherings.RSVPs.answer/4</code></a> calls it with <code class="inline">federation_module: Bonfire.Gatherings.RSVPs.Federation</code>, for the answer's edge, the <code class="inline">:event</code> and the <code class="inline">:answer</code> (<code class="inline">:going</code>, <code class="inline">:interested</code> or <code class="inline">:not_going</code>). What goes out depends on how the event's host takes answers (its dialect, read from the event's own document and the host's cached software when the answer is sent):</p><ul><li><code class="inline">join</code>: going is a <code class="inline">Join</code> of the event. Interested is a <code class="inline">TentativeAccept</code>, only to a host whose software is known to read one, and nothing to any other. Not going withdraws the earlier answer, and sends nothing when there is none.</li><li><code class="inline">accept</code>: going is an <code class="inline">Accept</code>, interested a <code class="inline">TentativeAccept</code>, not going a <code class="inline">Reject</code>, each of the event. A change first withdraws the earlier answer.</li><li><code class="inline">none</code>: nothing.</li></ul><p>An earlier answer is withdrawn by a <code class="inline">Leave</code> when it was a <code class="inline">Join</code> and the host's software is known to read one, and by an <code class="inline">Undo</code> embedding it otherwise. The activity withdrawn is then deleted here, so each person has at most one live answer activity per event.</p><p>The software of a host is what is cached of it, else its nodeinfo is fetched once (<a href="ActivityPub.Instances.html#software/2"><code class="inline">ActivityPub.Instances.software/2</code></a>) while the answer is being sent. A host whose nodeinfo can't be read is taken to run nothing known, so it is sent a <code class="inline">Join</code> and an <code class="inline">Undo</code>.</p><p><a href="Bonfire.Gatherings.RSVPs.html#invite/4"><code class="inline">Bonfire.Gatherings.RSVPs.invite/4</code></a> calls it with <code class="inline">federation_module: Bonfire.Gatherings.RSVPs.Federation</code> for a new invitation of a person elsewhere (also a nudge), with the <code class="inline">:event</code> and the <code class="inline">:invitee</code>. An <code class="inline">Invite</code> of the event goes from the inviter to the invitee alone, never to the inviter's followers.</p><p>It also receives the answers of people elsewhere to events hosted here, and invitations from elsewhere to our people (<a href="#ap_receive_activity/3"><code class="inline">ap_receive_activity/3</code></a>).</p>
     </section>
 
 </div>
@@ -185,6 +185,16 @@ Bonfire
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reject_requested_join/2" data-no-tooltip="" translate="no">reject_requested_join(event, person)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Answers the <code class="inline">Join</code> a person elsewhere sent for the event with a <code class="inline">Reject</code> from the organiser to them alone, once their request to attend is declined, so their server stops showing it as waiting. Nothing for someone of ours, or without such a <code class="inline">Join</code>. Accepting the same request later sends an <code class="inline">Accept</code>, which a server that dropped the request may ignore.</p></div>
+
+    </div>
+
 </div>
 
   </section>
@@ -209,7 +219,7 @@ Bonfire
       <h1 class="signature" translate="no">accept_requested_join(event, person)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L162" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L290" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -231,7 +241,7 @@ Bonfire
       <h1 class="signature" translate="no">ap_publish_activity(subject, arg2, invited, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L64" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L78" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -253,7 +263,7 @@ Bonfire
       <h1 class="signature" translate="no">ap_receive_activity(person, activity, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L115" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L138" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -262,7 +272,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Records a remote person's answer to an event hosted here, as theirs, through <a href="Bonfire.Gatherings.RSVPs.html"><code class="inline">Bonfire.Gatherings.RSVPs</code></a> (so the same checks, counts and notification to the organiser as a local answer, and nothing federated back):</p><ul><li><code class="inline">Join</code> and <code class="inline">Accept</code> are going, <code class="inline">TentativeAccept</code> interested, <code class="inline">Reject</code> not going, each replacing their earlier answer.</li><li><code class="inline">Leave</code>, and an <code class="inline">Undo</code> of what was going, interested or not going, remove the answer, but only when it is still the one that was undone, so a late <code class="inline">Undo</code> of an earlier answer does not take back a newer one.</li><li>A <code class="inline">Join</code> of an event anyone may join is answered at once with an <code class="inline">Accept</code> from the organiser to the joiner alone. One of an event people ask to attend becomes a request to its organiser, and is answered with the <code class="inline">Accept</code> (<a href="#accept_requested_join/2"><code class="inline">accept_requested_join/2</code></a>) when they accept it. One of an event that does not take the person's answers is ignored.</li></ul><p>An answer to an event hosted elsewhere is ignored, and so is an <code class="inline">Undo</code> of anything that is not an answer to an event, which is left to whatever else handles it.</p>
+<p>Records a remote person's answer to an event hosted here, as theirs, through <a href="Bonfire.Gatherings.RSVPs.html"><code class="inline">Bonfire.Gatherings.RSVPs</code></a> (so the same checks, counts and notification to the organiser as a local answer, and nothing federated back):</p><ul><li><code class="inline">Join</code> and <code class="inline">Accept</code> are going, <code class="inline">TentativeAccept</code> interested, <code class="inline">Reject</code> not going, each replacing their earlier answer.</li><li>An <code class="inline">Accept</code>, <code class="inline">TentativeAccept</code> or <code class="inline">Reject</code> (or an <code class="inline">Undo</code> of one) may name an <code class="inline">Invite</code> we sent instead of the event, and is taken only from someone it was addressed to.</li><li><code class="inline">Leave</code>, and an <code class="inline">Undo</code> of what was going, interested or not going, remove the answer, but only when it is still the one that was undone, so a late <code class="inline">Undo</code> of an earlier answer does not take back a newer one. An <code class="inline">Undo</code> of a <code class="inline">Join</code> still waiting for the organiser takes the request back; a <code class="inline">Leave</code> does not.</li><li>A <code class="inline">Join</code> of an event anyone may join is answered at once with an <code class="inline">Accept</code> from the organiser to the joiner alone. One of an event people ask to attend becomes a request to its organiser, and is answered with the <code class="inline">Accept</code> (<a href="#accept_requested_join/2"><code class="inline">accept_requested_join/2</code></a>) when they accept it. One of an event that does not take the person's answers is ignored.</li></ul><p>An answer to an event hosted elsewhere is ignored, and so is an <code class="inline">Undo</code> of anything that is not an answer to an event, which is left to whatever else handles it.</p><p>Once our event has ended, nothing is recorded or taken back. A <code class="inline">Join</code>, or a <code class="inline">Leave</code> or <code class="inline">Undo</code> of one, is answered with a <code class="inline">Reject</code> of the <code class="inline">Join</code>, so the other server settles; the other answers, which have no <code class="inline">Join</code> to reject, are ignored.</p><p>The exception is an <code class="inline">Accept</code> or <code class="inline">Reject</code> of a <code class="inline">Join</code> we sent: the host's answer to one of our people's request to attend (<a href="Bonfire.Gatherings.RSVPs.html#settle_remote_request/3"><code class="inline">Bonfire.Gatherings.RSVPs.settle_remote_request/3</code></a>). It is taken only from an organiser of the event (<a href="Bonfire.Gatherings.Events.html#remote_organisers/1"><code class="inline">Bonfire.Gatherings.Events.remote_organisers/1</code></a>), and anyone else's is cancelled. A <code class="inline">Join</code> that is not one we sent, or that was withdrawn since, is ignored.</p>
   </section>
 </section>
 <section class="detail" id="dialect/2">
@@ -275,7 +285,7 @@ Bonfire
       <h1 class="signature" translate="no">dialect(event_data, software)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L209" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L389" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -297,7 +307,7 @@ Bonfire
       <h1 class="signature" translate="no">federation_module()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L32" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -307,6 +317,28 @@ Bonfire
   <section class="docstring">
 
 <p>Callback implementation for <a href="Bonfire.Federate.ActivityPub.FederationModules.html#c:federation_module/0"><code class="inline">Bonfire.Federate.ActivityPub.FederationModules.federation_module/0</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="reject_requested_join/2">
+
+  <div class="detail-header">
+    <a href="#reject_requested_join/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reject_requested_join(event, person)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/rsvp_federation.ex#L300" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Answers the <code class="inline">Join</code> a person elsewhere sent for the event with a <code class="inline">Reject</code> from the organiser to them alone, once their request to attend is declined, so their server stops showing it as waiting. Nothing for someone of ours, or without such a <code class="inline">Join</code>. Accepting the same request later sends an <code class="inline">Accept</code>, which a server that dropped the request may ignore.</p>
   </section>
 </section>
 

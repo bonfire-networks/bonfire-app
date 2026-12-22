@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-4E38FF73.js"></script>
+    <script defer src="dist/sidebar_items-7E95FC7D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -169,7 +169,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Calls <code class="inline">fun</code> until it gives something other than <code class="inline">nil</code>, <code class="inline">false</code> or <code class="inline">[]</code>, and gives that; or <code class="inline">nil</code> once <code class="inline">seconds:</code> (default 60) have passed. <code class="inline">every:</code> is the ms between calls (default 5000).</p></div>
+        <div class="summary-synopsis"><p>Calls <code class="inline">fun</code> until it gives something other than <code class="inline">nil</code>, <code class="inline">false</code> or <code class="inline">[]</code>, and gives that; or <code class="inline">nil</code> once <code class="inline">seconds:</code> (default 60) have passed. <code class="inline">every:</code> is the ms between calls (default 5000). To poll a remote server, use <a href="#await_remote/2"><code class="inline">await_remote/2</code></a>.</p></div>
 
     </div>
 
@@ -190,6 +190,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>Polls until an ingested object has a LOCAL pointer, or the timeout passes. Returns the pointer id or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#await_remote/2" data-no-tooltip="" translate="no">await_remote(fun, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p><a href="#await/2"><code class="inline">await/2</code></a> for a <code class="inline">fun</code> that asks a remote server: it is called every 10 seconds unless <code class="inline">every:</code> says otherwise. For what only reads our own database, use <a href="#await/2"><code class="inline">await/2</code></a>, <a href="#await_incoming/2"><code class="inline">await_incoming/2</code></a> or <a href="#await_pointer/2"><code class="inline">await_pointer/2</code></a>.</p></div>
 
     </div>
 
@@ -367,7 +377,7 @@ Bonfire
       <h1 class="signature" translate="no">addressed_to?(data, ap_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L380" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L387" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -389,7 +399,7 @@ Bonfire
       <h1 class="signature" translate="no">as_user!(opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L573" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L580" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -413,7 +423,7 @@ Bonfire
       <h1 class="signature" translate="no">await(fun, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L311" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L318" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -422,7 +432,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Calls <code class="inline">fun</code> until it gives something other than <code class="inline">nil</code>, <code class="inline">false</code> or <code class="inline">[]</code>, and gives that; or <code class="inline">nil</code> once <code class="inline">seconds:</code> (default 60) have passed. <code class="inline">every:</code> is the ms between calls (default 5000).</p><pre><code class="makeup elixir" translate="no"><span class="nc">Interop</span><span class="o">.</span><span class="n">await</span><span class="p" data-group-id="group-1">(</span><span class="k" data-group-id="group-2">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">reply_in_context?</span><span class="p" data-group-id="group-3">(</span><span class="n">api</span><span class="p">,</span><span class="w"> </span><span class="n">status_id</span><span class="p">,</span><span class="w"> </span><span class="n">reply_ap_id</span><span class="p" data-group-id="group-3">)</span><span class="w"> </span><span class="k" data-group-id="group-2">end</span><span class="p">,</span><span class="w"> </span><span class="ss">seconds</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p" data-group-id="group-1">)</span></code></pre>
+<p>Calls <code class="inline">fun</code> until it gives something other than <code class="inline">nil</code>, <code class="inline">false</code> or <code class="inline">[]</code>, and gives that; or <code class="inline">nil</code> once <code class="inline">seconds:</code> (default 60) have passed. <code class="inline">every:</code> is the ms between calls (default 5000). To poll a remote server, use <a href="#await_remote/2"><code class="inline">await_remote/2</code></a>.</p><pre><code class="makeup elixir" translate="no"><span class="nc">Interop</span><span class="o">.</span><span class="n">await</span><span class="p" data-group-id="group-1">(</span><span class="k" data-group-id="group-2">fn</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">reply_in_context?</span><span class="p" data-group-id="group-3">(</span><span class="n">api</span><span class="p">,</span><span class="w"> </span><span class="n">status_id</span><span class="p">,</span><span class="w"> </span><span class="n">reply_ap_id</span><span class="p" data-group-id="group-3">)</span><span class="w"> </span><span class="k" data-group-id="group-2">end</span><span class="p">,</span><span class="w"> </span><span class="ss">seconds</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p" data-group-id="group-1">)</span></code></pre>
   </section>
 </section>
 <section class="detail" id="await_incoming/2">
@@ -475,6 +485,30 @@ Bonfire
 <p>Polls until an ingested object has a LOCAL pointer, or the timeout passes. Returns the pointer id or nil.</p><p>Storing the AP object and creating the Bonfire object are not the same step: the inbox stores and queues, and the local object appears when that job runs. So a live test that checks for a pointer the moment the activity lands is asking a question the server has not been given time to answer, and will report a bug that is not there.</p>
   </section>
 </section>
+<section class="detail" id="await_remote/2">
+
+    <span id="await_remote/1"></span>
+
+  <div class="detail-header">
+    <a href="#await_remote/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">await_remote(fun, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L310" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p><a href="#await/2"><code class="inline">await/2</code></a> for a <code class="inline">fun</code> that asks a remote server: it is called every 10 seconds unless <code class="inline">every:</code> says otherwise. For what only reads our own database, use <a href="#await/2"><code class="inline">await/2</code></a>, <a href="#await_incoming/2"><code class="inline">await_incoming/2</code></a> or <a href="#await_pointer/2"><code class="inline">await_pointer/2</code></a>.</p>
+  </section>
+</section>
 <section class="detail" id="capture/2">
 
   <div class="detail-header">
@@ -485,7 +519,7 @@ Bonfire
       <h1 class="signature" translate="no">capture(document, context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L516" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L523" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -509,7 +543,7 @@ Bonfire
       <h1 class="signature" translate="no">deliveries(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L466" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L473" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -691,7 +725,7 @@ Bonfire
       <h1 class="signature" translate="no">outgoing(filters, since)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L336" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L343" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -759,7 +793,7 @@ Bonfire
       <h1 class="signature" translate="no">promote(captured_relative_path, to)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L485" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L492" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -781,7 +815,7 @@ Bonfire
       <h1 class="signature" translate="no">references?(object, ap_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L389" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L396" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -803,7 +837,7 @@ Bonfire
       <h1 class="signature" translate="no">save_fixture(data, relative_path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L498" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop.ex#L505" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-4E38FF73.js"></script>
+    <script defer src="dist/sidebar_items-7E95FC7D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -195,6 +195,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#ended?/2" data-no-tooltip="" translate="no">ended?(event, now \\ DateTime.utc_now())</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the event has ended at <code class="inline">now</code>, by the rule <a href="#list_past/1"><code class="inline">list_past/1</code></a> uses: its end has passed, or with no end the day it starts is over, in the event's time zone (UTC when it has none, or one that is not known).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#federation_module/0" data-no-tooltip="" translate="no">federation_module()</a>
 
       </div>
@@ -323,6 +333,26 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#remote_membership_slug/1" data-no-tooltip="" translate="no">remote_membership_slug(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The membership slug an event hosted elsewhere gets from what its host's document (the map of an AP <code class="inline">Event</code>) says of who may attend: <code class="inline">open</code>, <code class="inline">on_request</code> or <code class="inline">invite_only</code>, never nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#remote_organisers/1" data-no-tooltip="" translate="no">remote_organisers(event)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The ActivityPub ids of those who organise an event hosted elsewhere, from its stored AP document and what is already held here (nothing is fetched)</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#schema_module/0" data-no-tooltip="" translate="no">schema_module()</a>
 
       </div>
@@ -417,7 +447,7 @@ Bonfire
       <h1 class="signature" translate="no">ap_publish_activity(subject, verb, event, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L734" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L768" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -441,7 +471,7 @@ Bonfire
       <h1 class="signature" translate="no">ap_receive_activity(creator, activity, object, extra_opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L838" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L872" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -491,7 +521,7 @@ Bonfire
       <h1 class="signature" translate="no">category_facets(time \\ :upcoming, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L285" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L319" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -517,7 +547,7 @@ Bonfire
       <h1 class="signature" translate="no">category_facets_my(user, time \\ :upcoming, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L336" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L370" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -553,6 +583,30 @@ Bonfire
 <p>Creates an event by running the <code class="inline">:create</code> epic configured in <a href="Bonfire.Gatherings.RuntimeConfig.html"><code class="inline">Bonfire.Gatherings.RuntimeConfig</code></a>.</p><p>Options: <code class="inline">current_user</code>, <code class="inline">event_attrs</code> (<code class="inline">post_content</code>, <code class="inline">time_span</code>, optionally <code class="inline">primary_geolocation</code>), <code class="inline">boundary</code>, and <code class="inline">membership</code> (who may attend, a slug of the membership dimension, applied in the transaction that stores the event, so a refused one leaves no event, and before it is sent, as what it says of taking answers is read from it; without one, the creator's default event preset applies, and <code class="inline">false</code> applies nothing).</p>
   </section>
 </section>
+<section class="detail" id="ended?/2">
+
+    <span id="ended?/1"></span>
+
+  <div class="detail-header">
+    <a href="#ended?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ended?(event, now \\ DateTime.utc_now())</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L242" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the event has ended at <code class="inline">now</code>, by the rule <a href="#list_past/1"><code class="inline">list_past/1</code></a> uses: its end has passed, or with no end the day it starts is over, in the event's time zone (UTC when it has none, or one that is not known).</p><p>Reads the event's loaded <code class="inline">time_span</code> and queries nothing, so preload it first: it raises on an association that is not loaded. An event with no time span has not ended. For a list of events from the database, filter with <a href="#list_past/1"><code class="inline">list_past/1</code></a> or <a href="#list_upcoming/1"><code class="inline">list_upcoming/1</code></a> instead.</p>
+  </section>
+</section>
 <section class="detail" id="federation_module/0">
 
   <div class="detail-header">
@@ -585,7 +639,7 @@ Bonfire
       <h1 class="signature" translate="no">indexing_object_format(event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L683" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L717" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -607,7 +661,7 @@ Bonfire
       <h1 class="signature" translate="no">known_timezone(zone)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1140" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1264" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -751,7 +805,7 @@ Bonfire
       <h1 class="signature" translate="no">offset_timezone(time)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1146" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1270" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -777,7 +831,7 @@ Bonfire
       <h1 class="signature" translate="no">query(filters \\ [], opts \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L525" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L559" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -823,7 +877,7 @@ Bonfire
       <h1 class="signature" translate="no">query_paginated(filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L518" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L552" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -857,6 +911,50 @@ Bonfire
   <section class="docstring">
 
 <p>Reads one event, checking that the viewer may read it.</p>
+  </section>
+</section>
+<section class="detail" id="remote_membership_slug/1">
+
+  <div class="detail-header">
+    <a href="#remote_membership_slug/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remote_membership_slug(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1042" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The membership slug an event hosted elsewhere gets from what its host's document (the map of an AP <code class="inline">Event</code>) says of who may attend: <code class="inline">open</code>, <code class="inline">on_request</code> or <code class="inline">invite_only</code>, never nil.</p><p><code class="inline">joinMode</code> first (Mobilizon's: <code class="inline">free</code>, <code class="inline">restricted</code>, <code class="inline">external</code>; an absent one is read as <code class="inline">free</code>), else FEP-1cbd's <code class="inline">canAttend</code>; a value we do not know grants nothing (<code class="inline">invite_only</code>). Not for an event hosted here: what its membership is was chosen here (<a href="Bonfire.Boundaries.Presets.html#membership_slug/1"><code class="inline">Bonfire.Boundaries.Presets.membership_slug/1</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="remote_organisers/1">
+
+  <div class="detail-header">
+    <a href="#remote_organisers/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remote_organisers(event)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L984" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The ActivityPub ids of those who organise an event hosted elsewhere, from its stored AP document and what is already held here (nothing is fetched):</p><ul><li>every actor in its <code class="inline">attributedTo</code></li><li>for one of those that is a group, also the people held as its moderators</li><li>the actors held here that its FEP-8a8e <code class="inline">organizers</code> name by id. An entry with only a name and a page (as Lauti sends) is not one</li></ul><p>Empty for an event with no stored document. Limitation: it can only know what was stored, so an <code class="inline">attributedTo</code> that was reduced to one actor when the event arrived names only that one. Not for an event hosted here, whose organiser is its creator.</p>
   </section>
 </section>
 <section class="detail" id="schema_module/0">
@@ -893,7 +991,7 @@ Bonfire
       <h1 class="signature" translate="no">search(term, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L655" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L689" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -915,7 +1013,7 @@ Bonfire
       <h1 class="signature" translate="no">search_available?()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L647" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L681" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -941,7 +1039,7 @@ Bonfire
       <h1 class="signature" translate="no">start_days(month, filters \\ %{}, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L390" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L424" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -989,7 +1087,7 @@ Bonfire
       <h1 class="signature" translate="no">update(creator, event, attrs, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L545" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L579" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1011,7 +1109,7 @@ Bonfire
       <h1 class="signature" translate="no">with_attendance(data, slug)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1009" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1115" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
