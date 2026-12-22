@@ -920,6 +920,7 @@ Context for `Bonfire.Data.ActivityPub.Peered`
 
   - [Bonfire.Federate.ActivityPub.Simulate](Bonfire.Federate.ActivityPub.Simulate.md)
   - [Bonfire.Federate.ActivityPub.Testing.Interop](Bonfire.Federate.ActivityPub.Testing.Interop.md): Dev/test toolkit for probing federation interop against REAL remote instances, and recording what happens as fixtures.
+  - [Bonfire.Federate.ActivityPub.Testing.Interop.Events](Bonfire.Federate.ActivityPub.Testing.Interop.Events.md): Event and RSVP interop probes, on top of `Bonfire.Federate.ActivityPub.Testing.Interop`: small clients that act as a person on a Mobilizon, Friendica or Gancio server, and the probes of our side.
   - [Bonfire.Federate.ActivityPub.Testing.Interop.Groups](Bonfire.Federate.ActivityPub.Testing.Interop.Groups.md): Group-specific interop probes, on top of `Bonfire.Federate.ActivityPub.Testing.Interop`.
 
   - [Bonfire.Federate.ActivityPub.Testing.MastodonApi](Bonfire.Federate.ActivityPub.Testing.MastodonApi.md): A small client for acting as a person on a remote server that speaks the Mastodon-compatible API (Mastodon, GoToSocial, Akkoma, Pleroma, Sharkey, Firefish, Mitra), for the live account tests: look an account up, follow it, read the timelines, post and delete.
