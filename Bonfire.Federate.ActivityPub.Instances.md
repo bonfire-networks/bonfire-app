@@ -80,7 +80,11 @@ Lists distinct instances whose actors follow local actors.
 
 # `list_unblocked_hostnames`
 
-Hostnames of the known instances, leaving out those blocked instance-wide (ghosted or silenced), as Mastodon's peers list leaves out suspended domains. Three queries: the hostnames, their instance circles, which of those circles a block circle holds (the batch form of `instance_blocked?/3`).
+Returns the distinct `display_hostname`s of the known instances, leaving out those blocked instance-wide (ghosted or silenced), as Mastodon's peers list leaves out suspended domains. If the boundaries extension is absent, returns all of them.
+
+Runs one query, plus one to get the ids of the instance-wide block circles (a few): the blocked names are a subquery, so no list of hosts is sent to the database.
+
+Limitations: a blocked instance's circle name matches `display_hostname` as written (so `www.` or letter case can differ); a host with no instance circle counts as not blocked.
 
 # `remove_from_allowlist`
 

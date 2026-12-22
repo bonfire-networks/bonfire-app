@@ -501,6 +501,10 @@ The ids of a circle's members who are `:remote` (their character has a `Peered` 
 
 One query, with no member loaded.
 
+# `names_encircled_by_query`
+
+A query of the names of the circles owned by `caretaker` that any of the circles `holder_circles` (ids or circles) holds as a member. Meant to be used as a subquery, eg. `where: name in subquery(query)` or `not in`, to compare names in the database instead of sending them as parameters. Circles with no name are left out.
+
 # `purge_members_embeds`
 
 Removes the saved copies of the embeds that depend on who a circle shows (its members, and their events), every circle's, as each widget's copies share one tag. Called when membership, someone's discoverability or a circle's boundary changes, so the list of those widgets lives here only.

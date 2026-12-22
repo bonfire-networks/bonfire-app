@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.16">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.17">
 
 
-    <title>Bonfire.Common.TestInstanceRepo — Bonfire v1.1.3-community-alpha.16</title>
+    <title>Bonfire.Common.TestInstanceRepo — Bonfire v1.1.3-community-alpha.17</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-45904BF9.js"></script>
+    <script defer src="dist/sidebar_items-4E38FF73.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.16
+          v1.1.3-community-alpha.17
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Common.<wbr />TestInstanceRepo</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.16)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.17)</small>
 
     </h1>
 
@@ -867,6 +867,16 @@ and raises on invalid queries</p></div>
 
         <div class="summary-synopsis"><p>Same as <code class="inline">query_many/4</code> but returns result directly without <code class="inline">:ok</code> tuple
 and raises on invalid queries</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#refuse_bad_cursors/2" data-no-tooltip="" translate="no">refuse_bad_cursors(opts, cursor_fields_sets)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Refuses a pagination cursor that can't be decoded, or that was made for other fields than the ones a query pages by, by raising <a href="Bonfire.Fail.html"><code class="inline">Bonfire.Fail</code></a> with <code class="inline">:bad_request</code> (a 400). It checks the <code class="inline">:after</code> and <code class="inline">:before</code> cursors in <code class="inline">opts</code> (a keyword list), and costs one decode per cursor and no query. A <code class="inline">nil</code> or missing cursor is fine.</p></div>
 
     </div>
 
@@ -3028,6 +3038,28 @@ like a <code class="inline">delete</code> command without returning would)</p></
 
 <p>Same as <code class="inline">query_many/4</code> but returns result directly without <code class="inline">:ok</code> tuple
 and raises on invalid queries</p>
+  </section>
+</section>
+<section class="detail" id="refuse_bad_cursors/2">
+
+  <div class="detail-header">
+    <a href="#refuse_bad_cursors/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">refuse_bad_cursors(opts, cursor_fields_sets)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/test_instance_repo.ex#L11" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Refuses a pagination cursor that can't be decoded, or that was made for other fields than the ones a query pages by, by raising <a href="Bonfire.Fail.html"><code class="inline">Bonfire.Fail</code></a> with <code class="inline">:bad_request</code> (a 400). It checks the <code class="inline">:after</code> and <code class="inline">:before</code> cursors in <code class="inline">opts</code> (a keyword list), and costs one decode per cursor and no query. A <code class="inline">nil</code> or missing cursor is fine.</p><p><code class="inline">cursor_fields_sets</code> is a list of cursor field lists (eg. <code class="inline">[[{:id, :desc}]]</code>). A cursor passes if it fits any one of them, so a caller that pages by more than one set of fields can list them all. Returns <code class="inline">:ok</code> otherwise.</p><p>Limits: it only looks at the cursors given in <code class="inline">opts</code>, not at a <code class="inline">:paginate</code> option inside it (check that keyword list on its own). Legacy list cursors always pass, as in <code class="inline">Paginator.Config.cursor_matches_fields?/2</code>. It is called for every paginated query, so there is no need to call it before <a href="#many_paginated/3"><code class="inline">many_paginated/3</code></a>; call it earlier only to refuse a bad cursor before doing other work.</p>
   </section>
 </section>
 <section class="detail" id="reject_preload_ids/1">

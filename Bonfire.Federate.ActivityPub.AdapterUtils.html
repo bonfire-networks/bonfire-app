@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.1.3-community-alpha.16">
+    <meta name="project" content="Bonfire v1.1.3-community-alpha.17">
 
 
-    <title>Bonfire.Federate.ActivityPub.AdapterUtils — Bonfire v1.1.3-community-alpha.16</title>
+    <title>Bonfire.Federate.ActivityPub.AdapterUtils — Bonfire v1.1.3-community-alpha.17</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-45904BF9.js"></script>
+    <script defer src="dist/sidebar_items-4E38FF73.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.1.3-community-alpha.16
+          v1.1.3-community-alpha.17
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Federate.<wbr />ActivityPub.<wbr />AdapterUtils</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.16)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.1.3-community-alpha.17)</small>
 
     </h1>
 
@@ -171,7 +171,7 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#addressed_author_followers_circle_ids/1" data-no-tooltip="" translate="no">addressed_author_followers_circle_ids(activity)</a>
+        <a href="#addressed_author_followers_circle_ids/2" data-no-tooltip="" translate="no">addressed_author_followers_circle_ids(activity, object \\ nil)</a>
 
       </div>
 
@@ -181,11 +181,11 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#addressed_to_author_followers?/2" data-no-tooltip="" translate="no">addressed_to_author_followers?(activity, actor_data \\ nil)</a>
+        <a href="#addressed_to_author_followers?/3" data-no-tooltip="" translate="no">addressed_to_author_followers?(activity, actor_data \\ nil, object \\ nil)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Whether an incoming activity is addressed to its author's own followers collection (as a followers-only post is, and a direct message never is).</p></div>
+        <div class="summary-synopsis"><p>Whether an incoming activity is addressed to its author's own followers collection (as a followers-only post is, and a direct message never is). The collection is the one the author's actor states in its <code class="inline">followers</code>, whatever its URL. Pass the <code class="inline">object</code> when it isn't embedded in the activity, since some servers (eg. Friendica) address only the object to the author's followers.</p></div>
 
     </div>
 
@@ -1071,11 +1071,11 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#recipients_boundary_circles/4" data-no-tooltip="" translate="no">recipients_boundary_circles(recipients, activity, is_public?, interaction_policy \\ [])</a>
+        <a href="#recipients_boundary_circles/5" data-no-tooltip="" translate="no">recipients_boundary_circles(recipients, activity, is_public?, interaction_policy \\ [], object \\ nil)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>The boundary and <code class="inline">to_circles</code> for an incoming object: its recipients, plus its <code class="inline">interactionPolicy</code> as per-verb grants and denials (<code class="inline">{circle, verbs: [verb: true | false]}</code>, see <a href="#ap_incoming_interaction_policy_to_verb_grants/2"><code class="inline">ap_incoming_interaction_policy_to_verb_grants/2</code></a>).</p></div>
+        <div class="summary-synopsis"><p>The boundary and <code class="inline">to_circles</code> for an incoming object: its recipients, plus its <code class="inline">interactionPolicy</code> as per-verb grants and denials (<code class="inline">{circle, verbs: [verb: true | false]}</code>, see <a href="#ap_incoming_interaction_policy_to_verb_grants/2"><code class="inline">ap_incoming_interaction_policy_to_verb_grants/2</code></a>). Pass the <code class="inline">object</code> when it isn't embedded in the activity, so its own addressing counts too (eg. Friendica addresses only the object to the author's followers).</p></div>
 
     </div>
 
@@ -1241,7 +1241,7 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
       <h1 class="signature" translate="no">activity_character(actor)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3667" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3673" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1311,7 +1311,7 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
       <h1 class="signature" translate="no">add_to_circle_by_uri(uri, circle, current_user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3835" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3841" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1323,17 +1323,19 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
 <p>Resolve a URI, @handle, or bare domain and add the result to a circle.</p><p>Returns <code class="inline">{:ok, subject}</code> where subject is the actor or instance circle that was added.</p>
   </section>
 </section>
-<section class="detail" id="addressed_author_followers_circle_ids/1">
+<section class="detail" id="addressed_author_followers_circle_ids/2">
+
+    <span id="addressed_author_followers_circle_ids/1"></span>
 
   <div class="detail-header">
-    <a href="#addressed_author_followers_circle_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#addressed_author_followers_circle_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">addressed_author_followers_circle_ids(activity)</h1>
+      <h1 class="signature" translate="no">addressed_author_followers_circle_ids(activity, object \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3443" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3449" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1345,19 +1347,21 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
 <p>The id of the author's own followers circle, in a list, when an incoming activity is addressed to the author's followers collection, else <code class="inline">[]</code>. A local user's follow of the author adds them to that circle, so it stands here for the collection.</p><p>Only the author's own collection maps. Another actor's followers collection (eg. of someone the author replies to) is a list that only that actor's server holds, and we can't resolve it: our circle of that actor's followers holds only the followers we know of, and the author may not be allowed to address them. So those are left out, and only the local users named directly get the object.</p>
   </section>
 </section>
-<section class="detail" id="addressed_to_author_followers?/2">
+<section class="detail" id="addressed_to_author_followers?/3">
 
     <span id="addressed_to_author_followers?/1"></span>
 
+    <span id="addressed_to_author_followers?/2"></span>
+
   <div class="detail-header">
-    <a href="#addressed_to_author_followers?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#addressed_to_author_followers?/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">addressed_to_author_followers?(activity, actor_data \\ nil)</h1>
+      <h1 class="signature" translate="no">addressed_to_author_followers?(activity, actor_data \\ nil, object \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3458" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3464" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1366,7 +1370,7 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
 
   <section class="docstring">
 
-<p>Whether an incoming activity is addressed to its author's own followers collection (as a followers-only post is, and a direct message never is).</p>
+<p>Whether an incoming activity is addressed to its author's own followers collection (as a followers-only post is, and a direct message never is). The collection is the one the author's actor states in its <code class="inline">followers</code>, whatever its URL. Pass the <code class="inline">object</code> when it isn't embedded in the activity, since some servers (eg. Friendica) address only the object to the author's followers.</p>
   </section>
 </section>
 <section class="detail" id="all_activity_recipients/3">
@@ -1475,7 +1479,7 @@ URLs (<code class="inline">.../&lt;ULID&gt;/inbox</code>, <code class="inline">.
       <h1 class="signature" translate="no">allow_service_character_fallback()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3665" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3671" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1588,7 +1592,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">ap_incoming_interaction_policy_to_verb_grants(activity, interaction_policy)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3362" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3368" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1682,7 +1686,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">ap_prepare_outgoing_interaction_policy(subject, object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3488" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3494" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1752,7 +1756,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">character_id_from_actor(actor)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3646" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3652" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2304,7 +2308,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">get_followers(actor_or_character, purpose_or_current_actor \\ nil, preload \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3619" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3625" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2326,7 +2330,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">get_followers(actor, purpose_or_current_actor, preload, extra_opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3632" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3638" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2742,7 +2746,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">incoming_actor_data(activity)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3414" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3420" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2788,7 +2792,7 @@ from the cache. Returns true if any of the following holds:</p><ul><li><code cla
       <h1 class="signature" translate="no">incoming_circles_by_url(actor_data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3428" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3434" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3330,7 +3334,7 @@ gets the local defaults rather than an opt-out it never asked for.</p>
       <h1 class="signature" translate="no">moderators_if_service_character(recipients)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3343" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3349" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3529,7 +3533,7 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
       <h1 class="signature" translate="no">public_in_cc_only?(activity, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3319" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3325" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3657,16 +3661,18 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
 <p>Puts addressing onto outgoing activity params, on the activity AND its object.</p><p>Every addressing field belongs in both places, and each publisher used to assemble them by hand, so adding one meant editing every caller — and missing one meant a whole object type federating wrong. <code class="inline">audience</code> was exactly that: easy to add for posts and forget for polls and media, where a link post is the single most common thing the threadiverse federates.</p><p>Takes what <a href="#determine_recipients/4"><code class="inline">determine_recipients/4</code></a> returned, which the caller usually needs anyway for <code class="inline">mentions</code> while building the object.</p>
   </section>
 </section>
-<section class="detail" id="recipients_boundary_circles/4">
+<section class="detail" id="recipients_boundary_circles/5">
 
     <span id="recipients_boundary_circles/3"></span>
 
+    <span id="recipients_boundary_circles/4"></span>
+
   <div class="detail-header">
-    <a href="#recipients_boundary_circles/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#recipients_boundary_circles/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">recipients_boundary_circles(recipients, activity, is_public?, interaction_policy \\ [])</h1>
+      <h1 class="signature" translate="no">recipients_boundary_circles(recipients, activity, is_public?, interaction_policy \\ [], object \\ nil)</h1>
 
 
         <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3291" class="icon-action" rel="help nofollow" aria-label="View Source">
@@ -3678,7 +3684,7 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
 
   <section class="docstring">
 
-<p>The boundary and <code class="inline">to_circles</code> for an incoming object: its recipients, plus its <code class="inline">interactionPolicy</code> as per-verb grants and denials (<code class="inline">{circle, verbs: [verb: true | false]}</code>, see <a href="#ap_incoming_interaction_policy_to_verb_grants/2"><code class="inline">ap_incoming_interaction_policy_to_verb_grants/2</code></a>).</p>
+<p>The boundary and <code class="inline">to_circles</code> for an incoming object: its recipients, plus its <code class="inline">interactionPolicy</code> as per-verb grants and denials (<code class="inline">{circle, verbs: [verb: true | false]}</code>, see <a href="#ap_incoming_interaction_policy_to_verb_grants/2"><code class="inline">ap_incoming_interaction_policy_to_verb_grants/2</code></a>). Pass the <code class="inline">object</code> when it isn't embedded in the activity, so its own addressing counts too (eg. Friendica addresses only the object to the author's followers).</p>
   </section>
 </section>
 <section class="detail" id="remotely_reachable?/1">
@@ -3715,7 +3721,7 @@ to the per-id <a href="#maybe_pointer_for_ap_id/1"><code class="inline">maybe_po
       <h1 class="signature" translate="no">resolve_uri(uri, current_user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3760" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3766" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3808,7 +3814,7 @@ Actor URLs and webfinger handles are fetched remotely.</p><p>Pass the circle the
       <h1 class="signature" translate="no">service_character_among?(recipients)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3329" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3335" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3942,7 +3948,7 @@ Actor URLs and webfinger handles are fetched remotely.</p><p>Pass the circle the
       <h1 class="signature" translate="no">set_list_follow_opts(purpose_or_current_actor, preload \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3649" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/adapter_utils.ex#L3655" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

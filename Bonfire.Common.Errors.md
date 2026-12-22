@@ -54,6 +54,10 @@ Turns various kinds of errors into an error message string. Used to format error
     iex> error_msg(:some_other_error)
     ":some_other_error"
 
+# `expected_fail?`
+
+Whether the error (or `{:error, error}`) is a `Bonfire.Fail` or `Bonfire.Fail.Auth` with a status below 500 (eg. not found, bad request, unauthorized): an expected outcome the user is told about, not a bug to report.
+
 # `fetch_refused_sentry_event`
 
 The Sentry message for a remote fetch given up because the remote refused it (the `[:activity_pub, :fetch, :refused]` telemetry event), as `{message, opts}` for `Sentry.capture_message/2`, or nil when it is not worth reporting.

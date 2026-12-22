@@ -25,7 +25,7 @@ Only the author's own collection maps. Another actor's followers collection (eg.
 
 # `addressed_to_author_followers?`
 
-Whether an incoming activity is addressed to its author's own followers collection (as a followers-only post is, and a direct message never is).
+Whether an incoming activity is addressed to its author's own followers collection (as a followers-only post is, and a direct message never is). The collection is the one the author's actor states in its `followers`, whatever its URL. Pass the `object` when it isn't embedded in the activity, since some servers (eg. Friendica) address only the object to the author's followers.
 
 # `all_activity_recipients`
 
@@ -455,7 +455,7 @@ Takes what `determine_recipients/4` returned, which the caller usually needs any
 
 # `recipients_boundary_circles`
 
-The boundary and `to_circles` for an incoming object: its recipients, plus its `interactionPolicy` as per-verb grants and denials (`{circle, verbs: [verb: true | false]}`, see `ap_incoming_interaction_policy_to_verb_grants/2`).
+The boundary and `to_circles` for an incoming object: its recipients, plus its `interactionPolicy` as per-verb grants and denials (`{circle, verbs: [verb: true | false]}`, see `ap_incoming_interaction_policy_to_verb_grants/2`). Pass the `object` when it isn't embedded in the activity, so its own addressing counts too (eg. Friendica addresses only the object to the author's followers).
 
 # `remotely_reachable?`
 

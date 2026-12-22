@@ -529,6 +529,14 @@ maps with at least two keys:
 Same as `query_many/4` but returns result directly without `:ok` tuple
 and raises on invalid queries
 
+# `refuse_bad_cursors`
+
+Refuses a pagination cursor that can't be decoded, or that was made for other fields than the ones a query pages by, by raising `Bonfire.Fail` with `:bad_request` (a 400). It checks the `:after` and `:before` cursors in `opts` (a keyword list), and costs one decode per cursor and no query. A `nil` or missing cursor is fine.
+
+`cursor_fields_sets` is a list of cursor field lists (eg. `[[{:id, :desc}]]`). A cursor passes if it fits any one of them, so a caller that pages by more than one set of fields can list them all. Returns `:ok` otherwise.
+
+Limits: it only looks at the cursors given in `opts`, not at a `:paginate` option inside it (check that keyword list on its own). Legacy list cursors always pass, as in `Paginator.Config.cursor_matches_fields?/2`. It is called for every paginated query, so there is no need to call it before `many_paginated/3`; call it earlier only to refuse a bad cursor before doing other work.
+
 # `reject_preload_ids`
 
 Creates a custom preload function that excludes specific IDs from being loaded.
