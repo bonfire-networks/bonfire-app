@@ -111,7 +111,13 @@ collections. `type` lets serving dispatch by pure path-parse; `uuid` identifies 
 
 # `current_actor_from_opts`
 
-The actor a request is made as: the `current_actor` the caller gave (`{:ok, actor}`), else the first local user or actor among those it passed for the checks (`:current_user`, `:by_actor`, `:user_id`, `:user_ids`), as `{:ok, actor}`. `nil` when it passed none, or none is local, and the service actor then acts. The remote server learns which of our users made the request.
+The actor a request is made as: the `current_actor` the caller gave (`{:ok, actor}`), else the first local user or actor among those it passed for the checks (`:current_user`, `:by_actor`, `:user_id`, `:user_ids`), else the first local actor a delivered activity is addressed to (`:addressed_to`, see `local_addressees/1`), as `{:ok, actor}`. `nil` when it passed none, or none is local, and the service actor then acts. The remote server learns which of our users made the request.
+
+# `delivered_to`
+
+Whom a delivered activity is for, in the order `current_actor_from_opts/1` tries them to sign what the activity leads us to fetch: the owner of the inbox it was delivered to (its id, or `"@username"`), then the local actors it is addressed to (`local_addressees/1`), then, for an activity addressed to its sender's followers and not to the public, one of our actors who follows the sender (`%{"follower_of" => sender}`, found only when it is reached). Each entry survives a job's JSON args.
+
+Cost: for an activity not addressed to the public, one cached lookup of its sender, to know its followers collection.
 
 # `derived_id`
 
@@ -162,6 +168,12 @@ so a caller usually only passes `%{query_module: MySchema}`:
 # `local_actor_for`
 
 `{:ok, actor}` for a local actor given as the actor, its AP id, or a user (or its id), else `nil`.
+
+# `local_addressees`
+
+The ids on this instance that an activity is addressed to (`to`, then `cc`, `bto`, `bcc` and `audience`), for `current_actor_from_opts/1` to find the local actor who signs what the activity leads us to fetch, so the origin serves what it shows that actor. Nothing is looked up here: ids on other hosts, the public collection and our actors' own collections are dropped by their text, and an actor is only looked up when a fetch is signed.
+
+Limitations: a sender chooses whom it addresses, so it chooses which of our users a fetch is signed as, and the server fetched from (which may not be the sender's) learns that user's id. A group of ours named there can be the signer.
 
 # `make_date`
 

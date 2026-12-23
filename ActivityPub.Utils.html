@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-FA096A29.js"></script>
+    <script defer src="dist/sidebar_items-01836E46.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -339,7 +339,17 @@ collections. <code class="inline">type</code> lets serving dispatch by pure path
 
       </div>
 
-        <div class="summary-synopsis"><p>The actor a request is made as: the <code class="inline">current_actor</code> the caller gave (<code class="inline">{:ok, actor}</code>), else the first local user or actor among those it passed for the checks (<code class="inline">:current_user</code>, <code class="inline">:by_actor</code>, <code class="inline">:user_id</code>, <code class="inline">:user_ids</code>), as <code class="inline">{:ok, actor}</code>. <code class="inline">nil</code> when it passed none, or none is local, and the service actor then acts. The remote server learns which of our users made the request.</p></div>
+        <div class="summary-synopsis"><p>The actor a request is made as: the <code class="inline">current_actor</code> the caller gave (<code class="inline">{:ok, actor}</code>), else the first local user or actor among those it passed for the checks (<code class="inline">:current_user</code>, <code class="inline">:by_actor</code>, <code class="inline">:user_id</code>, <code class="inline">:user_ids</code>), else the first local actor a delivered activity is addressed to (<code class="inline">:addressed_to</code>, see <a href="#local_addressees/1"><code class="inline">local_addressees/1</code></a>), as <code class="inline">{:ok, actor}</code>. <code class="inline">nil</code> when it passed none, or none is local, and the service actor then acts. The remote server learns which of our users made the request.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delivered_to/2" data-no-tooltip="" translate="no">delivered_to(data, inbox_owner \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whom a delivered activity is for, in the order <a href="#current_actor_from_opts/1"><code class="inline">current_actor_from_opts/1</code></a> tries them to sign what the activity leads us to fetch: the owner of the inbox it was delivered to (its id, or <code class="inline">&quot;@username&quot;</code>), then the local actors it is addressed to (<a href="#local_addressees/1"><code class="inline">local_addressees/1</code></a>), then, for an activity addressed to its sender's followers and not to the public, one of our actors who follows the sender (<code class="inline">%{&quot;follower_of&quot; =&gt; sender}</code>, found only when it is reached). Each entry survives a job's JSON args.</p></div>
 
     </div>
 
@@ -472,6 +482,16 @@ returning results <strong>in input order</strong> (missing dropped unless <code 
       </div>
 
         <div class="summary-synopsis"><p><code class="inline">{:ok, actor}</code> for a local actor given as the actor, its AP id, or a user (or its id), else <code class="inline">nil</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#local_addressees/1" data-no-tooltip="" translate="no">local_addressees(data)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The ids on this instance that an activity is addressed to (<code class="inline">to</code>, then <code class="inline">cc</code>, <code class="inline">bto</code>, <code class="inline">bcc</code> and <code class="inline">audience</code>), for <a href="#current_actor_from_opts/1"><code class="inline">current_actor_from_opts/1</code></a> to find the local actor who signs what the activity leads us to fetch, so the origin serves what it shows that actor. Nothing is looked up here: ids on other hosts, the public collection and our actors' own collections are dropped by their text, and an actor is only looked up when a fetch is signed.</p></div>
 
     </div>
 
@@ -960,7 +980,7 @@ Supports both single values and lists for labels and collections.</p>
       <h1 class="signature" translate="no">arrival(local?, opts, authenticated \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1173" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1236" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1257,7 +1277,31 @@ collections. <code class="inline">type</code> lets serving dispatch by pure path
 
   <section class="docstring">
 
-<p>The actor a request is made as: the <code class="inline">current_actor</code> the caller gave (<code class="inline">{:ok, actor}</code>), else the first local user or actor among those it passed for the checks (<code class="inline">:current_user</code>, <code class="inline">:by_actor</code>, <code class="inline">:user_id</code>, <code class="inline">:user_ids</code>), as <code class="inline">{:ok, actor}</code>. <code class="inline">nil</code> when it passed none, or none is local, and the service actor then acts. The remote server learns which of our users made the request.</p>
+<p>The actor a request is made as: the <code class="inline">current_actor</code> the caller gave (<code class="inline">{:ok, actor}</code>), else the first local user or actor among those it passed for the checks (<code class="inline">:current_user</code>, <code class="inline">:by_actor</code>, <code class="inline">:user_id</code>, <code class="inline">:user_ids</code>), else the first local actor a delivered activity is addressed to (<code class="inline">:addressed_to</code>, see <a href="#local_addressees/1"><code class="inline">local_addressees/1</code></a>), as <code class="inline">{:ok, actor}</code>. <code class="inline">nil</code> when it passed none, or none is local, and the service actor then acts. The remote server learns which of our users made the request.</p>
+  </section>
+</section>
+<section class="detail" id="delivered_to/2">
+
+    <span id="delivered_to/1"></span>
+
+  <div class="detail-header">
+    <a href="#delivered_to/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delivered_to(data, inbox_owner \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1060" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whom a delivered activity is for, in the order <a href="#current_actor_from_opts/1"><code class="inline">current_actor_from_opts/1</code></a> tries them to sign what the activity leads us to fetch: the owner of the inbox it was delivered to (its id, or <code class="inline">&quot;@username&quot;</code>), then the local actors it is addressed to (<a href="#local_addressees/1"><code class="inline">local_addressees/1</code></a>), then, for an activity addressed to its sender's followers and not to the public, one of our actors who follows the sender (<code class="inline">%{&quot;follower_of&quot; =&gt; sender}</code>, found only when it is reached). Each entry survives a job's JSON args.</p><p>Cost: for an activity not addressed to the public, one cached lookup of its sender, to know its followers collection.</p>
   </section>
 </section>
 <section class="detail" id="derived_id/2">
@@ -1340,7 +1384,7 @@ collections. <code class="inline">type</code> lets serving dispatch by pure path
       <h1 class="signature" translate="no">format_date(date \\ NaiveDateTime.utc_now(Calendar.ISO))</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1211" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1274" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1458,7 +1502,7 @@ collections. <code class="inline">type</code> lets serving dispatch by pure path
       <h1 class="signature" translate="no">hash(seed, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1221" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1284" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1601,7 +1645,7 @@ so a caller usually only passes <code class="inline">%{query_module: MySchema}</
       <h1 class="signature" translate="no">local_actor_for(actor)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1034" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1080" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1611,6 +1655,28 @@ so a caller usually only passes <code class="inline">%{query_module: MySchema}</
   <section class="docstring">
 
 <p><code class="inline">{:ok, actor}</code> for a local actor given as the actor, its AP id, or a user (or its id), else <code class="inline">nil</code>.</p>
+  </section>
+</section>
+<section class="detail" id="local_addressees/1">
+
+  <div class="detail-header">
+    <a href="#local_addressees/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">local_addressees(data)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1041" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The ids on this instance that an activity is addressed to (<code class="inline">to</code>, then <code class="inline">cc</code>, <code class="inline">bto</code>, <code class="inline">bcc</code> and <code class="inline">audience</code>), for <a href="#current_actor_from_opts/1"><code class="inline">current_actor_from_opts/1</code></a> to find the local actor who signs what the activity leads us to fetch, so the origin serves what it shows that actor. Nothing is looked up here: ids on other hosts, the public collection and our actors' own collections are dropped by their text, and an actor is only looked up when a fetch is signed.</p><p>Limitations: a sender chooses whom it addresses, so it chooses which of our users a fetch is signed as, and the server fetched from (which may not be the sender's) learns that user's id. A group of ours named there can be the signer.</p>
   </section>
 </section>
 <section class="detail" id="make_date/0">
@@ -1760,7 +1826,7 @@ but skips it if the client already sent an RFC 9421 signature.</p>
       <h1 class="signature" translate="no">maybe_to_string(string)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1104" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1167" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1931,7 +1997,7 @@ but skips it if the client already sent an RFC 9421 signature.</p>
       <h1 class="signature" translate="no">published_at(published, arrival)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1150" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1213" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2119,7 +2185,7 @@ but skips it if the client already sent an RFC 9421 signature.</p>
       <h1 class="signature" translate="no">service_actor!()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1051" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1114" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2143,7 +2209,7 @@ but skips it if the client already sent an RFC 9421 signature.</p>
       <h1 class="signature" translate="no">short_hash(seed, length, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1234" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1297" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2233,7 +2299,7 @@ but skips it if the client already sent an RFC 9421 signature.</p>
       <h1 class="signature" translate="no">stringify_keys(map, recursive \\ false)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1065" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1128" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2255,7 +2321,7 @@ but skips it if the client already sent an RFC 9421 signature.</p>
       <h1 class="signature" translate="no">text_only(document)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1246" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1309" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2284,7 +2350,7 @@ but skips it if the client already sent an RFC 9421 signature.</p>
       <h1 class="signature" translate="no">to_datetime(datetime)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1198" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1261" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2313,7 +2379,7 @@ but skips it if the client already sent an RFC 9421 signature.</p>
       <h1 class="signature" translate="no">to_string_or_inspect(other)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1126" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/utils.ex#L1189" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

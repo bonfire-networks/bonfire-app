@@ -10,6 +10,7 @@
   authenticated: term(),
   data: term(),
   data_received: term(),
+  delivered_to: term(),
   id: term(),
   inserted_at: term(),
   is_object: term(),
