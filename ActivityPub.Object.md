@@ -84,6 +84,12 @@ How many activities the instance's shared outbox holds — see `count_outbox_for
 
 # `fetch_latest_block`
 
+The latest `Block` of `blocked` that is the `blocker`'s own. One they made on behalf of a `target` (a group's ban) is not: see `fetch_latest_block_on_behalf_of/2`.
+
+# `fetch_latest_block_on_behalf_of`
+
+The latest `Block` of `blocked` made on behalf of `target` (an AP id), whoever made it, as a group's ban may be lifted by another of its moderators. Who may lift it is for the adapter to check. Reads the `Block`s of that person through the index on the object id.
+
 # `get_activity_for_object_ap_id`
 
 # `get_ap_id`

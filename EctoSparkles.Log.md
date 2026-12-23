@@ -11,6 +11,10 @@ To set up, simply add `EctoSparkles.Log.setup(YourApp.Repo)` in your app's main 
 
 # `inline_params`
 
+Puts the params into the query's placeholders, for logging.
+
+When a param can't be rendered (eg. a map holding a string that isn't valid UTF-8, which can't be JSON-encoded), the query is returned with its placeholders, followed by the inspected params. It must not raise, as it runs in a telemetry handler, which `:telemetry` detaches for good if it raises. The inspected params are subject to `inspect/1`'s default limits, so long values are truncated.
+
 # `log_query`
 
 # `native_us`

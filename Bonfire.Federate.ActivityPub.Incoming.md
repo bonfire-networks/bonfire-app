@@ -17,6 +17,8 @@ Called from two places on purpose, and it is the same work either way. `Bonfire.
 
 The second call in an ingest costs a map lookup rather than two writes: both happen in the same process, so what has already been linked is remembered there.
 
+Limitations: the pointer goes on the object's `ap_object` row, found by its struct id, else by its AP id (a cached lookup); the activity's row (`opts[:activity]`) gets it only when the object has no row. Only for an object we already held (`opts[:held?]`) does it check whether another row has `pointer_id`: the object's row takes it from its own `Create`'s row, and from no other. Otherwise the unique index refuses a second row, and the failed update is logged, not returned.
+
 # `no_federation_module_match`
 
 # `receive_activity`

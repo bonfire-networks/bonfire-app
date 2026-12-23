@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-CDE7F4E7.js"></script>
+    <script defer src="dist/sidebar_items-FA096A29.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -241,7 +241,7 @@ Bonfire
       <h1 class="signature" translate="no">link_and_tag(ap_object, pointer_id, creator, tags, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1334" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1336" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -265,7 +265,7 @@ Bonfire
       <h1 class="signature" translate="no">link_ap_object(object, pointer_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1287" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1294" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -274,7 +274,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Links an INCOMING AP object to the local object created from it: the <code class="inline">Peered</code> canonical URI, and the pointer on the <code class="inline">ap_object</code> row.</p><p>Called from two places on purpose, and it is the same work either way. <a href="Bonfire.Social.Acts.Federate.html"><code class="inline">Bonfire.Social.Acts.Federate</code></a> calls it INSIDE the creation epic, so later acts in that epic can resolve the object and federate it: that is what lets a group relay a post it has just accepted, and a remote post mentioning a local category be boosted into it. <code class="inline">receive_object/…</code> calls it afterwards for everything that never runs an epic (media, unrecognised activities), where it is the only link there is.</p><p>The second call in an ingest costs a map lookup rather than two writes: both happen in the same process, so what has already been linked is remembered there.</p>
+<p>Links an INCOMING AP object to the local object created from it: the <code class="inline">Peered</code> canonical URI, and the pointer on the <code class="inline">ap_object</code> row.</p><p>Called from two places on purpose, and it is the same work either way. <a href="Bonfire.Social.Acts.Federate.html"><code class="inline">Bonfire.Social.Acts.Federate</code></a> calls it INSIDE the creation epic, so later acts in that epic can resolve the object and federate it: that is what lets a group relay a post it has just accepted, and a remote post mentioning a local category be boosted into it. <code class="inline">receive_object/…</code> calls it afterwards for everything that never runs an epic (media, unrecognised activities), where it is the only link there is.</p><p>The second call in an ingest costs a map lookup rather than two writes: both happen in the same process, so what has already been linked is remembered there.</p><p>Limitations: the pointer goes on the object's <code class="inline">ap_object</code> row, found by its struct id, else by its AP id (a cached lookup); the activity's row (<code class="inline">opts[:activity]</code>) gets it only when the object has no row. Only for an object we already held (<code class="inline">opts[:held?]</code>) does it check whether another row has <code class="inline">pointer_id</code>: the object's row takes it from its own <code class="inline">Create</code>'s row, and from no other. Otherwise the unique index refuses a second row, and the failed update is logged, not returned.</p>
   </section>
 </section>
 <section class="detail" id="no_federation_module_match/2">
@@ -289,7 +289,7 @@ Bonfire
       <h1 class="signature" translate="no">no_federation_module_match(error, attrs \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1373" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1430" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -377,7 +377,7 @@ Bonfire
       <h1 class="signature" translate="no">restore_placeholder(id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1261" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/adapter/incoming.ex#L1266" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

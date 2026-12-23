@@ -18,6 +18,11 @@ The id of the object an activity is about, embedded (`object.id`) or named (`obj
 
 Everyone an activity is addressed to, `to`, `cc`, `bto`, `bcc` and `audience`, as one jsonb array, for one test (`?`) in place of five. A field that is a lone string, as `audience` often is, becomes one element; a missing one adds nothing.
 
+# `target_of`
+*macro* 
+
+The `target` of the activity in a row, given the row's binding: from `data`, else from `data_received`, as for `context_of/1`. Not indexed.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*
