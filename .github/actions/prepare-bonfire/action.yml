@@ -45,15 +45,33 @@ runs:
           sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
         sudo apt update
+    # from GitHub releases rather than snap, so a Snap Store outage does not fail every job
+    - uses: extractions/setup-just@v4
+    # the Azure apt mirror is sometimes very slow (82 MB at 50 kB/s, 26 min), so keep the downloaded .deb files between runs. Keyed on the runner image and the package list: a new image or list falls back to the previous cache, and apt only downloads what changed.
+    # ImageOS/ImageVersion are runner machine env vars, which the `env` expression context doesn't see
+    - name: Compute apt cache key
+      id: apt-key
+      shell: bash
+      run: echo "prefix=apt-debs-${ImageOS:-$(. /etc/os-release && echo "$ID$VERSION_ID")}-" >> $GITHUB_OUTPUT && echo "image=${ImageVersion:-unknown}" >> $GITHUB_OUTPUT
+    - name: Restore apt .deb cache
+      id: apt-cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.cache/apt-debs
+        key: ${{ steps.apt-key.outputs.prefix }}${{ steps.apt-key.outputs.image }}-${{ hashFiles('deps-debian.sh') }}
+        restore-keys: |
+          ${{ steps.apt-key.outputs.prefix }}
     - name: Install system deps
       shell: bash
       # run: sudo apt install git tar file make build-essential docker-compose-plugin && sudo snap install --edge just --classic
       # the runtime deps, media tools included (so uploads are not refused for want of an image resize tool), come from the script the Debian release uses, so there is one list; it uses `sudo` itself when not root
-      run: |
-        sh ./deps-debian.sh
-        sudo apt-get install -q -y make build-essential docker-compose-plugin
-    # from GitHub releases rather than snap, so a Snap Store outage does not fail every job
-    - uses: extractions/setup-just@v4
+      run: just deps-system ~/.cache/apt-debs make build-essential docker-compose-plugin
+    - name: Save apt .deb cache
+      if: steps.apt-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.cache/apt-debs
+        key: ${{ steps.apt-cache.outputs.cache-primary-key }}
     # Hex and rebar are installed by the two steps below instead: setup-beam installs them from the project dir, where `mix` loads `config/`, whose `Mix.Project.deps_paths()` checks need Hex already, so it waits on "Shall I install Hex? [Yn]" until the job times out
     - uses: erlef/setup-beam@v1
       with:

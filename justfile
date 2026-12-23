@@ -241,6 +241,29 @@ cp_symlinks dir:
 # -cp -rf $FLAVOUR_PATH/repo/* ./priv/repo/
 # ulimit -n 524288
 
+# Install the system packages from deps-debian.sh, plus any `extra` ones. With a `cache_dir`, the downloaded .deb files are copied in from it first and back to it after, so a cache of that dir (eg. in CI) saves downloading them again from a slow mirror: apt only fetches the packages whose version changed.
+deps-system cache_dir='' *extra:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	SUDO=$([ "$(id -u)" != "0" ] && command -v sudo >/dev/null 2>&1 && echo sudo || true)
+	archives=/var/cache/apt/archives
+	if [ -n "{{cache_dir}}" ]; then
+		mkdir -p "{{cache_dir}}"
+		echo 'APT::Keep-Downloaded-Packages "true"; Binary::apt::APT::Keep-Downloaded-Packages "true";' | $SUDO tee /etc/apt/apt.conf.d/99keep-debs > /dev/null
+		$SUDO rm -f /etc/apt/apt.conf.d/docker-clean
+		$SUDO find "{{cache_dir}}" -maxdepth 1 -name '*.deb' -exec cp -t "$archives" {} +
+		echo "Restored $(find "{{cache_dir}}" -maxdepth 1 -name '*.deb' | wc -l) cached .deb files"
+	fi
+	sh ./deps-debian.sh
+	if [ -n "{{extra}}" ]; then $SUDO apt-get install -q -y {{extra}}; fi
+	if [ -n "{{cache_dir}}" ]; then
+		# drop the .deb files the mirror no longer has (superseded versions), so the cache doesn't grow with every update
+		$SUDO apt-get autoclean -q
+		rm -f "{{cache_dir}}"/*.deb
+		find "$archives" -maxdepth 1 -name '*.deb' -exec cp -t "{{cache_dir}}" {} +
+		echo "Saved $(find "{{cache_dir}}" -maxdepth 1 -name '*.deb' | wc -l) .deb files to {{cache_dir}}"
+	fi
+
 pre-setup-dev:
 	just build
 	just deps-clean-data

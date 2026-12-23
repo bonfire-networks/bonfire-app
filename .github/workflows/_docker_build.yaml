@@ -99,6 +99,9 @@ jobs:
           TAGS=$(just docker-image-names "$PREFIXES" "$FLAVOUR" "$BUILD_ARCH" | paste -sd, -)
           echo "DOCKER_TAGS=$TAGS" >> $GITHUB_ENV
           echo "Tags: $TAGS"
+          CACHE_REF=$(just docker-image-names buildcache "$FLAVOUR" "$BUILD_ARCH")
+          echo "DOCKER_CACHE_REF=$CACHE_REF" >> $GITHUB_ENV
+          echo "Cache: $CACHE_REF"
       -
         name: Build & push Docker image
         id: docker_build
@@ -108,8 +111,11 @@ jobs:
           file: Dockerfile.release
           platforms: ${{ inputs.platforms }}
           load: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # TODO: removed, gha cache filled the 10 GB repo limit and evicted test caches
+          # cache-from: type=gha
+          # cache-to: type=gha,mode=max
+          cache-from: type=registry,ref=${{ env.DOCKER_CACHE_REF }}
+          cache-to: type=registry,ref=${{ env.DOCKER_CACHE_REF }},mode=max
           push: true
           build-args: |
             FLAVOUR=${{ env.FLAVOUR }}
