@@ -250,13 +250,9 @@ jobs:
           just _flavour_install ${{ env.FLAVOUR }}
       -
         name: Build app
-        uses: gacts/run-and-post-run@v2
-        with:
-          run: |
-            just rel-build
-            just rel-tarball ${{ matrix.distro }} ${{ matrix.distro_version }}
-          post: |
-            ls .
+        run: |
+          just rel-build
+          just rel-tarball ${{ matrix.distro }} ${{ matrix.distro_version }}
       - name: Release to github
         uses: softprops/action-gh-release@v2
         with:
