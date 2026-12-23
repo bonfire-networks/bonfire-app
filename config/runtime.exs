@@ -612,7 +612,9 @@ if config_env() != :test do
             capture_errors: true,
             should_report_error_callback: &Bonfire.Common.Errors.sentry_report_oban_error?/2,
             cron: [enabled: true]
-          ]
+          ],
+          # a telemetry handler that raises is detached until a restart, and its failure log reaches Sentry without the handler's id or stacktrace: this reports it with both
+          telemetry: [report_handler_failures: true]
         ]
 
       if System.get_env("SENTRY_NAME") do
