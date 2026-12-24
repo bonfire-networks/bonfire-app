@@ -5,6 +5,8 @@
 
 # `get`
 
+Finds who a profile page is about. Pass `current_user:`, as anyone but a user (eg. a group) is only found by those who may read it, and is looked up as a guest otherwise.
+
 # `handle_event`
 
 # `init`

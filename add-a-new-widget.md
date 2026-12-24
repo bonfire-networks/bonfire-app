@@ -79,12 +79,12 @@ A widget should render inside `WidgetBlockLive`, and wrap plain content (text, a
 
 ## Widgets in places
 
-A place is a part of a page that shows a list of widgets: the dashboard's main area (`{Bonfire.Web.Views.DashboardLive, :main}`) and sidebar (`{Bonfire.Web.Views.DashboardLive, :sidebar}`), and the guest homepage (`{Bonfire.Web.Views.HomeLive, :main}`). A page renders its place with `Bonfire.UI.Common.Widgets.for_place(place, current_user)`, and its settings with `Bonfire.UI.Common.PlaceWidgetsSettingsLive`.
+A place is a part of a page that shows a list of widgets: the dashboard's main area (`{Bonfire.Web.Views.DashboardLive, :main}`) and sidebar (`{Bonfire.Web.Views.DashboardLive, :sidebar}`), the guest homepage (`{Bonfire.Web.Views.HomeLive, :main}`), and the About page's main area and sidebar (`{Bonfire.Web.Views.AboutLive, :main}` and `:sidebar`, which only members see). A page renders its place with `Bonfire.UI.Common.Widgets.for_place(place, current_user)`, and its settings with `Bonfire.UI.Common.SettingsWidgetsLive`.
 
 What a place shows is decided in layers, each overriding the one before:
 
 1. The flavour's config gives the default list, in order.
-2. Admins change it for their instance in instance settings, Widgets: the "Dashboard (members)" and "Homepage (visitors)" tabs.
+2. Admins change it for their instance in instance settings, Widgets: the "Dashboard (members)", "Homepage (visitors)" and "About (everyone)" tabs.
 3. Each person changes their own dashboard in their dashboard settings.
 
 ### In a flavour
@@ -113,13 +113,15 @@ config :bonfire, Bonfire.Web.Views.HomeLive,
 
 A widget can also be on by default for some places or people beyond its flavour's list, by defining `included_by_default?(place, current_user)`. For example, the feed widget (`Bonfire.UI.Social.WidgetFeedLive`) is on in the dashboard for people who chose the old feed-only dashboard.
 
-Flavours set their own lists rather than overriding the `DashboardLive` or `HomeLive` templates. The pages' templates are ember's, and a flavour only overrides a template for what config can't express.
+Flavours set their own lists rather than overriding the `DashboardLive`, `HomeLive` or `AboutLive` templates. The pages' templates are ember's, and a flavour only overrides a template for what config can't express.
 
 ### What's not a place yet
 
 The page sidebars (profiles, feeds, events, threads...) are still set in code, with the `sidebar_widgets` assign shown below. They will become places too.
 
-On every page with a right sidebar, a flavour can also show the feedback widget with `config :bonfire_ui_common, Bonfire.UI.Common.LayoutLive, widgets: [layout: [:wishes]]`, and an admin can hide it with `[Bonfire.UI.Common.LayoutLive, :include, :wishes]`. Only `:wishes` works there for now.
+### Showing a widget on every page
+
+A flavour can also list widgets to show on every page that has a right sidebar, under the page's own ones, eg. `config :bonfire_ui_common, Bonfire.UI.Common.LayoutLive, widgets: [sidebar: [:wishes]]`. Guests and members get the same ones, so a widget declared with `current_user_required: true` isn't shown there, and neither is a `:wide` one. An admin can hide one with the instance setting `[Bonfire.UI.Common.LayoutLive, :include, :wishes]`, which has no settings page yet. The list is kept for a minute, so a change takes up to a minute to show.
 
 ### Showing a widget in a page's sidebar
 

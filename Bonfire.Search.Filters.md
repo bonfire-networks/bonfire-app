@@ -18,6 +18,10 @@ True for the one tab that has filters (Posts).
 
 # `groups_tab`
 
+# `groups_tab?`
+
+Whether there is a Groups tab: its results are group cards, which are in `bonfire_ui_groups`. Without it, groups are only in the All tab's strip.
+
 # `hashtag_tab`
 
 # `hashtag_url`
