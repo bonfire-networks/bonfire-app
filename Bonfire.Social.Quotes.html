@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-01836E46.js"></script>
+    <script defer src="dist/sidebar_items-DA0EDEB1.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -162,12 +162,11 @@ accepting/rejecting requests, and verifying quote authorizations.</p>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#ap_extract_quote_tags/2" data-no-tooltip="" translate="no">ap_extract_quote_tags(tags, opts \\ [])</a>
+        <a href="#ap_extract_quote_tags/3" data-no-tooltip="" translate="no">ap_extract_quote_tags(quoter, tags, opts \\ [])</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Separates quote Link tags from regular links in incoming AP tags.
-Fetches the quoted objects and returns them alongside remaining non-quote links.</p></div>
+        <div class="summary-synopsis"><p>Separates the quotes declared in an incoming post's AP <code class="inline">tags</code> from its regular links, fetching each quoted object.</p></div>
 
     </div>
 
@@ -176,6 +175,16 @@ Fetches the quoted objects and returns them alongside remaining non-quote links.
         <a href="#ap_publish_activity/3" data-no-tooltip="" translate="no">ap_publish_activity(subject, verb, request)</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#ap_put_pending_quote/2" data-no-tooltip="" translate="no">ap_put_pending_quote(object, arg2)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Adds <code class="inline">quote</code> to an outgoing AP <code class="inline">object</code> that is published with <code class="inline">pending_quotes</code> (objects that still need their author's approval), unless it has an approved one. Their server needs it to approve the quote: Mastodon can't when it already received the post without it (eg. for a follower).</p></div>
 
     </div>
 
@@ -201,6 +210,26 @@ the quote author's server uses the URL received from the Accept's <code class="i
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#ap_receive_quotes/2" data-no-tooltip="" translate="no">ap_receive_quotes(quoter, quote_post)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Does the same for a post that <code class="inline">quoter</code> made on another instance, for those of the quotes it was received with that are of posts by people here. A server that doesn't know about approvals never sends a <code class="inline">QuoteRequest</code>, so without this the quoted author would not be told. When one does come, it finds this request.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#apply_authorization_check/2" data-no-tooltip="" translate="no">apply_authorization_check(quote_post_id, quoted_url)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Checks the authorization of an incoming post's quote, then embeds the quote if it is valid, or removes it if it isn't (eg. it was revoked before an edit).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#check_quote_permission/3" data-no-tooltip="" translate="no">check_quote_permission(user, quoted_object, opts \\ [])</a>
 
       </div>
@@ -214,6 +243,16 @@ the quote author's server uses the URL received from the Accept's <code class="i
       </div>
 
         <div class="summary-synopsis"><p>Counts visible quote posts linking to a thread, excluding pending requests.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#create_accepted_quote_requests/4" data-no-tooltip="" translate="no">create_accepted_quote_requests(user, approved_quotes, quote_post, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates requests that are accepted already, for the <code class="inline">approved_quotes</code> that <code class="inline">quote_post</code> was published with, because the <code class="inline">user</code> may quote those posts without asking. They tell each quoted author of the quote, and are what <a href="#reject_quote/3"><code class="inline">reject_quote/3</code></a> looks up to take it back.</p></div>
 
     </div>
 
@@ -244,6 +283,16 @@ the quote author's server uses the URL received from the Accept's <code class="i
       </div>
 
         <div class="summary-synopsis"><p>Fetches the QuoteAuthorization for a quote post using fresh data.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#link_refused_quotes/2" data-no-tooltip="" translate="no">link_refused_quotes(html, refused_urls)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Adds a link to each quoted URL that isn't embedded to the <code class="inline">html</code> of an incoming post, unless the text already links to it (by its AP id, or its web page as Mastodon does) or has a fallback link of its own (<code class="inline">quote-inline</code>).</p></div>
 
     </div>
 
@@ -292,6 +341,36 @@ the quote author's server uses the URL received from the Accept's <code class="i
       </div>
 
         <div class="summary-synopsis"><p>A query of the ids of who quoted <code class="inline">quoted</code>: the creators of the posts <code class="inline">Tagged</code> with it, which is how a quote links to the post it quotes. Not boundarised: for a caller that composes it (eg. to keep the local ones).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#queue_authorization_check/2" data-no-tooltip="" translate="no">queue_authorization_check(post_data, quote_post_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Queues a check of the quote authorization that an incoming post (<code class="inline">post_data</code>, its AP JSON) says it has, for each quote it declares. The post was made as <code class="inline">quote_post_id</code>. Does nothing when there is no authorization.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#quotable_by/2" data-no-tooltip="" translate="no">quotable_by(quoter, objects)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Of the objects a remote post by <code class="inline">quoter</code> links to in its text, those to embed as quotes: their own, those whose policy lets them quote, and remote ones with no quote policy (eg. from PeerTube), whose software gave the author no way to say. Unlike <a href="#check_quote_permission/3"><code class="inline">check_quote_permission/3</code></a>, it doesn't say that the author's server must still be asked, as that is up to the quoter's server.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#quote_participants_ap_ids/1" data-no-tooltip="" translate="no">quote_participants_ap_ids(post)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The AP ids of the people on other instances that <code class="inline">post</code> is tied to by a quote, whatever was answered to the request: the authors it asked to quote, and those who asked to quote it. Their server has the post, from our <code class="inline">QuoteRequest</code> or because it fetched it to quote it, so it needs its edits and deletion too, even when nobody there follows the post's author.</p></div>
 
     </div>
 
@@ -419,7 +498,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">accept(request, quote_post_author \\ nil, quoted_object_creator \\ nil, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L239" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L340" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -443,7 +522,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">accept_quote(quote_object, quoted_object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L213" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L314" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -467,7 +546,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">accept_quote_request(request, quote_object, quoted_object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L219" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L320" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -479,19 +558,19 @@ the quote author's server uses the URL received from the Accept's <code class="i
 
   </section>
 </section>
-<section class="detail" id="ap_extract_quote_tags/2">
+<section class="detail" id="ap_extract_quote_tags/3">
 
-    <span id="ap_extract_quote_tags/1"></span>
+    <span id="ap_extract_quote_tags/2"></span>
 
   <div class="detail-header">
-    <a href="#ap_extract_quote_tags/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#ap_extract_quote_tags/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">ap_extract_quote_tags(tags, opts \\ [])</h1>
+      <h1 class="signature" translate="no">ap_extract_quote_tags(quoter, tags, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L523" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L669" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -500,8 +579,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
 
   <section class="docstring">
 
-<p>Separates quote Link tags from regular links in incoming AP tags.
-Fetches the quoted objects and returns them alongside remaining non-quote links.</p>
+<p>Separates the quotes declared in an incoming post's AP <code class="inline">tags</code> from its regular links, fetching each quoted object.</p><p>Returns <code class="inline">{quotes, refused_urls, links}</code>:</p><ul><li><code class="inline">quotes</code>: the quoted objects to embed now: the <code class="inline">quoter</code>'s own, and those whose policy lets them quote or that have no quote policy (see <a href="#quotable_by/2"><code class="inline">quotable_by/2</code></a>), whichever field or tag the quote came in. In a post that declares no quote, a tag linking to an AP object (FEP-e232, with no quote <code class="inline">rel</code>) counts as one</li><li><code class="inline">refused_urls</code>: the URLs of the other quotes, to show as links. The ones with an authorization become quotes once that was checked, see <a href="#queue_authorization_check/2"><code class="inline">queue_authorization_check/2</code></a></li><li><code class="inline">links</code>: the tags that are regular links</li></ul><p>Options:</p><ul><li><code class="inline">quote_post_id:</code> the post, when this is an edit of it. An edit only keeps quotes the post still has, so that it can't bring back one that was rejected or revoked: only a valid authorization adds a quote</li><li><code class="inline">authorized?:</code> whether the post says it has an authorization, so an edit keeps its quote while that is checked again</li><li>the others go to the fetch of each quoted object: <code class="inline">addressed_to:</code> (the local actors the quoting post is addressed to) has it signed as one of them, so its origin serves what it shows that actor</li></ul><p>Limitations: FEP-044f wants an authorization for every quote but one's own, so going by the policy, or by there being none, is more lenient than it allows. A server that doesn't know about authorizations can't ask for one, so its quotes of posts that need approval are only links, and its edits can't add a quote.</p>
   </section>
 </section>
 <section class="detail" id="ap_publish_activity/3">
@@ -514,7 +592,7 @@ Fetches the quoted objects and returns them alongside remaining non-quote links.
       <h1 class="signature" translate="no">ap_publish_activity(subject, verb, request)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L922" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L1305" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -524,6 +602,28 @@ Fetches the quoted objects and returns them alongside remaining non-quote links.
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="ap_put_pending_quote/2">
+
+  <div class="detail-header">
+    <a href="#ap_put_pending_quote/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ap_put_pending_quote(object, arg2)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L625" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Adds <code class="inline">quote</code> to an outgoing AP <code class="inline">object</code> that is published with <code class="inline">pending_quotes</code> (objects that still need their author's approval), unless it has an approved one. Their server needs it to approve the quote: Mastodon can't when it already received the post without it (eg. for a follower).</p><p>Only that field, with no <code class="inline">quoteAuthorization</code> nor Link tag: servers that check approvals show the quote as pending, and others don't show it. Limitation: <code class="inline">quote</code> holds one object, so only the first pending quote is named.</p>
   </section>
 </section>
 <section class="detail" id="ap_quote_fields/2">
@@ -536,7 +636,7 @@ Fetches the quoted objects and returns them alongside remaining non-quote links.
       <h1 class="signature" translate="no">ap_quote_fields(actor, post)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L450" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L551" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -560,7 +660,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">ap_receive_activity(subject, quote_request_activity, quoted_object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L985" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L1377" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -570,6 +670,50 @@ the quote author's server uses the URL received from the Accept's <code class="i
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="ap_receive_quotes/2">
+
+  <div class="detail-header">
+    <a href="#ap_receive_quotes/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">ap_receive_quotes(quoter, quote_post)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L245" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Does the same for a post that <code class="inline">quoter</code> made on another instance, for those of the quotes it was received with that are of posts by people here. A server that doesn't know about approvals never sends a <code class="inline">QuoteRequest</code>, so without this the quoted author would not be told. When one does come, it finds this request.</p><p>Costs reading the received object's tags, and for one with tags, who made them.</p>
+  </section>
+</section>
+<section class="detail" id="apply_authorization_check/2">
+
+  <div class="detail-header">
+    <a href="#apply_authorization_check/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">apply_authorization_check(quote_post_id, quoted_url)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L849" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Checks the authorization of an incoming post's quote, then embeds the quote if it is valid, or removes it if it isn't (eg. it was revoked before an edit).</p><p>An authorization that isn't valid wins over a policy that allows the quote, as that is how a revoked one shows.</p><p>Sends nothing and leaves any request to quote as it is, since a failed check of what someone else sent is not the quoted author's answer. Returns <code class="inline">{:error, reason}</code> when it couldn't be checked, so it can be tried again.</p>
   </section>
 </section>
 <section class="detail" id="check_quote_permission/3">
@@ -584,7 +728,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">check_quote_permission(user, quoted_object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L116" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L141" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -606,7 +750,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">count(list, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L19" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L23" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -616,6 +760,30 @@ the quote author's server uses the URL received from the Accept's <code class="i
   <section class="docstring">
 
 <p>Counts visible quote posts linking to a thread, excluding pending requests.</p>
+  </section>
+</section>
+<section class="detail" id="create_accepted_quote_requests/4">
+
+    <span id="create_accepted_quote_requests/3"></span>
+
+  <div class="detail-header">
+    <a href="#create_accepted_quote_requests/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">create_accepted_quote_requests(user, approved_quotes, quote_post, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L225" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates requests that are accepted already, for the <code class="inline">approved_quotes</code> that <code class="inline">quote_post</code> was published with, because the <code class="inline">user</code> may quote those posts without asking. They tell each quoted author of the quote, and are what <a href="#reject_quote/3"><code class="inline">reject_quote/3</code></a> looks up to take it back.</p><p>None is made for one's own posts, nor for what the instance's service actor made, which has nobody to tell. They aren't federated, as nobody has to be asked.</p>
   </section>
 </section>
 <section class="detail" id="create_quote_requests/4">
@@ -630,7 +798,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">create_quote_requests(user, pending_quotes, quote_post, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L167" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L210" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -652,7 +820,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">federation_module()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L62" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L66" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -676,7 +844,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">fetch_fresh_quote_authorization(quote_post, quoted_object \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L748" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L1088" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -692,6 +860,28 @@ the quote author's server uses the URL received from the Accept's <code class="i
 </span><span class="p" data-group-id="group-5">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-6">%</span><span class="nc" data-group-id="group-6">ActivityPub.Object</span><span class="p" data-group-id="group-6">{</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">}</span></code></pre>
   </section>
 </section>
+<section class="detail" id="link_refused_quotes/2">
+
+  <div class="detail-header">
+    <a href="#link_refused_quotes/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">link_refused_quotes(html, refused_urls)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L792" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Adds a link to each quoted URL that isn't embedded to the <code class="inline">html</code> of an incoming post, unless the text already links to it (by its AP id, or its web page as Mastodon does) or has a fallback link of its own (<code class="inline">quote-inline</code>).</p>
+  </section>
+</section>
 <section class="detail" id="list_paginated/2">
 
   <div class="detail-header">
@@ -702,7 +892,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">list_paginated(list, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L30" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -724,7 +914,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">made_by_service_actor?(quoted_object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L152" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L195" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -746,7 +936,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">process_quote(user, quoted_object, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L112" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L137" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -770,7 +960,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">process_quotes(user, quoted_objects, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L101" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L107" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -779,7 +969,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
 
   <section class="docstring">
 
-<p>Requests permission to quote a post, checking boundaries and creating requests as needed.</p><p>Returns a tuple with {approved_quotes, pending_quotes} where:</p><ul><li>approved_quotes can be tagged immediately</li><li>pending_quotes need quote requests after post creation</li></ul>
+<p>Requests permission to quote a post, checking boundaries and creating requests as needed.</p><p>Takes loaded objects or their ids. An id costs a query to load it, as the author has to be known to ask and notify them.</p><p>Returns a tuple with {approved_quotes, pending_quotes} where:</p><ul><li>approved_quotes can be tagged immediately</li><li>pending_quotes need quote requests after post creation</li></ul>
   </section>
 </section>
 <section class="detail" id="query_quoter_ids/1">
@@ -792,7 +982,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">query_quoter_ids(quoted)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -802,6 +992,72 @@ the quote author's server uses the URL received from the Accept's <code class="i
   <section class="docstring">
 
 <p>A query of the ids of who quoted <code class="inline">quoted</code>: the creators of the posts <code class="inline">Tagged</code> with it, which is how a quote links to the post it quotes. Not boundarised: for a caller that composes it (eg. to keep the local ones).</p>
+  </section>
+</section>
+<section class="detail" id="queue_authorization_check/2">
+
+  <div class="detail-header">
+    <a href="#queue_authorization_check/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">queue_authorization_check(post_data, quote_post_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L830" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Queues a check of the quote authorization that an incoming post (<code class="inline">post_data</code>, its AP JSON) says it has, for each quote it declares. The post was made as <code class="inline">quote_post_id</code>. Does nothing when there is no authorization.</p>
+  </section>
+</section>
+<section class="detail" id="quotable_by/2">
+
+  <div class="detail-header">
+    <a href="#quotable_by/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">quotable_by(quoter, objects)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L734" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Of the objects a remote post by <code class="inline">quoter</code> links to in its text, those to embed as quotes: their own, those whose policy lets them quote, and remote ones with no quote policy (eg. from PeerTube), whose software gave the author no way to say. Unlike <a href="#check_quote_permission/3"><code class="inline">check_quote_permission/3</code></a>, it doesn't say that the author's server must still be asked, as that is up to the quoter's server.</p>
+  </section>
+</section>
+<section class="detail" id="quote_participants_ap_ids/1">
+
+  <div class="detail-header">
+    <a href="#quote_participants_ap_ids/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">quote_participants_ap_ids(post)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L299" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The AP ids of the people on other instances that <code class="inline">post</code> is tied to by a quote, whatever was answered to the request: the authors it asked to quote, and those who asked to quote it. Their server has the post, from our <code class="inline">QuoteRequest</code> or because it fetched it to quote it, so it needs its edits and deletion too, even when nobody there follows the post's author.</p><p>Costs two queries on every edit and deletion of a post, plus who made the other posts when there are any. Limitation: finds nobody for the other post once that was deleted here.</p>
   </section>
 </section>
 <section class="detail" id="quote_verb/0">
@@ -814,7 +1070,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">quote_verb()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L70" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L74" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -836,7 +1092,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">quote_verb_id()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L71" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L75" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -858,7 +1114,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">quoted_object_by_ap_id(ap_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L1089" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L1481" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -880,7 +1136,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">reject(request, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L582" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L905" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -903,7 +1159,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">reject(request, quote_object, quoted_object, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L589" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L912" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -927,7 +1183,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">reject_quote(quote_object, quoted_object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L555" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L878" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -951,7 +1207,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">requested(quote_object, quoted_object, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L204" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L285" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -973,7 +1229,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">requested?(quote_post, quoted_object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L91" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L95" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -996,7 +1252,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">update_quote_add(subject, quote_post, quoted_object, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L704" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L1044" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1018,7 +1274,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">update_quote_remove(quote_post, quoted_object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L717" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L1057" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1044,7 +1300,7 @@ the quote author's server uses the URL received from the Accept's <code class="i
       <h1 class="signature" translate="no">verify_quote_authorization(quote_post, quoted_object \\ nil, authorization \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L810" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/quotes.ex#L1181" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

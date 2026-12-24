@@ -1,7 +1,7 @@
 # `ActivityPub.Federator.Forwarder`
 [🔗](https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/forwarder.ex#L2)
 
-Inbox forwarding (ActivityPub 7.1.2): a reply that reaches us in one of our users' threads is passed on to their followers on other servers, who would otherwise see the post but not the conversation under it. So are an `Update` and a `Delete` of such a reply.
+Inbox forwarding (ActivityPub 7.1.2): a reply that reaches us in one of our users' threads is passed on to their followers on other servers, who would otherwise see the post but not the conversation under it. So are an `Update` and a `Delete` of such a reply, and the `Delete` of a quote authorization that one of our users' posts was given (FEP-044f), so that those who got the post learn that its quote is no longer approved.
 
 Only what its author signed (an FEP-8b32 proof, or an LD signature) and that holds, since it is passed on exactly as it reached us and a receiver has to be able to trust it came from its author and not from us. Only public or unlisted, and never our own (that is published, not forwarded).
 

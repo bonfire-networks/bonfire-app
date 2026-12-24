@@ -1461,6 +1461,7 @@ and the Mastodon-compatible markers API (`/api/v1/markers`).
   - [Bonfire.Social.Pins](Bonfire.Social.Pins.md): Mutate or query pins (which make an activity or object appear at the beginning of feeds or other lists).
   - [Bonfire.Social.Pins.LiveHandler](Bonfire.Social.Pins.LiveHandler.md)
   - [Bonfire.Social.PostContents](Bonfire.Social.PostContents.md): Query, manipulate, and federate post contents. See also `Bonfire.Social.Posts` for directly handling posts.
+  - [Bonfire.Social.QuoteAuthorizationWorker](Bonfire.Social.QuoteAuthorizationWorker.md): Checks the quote authorization of an incoming post, which has to be fetched from the quoted author's server, so that receiving the post doesn't wait for it. See `Bonfire.Social.Quotes.apply_authorization_check/2`.
   - [Bonfire.Social.Quotes](Bonfire.Social.Quotes.md): Handles quote post requests and approvals following FEP-044f.
   - [Bonfire.Social.Requests](Bonfire.Social.Requests.md): Handles social requests (e.g. follows requests), including creating, accepting, ignoring, and managing requests.
 
@@ -1536,7 +1537,7 @@ An Elixir library that enables a Phoenix app to federate with the fediverse over
 
   - [ActivityPub.Federator.Fetcher](ActivityPub.Federator.Fetcher.md): Handles fetching AS2 objects from remote instances.
 
-  - [ActivityPub.Federator.Forwarder](ActivityPub.Federator.Forwarder.md): Inbox forwarding (ActivityPub 7.1.2): a reply that reaches us in one of our users' threads is passed on to their followers on other servers, who would otherwise see the post but not the conversation under it. So are an `Update` and a `Delete` of such a reply.
+  - [ActivityPub.Federator.Forwarder](ActivityPub.Federator.Forwarder.md): Inbox forwarding (ActivityPub 7.1.2): a reply that reaches us in one of our users' threads is passed on to their followers on other servers, who would otherwise see the post but not the conversation under it. So are an `Update` and a `Delete` of such a reply, and the `Delete` of a quote authorization that one of our users' posts was given (FEP-044f), so that those who got the post learn that its quote is no longer approved.
   - [ActivityPub.Federator.HTTP](ActivityPub.Federator.HTTP.md): Module for building and performing HTTP requests.
 
   - [ActivityPub.Federator.HTTP.CappedFinch](ActivityPub.Federator.HTTP.CappedFinch.md): A Tesla adapter over Finch that stops reading a response at a size limit, instead of reading all of it and comparing afterwards.

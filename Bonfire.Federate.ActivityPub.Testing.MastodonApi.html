@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-01836E46.js"></script>
+    <script defer src="dist/sidebar_items-DA0EDEB1.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -221,7 +221,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Posts a status. Options: <code class="inline">:in_reply_to_id</code>, <code class="inline">:visibility</code> (default <code class="inline">&quot;public&quot;</code>), <code class="inline">:spoiler_text</code>, <code class="inline">:quoted_status_id</code> (Mastodon 4.5+ quotes).</p></div>
+        <div class="summary-synopsis"><p>Posts a status. Options: <code class="inline">:in_reply_to_id</code>, <code class="inline">:visibility</code> (default <code class="inline">&quot;public&quot;</code>), <code class="inline">:spoiler_text</code>, <code class="inline">:quoted_status_id</code> and <code class="inline">:quote_approval_policy</code> (<code class="inline">&quot;public&quot;</code>, <code class="inline">&quot;followers&quot;</code> or <code class="inline">&quot;nobody&quot;</code>; both are for Mastodon 4.5+ quotes).</p></div>
 
     </div>
 
@@ -252,6 +252,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>Finds the status for a post's <code class="inline">uri</code> (its ActivityPub id), making the server fetch it from its home if it does not know it yet (<code class="inline">resolve=true</code>). Another status the search returns along with it is not taken for it: no match is <code class="inline">{:error, :not_found}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#revoke_quote/3" data-no-tooltip="" translate="no">revoke_quote(client, status_id, quoting_status_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Removes the account's own status from the status that quotes it (Mastodon 4.5+), by both statuses' ids on this server.</p></div>
 
     </div>
 
@@ -431,7 +441,7 @@ Bonfire
       <h1 class="signature" translate="no">delete_status(client, status_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L173" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L178" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -576,7 +586,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Posts a status. Options: <code class="inline">:in_reply_to_id</code>, <code class="inline">:visibility</code> (default <code class="inline">&quot;public&quot;</code>), <code class="inline">:spoiler_text</code>, <code class="inline">:quoted_status_id</code> (Mastodon 4.5+ quotes).</p>
+<p>Posts a status. Options: <code class="inline">:in_reply_to_id</code>, <code class="inline">:visibility</code> (default <code class="inline">&quot;public&quot;</code>), <code class="inline">:spoiler_text</code>, <code class="inline">:quoted_status_id</code> and <code class="inline">:quote_approval_policy</code> (<code class="inline">&quot;public&quot;</code>, <code class="inline">&quot;followers&quot;</code> or <code class="inline">&quot;nobody&quot;</code>; both are for Mastodon 4.5+ quotes).</p>
   </section>
 </section>
 <section class="detail" id="relationship/2">
@@ -643,6 +653,28 @@ Bonfire
   <section class="docstring">
 
 <p>Finds the status for a post's <code class="inline">uri</code> (its ActivityPub id), making the server fetch it from its home if it does not know it yet (<code class="inline">resolve=true</code>). Another status the search returns along with it is not taken for it: no match is <code class="inline">{:error, :not_found}</code>.</p>
+  </section>
+</section>
+<section class="detail" id="revoke_quote/3">
+
+  <div class="detail-header">
+    <a href="#revoke_quote/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">revoke_quote(client, status_id, quoting_status_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/mastodon_api.ex#L175" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Removes the account's own status from the status that quotes it (Mastodon 4.5+), by both statuses' ids on this server.</p>
   </section>
 </section>
 <section class="detail" id="shown_post/1">

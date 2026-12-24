@@ -42,7 +42,7 @@ A client for `base_url`, acting as the owner of `token`.
 
 # `post_status`
 
-Posts a status. Options: `:in_reply_to_id`, `:visibility` (default `"public"`), `:spoiler_text`, `:quoted_status_id` (Mastodon 4.5+ quotes).
+Posts a status. Options: `:in_reply_to_id`, `:visibility` (default `"public"`), `:spoiler_text`, `:quoted_status_id` and `:quote_approval_policy` (`"public"`, `"followers"` or `"nobody"`; both are for Mastodon 4.5+ quotes).
 
 # `relationship`
 
@@ -55,6 +55,10 @@ Finds the account for `handle` (`@name@host`, `name@host`, or its URL), making t
 # `resolve_status`
 
 Finds the status for a post's `uri` (its ActivityPub id), making the server fetch it from its home if it does not know it yet (`resolve=true`). Another status the search returns along with it is not taken for it: no match is `{:error, :not_found}`.
+
+# `revoke_quote`
+
+Removes the account's own status from the status that quotes it (Mastodon 4.5+), by both statuses' ids on this server.
 
 # `shown_post`
 
