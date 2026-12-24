@@ -32,6 +32,3 @@ if Map.has_key?(Mix.Project.deps_paths(), :live_view_native_stylesheet) do
     annotations: false,
     pretty: false
 end
-
-# temporarily disable the following  
-config :bonfire_ui_social, Bonfire.UI.Social.WidgetFeedControlsLive, modularity: :disabled

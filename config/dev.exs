@@ -45,7 +45,6 @@ config :live_debugger, disabled?: System.get_env("DISABLE_LIVE_DEBUGGER") in yes
 # ),
 # else: []
 
-
 # Watch static and templates for browser reloading.
 config :bonfire, Bonfire.Web.Endpoint,
   server: true,

@@ -30,7 +30,8 @@ config :activity_pub,
     labels: %{
       "ml-dsa-44" => "ML-DSA-44 (post-quantum, accepted most widely)",
       "ml-dsa-65" => "ML-DSA-65 (post-quantum, stronger, larger requests)",
-      "ml-dsa-87" => "ML-DSA-87 (post-quantum, strongest, largest requests, refused by some servers)",
+      "ml-dsa-87" =>
+        "ML-DSA-87 (post-quantum, strongest, largest requests, refused by some servers)",
       "rsa-v1_5-sha256" => "RSA (most widely supported)",
       "ed25519" => "Ed25519 (elliptic curve, fast)"
     }

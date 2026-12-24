@@ -105,8 +105,8 @@ if System.get_env("PLUG_SERVER") in ["cowboy", "cowboy_socket"] do
   config :bonfire,
     cowboy_http_options: [
       transport_options: [max_connections: 16_384],
+      # Cowboy's default limit for one header value is 4096 bytes, under the `Signature` header of an RFC 9421 request signed with ML-DSA-65 (4.4 KB) or ML-DSA-87 (6.2 KB); Bandit takes 10,000 (name and value), nginx 8 KB per line
       protocol_options:
-        # Cowboy's default limit for one header value is 4096 bytes, under the `Signature` header of an RFC 9421 request signed with ML-DSA-65 (4.4 KB) or ML-DSA-87 (6.2 KB); Bandit takes 10,000 (name and value), nginx 8 KB per line
         [max_header_value_length: 8192] ++
           if(config_env() == :dev, do: [idle_timeout: to_timeout(minute: 2)], else: [])
     ]
