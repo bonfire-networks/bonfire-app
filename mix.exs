@@ -403,6 +403,7 @@ defmodule Bonfire.Umbrella.MixProject do
   # what the ui leg looks at. That is how `bonfire_community_rules` sat red for four months
   # without anyone hearing about it.
   test_ui = [
+    "ember",
     "bonfire_ui_",
     "bonfire_boundaries",
     "bonfire_search",

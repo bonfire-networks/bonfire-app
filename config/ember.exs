@@ -358,3 +358,10 @@ config :bonfire, Bonfire.Web.Views.HomeLive,
       :feed
     ]
   ]
+
+# The About page's widgets, in default order, which admins change in instance settings (Widgets › About). Only members get the sidebar.
+config :bonfire, Bonfire.Web.Views.AboutLive,
+  widgets: [
+    main: [:mods, :community_rules, :community_links],
+    sidebar: [:popular_topics]
+  ]

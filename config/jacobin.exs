@@ -28,6 +28,7 @@ config :bonfire, :ui,
       muted: "#5c5c5c"
     ]
   ],
+  auth_layouts: ["minimal", "two_panels"],
   font_family: "Lateral",
   font_families: [
     "Lateral",
@@ -126,6 +127,12 @@ config :bonfire_ui_common, Bonfire.UI.Common.WidgetGettingStartedLive,
 # The dashboard's main-area widgets, in default order: ids of widgets in `Bonfire.UI.Common.Widgets.registry/0`. Instances set their own defaults and people their own choice in dashboard settings.
 config :bonfire, Bonfire.Web.Views.DashboardLive,
   widgets: [
-    main: [:welcome, :instance_pinned, :trending_discussions, :polls_closing_soon, :suggested_profiles],
+    main: [
+      :welcome,
+      :instance_pinned,
+      :trending_discussions,
+      :polls_closing_soon,
+      :suggested_profiles
+    ],
     sidebar: [:getting_started, :wishes, :recent_articles, :community_rules]
   ]
