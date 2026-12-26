@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-27782A12.js"></script>
+    <script defer src="dist/sidebar_items-5A3E9FA1.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -219,7 +219,7 @@ Bonfire
       <h1 class="signature" translate="no">child_spec(opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/missing_tables.ex#L149" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/missing_tables.ex#L159" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -271,7 +271,7 @@ Bonfire
       <h1 class="signature" translate="no">missing_schemas()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/missing_tables.ex#L174" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/missing_tables.ex#L184" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -327,7 +327,7 @@ Bonfire
       <h1 class="signature" translate="no">record_missing(schemas)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/missing_tables.ex#L182" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/missing_tables.ex#L192" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -359,7 +359,7 @@ Bonfire
       <h1 class="signature" translate="no">run(schemas \\ Bonfire.Common.SchemaModule.modules_all(), opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/missing_tables.ex#L89" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/repo/missing_tables.ex#L91" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -374,7 +374,7 @@ Bonfire
 
       </div>
 
-<p>Disables, for this run of the instance, every schema (default: all the known ones) whose table is missing, with the modules <a href="#modules_to_disable/1"><code class="inline">modules_to_disable/1</code></a> finds for it.</p><p>A module is disabled by putting <code class="inline">:disabled</code> as its <code class="inline">:modularity</code> in <a href="Bonfire.Common.Config.html"><code class="inline">Bonfire.Common.Config</code></a>, which <a href="Bonfire.Common.Extend.html#module_enabled?/2"><code class="inline">Bonfire.Common.Extend.module_enabled?/2</code></a> reads. This is never saved to Settings, so once the table exists a restart enables the module again. Every missing schema is disabled and recorded first, then all of them are reported together, in one message naming each missing table and the modules disabled for it. The report uses Untangle's <code class="inline">err</code> (an error log in prod, a visible warning in dev, and a raise in test env, so a table missing from the test database fails the run). Pass <code class="inline">skip_err: true</code> to only warn, for a test that leaves a table missing on purpose. Because the disabling and recording come first, a raise from <code class="inline">err</code> leaves them in place. The missing schemas are recorded for <a href="#missing_schemas/0"><code class="inline">missing_schemas/0</code></a>.</p><p>Schemas whose module or extension is already disabled by config (<a href="Bonfire.Common.Extend.html#module_enabled?/2"><code class="inline">Bonfire.Common.Extend.module_enabled?/2</code></a> is false) are not checked, not recorded and not reported: they are off on purpose. Schemas listed in <code class="inline">config :bonfire_common, Bonfire.Common.Repo.MissingTables, expected_missing: [...]</code> are still disabled and recorded when their table is missing, but are reported with <code class="inline">info</code> instead (even without <code class="inline">skip_err</code>), for a schema that stays enabled where its table exists.</p><p>Limitations: a process that has already looked up a disabled module keeps its cached answer; direct calls that do not check <code class="inline">module_enabled?/2</code> still run; a module disabled here stays disabled until restart, even if the table is created meanwhile; and <code class="inline">expected_missing</code> has no effect on schemas that are not missing.</p>
+<p>Disables, for this run of the instance, every schema (default: all the known ones) whose table is missing, with the modules <a href="#modules_to_disable/1"><code class="inline">modules_to_disable/1</code></a> finds for it.</p><p>A module is disabled by putting <code class="inline">:disabled</code> as its <code class="inline">:modularity</code> in <a href="Bonfire.Common.Config.html"><code class="inline">Bonfire.Common.Config</code></a>, which <a href="Bonfire.Common.Extend.html#module_enabled?/2"><code class="inline">Bonfire.Common.Extend.module_enabled?/2</code></a> reads. This is never saved to Settings, so once the table exists a restart enables the module again. Every missing schema is disabled and recorded first, then all of them are reported together, in one message naming each missing table and the modules disabled for it. The report uses Untangle's <code class="inline">err</code> (an error log in prod, a visible warning in dev, and a raise in test env, so a table missing from the test database fails the run). Pass <code class="inline">skip_err: true</code> to only warn, for a test that leaves a table missing on purpose. Because the disabling and recording come first, a raise from <code class="inline">err</code> leaves them in place. The missing schemas are recorded for <a href="#missing_schemas/0"><code class="inline">missing_schemas/0</code></a>.</p><p>Schemas whose module or extension is already disabled by config (<a href="Bonfire.Common.Extend.html#module_enabled?/2"><code class="inline">Bonfire.Common.Extend.module_enabled?/2</code></a> is false) are not checked, not recorded and not reported: they are off on purpose. Schemas listed in <code class="inline">config :bonfire_common, Bonfire.Common.Repo.MissingTables, expected_missing: [...]</code> are still disabled and recorded when their table is missing, but are reported with <code class="inline">info</code> instead (even without <code class="inline">skip_err</code>), for a schema that stays enabled where its table exists.</p><p>An extension that is of no use without some schema names it in <code class="inline">config :bonfire_common, Bonfire.Common.Repo.MissingTables, required_schemas: [my_extension: [MyExtension.Schema]]</code>. When that schema's table is missing, the whole extension is disabled too, so its pages, components and filters that only check their own module or the extension are off as well.</p><p>Limitations: a process that has already looked up a disabled module keeps its cached answer; direct calls that do not check <code class="inline">module_enabled?/2</code> still run; a module disabled here stays disabled until restart, even if the table is created meanwhile; and <code class="inline">expected_missing</code> has no effect on schemas that are not missing.</p>
   </section>
 </section>
 

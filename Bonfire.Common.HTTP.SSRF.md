@@ -15,6 +15,12 @@ A `Req` plugin that applies `check/1` to a request, on the first request and on 
 
 Checks a URL the way this middleware does, for clients that don't go through `Bonfire.Common.HTTP` (e.g. libraries with their own HTTP client). Returns `:ok` or `{:error, reason}`.
 
+# `resolve`
+
+Resolves a host name for `ReqSSRF`'s `:resolver` option (set for every HTTP client that uses it in `Bonfire.Common.RuntimeConfig`), leaving link-local IPv6 addresses (`fe80::/10`) out of the answer.
+
+`ReqSSRF` refuses a host when any one of its addresses is reserved, and some public servers have a link-local address in their DNS by mistake, next to their public one. Leaving it out is safe: connecting to a link-local IPv6 address takes the name of a network interface, which DNS can't give. All other addresses are passed on to be checked, and a host with only link-local ones counts as one that doesn't resolve, so it is still refused.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

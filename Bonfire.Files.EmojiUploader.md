@@ -11,6 +11,10 @@ Uploader for custom emoji. An image bigger than `max_size/0` is shrunk to fit it
 
 # `attach`
 
+# `available`
+
+The custom emojis to offer in a picker, by name: the ones `list/1` returns, without the archived and deleted ones.
+
 # `blurhash`
 
 # `blurred`

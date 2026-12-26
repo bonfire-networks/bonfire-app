@@ -3,6 +3,10 @@
 
 Helpers for creating indexes on pointer fields in migrations.
 
+`use` it after `use Ecto.Migration`. Indexes are built `CONCURRENTLY` by default, so it turns off the migration's transaction, and Ecto's migration lock too: by default that lock holds a transaction open, which a concurrent build waits for forever.
+
+Limits: without the lock, two nodes starting at the same time can both run the same migration, so only use it in migrations that can run twice (eg. `create_if_not_exists`, which the helpers here use).
+
 # `create_index_for_pointer`
 
 Creates index for a pointer field on a table.

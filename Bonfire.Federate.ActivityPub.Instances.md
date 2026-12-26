@@ -49,7 +49,13 @@ Batch version of `get_instance_circle/1`: returns a `%{host => circle}` map for 
 
 # `get_or_create`
 
+The `Peer` of the instance that an actor, object or URI is on, made if it is new, as `{:ok, peer}`. Nil for the public URI, and an error for this instance's own.
+
 # `get_or_create_instance_circle`
+
+# `get_or_create_with_silence_circle`
+
+As `get_or_create/1`, with the instance's `:silence_me` circle: `{:ok, {peer, circle}}`. The circle takes a query only for an instance that was known already. It is nil without the boundaries extension.
 
 # `instance_allowlisted?`
 

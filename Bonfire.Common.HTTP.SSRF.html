@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-27782A12.js"></script>
+    <script defer src="dist/sidebar_items-5A3E9FA1.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -155,6 +155,16 @@ Bonfire
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#resolve/4" data-no-tooltip="" translate="no">resolve(host, family, timeout, getaddrs \\ &amp;:inet.getaddrs/3)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Resolves a host name for <a href="https://req-ssrf.hexdocs.pm/0.2.0/ReqSSRF.html"><code class="inline">ReqSSRF</code></a>'s <code class="inline">:resolver</code> option (set for every HTTP client that uses it in <a href="Bonfire.Common.RuntimeConfig.html"><code class="inline">Bonfire.Common.RuntimeConfig</code></a>), leaving link-local IPv6 addresses (<code class="inline">fe80::/10</code>) out of the answer.</p></div>
+
+    </div>
+
 </div>
 
   </section>
@@ -211,6 +221,30 @@ Bonfire
   <section class="docstring">
 
 <p>Checks a URL the way this middleware does, for clients that don't go through <a href="Bonfire.Common.HTTP.html"><code class="inline">Bonfire.Common.HTTP</code></a> (e.g. libraries with their own HTTP client). Returns <code class="inline">:ok</code> or <code class="inline">{:error, reason}</code>.</p>
+  </section>
+</section>
+<section class="detail" id="resolve/4">
+
+    <span id="resolve/3"></span>
+
+  <div class="detail-header">
+    <a href="#resolve/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">resolve(host, family, timeout, getaddrs \\ &amp;:inet.getaddrs/3)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/http/ssrf.ex#L58" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Resolves a host name for <a href="https://req-ssrf.hexdocs.pm/0.2.0/ReqSSRF.html"><code class="inline">ReqSSRF</code></a>'s <code class="inline">:resolver</code> option (set for every HTTP client that uses it in <a href="Bonfire.Common.RuntimeConfig.html"><code class="inline">Bonfire.Common.RuntimeConfig</code></a>), leaving link-local IPv6 addresses (<code class="inline">fe80::/10</code>) out of the answer.</p><p><a href="https://req-ssrf.hexdocs.pm/0.2.0/ReqSSRF.html"><code class="inline">ReqSSRF</code></a> refuses a host when any one of its addresses is reserved, and some public servers have a link-local address in their DNS by mistake, next to their public one. Leaving it out is safe: connecting to a link-local IPv6 address takes the name of a network interface, which DNS can't give. All other addresses are passed on to be checked, and a host with only link-local ones counts as one that doesn't resolve, so it is still refused.</p>
   </section>
 </section>
 
