@@ -42,7 +42,8 @@ ARCH := env_var_or_default('ARCH', if ARCH_JUST == "x86_64" { "amd64" } else { A
 BORE_SERVER := env_var_or_default('BORE_SERVER', "dev.bonfire.cafe")
 APP_DOCKER_IMAGE := env_var_or_default('APP_DOCKER_IMAGE', APP_DOCKER_REPO + ":latest-" + FLAVOUR + "-" + ARCH)
 DB_DOCKER_VERSION := env_var_or_default('DB_DOCKER_VERSION', "17-3.5") 
-# NOTE: we currently only use features available in Postgres 12+, though a more recent version is recommended if possible
+# NOTE: we currently only use features available in Postgres 12+, though a more recent version is recommended if possible (before 17, a new database needs DB_INITDB_ARGS=--encoding=UTF8)
+# WARNING: don't switch an existing database between a Debian image and an Alpine one: they sort text differently, which can break its text indexes. Databases created with the builtin locale (the default for new ones on Postgres 17+) are safe to switch
 DB_DOCKER_IMAGE := env_var_or_default('DB_DOCKER_IMAGE', if ARCH == "aarch64" { "ghcr.io/baosystems/postgis:"+DB_DOCKER_VERSION } else { "postgis/postgis:"+DB_DOCKER_VERSION+"-alpine" })
 # postgres or yugabyte
 DB_ADAPTER := env_var_or_default('DB_ADAPTER', "postgres")
@@ -1945,6 +1946,16 @@ rel-db-dump: _rel_init
 rel-db-restore: _rel_init 
 	just rel-services db
 	cat $file | docker exec -i bonfire_release_db_1 /bin/bash -c "PGPASSWORD=$POSTGRES_PASSWORD psql -U $POSTGRES_USER $POSTGRES_DB"
+
+# Asks before going on, for use in other recipes: `just _confirm` after printing what is about to happen. Anything but yes stops the calling recipe
+[confirm("Go ahead? [y/N]")]
+_confirm:
+
+# Shows a SQL file, then on confirmation runs it over ssh in the database of an instance deployed with abra, saving the output as `<file>.out`. Eg. `just remote-db-sql file.sql`, or `just remote-db-sql file.sql root@example.com my_stack`
+remote-db-sql file ssh_host stack:
+	@cat "$file"
+	@echo "^ Will run the above on $ssh_host ($stack) and log output to $file.out" && just _confirm
+	ssh $ssh_host "docker exec -i \$(docker ps -qf 'name=^{{stack}}_db\.') psql -U postgres -d bonfire_db -v ON_ERROR_STOP=1" < "$file" 2>&1 | tee "$file.out"
 
 rel-services services="db search":
 	{{ if WITH_DOCKER != "no" { "echo Starting docker services to run in the background: $services && just _start-services rel-docker-compose \"$services\"" } else {""} }}

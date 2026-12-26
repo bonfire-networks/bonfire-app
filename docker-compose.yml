@@ -63,6 +63,8 @@ services:
       - config/dev/.env
     environment:
       - NUM_CPU=${NUM_CPU:-}
+      # see the note in docker-compose.release.yml
+      - POSTGRES_INITDB_ARGS=${DB_INITDB_ARGS:---locale-provider=builtin --builtin-locale=C.UTF-8 --encoding=UTF8}
     # user: $UID:$GID
     # see the note in docker-compose.release.yml: Docker's 64MB default for /dev/shm is too small for Postgres parallel queries
     shm_size: 512mb

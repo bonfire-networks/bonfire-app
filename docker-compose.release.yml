@@ -69,6 +69,8 @@ services:
     environment:
       # System resources
       - NUM_CPU=${NUM_CPU:-}
+      # only used when creating a new database: Postgres's own locale sorts text the same on every image, while the system's differs between Debian and Alpine. Needs Postgres 17+, for an older one set DB_INITDB_ARGS=--encoding=UTF8
+      - POSTGRES_INITDB_ARGS=${DB_INITDB_ARGS:---locale-provider=builtin --builtin-locale=C.UTF-8 --encoding=UTF8}
   search:
     profiles:
       - meili
