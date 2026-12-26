@@ -1652,6 +1652,24 @@ _test-fasp-live-locked *args='':
 test-rate-limit *args='': services 
 	ENABLE_RATE_LIMIT=yes TEST_INSTANCE=yes PHX_SERVER=yes HOSTNAME=localhost PUBLIC_PORT=4000 just test_run --only rate_limit {{args}} 
 
+# Run the tests tagged `:without_postgis` (skipped in other runs) in a throwaway Postgres without PostGIS, where the app's user isn't a superuser, as on most managed hosts. Needs docker, and mix running on the host. Any path can be given, but only tests with that tag run.
+test-without-postgis *args='extensions/bonfire_geolocate/test/without_postgis_test.exs':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	container="bonfire-test-without-postgis-$$"
+	# the database is kept in memory, on a free port, so it can't touch the dev and test databases
+	docker run --rm -d --name "$container" --tmpfs /var/lib/postgresql/data -e POSTGRES_PASSWORD=postgres -p 127.0.0.1::5432 "${PLAIN_POSTGRES_IMAGE:-postgres:17-alpine}" -c fsync=off > /dev/null
+	trap 'docker stop "$container" > /dev/null' EXIT
+	# over TCP, because the image first runs a temporary server that only listens on a socket
+	for _ in $(seq 1 60); do
+		docker exec "$container" pg_isready -q -h 127.0.0.1 && break
+		sleep 0.5
+	done
+	docker exec "$container" psql -q -U postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE bonfire LOGIN PASSWORD 'bonfire'" -c "CREATE DATABASE bonfire_without_postgis OWNER bonfire"
+	address=$(docker port "$container" 5432/tcp | head -n 1)
+	export DATABASE_URL="ecto://bonfire:bonfire@$address/bonfire_without_postgis"
+	TEST_WITHOUT_POSTGIS=yes just test_run {{args}} --only without_postgis
+
 # NOTE: OBAN_TESTING=inline so ingest finishes before the inbox answers: without it the endpoint stores the activity, queues the local creation, and a test asserting right then sees an AP object with no pointer and reports a bug that is not there
 test-federation-live-DRAGONS *args='':
 	# just mix deps.clean bonfire --build
