@@ -45,6 +45,8 @@ SPDX-License-Identifier: CC0-1.0
 - 🚀 The feed of all known groups timed out on a busy instance when showing only local groups. It now loads quickly (thanks @mayel)
 - 🐛 Posts, profiles and link previews could not be fetched from a public server whose DNS also lists a link-local IPv6 address (`fe80::`), so boosts of its posts were lost. That address is now ignored, and the server's other addresses are checked as before (thanks @mayel)
 - 🚀 Deleting something took several seconds on a big instance, as the database read all boundary grants each time. The index that keeps grants unique now also finds them by subject. Upgrading rebuilds it on startup, which can take a while on a big instance and needs free disk space of about the size of the old index until that one is dropped (thanks @mayel)
+- 🐛 Importing a list of accounts to follow or block gave up on some of them when many were on the same server, as this instance limits how often it asks one server. Those now wait and go on (thanks @mayel)
+- 🐛 An imported account that this instance doesn't federate with failed with "No AP id in WebFinger". The import status page now gives the actual reason (thanks @mayel)
 
 ## Bonfire [1.1.2 (2026-12-03)]
 
