@@ -42,6 +42,8 @@ Checks if an object exists in the AP and Adapter databases and fetches and creat
 
 Fetches an AS2 object from remote AP ID.
 
+The part of an id after `#` is not sent to a server, so an id with one (eg. a Mastodon like, `https://host/users/alice#likes/1`) gets whatever is at the address before it (there, the liker). That is taken only when its id is exactly the one asked for, else this gives `{:error, :not_found}`. Nothing is requested when we already hold what is at that address, under its own id.
+
 # `fetch_replies`
 
 # `fetch_thread`

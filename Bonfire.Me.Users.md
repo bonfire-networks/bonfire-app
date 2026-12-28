@@ -156,6 +156,20 @@ Clears cached values for testing. Call this in test setup/teardown.
 
 Creates a remote user
 
+# `directory_access`
+
+Whether `context` (a socket, assigns or an API context) may see a directory shown to `show_to`, the value of `[Bonfire.UI.Me.UsersDirectoryLive, :show_to]`, which the users directory, the known instances page and `/api/v1/instance/peers` follow.
+
+Returns `:ok`, or why not: `:disabled` (`:nobody`, or unset, ie. `nil` or `false`, for anyone but an admin), `:needs_login` (a visitor, for `:users` or `:admins`) or `:unauthorized` (a signed-in non-admin, for `:admins`). Each caller decides what an unset value means to it, and how to refuse.
+
+## Examples
+
+    iex> Bonfire.Me.Users.directory_access(:guests, %{})
+    :ok
+
+    iex> Bonfire.Me.Users.directory_access(:nobody, %{})
+    :disabled
+
 # `email_admins`
 
 Emails each admin at their account's address, for what whoever runs the instance has to know (eg. a system alert, a failed payment job). Not the instance's sender address (`MAIL_FROM`), which is often a mailbox nobody reads. Returns the addresses emailed, so `[]` when no admin has an email address.

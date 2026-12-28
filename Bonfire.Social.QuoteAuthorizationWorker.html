@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.2.0-community-beta.1">
+    <meta name="project" content="Bonfire v1.2.0-community-beta.2">
 
 
-    <title>Bonfire.Social.QuoteAuthorizationWorker — Bonfire v1.2.0-community-beta.1</title>
+    <title>Bonfire.Social.QuoteAuthorizationWorker — Bonfire v1.2.0-community-beta.2</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-5A3E9FA1.js"></script>
+    <script defer src="dist/sidebar_items-5B294BB3.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.2.0-community-beta.1
+          v1.2.0-community-beta.2
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Social.<wbr />QuoteAuthorizationWorker</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.1)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.2)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Checks the quote authorization of an incoming post, which has to be fetched from the quoted author's server, so that receiving the post doesn't wait for it. See <a href="Bonfire.Social.Quotes.html#apply_authorization_check/2"><code class="inline">Bonfire.Social.Quotes.apply_authorization_check/2</code></a>.</p><p>Tried again only when the authorization couldn't be checked, not when it isn't valid.</p>
+<p>Checks the quote authorization of an incoming post, which has to be fetched from the quoted author's server, so that receiving the post doesn't wait for it. See <a href="Bonfire.Social.Quotes.html#apply_authorization_check/2"><code class="inline">Bonfire.Social.Quotes.apply_authorization_check/2</code></a>.</p><p>Tried again only when the authorization couldn't be checked, not when it isn't valid. As other federation jobs (<a href="ActivityPub.Federator.Worker.html#run_job/2"><code class="inline">ActivityPub.Federator.Worker.run_job/2</code></a>), it waits when rate limited, and is cancelled when a retry wouldn't help: eg. for a quoted post that isn't there, or that is by someone we block or on an instance we don't federate with. The post then stays without its quote, also if the quoted one appears later (eg. it wasn't bridged yet).</p>
     </section>
 
 </div>

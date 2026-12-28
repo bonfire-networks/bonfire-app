@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.2.0-community-beta.1">
+    <meta name="project" content="Bonfire v1.2.0-community-beta.2">
 
 
-    <title>Bonfire.Gatherings.Events — Bonfire v1.2.0-community-beta.1</title>
+    <title>Bonfire.Gatherings.Events — Bonfire v1.2.0-community-beta.2</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-5A3E9FA1.js"></script>
+    <script defer src="dist/sidebar_items-5B294BB3.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.2.0-community-beta.1
+          v1.2.0-community-beta.2
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Gatherings.<wbr />Events</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.1)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.2)</small>
 
     </h1>
 
@@ -179,7 +179,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>As <a href="#category_facets/2"><code class="inline">category_facets/2</code></a>, but counted over the events of the user's <code class="inline">:my</code> feed (the people they follow and their own), and cached for that user, with the same expiry.</p></div>
+        <div class="summary-synopsis"><p>As <a href="#category_facets/2"><code class="inline">category_facets/2</code></a>, but counted and cached per user and feed (<code class="inline">:my_events</code> by default, or <code class="inline">feed_name: :following</code>).</p></div>
 
     </div>
 
@@ -447,7 +447,7 @@ Bonfire
       <h1 class="signature" translate="no">ap_publish_activity(subject, verb, event, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L768" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L839" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -471,7 +471,7 @@ Bonfire
       <h1 class="signature" translate="no">ap_receive_activity(creator, activity, object, extra_opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L872" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L943" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -495,7 +495,7 @@ Bonfire
       <h1 class="signature" translate="no">base_changeset(event \\ %Event{}, attrs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L79" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L83" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -521,7 +521,7 @@ Bonfire
       <h1 class="signature" translate="no">category_facets(time \\ :upcoming, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L319" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L382" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -547,7 +547,7 @@ Bonfire
       <h1 class="signature" translate="no">category_facets_my(user, time \\ :upcoming, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L370" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L433" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -556,7 +556,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>As <a href="#category_facets/2"><code class="inline">category_facets/2</code></a>, but counted over the events of the user's <code class="inline">:my</code> feed (the people they follow and their own), and cached for that user, with the same expiry.</p><p>One counting query per user per expiry, run when they open My events: the feed's query gives the ids of the events, which are grouped by category in the database.</p>
+<p>As <a href="#category_facets/2"><code class="inline">category_facets/2</code></a>, but counted and cached per user and feed (<code class="inline">:my_events</code> by default, or <code class="inline">feed_name: :following</code>).</p><p>One counting query per user and feed scope per expiry: the feed's query gives the ids of the events, which are grouped by category in the database.</p>
   </section>
 </section>
 <section class="detail" id="create/1">
@@ -571,7 +571,7 @@ Bonfire
       <h1 class="signature" translate="no">create(options \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L27" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L31" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -595,7 +595,7 @@ Bonfire
       <h1 class="signature" translate="no">ended?(event, now \\ DateTime.utc_now())</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L242" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L305" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -617,7 +617,7 @@ Bonfire
       <h1 class="signature" translate="no">federation_module()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L20" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L24" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -639,7 +639,7 @@ Bonfire
       <h1 class="signature" translate="no">indexing_object_format(event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L717" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L788" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -661,7 +661,7 @@ Bonfire
       <h1 class="signature" translate="no">known_timezone(zone)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1264" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1335" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -687,7 +687,7 @@ Bonfire
       <h1 class="signature" translate="no">list_by_feed(time, filters \\ %{}, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L160" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L164" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -696,7 +696,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Lists events through the feed loader (<a href="Bonfire.Social.FeedLoader.html"><code class="inline">Bonfire.Social.FeedLoader</code></a>), so the feed filters apply (<code class="inline">time_span</code>, <code class="inline">happening_from</code>, <code class="inline">happening_until</code>, <code class="inline">sort_by: :starts_at</code>, <code class="inline">nearby</code>, <code class="inline">tags</code>, <code class="inline">time_limit</code>, ...), a page at a time, as <code class="inline">%{edges: events, page_info: page_info}</code>: the events are the objects of the activities the feed returns.</p><p><code class="inline">time</code> (<code class="inline">:upcoming</code> or <code class="inline">:past</code>) sets the defaults, which <code class="inline">filters</code> override: the side of now, and the order of the start dates (earliest first for upcoming, latest first for past). Options: those of the feed loader (<code class="inline">current_user</code>, <code class="inline">after</code>, ...), <code class="inline">feed_name</code> (<code class="inline">:custom</code> by default; <code class="inline">:my</code> for the events of the people the viewer follows and their own), and <code class="inline">ids</code> to keep to those events only (eg. a search's hits, <a href="#search/2"><code class="inline">search/2</code></a>; none when the list is empty).</p>
+<p>Lists events through the feed loader (<a href="Bonfire.Social.FeedLoader.html"><code class="inline">Bonfire.Social.FeedLoader</code></a>), so the feed filters apply (<code class="inline">time_span</code>, <code class="inline">happening_from</code>, <code class="inline">happening_until</code>, <code class="inline">sort_by: :starts_at</code>, <code class="inline">nearby</code>, <code class="inline">tags</code>, <code class="inline">time_limit</code>, ...), a page at a time, as <code class="inline">%{edges: events, page_info: page_info}</code>: the events are the objects of the activities the feed returns.</p><p><code class="inline">time</code> (<code class="inline">:upcoming</code> or <code class="inline">:past</code>) sets the defaults, which <code class="inline">filters</code> override: the side of now, and the order of the start dates (earliest first for upcoming, latest first for past). Options: those of the feed loader (<code class="inline">current_user</code>, <code class="inline">after</code>, ...), <code class="inline">feed_name</code> (<code class="inline">:explore</code> for Discover by default, <code class="inline">:following</code> for events posted or boosted by accounts the viewer follows, <code class="inline">:my_events</code> for events they organise or answered Going or Interested), and <code class="inline">ids</code> to keep to those events only (eg. a search's hits, <a href="#search/2"><code class="inline">search/2</code></a>; none when the list is empty).</p>
   </section>
 </section>
 <section class="detail" id="list_paginated/2">
@@ -711,7 +711,7 @@ Bonfire
       <h1 class="signature" translate="no">list_paginated(filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L97" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -735,7 +735,7 @@ Bonfire
       <h1 class="signature" translate="no">list_past(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L235" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L298" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -759,7 +759,7 @@ Bonfire
       <h1 class="signature" translate="no">list_upcoming(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L232" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L295" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -783,7 +783,7 @@ Bonfire
       <h1 class="signature" translate="no">list_upcoming_by_circle(circle, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L203" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L266" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -805,7 +805,7 @@ Bonfire
       <h1 class="signature" translate="no">offset_timezone(time)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1270" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1341" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -831,7 +831,7 @@ Bonfire
       <h1 class="signature" translate="no">query(filters \\ [], opts \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L559" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L630" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -853,7 +853,7 @@ Bonfire
       <h1 class="signature" translate="no">query_module()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L13" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L17" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -877,7 +877,7 @@ Bonfire
       <h1 class="signature" translate="no">query_paginated(filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L552" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L623" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -901,7 +901,7 @@ Bonfire
       <h1 class="signature" translate="no">read(id, opts_or_socket_or_current_user \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L82" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L86" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -923,7 +923,7 @@ Bonfire
       <h1 class="signature" translate="no">remote_membership_slug(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1042" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1113" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -945,7 +945,7 @@ Bonfire
       <h1 class="signature" translate="no">remote_organisers(event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L984" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1055" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -967,7 +967,7 @@ Bonfire
       <h1 class="signature" translate="no">schema_module()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L12" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L16" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -991,7 +991,7 @@ Bonfire
       <h1 class="signature" translate="no">search(term, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L689" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L760" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1013,7 +1013,7 @@ Bonfire
       <h1 class="signature" translate="no">search_available?()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L681" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L752" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1039,7 +1039,7 @@ Bonfire
       <h1 class="signature" translate="no">start_days(month, filters \\ %{}, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L424" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L495" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1048,7 +1048,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The days of <code class="inline">month</code> on which events start, in <code class="inline">time_zone</code> (UTC when it is not a known zone), as <a href="https://elixir.hexdocs.pm/Date.html"><code class="inline">Date</code></a>s in order: the dots of the events page's calendar (<code class="inline">Bonfire.Gatherings.Web.WidgetEventsCalendarLive</code>).</p><p>Counted through the feed loader as the list is (<a href="#list_by_feed/3"><code class="inline">list_by_feed/3</code></a>), with the list's own <code class="inline">filters</code> (its category or label <code class="inline">tags</code>, <code class="inline">nearby</code>, …), from the feed <code class="inline">feed_name</code> (<code class="inline">:custom</code>, or <code class="inline">:my</code> for My events), within the viewer's boundaries (<code class="inline">current_user</code>), so the day of an event they may not see gets no dot. Ended events count too. The list's side of now, dates and order are left out: the month replaces them.</p><p>Not cached: a cached month kept the dots of events created, edited, deleted or hidden since, and deletes and boundary changes happen outside this module, so no cache key could be cleared on every write. It is one query per month shown, on the indexed <code class="inline">has_beginning</code>.</p>
+<p>The days of <code class="inline">month</code> on which events start, in <code class="inline">time_zone</code> (UTC when it is not a known zone), as <a href="https://elixir.hexdocs.pm/Date.html"><code class="inline">Date</code></a>s in order: the dots of the events page's calendar (<code class="inline">Bonfire.Gatherings.Web.WidgetEventsCalendarLive</code>).</p><p>Counted through the feed loader as the list is (<a href="#list_by_feed/3"><code class="inline">list_by_feed/3</code></a>), with the list's own <code class="inline">filters</code> (its category or label <code class="inline">tags</code>, <code class="inline">nearby</code>, …), from the feed <code class="inline">feed_name</code> (<code class="inline">:explore</code>, <code class="inline">:following</code> or <code class="inline">:my_events</code>), within the viewer's boundaries (<code class="inline">current_user</code>), so the day of an event they may not see gets no dot. Ended events count too. The list's side of now, dates and order are left out: the month replaces them.</p><p>Not cached: a cached month kept the dots of events created, edited, deleted or hidden since, and deletes and boundary changes happen outside this module, so no cache key could be cleared on every write. It is one query per month shown, on the indexed <code class="inline">has_beginning</code>.</p>
   </section>
 </section>
 <section class="detail" id="tag_groups/3">
@@ -1063,7 +1063,7 @@ Bonfire
       <h1 class="signature" translate="no">tag_groups(category_ref, tag_ref, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L108" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L112" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1087,7 +1087,7 @@ Bonfire
       <h1 class="signature" translate="no">update(creator, event, attrs, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L579" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L650" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1109,7 +1109,7 @@ Bonfire
       <h1 class="signature" translate="no">with_attendance(data, slug)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1115" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/contexts/events.ex#L1186" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

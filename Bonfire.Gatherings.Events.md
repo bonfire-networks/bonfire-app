@@ -23,9 +23,9 @@ Counted over every event of the list with no boundary check, and cached instance
 
 # `category_facets_my`
 
-As `category_facets/2`, but counted over the events of the user's `:my` feed (the people they follow and their own), and cached for that user, with the same expiry.
+As `category_facets/2`, but counted and cached per user and feed (`:my_events` by default, or `feed_name: :following`).
 
-One counting query per user per expiry, run when they open My events: the feed's query gives the ids of the events, which are grouped by category in the database.
+One counting query per user and feed scope per expiry: the feed's query gives the ids of the events, which are grouped by category in the database.
 
 # `create`
 
@@ -53,7 +53,7 @@ The IANA zone if known, else nil.
 
 Lists events through the feed loader (`Bonfire.Social.FeedLoader`), so the feed filters apply (`time_span`, `happening_from`, `happening_until`, `sort_by: :starts_at`, `nearby`, `tags`, `time_limit`, ...), a page at a time, as `%{edges: events, page_info: page_info}`: the events are the objects of the activities the feed returns.
 
-`time` (`:upcoming` or `:past`) sets the defaults, which `filters` override: the side of now, and the order of the start dates (earliest first for upcoming, latest first for past). Options: those of the feed loader (`current_user`, `after`, ...), `feed_name` (`:custom` by default; `:my` for the events of the people the viewer follows and their own), and `ids` to keep to those events only (eg. a search's hits, `search/2`; none when the list is empty).
+`time` (`:upcoming` or `:past`) sets the defaults, which `filters` override: the side of now, and the order of the start dates (earliest first for upcoming, latest first for past). Options: those of the feed loader (`current_user`, `after`, ...), `feed_name` (`:explore` for Discover by default, `:following` for events posted or boosted by accounts the viewer follows, `:my_events` for events they organise or answered Going or Interested), and `ids` to keep to those events only (eg. a search's hits, `search/2`; none when the list is empty).
 
 # `list_paginated`
 
@@ -121,7 +121,7 @@ Whether there is a search index to ask (else `search/2` returns nil and the page
 
 The days of `month` on which events start, in `time_zone` (UTC when it is not a known zone), as `Date`s in order: the dots of the events page's calendar (`Bonfire.Gatherings.Web.WidgetEventsCalendarLive`).
 
-Counted through the feed loader as the list is (`list_by_feed/3`), with the list's own `filters` (its category or label `tags`, `nearby`, …), from the feed `feed_name` (`:custom`, or `:my` for My events), within the viewer's boundaries (`current_user`), so the day of an event they may not see gets no dot. Ended events count too. The list's side of now, dates and order are left out: the month replaces them.
+Counted through the feed loader as the list is (`list_by_feed/3`), with the list's own `filters` (its category or label `tags`, `nearby`, …), from the feed `feed_name` (`:explore`, `:following` or `:my_events`), within the viewer's boundaries (`current_user`), so the day of an event they may not see gets no dot. Ended events count too. The list's side of now, dates and order are left out: the month replaces them.
 
 Not cached: a cached month kept the dots of events created, edited, deleted or hidden since, and deletes and boundary changes happen outside this module, so no cache key could be cleared on every write. It is one query per month shown, on the indexed `has_beginning`.
 

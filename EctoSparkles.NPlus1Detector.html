@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.2.0-community-beta.1">
+    <meta name="project" content="Bonfire v1.2.0-community-beta.2">
 
 
-    <title>EctoSparkles.NPlus1Detector — Bonfire v1.2.0-community-beta.1</title>
+    <title>EctoSparkles.NPlus1Detector — Bonfire v1.2.0-community-beta.2</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-5A3E9FA1.js"></script>
+    <script defer src="dist/sidebar_items-5B294BB3.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.2.0-community-beta.1
+          v1.2.0-community-beta.2
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">EctoSparkles.<wbr />NPlus1Detector</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.1)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.2)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Accumulates repeated SELECT shapes per Proces or unit of work (LiveView mount/params/event, HTTP request, Oban job) for N+1 detection.</p><p><a href="#check/1"><code class="inline">check/1</code></a> counts query shapes in one process-dictionary entry; <a href="#flush/0"><code class="inline">flush/0</code></a> returns the counts and clears them. The host app attaches telemetry span-stop handlers that flush at the end of each unit of work and report offenders in one consolidated warning (see example implementation in <code class="inline">priv/sample_telemetry.ex</code>), so counts can never leak across user actions, and no state lingers in idle/hibernated processes.</p><p>Local pdict only as parallel preload Tasks are not N+1 loops, so nothing is read from or written to ancestor processes.</p><p>Disabled unless <code class="inline">config :ecto_sparkles, :n_plus_1_detect, true</code> is enabled.</p>
+<p>Counts repeated queries within one unit of work (LiveView callback or render, HTTP request, Oban job) for N+1 detection.</p><p><a href="#start/2"><code class="inline">start/2</code></a> opens a scope in the process dictionary, <a href="#check/2"><code class="inline">check/2</code></a> counts one query in it, and <a href="#finish/0"><code class="inline">finish/0</code></a> closes it and returns the counts. <a href="EctoSparkles.NPlus1Reporter.html"><code class="inline">EctoSparkles.NPlus1Reporter</code></a> calls them from telemetry span events and reports the offenders.</p><p>Scopes that open inside another one join it, so a query that each of 20 components runs once while rendering counts as 20 in the render. Queries that run outside a scope are not counted, so they can't be blamed on the next unit of work.</p><p>Queries are grouped by repo and SQL text. They are not grouped by call stack, because the frames that <a href="https://elixir.hexdocs.pm/Enum.html#map/2"><code class="inline">Enum.map/2</code></a> and similar add would split the queries of one loop into several groups.</p><h2 id="module-limits" class="section-heading"><a href="#module-limits" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Limits</span></h2><ul><li>LiveView's <code class="inline">handle_info</code> has no telemetry span, so the queries it runs are not counted. The render that follows it is.</li><li>Only queries of the process that opened the scope are counted. This misses a loop of preloads that Ecto runs in parallel, in Tasks.</li><li>Values written into the SQL (instead of pinned with <code class="inline">^</code>) make each query look different.</li></ul><p>Disabled unless <code class="inline">config :ecto_sparkles, :n_plus_1_detect, true</code> is enabled.</p>
     </section>
 
 </div>
@@ -130,6 +130,20 @@ Bonfire
       </a>
       <span class="text">Summary</span>
     </h2>
+<div class="summary-types summary">
+  <h3>
+    <a href="#types">Types</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:entry/0" data-no-tooltip="" translate="no">entry()</a>
+
+      </div>
+
+    </div>
+
+</div>
 <div class="summary-functions summary">
   <h3>
     <a href="#functions">Functions</a>
@@ -137,11 +151,11 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#check/1" data-no-tooltip="" translate="no">check(query)</a>
+        <a href="#check/2" data-no-tooltip="" translate="no">check(metadata, db_time \\ 0)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Accumulate one occurrence of a query shape (SELECTs only; no-op unless enabled).</p></div>
+        <div class="summary-synopsis"><p>Counts one query in the open scope, given its telemetry metadata and DB time in <code class="inline">:native</code> units.</p></div>
 
     </div>
 
@@ -155,11 +169,21 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#flush/0" data-no-tooltip="" translate="no">flush()</a>
+        <a href="#finish/0" data-no-tooltip="" translate="no">finish()</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Returns the accumulated <code class="inline">%{query =&gt; count}</code> and clears the state (call at the end of a unit of work).</p></div>
+        <div class="summary-synopsis"><p>Closes the scope and returns its <code class="inline">%{{repo, query} =&gt; entry}</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#start/2" data-no-tooltip="" translate="no">start(generation, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Opens a scope, or joins the one that is already open in this process.</p></div>
 
     </div>
 
@@ -167,6 +191,52 @@ Bonfire
 
   </section>
 
+
+  <section id="types" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#types">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Types</span>
+    </h2>
+
+    <div class="types-list">
+<section class="detail" id="t:entry/0">
+
+  <div class="detail-header">
+    <a href="#t:entry/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">entry()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_detector.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> entry() :: %{
+  count: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">pos_integer</a>(),
+  varied?: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>(),
+  db_time: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">non_neg_integer</a>(),
+  stacktrace: <a href="https://elixir.hexdocs.pm/Exception.html#t:stacktrace/0">Exception.stacktrace</a>() | nil
+}</pre>
+
+      </div>
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
 
   <section id="functions" class="details-list">
     <h2 class="section-heading">
@@ -177,17 +247,19 @@ Bonfire
     </h2>
 
     <div class="functions-list">
-<section class="detail" id="check/1">
+<section class="detail" id="check/2">
+
+    <span id="check/1"></span>
 
   <div class="detail-header">
-    <a href="#check/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#check/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">check(query)</h1>
+      <h1 class="signature" translate="no">check(metadata, db_time \\ 0)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_detector.ex#L20" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_detector.ex#L59" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -196,7 +268,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Accumulate one occurrence of a query shape (SELECTs only; no-op unless enabled).</p>
+<p>Counts one query in the open scope, given its telemetry metadata and DB time in <code class="inline">:native</code> units.</p><p>Only reads count (<code class="inline">SELECT</code> and <code class="inline">WITH</code>). Does nothing when disabled or outside a scope.</p>
   </section>
 </section>
 <section class="detail" id="enabled?/0">
@@ -209,7 +281,7 @@ Bonfire
       <h1 class="signature" translate="no">enabled?()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_detector.ex#L17" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_detector.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -221,17 +293,17 @@ Bonfire
 
   </section>
 </section>
-<section class="detail" id="flush/0">
+<section class="detail" id="finish/0">
 
   <div class="detail-header">
-    <a href="#flush/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#finish/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">flush()</h1>
+      <h1 class="signature" translate="no">finish()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_detector.ex#L43" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_detector.ex#L71" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -240,7 +312,37 @@ Bonfire
 
   <section class="docstring">
 
-<p>Returns the accumulated <code class="inline">%{query =&gt; count}</code> and clears the state (call at the end of a unit of work).</p>
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@spec</span> finish() :: %{required({<a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">module</a>() | nil, <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>()}) =&gt; <a href="#t:entry/0">entry</a>()} | nil</pre>
+
+      </div>
+
+<p>Closes the scope and returns its <code class="inline">%{{repo, query} =&gt; entry}</code>.</p><p>Returns <code class="inline">nil</code> when no scope is open, or when this only ends a scope that had joined another one.</p>
+  </section>
+</section>
+<section class="detail" id="start/2">
+
+    <span id="start/1"></span>
+
+  <div class="detail-header">
+    <a href="#start/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">start(generation, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_detector.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Opens a scope, or joins the one that is already open in this process.</p><p>A scope that was opened with another <code class="inline">generation</code> is replaced, as its end was missed. So is any open scope with <code class="inline">fresh?: true</code>, for units of work that never run inside another one but may not signal their end.</p>
   </section>
 </section>
 

@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.2.0-community-beta.1">
+    <meta name="project" content="Bonfire v1.2.0-community-beta.2">
 
 
-    <title>EctoSparkles.NPlus1Reporter — Bonfire v1.2.0-community-beta.1</title>
+    <title>EctoSparkles.NPlus1Reporter — Bonfire v1.2.0-community-beta.2</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-5A3E9FA1.js"></script>
+    <script defer src="dist/sidebar_items-5B294BB3.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.2.0-community-beta.1
+          v1.2.0-community-beta.2
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">EctoSparkles.<wbr />NPlus1Reporter</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.1)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.2)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Span-end reporting for <a href="EctoSparkles.NPlus1Detector.html"><code class="inline">EctoSparkles.NPlus1Detector</code></a>: attaches telemetry handlers on Phoenix LiveView/router and Oban span endings that flush the per-process query counts at the end of each unit of work and log ONE consolidated warning per span for shapes repeated ≥ the threshold (<code class="inline">config :ecto_sparkles, :n_plus_1_threshold</code>, default 3).</p><p>Attach once at application start: <code class="inline">EctoSparkles.NPlus1Reporter.setup()</code>. The handlers run IN the LiveView/request/job process, so the flush clears exactly the state that unit of work accumulated. On <code class="inline">:exception</code> spans the state is cleared WITHOUT reporting, so a crashed span can't leak counts into the next one. Near-free when detection is off (the recommended prod default): the flush is a single pdict delete-miss.</p>
+<p>Reports what <a href="EctoSparkles.NPlus1Detector.html"><code class="inline">EctoSparkles.NPlus1Detector</code></a> counted: attaches telemetry handlers to the spans of Phoenix LiveView, LiveComponents, the Phoenix router and Oban, which open a scope when the span starts and log ONE consolidated warning when it ends, for queries repeated ≥ the threshold (<code class="inline">config :ecto_sparkles, :n_plus_1_threshold</code>, default 3).</p><p>For each query, the warning shows how many times it ran, its total DB time, whether its params varied (a likely N+1) or were the same each time (better cached or passed down), and where it came from if the repo is configured with <code class="inline">stacktrace: true</code>. Params are never logged.</p><p>Attach once at application start: <code class="inline">EctoSparkles.NPlus1Reporter.setup()</code>. The handlers run IN the LiveView/request/job process. On <code class="inline">:exception</code> spans the counts are cleared WITHOUT reporting. No handlers are attached when detection is off (the recommended prod default).</p>
     </section>
 
 </div>
@@ -149,7 +149,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Attach the flush/report handlers — a no-op unless <code class="inline">NPlus1Detector.enabled?/0</code> (so callers can
+        <div class="summary-synopsis"><p>Attach the handlers — a no-op unless <code class="inline">NPlus1Detector.enabled?/0</code> (so callers can
 invoke it unconditionally at boot or after flipping the config, and detection off means ZERO
 attached handlers). Idempotent; pass <code class="inline">events:</code> to override the span list.</p></div>
 
@@ -179,7 +179,7 @@ attached handlers). Idempotent; pass <code class="inline">events:</code> to over
       <h1 class="signature" translate="no">detach()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_reporter.ex#L42" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_reporter.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -203,7 +203,7 @@ attached handlers). Idempotent; pass <code class="inline">events:</code> to over
       <h1 class="signature" translate="no">setup(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_reporter.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/ecto_sparkles/blob/main/lib/n_plus_1_reporter.ex#L37" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -212,7 +212,7 @@ attached handlers). Idempotent; pass <code class="inline">events:</code> to over
 
   <section class="docstring">
 
-<p>Attach the flush/report handlers — a no-op unless <code class="inline">NPlus1Detector.enabled?/0</code> (so callers can
+<p>Attach the handlers — a no-op unless <code class="inline">NPlus1Detector.enabled?/0</code> (so callers can
 invoke it unconditionally at boot or after flipping the config, and detection off means ZERO
 attached handlers). Idempotent; pass <code class="inline">events:</code> to override the span list.</p>
   </section>

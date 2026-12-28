@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.2.0-community-beta.1">
+    <meta name="project" content="Bonfire v1.2.0-community-beta.2">
 
 
-    <title>Bonfire.UI.Common.Plugs.ClientTimezonePlug — Bonfire v1.2.0-community-beta.1</title>
+    <title>Bonfire.UI.Common.Plugs.ClientTimezonePlug — Bonfire v1.2.0-community-beta.2</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-5A3E9FA1.js"></script>
+    <script defer src="dist/sidebar_items-5B294BB3.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.2.0-community-beta.1
+          v1.2.0-community-beta.2
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />UI.<wbr />Common.<wbr />Plugs.<wbr />ClientTimezonePlug</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.1)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.2)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Sets <code class="inline">client_timezone</code> in the conn's assigns from the <code class="inline">timezone</code> cookie that the browser keeps up to date (<code class="inline">bonfire_basic.js</code>), when it names a real zone (<a href="Bonfire.UI.Common.LivePlugs.Helpers.html#known_timezone/1"><code class="inline">Bonfire.UI.Common.LivePlugs.Helpers.known_timezone/1</code></a>, which also reads the zone a connected LiveView sends), and when no zone is set already. It is how a controller, which has no LiveView socket, knows the zone of a guest.</p><p>Limitation: only the conn's assigns get it, so the first (not connected) render of a LiveView page, which reads the session and not the conn's assigns, still doesn't know it, as before.</p>
+<p>Sets <code class="inline">client_timezone</code> in the conn's assigns from the <code class="inline">timezone</code> cookie that the browser keeps up to date (<code class="inline">bonfire_basic.js</code>), when it names a real zone (<a href="Bonfire.UI.Common.LivePlugs.Helpers.html#known_timezone/1"><code class="inline">Bonfire.UI.Common.LivePlugs.Helpers.known_timezone/1</code></a>, which also reads the zone a connected LiveView sends), and when no zone is set already. It is how a controller, and the first (not connected) render of a LiveView page, know the zone of a guest, who has no LiveView socket (<a href="Bonfire.UI.Common.LivePlugs.Helpers.html"><code class="inline">Bonfire.UI.Common.LivePlugs.Helpers</code></a> puts it in the context).</p><p>Limitation: guest pages that can be saved and served to every guest (those behind <a href="Bonfire.UI.Common.MaybeStaticGeneratorPlug.html"><code class="inline">Bonfire.UI.Common.MaybeStaticGeneratorPlug</code></a>, eg. the home page and posts) are rendered without it, as the saved copy would show one visitor's zone to the others. A browser that has not stored its cookie yet (its first page on the instance) has none either.</p>
     </section>
 
 </div>

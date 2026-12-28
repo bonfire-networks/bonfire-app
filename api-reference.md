@@ -1,4 +1,4 @@
-# Bonfire v1.2.0-community-beta.1 - API Reference
+# Bonfire v1.2.0-community-beta.2 - API Reference
 
 ## Modules
 
@@ -150,7 +150,7 @@ process dictionary for correlation with the HTTP request in `ServerTimingPlug`.
 Similar to LivePlugs.AllowTestSandbox but for regular HTTP requests.
 
   - [Bonfire.UI.Common.Plugs.CSPReport](Bonfire.UI.Common.Plugs.CSPReport.md): Receives the Content-Security-Policy violation reports that browsers POST to `path/0`, so the report-only script policy shows what enforcing it would break.
-  - [Bonfire.UI.Common.Plugs.ClientTimezonePlug](Bonfire.UI.Common.Plugs.ClientTimezonePlug.md): Sets `client_timezone` in the conn's assigns from the `timezone` cookie that the browser keeps up to date (`bonfire_basic.js`), when it names a real zone (`Bonfire.UI.Common.LivePlugs.Helpers.known_timezone/1`, which also reads the zone a connected LiveView sends), and when no zone is set already. It is how a controller, which has no LiveView socket, knows the zone of a guest.
+  - [Bonfire.UI.Common.Plugs.ClientTimezonePlug](Bonfire.UI.Common.Plugs.ClientTimezonePlug.md): Sets `client_timezone` in the conn's assigns from the `timezone` cookie that the browser keeps up to date (`bonfire_basic.js`), when it names a real zone (`Bonfire.UI.Common.LivePlugs.Helpers.known_timezone/1`, which also reads the zone a connected LiveView sends), and when no zone is set already. It is how a controller, and the first (not connected) render of a LiveView page, know the zone of a guest, who has no LiveView socket (`Bonfire.UI.Common.LivePlugs.Helpers` puts it in the context).
   - [Bonfire.UI.Common.Plugs.ContentSecurityPolicy](Bonfire.UI.Common.Plugs.ContentSecurityPolicy.md): Adds to the response's `content-security-policy` header the directives that cannot break a page, and sends the script policy as `content-security-policy-report-only`, so a browser logs what an enforced policy would block without blocking it.
   - [Bonfire.UI.Common.Plugs.IframeEmbeddablePlug](Bonfire.UI.Common.Plugs.IframeEmbeddablePlug.md): Removes the default `x-frame-options: SAMEORIGIN` header set by
 `put_secure_browser_headers` and replaces it with a CSP `frame-ancestors`
@@ -290,8 +290,8 @@ underlying DB field to be a binary.
   - [EctoSparkles.JSONSerdeData](EctoSparkles.JSONSerdeData.md): A custom Ecto type for handling the serialization of arbitrary data types stored as JSON data in the database. Requires the underlying DB field to be a map / JSONB field.
   - [EctoSparkles.Log](EctoSparkles.Log.md): Log Ecto queries, and output warnings for slow or possible n+1 queries
   - [EctoSparkles.Migrator](EctoSparkles.Migrator.md)
-  - [EctoSparkles.NPlus1Detector](EctoSparkles.NPlus1Detector.md): Accumulates repeated SELECT shapes per Proces or unit of work (LiveView mount/params/event, HTTP request, Oban job) for N+1 detection.
-  - [EctoSparkles.NPlus1Reporter](EctoSparkles.NPlus1Reporter.md): Span-end reporting for `EctoSparkles.NPlus1Detector`: attaches telemetry handlers on Phoenix LiveView/router and Oban span endings that flush the per-process query counts at the end of each unit of work and log ONE consolidated warning per span for shapes repeated ≥ the threshold (`config :ecto_sparkles, :n_plus_1_threshold`, default 3).
+  - [EctoSparkles.NPlus1Detector](EctoSparkles.NPlus1Detector.md): Counts repeated queries within one unit of work (LiveView callback or render, HTTP request, Oban job) for N+1 detection.
+  - [EctoSparkles.NPlus1Reporter](EctoSparkles.NPlus1Reporter.md): Reports what `EctoSparkles.NPlus1Detector` counted: attaches telemetry handlers to the spans of Phoenix LiveView, LiveComponents, the Phoenix router and Oban, which open a scope when the span starts and log ONE consolidated warning when it ends, for queries repeated ≥ the threshold (`config :ecto_sparkles, :n_plus_1_threshold`, default 3).
   - [EctoSparkles.SanitiseStrings](EctoSparkles.SanitiseStrings.md): Provides functions for sanitising input on `Ecto.Changeset` string fields.
 
   - [Needle](Needle.md): 
@@ -1403,7 +1403,7 @@ their peers.
 and handles incoming objects and activities
 
   - [ActivityPub.Federator.WebFinger](ActivityPub.Federator.WebFinger.md): Serves and fetches data (mainly actor URI) necessary for federation when only the username and host is known.
-  - [ActivityPub.Federator.Worker](ActivityPub.Federator.Worker.md): Helpers for workers to `use`
+  - [ActivityPub.Federator.Worker](ActivityPub.Federator.Worker.md): What every Oban job that makes federation requests needs: waiting when rate limited, and cancelling what a retry would not change, with the reason for Federation Status to show.
   - [ActivityPub.Federator.Worker.ReceiverHelpers](ActivityPub.Federator.Worker.ReceiverHelpers.md): Shared helpers for all incoming federation receiver workers.
   - [ActivityPub.Federator.Worker.ReceiverRouter](ActivityPub.Federator.Worker.ReceiverRouter.md): Routes incoming ActivityPub docs to the correct receiver worker module/queue.
   - [ActivityPub.Federator.Workers.PublisherWorker](ActivityPub.Federator.Workers.PublisherWorker.md)

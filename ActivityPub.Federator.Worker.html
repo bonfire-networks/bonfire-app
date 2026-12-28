@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.2.0-community-beta.1">
+    <meta name="project" content="Bonfire v1.2.0-community-beta.2">
 
 
-    <title>ActivityPub.Federator.Worker — Bonfire v1.2.0-community-beta.1</title>
+    <title>ActivityPub.Federator.Worker — Bonfire v1.2.0-community-beta.2</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-5A3E9FA1.js"></script>
+    <script defer src="dist/sidebar_items-5B294BB3.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.2.0-community-beta.1
+          v1.2.0-community-beta.2
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">ActivityPub.<wbr />Federator.<wbr />Worker</span> <small>behaviour</small>
-      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.1)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.2)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Helpers for workers to <code class="inline">use</code></p>
+<p>What every Oban job that makes federation requests needs: waiting when rate limited, and cancelling what a retry would not change, with the reason for Federation Status to show.</p><p>A federation worker gets it by <code class="inline">use ActivityPub.Federator.Worker, queue: …</code> and doing its work in <code class="inline">perform_job/1</code>. A worker of the app that only sometimes asks other servers for something (eg. an import, or the check of a quote) does its work in <a href="#run_job/2"><code class="inline">run_job/2</code></a>. A worker that does neither has its job fail when a host is rate limited, as there is nothing to make it wait.</p>
     </section>
 
 </div>
@@ -153,11 +153,41 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#can_snooze?/0" data-no-tooltip="" translate="no">can_snooze?()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether this runs in a job that waits when rate limited (see <a href="#run_job/2"><code class="inline">run_job/2</code></a>), so the HTTP client raises <code class="inline">RateLimitSnooze</code> rather than answering that it is rate limited.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#identifier/1" data-no-tooltip="" translate="no">identifier(arg1)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What a job is for, from its args: the id of the object it fetches, the id of the activity it receives or sends (which for one of our own can be a local id rather than a URL), or the <code class="inline">identifier</code> of an import. <code class="inline">nil</code> when the args name none.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#note/3" data-no-tooltip="" translate="no">note(arg1, kind, what)</a>
 
       </div>
 
         <div class="summary-synopsis"><p>Adds a note to the job's <code class="inline">meta[&quot;notes&quot;]</code>, which Federation Status shows with the job whatever its state: something an admin may want to look at though the job went on, e.g. an activity accepted with a signature over part of it only. Kept as <code class="inline">&quot;kind: what&quot;</code>, <code class="inline">what</code> inspected unless it is a string.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#run_job/2" data-no-tooltip="" translate="no">run_job(job, fun)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Does the work of an Oban job that makes federation requests (<code class="inline">fun</code>), and gives Oban the result to go by</p></div>
 
     </div>
 
@@ -203,7 +233,7 @@ Bonfire
       <h1 class="signature" translate="no">perform_job(t)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L8" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L12" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -234,6 +264,55 @@ Bonfire
     </h2>
 
     <div class="functions-list">
+<section class="detail" id="can_snooze?/0">
+
+  <div class="detail-header">
+    <a href="#can_snooze?/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can_snooze?()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L100" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether this runs in a job that waits when rate limited (see <a href="#run_job/2"><code class="inline">run_job/2</code></a>), so the HTTP client raises <code class="inline">RateLimitSnooze</code> rather than answering that it is rate limited.</p>
+  </section>
+</section>
+<section class="detail" id="identifier/1">
+
+  <div class="detail-header">
+    <a href="#identifier/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">identifier(arg1)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L60" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What a job is for, from its args: the id of the object it fetches, the id of the activity it receives or sends (which for one of our own can be a local id rather than a URL), or the <code class="inline">identifier</code> of an import. <code class="inline">nil</code> when the args name none.</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="nc">ActivityPub.Federator.Worker</span><span class="o">.</span><span class="n">identifier</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="s">&quot;op&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;fetch_remote&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;https://example.local/objects/1&quot;</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;https://example.local/objects/1&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">ActivityPub.Federator.Worker</span><span class="o">.</span><span class="n">identifier</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="s">&quot;op&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;incoming_ap_doc&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;params&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-5">%{</span><span class="s">&quot;id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;https://example.local/activities/1&quot;</span><span class="p" data-group-id="group-5">}</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="s">&quot;https://example.local/activities/1&quot;</span><span class="w">
+</span><span class="gp unselectable">iex&gt; </span><span class="nc">ActivityPub.Federator.Worker</span><span class="o">.</span><span class="n">identifier</span><span class="p" data-group-id="group-6">(</span><span class="p" data-group-id="group-7">%{</span><span class="s">&quot;media_id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-6">)</span><span class="w">
+</span><span class="no">nil</span></code></pre>
+  </section>
+</section>
 <section class="detail" id="note/3">
 
   <div class="detail-header">
@@ -244,7 +323,7 @@ Bonfire
       <h1 class="signature" translate="no">note(arg1, kind, what)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L22" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -254,6 +333,28 @@ Bonfire
   <section class="docstring">
 
 <p>Adds a note to the job's <code class="inline">meta[&quot;notes&quot;]</code>, which Federation Status shows with the job whatever its state: something an admin may want to look at though the job went on, e.g. an activity accepted with a signature over part of it only. Kept as <code class="inline">&quot;kind: what&quot;</code>, <code class="inline">what</code> inspected unless it is a string.</p><p>One UPDATE of the job's row. Does nothing without a job row (Oban's inline test mode, or a caller with no job).</p>
+  </section>
+</section>
+<section class="detail" id="run_job/2">
+
+  <div class="detail-header">
+    <a href="#run_job/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">run_job(job, fun)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L81" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Does the work of an Oban job that makes federation requests (<code class="inline">fun</code>), and gives Oban the result to go by:</p><ul><li>rate limited, by the remote (a 429) or by our own limit per host: <code class="inline">{:snooze, seconds}</code>. Waiting costs no attempt, so it also works for a job with a single one</li><li>a failure that a retry would not change (eg. we don't federate with the instance, or the object isn't there): <code class="inline">{:cancel, reason}</code>, which Federation Status shows, and which isn't reported as an error</li><li>any other failure: <code class="inline">{:error, reason}</code>, retried if the job has attempts left</li></ul><p>Workers that <code class="inline">use</code> this module do their <code class="inline">perform_job/1</code> through it. Any other worker whose work can fetch from other servers should call it in its <code class="inline">perform/1</code>, or a rate limit fails its job for good.</p>
   </section>
 </section>
 <section class="detail" id="unwrap_remembered_error/1">
@@ -266,7 +367,7 @@ Bonfire
       <h1 class="signature" translate="no">unwrap_remembered_error(result)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L47" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L68" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -288,7 +389,7 @@ Bonfire
       <h1 class="signature" translate="no">worker_args(queue)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L10" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/federator/workers/helpers/worker.ex#L14" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

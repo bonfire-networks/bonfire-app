@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.2.0-community-beta.1">
+    <meta name="project" content="Bonfire v1.2.0-community-beta.2">
 
 
-    <title>ActivityPub.Federator.HTTP.RetryAfter — Bonfire v1.2.0-community-beta.1</title>
+    <title>ActivityPub.Federator.HTTP.RetryAfter — Bonfire v1.2.0-community-beta.2</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-5A3E9FA1.js"></script>
+    <script defer src="dist/sidebar_items-5B294BB3.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.2.0-community-beta.1
+          v1.2.0-community-beta.2
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">ActivityPub.<wbr />Federator.<wbr />HTTP.<wbr />RetryAfter</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.1)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.2)</small>
 
     </h1>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Takes into account the Retry-After header returned by the server when the rate limit is exceeded.</p><p>Inside an Oban worker a 429 raises <code class="inline">RateLimitSnooze</code>, which <a href="ActivityPub.Federator.Worker.html"><code class="inline">ActivityPub.Federator.Worker</code></a> turns into <code class="inline">{:snooze, seconds}</code>: the job is rescheduled for as long as the remote asked, and since snoozing raises <code class="inline">max_attempts</code> alongside <code class="inline">attempt</code>, waiting costs no retry.</p><p>Elsewhere there is no job to reschedule, and the only way to honour a delay is to block the caller and its database connection with it, so the 429 goes back to the caller at once and the request is not repeated.</p><p>Only 429 is handled here. A 503 also carries <code class="inline">Retry-After</code> and is honoured in <code class="inline">APPublisher</code>, because it says the HOST is in trouble: absorbing it into a snooze would keep that from ever reaching the failure handling that records it.</p><p>Based on <code class="inline">TeslaExtra.RetryAfter</code></p>
+<p>Takes into account the Retry-After header returned by the server when the rate limit is exceeded.</p><p>Inside an Oban job whose work runs in <a href="ActivityPub.Federator.Worker.html#run_job/2"><code class="inline">ActivityPub.Federator.Worker.run_job/2</code></a> (as that of the federation workers does) a 429 raises <code class="inline">RateLimitSnooze</code>, which that function turns into <code class="inline">{:snooze, seconds}</code>: the job is rescheduled for as long as the remote asked, and since snoozing raises <code class="inline">max_attempts</code> alongside <code class="inline">attempt</code>, waiting costs no retry.</p><p>Elsewhere there is no job to reschedule, and the only way to honour a delay is to block the caller and its database connection with it, so the 429 goes back to the caller at once and the request is not repeated.</p><p>Only 429 is handled here. A 503 also carries <code class="inline">Retry-After</code> and is honoured in <code class="inline">APPublisher</code>, because it says the HOST is in trouble: absorbing it into a snooze would keep that from ever reaching the failure handling that records it.</p><p>Based on <code class="inline">TeslaExtra.RetryAfter</code></p>
     </section>
 
 </div>

@@ -25,6 +25,10 @@ Static files must be pre-generated via `Bonfire.UI.Common.StaticGenerator.genera
 
 # `init`
 
+# `maybe_forget_guest_timezone`
+
+Drops a guest's time zone (`Bonfire.UI.Common.Plugs.ClientTimezonePlug`), as the page may be saved here or by a CDN, and served to guests in other zones.
+
 # `maybe_make_request_path_static`
 
 # `maybe_register_cache_writer`

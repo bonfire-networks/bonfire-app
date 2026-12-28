@@ -5,6 +5,8 @@ Importing data into Bonfire: the framework that extensions hook into with `Bonfi
 
 A source stages a file (eg. an account archive) and lists what it offers; the picked items become jobs of this Oban worker, one per item, on the `import` queue; each job is done by the extension that declares its op. Every source's jobs share this worker, queue and args shape (`op`, `user_id`, `identifier`), so they all show in the same import status page.
 
+Jobs run as federation jobs do (`ActivityPub.Federator.Worker.run_job/2`): one that is rate limited waits and goes on, which costs it no attempt, and one refused (eg. an account of an instance we don't federate with) is cancelled with the reason, which the status page shows. So an op's `perform_import` should return the reason it was given (through `handle_error/3`), not a text of its own.
+
 # `activitypub_kind`
 
 Whether the page unfurled says it is about an account (`:account`) or something else (`:post`), from its `og:type` (`profile`) and its JSON-LD types (`Person`, `ProfilePage`, `Organization`...). It reads only what the page gave, and fetches nothing.
@@ -55,7 +57,7 @@ Queues one job of `op` per identifier, for `scope` (a user id, or `"instance_wid
 
 # `handle_error`
 
-Logs an item that failed to import, and returns the error for its job.
+Logs an item that failed to import, and returns the error for its job: a reason given as a code (eg. `{:error, :not_allowed}`) or a refusal stays as it is, so the job can go by it (see `perform/1`), anything else becomes its message.
 
 # `import_from_csv_file`
 
