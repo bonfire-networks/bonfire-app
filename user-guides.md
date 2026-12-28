@@ -43,7 +43,7 @@ Welcome to the Bonfire user documentation! These guides are designed to help you
 - [Comments on your website (the Telling)](./embedded-comments.md)
 - [Widgets on your website](./embedded-widgets.md)
 - [Bonfire Extensions/Plugins](./extensions.md)
-- [Running Your Own Instance](./running-your-own.md)
+- [Running Your Own Instance](https://bonfirenetworks.org/self-hosting/)
 - [Moderator Tools](./moderator-tools.md)
 - [Admin Tools](./admin-tools.md)
 - [Code of Conduct, Privacy Policy & Community Rules](./instance-policies.md)

@@ -8,11 +8,11 @@
     <meta name="project" content="Bonfire v1.2.0-community-beta.4">
 
 
-    <title>Hosting guide — Bonfire v1.2.0-community-beta.4</title>
+    <title>Self-hosted app setup guide — Bonfire v1.2.0-community-beta.4</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-27B03C77.js"></script>
+    <script defer src="dist/sidebar_items-B90CEA4D.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -96,7 +96,7 @@ Bonfire
 
 <div id="top-content">
   <div class="heading-with-actions top-heading">
-    <h1>Hosting guide</h1>
+    <h1>Self-hosted app setup guide</h1>
 
 <a href="deploy.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
   <i class="ri-markdown-line" aria-hidden="true"></i>
@@ -112,7 +112,7 @@ Bonfire
   </div>
 
 
-<p>A short guide to running Bonfire in a production environment and setting up a digital space connected to the fediverse.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Status</h4><p> Bonfire Social 1.0 is ready! Other flavours of Bonfire are currently at alpha or beta stages and not ready to use. </p></section><p><em>These instructions are for setting up Bonfire in production. If you want to run the backend in development, please refer to our <a href="hacking.html">Installation guide</a> instead.</em></p><blockquote><p><strong>Before you begin:</strong><br/>Make sure you have completed the <a href="setup.html">Setup Tutorial</a> to prepare your server, domain, mail, and DNS.<br/>This guide assumes your infrastructure is ready and covers installing and configuring Bonfire itself.</p></blockquote><hr class="thin"/><h2 id="step-1-decide-how-you-want-to-deploy-and-manage-the-app" class="section-heading"><a href="#step-1-decide-how-you-want-to-deploy-and-manage-the-app" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Step 1 - Decide how you want to deploy and manage the app</span></h2><!-- tabs-open --><h3 id="co-op-cloud" class="section-heading"><a href="#co-op-cloud" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Co-op Cloud</span></h3><p>Install using <a rel="nofollow" href="https://coopcloud.tech">Co-op Cloud</a> (recommended) which is an alternative to corporate cloud services built by tech co-ops, and provides handy tools for setting up and managing many self-hosted free software tools using ready-to-use &quot;recipes&quot;. Very useful if you'd like to host Bonfire alongside other open and/or federated projects. </p><h4>1. Install Coop-Cloud on your server</h4><p>Follow this <a rel="nofollow" href="https://docs.coopcloud.tech/operators/tutorial/">guide to set up Docker and Coop Cloud</a> <em>on your server</em>.</p><p>If you have any issues connecting with SSH, here's a <a rel="nofollow" href="https://docs.coopcloud.tech/abra/trouble/#ssh-connection-issues">guide for coop-cloud ssh issues</a>, ensuring you have a <code class="inline">.ssh/config</code> file set up (locally on your computer):</p><pre><code class="makeup elixir" translate="no"><span class="nc">Host</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="n">yourdomain</span><span class="o">.</span><span class="n">net</span><span class="p" data-group-id="group-1">]</span><span class="w">
+<p>This guide covers installing and configuring Bonfire in production, to set up a digital space connected to the fediverse. For development, see the <a href="hacking.html">Installation guide</a> instead.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Before you begin</h4><ul><li>Prepare your server, domain, mail and DNS by following the <a rel="nofollow" href="https://bonfirenetworks.org/self-hosting/#setup">setup guide</a>.</li><li>Choose a flavour: Bonfire Social and Bonfire for Communities (1.0+) are ready to use. Other flavours are still alpha or beta, and not ready.</li></ul></section><hr class="thin"/><h2 id="step-1-decide-how-you-want-to-deploy-and-manage-the-app" class="section-heading"><a href="#step-1-decide-how-you-want-to-deploy-and-manage-the-app" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Step 1 - Decide how you want to deploy and manage the app</span></h2><!-- tabs-open --><h3 id="co-op-cloud" class="section-heading"><a href="#co-op-cloud" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Co-op Cloud</span></h3><p>Install using <a rel="nofollow" href="https://coopcloud.tech">Co-op Cloud</a> (recommended) which is an alternative to corporate cloud services built by tech co-ops, and provides handy tools for setting up and managing many self-hosted free software tools using ready-to-use &quot;recipes&quot;. Very useful if you'd like to host Bonfire alongside other open and/or federated projects. </p><h4>1. Install Coop-Cloud on your server</h4><p>Follow this <a rel="nofollow" href="https://docs.coopcloud.tech/operators/tutorial/">guide to set up Docker and Coop Cloud</a> <em>on your server</em>.</p><p>If you have any issues connecting with SSH, here's a <a rel="nofollow" href="https://docs.coopcloud.tech/abra/trouble/#ssh-connection-issues">guide for coop-cloud ssh issues</a>, ensuring you have a <code class="inline">.ssh/config</code> file set up (locally on your computer):</p><pre><code class="makeup elixir" translate="no"><span class="nc">Host</span><span class="w"> </span><span class="p" data-group-id="group-1">[</span><span class="n">yourdomain</span><span class="o">.</span><span class="n">net</span><span class="p" data-group-id="group-1">]</span><span class="w">
   </span><span class="nc">HostName</span><span class="w"> </span><span class="p" data-group-id="group-2">[</span><span class="n">yourdomain</span><span class="o">.</span><span class="n">net</span><span class="p" data-group-id="group-2">]</span><span class="w">
   </span><span class="nc">User</span><span class="w"> </span><span class="p" data-group-id="group-3">[</span><span class="n">your</span><span class="w"> </span><span class="n">server</span><span class="w"> </span><span class="n">username</span><span class="p">,</span><span class="w"> </span><span class="n">eg</span><span class="o">.</span><span class="w"> </span><span class="n">root</span><span class="p" data-group-id="group-3">]</span><span class="w">
   </span><span class="nc">IdentityFile</span><span class="w"> </span><span class="err">~</span><span class="o">/</span><span class="o">.</span><span class="n">ssh</span><span class="o">/</span><span class="p" data-group-id="group-4">[</span><span class="n">your_ssh_key</span><span class="p" data-group-id="group-4">]</span></code></pre><p>Before proceeding, check that works by running simply <code class="inline">ssh [yourdomain.net]</code> (without a username) and it should connect using your SSH key (without asking for a password).</p><h4>2. Install Abra on your computer</h4><p><a rel="nofollow" href="https://docs.coopcloud.tech/abra/">Abra</a> should be installed <em>locally on your computer</em> and acts as the remote control for your Co-op Cloud server, letting you manage software installations more easily from your local machine. </p><p><a rel="nofollow" href="https://docs.coopcloud.tech/abra/install/">Follow the Abra installation guide</a>.</p><h5>2.1. Add your server to Abra</h5><p>Here's a guide for how to <a rel="nofollow" href="https://docs.coopcloud.tech/operators/tutorial/#install-abra">add your server</a> to Abra. Follow that tutorial until you need to install the app: when you reach the part of that guide that mentions Nextcloud, switch back to this guide.</p><ul><li>The command for adding the server is <code class="inline">abra server add [yourdomain.net]</code> or e.g. <code class="inline">abra server add [social.yourdomain.net]</code> if using a subdomain</li><li>To see that it works, check <code class="inline">abra server ls</code> and you'll get a cute happy message</li></ul><blockquote><p>[!Tip] Protip
@@ -562,6 +562,15 @@ Development setup
   </div>
 </main>
 </div>
+<script>
+  window.addEventListener("exdoc:loaded", () => setTimeout(() => {
+    const wanted = new URLSearchParams(location.search).get("tab");
+    if (!wanted) return;
+    const slug = (text) => text.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const tab = [...document.querySelectorAll(".tabset-tab")].find((el) => slug(el.textContent) === wanted);
+    if (tab) tab.click();
+  }));
+</script>
 
   </body>
 </html>

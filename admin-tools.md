@@ -41,5 +41,5 @@ Instance admins have access to advanced tools for managing users, extensions, an
 
 ---
 
-For setup and deployment, see [Running Your Own Instance](./running-your-own.md).  
+For setup and deployment, see [Running Your Own Instance](https://bonfirenetworks.org/self-hosting/).  
 For moderation, see [Moderator Tools](./moderator-tools.md).
