@@ -5,18 +5,13 @@ SPDX-License-Identifier: AGPL-3.0-only
 SPDX-License-Identifier: CC0-1.0
 -->
 
-# Hosting guide
+# Self-hosted app setup guide
 
-A short guide to running Bonfire in a production environment and setting up a digital space connected to the fediverse.
+This guide covers installing and configuring Bonfire in production, to set up a digital space connected to the fediverse. For development, see the [Installation guide](./HACKING.md) instead.
 
-> #### Status {: .info}
->  Bonfire Social 1.0 is ready! Other flavours of Bonfire are currently at alpha or beta stages and not ready to use. 
-
-_These instructions are for setting up Bonfire in production. If you want to run the backend in development, please refer to our [Installation guide](./HACKING.md) instead._
-
-> **Before you begin:**  
-> Make sure you have completed the [Setup Tutorial](./SETUP.md) to prepare your server, domain, mail, and DNS.  
-> This guide assumes your infrastructure is ready and covers installing and configuring Bonfire itself.
+> #### Before you begin {: .info}
+> - Prepare your server, domain, mail and DNS by following the [setup guide](https://bonfirenetworks.org/self-hosting/#setup).
+> - Choose a flavour: Bonfire Social and Bonfire for Communities (1.0+) are ready to use. Other flavours are still alpha or beta, and not ready.
 
 ---
 

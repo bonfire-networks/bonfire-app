@@ -613,6 +613,7 @@ defmodule Bonfire.Umbrella.MixProject do
         "docs/user_guide/assets" => "assets",
         "docs/topics/assets" => "assets"
       },
+      before_closing_body_tag: &docs_before_closing_body_tag/1,
       # Note: first match wins
       groups_for_extras: [
         "Getting Started": [
@@ -698,6 +699,23 @@ defmodule Bonfire.Umbrella.MixProject do
       ]
     ]
   end
+
+  # ExDoc turns the headings between `tabs-open` and `tabs-close` into tabs, which removes their anchors, so they can't be linked to. This opens the tab named in `?tab=`, eg. `deploy.html?tab=docker-prebuilt-image` (used by bonfirenetworks.org/self-hosting). ExDoc builds the tabs on the same `exdoc:loaded` event, so wait for it to finish.
+  defp docs_before_closing_body_tag(:html) do
+    """
+    <script>
+      window.addEventListener("exdoc:loaded", () => setTimeout(() => {
+        const wanted = new URLSearchParams(location.search).get("tab");
+        if (!wanted) return;
+        const slug = (text) => text.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        const tab = [...document.querySelectorAll(".tabset-tab")].find((el) => slug(el.textContent) === wanted);
+        if (tab) tab.click();
+      }));
+    </script>
+    """
+  end
+
+  defp docs_before_closing_body_tag(_), do: ""
 
   def project do
     project_info() ++
