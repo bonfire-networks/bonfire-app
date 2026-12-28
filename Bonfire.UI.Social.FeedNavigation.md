@@ -13,6 +13,10 @@ Builds a feed URL, encoding custom names as a single path segment.
     iex> Bonfire.UI.Social.FeedNavigation.build_path(nil)
     "/feed"
 
+# `customizable?`
+
+Whether the instance lets people choose which feeds are in their navigation.
+
 # `default_feed`
 
 The user's saved default feed, resolved against `presets`.
@@ -65,7 +69,7 @@ Applies saved navigation order, leaving new feeds after the saved entries.
 
 # `widget_feed`
 
-The feed the feed widget shows: the one chosen for it (`[Bonfire.UI.Social.WidgetFeedLive, :feed]`) if it is still permitted, else the first permitted preset that isn't the user's default feed, so the widget and the Feeds link don't open the same feed, else the default feed.
+The feed the widget shows: the one chosen for it, if still permitted, else the first permitted preset that isn't the user's default feed (which the Feeds link already opens), else the default. Uses the instance's order, not the user's, so arranging the tabs doesn't switch the feed shown.
 
 ---
 
