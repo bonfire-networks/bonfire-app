@@ -45,6 +45,8 @@ SPDX-License-Identifier: CC0-1.0
 - 🚀 The feed of all known groups timed out on a busy instance when showing only local groups. It now loads quickly (thanks @mayel)
 - 🐛 Posts, profiles and link previews could not be fetched from a public server whose DNS also lists a link-local IPv6 address (`fe80::`), so boosts of its posts were lost. That address is now ignored, and the server's other addresses are checked as before (thanks @mayel)
 - 🚀 Deleting something took several seconds on a big instance, as the database read all boundary grants each time. The index that keeps grants unique now also finds them by subject. Upgrading rebuilds it on startup, which can take a while on a big instance and needs free disk space of about the size of the old index until that one is dropped (thanks @mayel)
+- 🚀 An app checking a feed for newer posts when there were none sometimes waited many seconds or got an error on a busy instance. It now gets an empty page quickly (thanks @mayel)
+- 🐛 An app loading a feed only a few posts at a time could miss some, when they came just after many posts hidden by boundaries (thanks @mayel)
 - 🐛 Importing a list of accounts to follow or block gave up on some of them when many were on the same server, as this instance limits how often it asks one server. Those now wait and go on (thanks @mayel)
 - 🐛 An imported account that this instance doesn't federate with failed with "No AP id in WebFinger". The import status page now gives the actual reason (thanks @mayel)
 
