@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-5199B4DA.js"></script>
+    <script defer src="dist/sidebar_items-58631E87.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -243,6 +243,16 @@ Accepts string, LazyHTML struct, or HTML syntax tree as input.</p></div>
       </div>
 
         <div class="summary-synopsis"><p>Escapes text for putting into HTML, so it shows as written: unlike <a href="#text_only/1"><code class="inline">text_only/1</code></a>, which takes HTML out, this keeps the text and makes it safe to show.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#excerpt/4" data-no-tooltip="" translate="no">excerpt(content, length \\ 250, add_to_end \\ &quot;&quot;, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The start of a markdown or HTML body as plain text, cut to <code class="inline">length</code> at the end of a word (see <a href="#sentence_truncate/3"><code class="inline">sentence_truncate/3</code></a>).</p></div>
 
     </div>
 
@@ -777,7 +787,7 @@ If the input string is shorter than or equal to the given length, it returns the
       <h1 class="signature" translate="no">as_html(input)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2635" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2688" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -873,7 +883,7 @@ Accepts string, LazyHTML struct, or HTML syntax tree as input.</p><p>Trims all l
       <h1 class="signature" translate="no">as_html_tree(tree)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2548" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2601" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -902,7 +912,7 @@ Accepts string, LazyHTML struct, or HTML syntax tree as input.</p><p>Trims all l
       <h1 class="signature" translate="no">as_lazy_html(html)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2312" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2365" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -957,7 +967,7 @@ Accepts string, LazyHTML struct, or HTML syntax tree as input.</p><p>Trims all l
       <h1 class="signature" translate="no">camelise(str)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2225" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2278" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1121,7 +1131,7 @@ Accepts string, LazyHTML struct, or HTML syntax tree as input.</p><p>Trims all l
       <h1 class="signature" translate="no">escape_html(text)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1776" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1829" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1137,6 +1147,39 @@ Accepts string, LazyHTML struct, or HTML syntax tree as input.</p><p>Trims all l
 </span><span class="s">&quot;ok&quot;</span></code></pre>
   </section>
 </section>
+<section class="detail" id="excerpt/4">
+
+    <span id="excerpt/1"></span>
+
+    <span id="excerpt/2"></span>
+
+    <span id="excerpt/3"></span>
+
+  <div class="detail-header">
+    <a href="#excerpt/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">excerpt(content, length \\ 250, add_to_end \\ &quot;&quot;, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1721" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The start of a markdown or HTML body as plain text, cut to <code class="inline">length</code> at the end of a word (see <a href="#sentence_truncate/3"><code class="inline">sentence_truncate/3</code></a>).</p><p>Gives what converting the whole body and then cutting it would, but converts only its first paragraphs when they hold enough text, as converting a long article to show a few lines of it is slow. The whole body is still converted when it has no blank line to stop at (eg. most remote HTML) or defines its link addresses separately (<code class="inline">[text][1]</code>).</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">excerpt</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;It&#39;s **on**, bring food</span><span class="se">\n</span><span class="se">\n</span><span class="s">More later&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;…&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;It&#39;s on, bring…&quot;</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">excerpt</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;It&#39;s **on**&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;…&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="s">&quot;It&#39;s on&quot;</span></code></pre><p>With <code class="inline">skip_markdown: true</code> the content is known to be HTML (eg. a remote object's, which was sanitised when stored), so it's never converted, only stripped of its tags:</p><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">excerpt</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;2 ** 3 is &lt;b&gt;8&lt;/b&gt;, 2 ** 4 is 16&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;…&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">skip_markdown</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="s">&quot;2 ** 3 is 8, 2 ** 4 is 16&quot;</span></code></pre>
+  </section>
+</section>
 <section class="detail" id="extract_urls_from_html/2">
 
     <span id="extract_urls_from_html/1"></span>
@@ -1149,7 +1192,7 @@ Accepts string, LazyHTML struct, or HTML syntax tree as input.</p><p>Trims all l
       <h1 class="signature" translate="no">extract_urls_from_html(html_content, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2097" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2150" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1269,7 +1312,7 @@ Pass <code class="inline">include_mentions: true</code> to keep them.</p><h2 id=
       <h1 class="signature" translate="no">list_checkboxes(text)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2194" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2247" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1292,7 +1335,7 @@ Pass <code class="inline">include_mentions: true</code> to keep them.</p><h2 id=
       <h1 class="signature" translate="no">list_checked_boxes(text)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2170" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2223" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1315,7 +1358,7 @@ Pass <code class="inline">include_mentions: true</code> to keep them.</p><h2 id=
       <h1 class="signature" translate="no">list_unchecked_boxes(text)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2182" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2235" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1340,7 +1383,7 @@ Pass <code class="inline">include_mentions: true</code> to keep them.</p><h2 id=
       <h1 class="signature" translate="no">make_links_absolute(content, format, base_url \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2060" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2113" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1362,7 +1405,7 @@ Pass <code class="inline">include_mentions: true</code> to keep them.</p><h2 id=
       <h1 class="signature" translate="no">make_local_links_live(content)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1973" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2026" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1384,7 +1427,7 @@ Pass <code class="inline">include_mentions: true</code> to keep them.</p><h2 id=
       <h1 class="signature" translate="no">map_label(value)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1713" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1766" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1410,7 +1453,7 @@ Pass <code class="inline">include_mentions: true</code> to keep them.</p><h2 id=
       <h1 class="signature" translate="no">mark_mention_links(html, mentions)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2461" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2514" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1439,7 +1482,7 @@ Pass <code class="inline">include_mentions: true</code> to keep them.</p><h2 id=
       <h1 class="signature" translate="no">mark_trailing_element(tree, tag, class, match_fn)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2374" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2427" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1471,7 +1514,7 @@ Returns the tree unchanged if the last element doesn't match.</p><h2 id="mark_tr
       <h1 class="signature" translate="no">mark_trailing_hashtags(html, base_url \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2411" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2464" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1497,7 +1540,7 @@ Returns the tree unchanged if the last element doesn't match.</p><h2 id="mark_tr
       <h1 class="signature" translate="no">markdown_checkboxes(text)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2140" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2193" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1566,7 +1609,7 @@ Returns the tree unchanged if the last element doesn't match.</p><h2 id="mark_tr
       <h1 class="signature" translate="no">markdown_to_text(content)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1743" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1796" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1655,7 +1698,7 @@ Returns the tree unchanged if the last element doesn't match.</p><h2 id="mark_tr
       <h1 class="signature" translate="no">maybe_emote(content, user \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1810" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1863" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1710,7 +1753,7 @@ If the content starts with an HTML tag or if the markdown library is not enabled
       <h1 class="signature" translate="no">maybe_render_templated(templated_content, data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2242" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2295" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1923,7 +1966,7 @@ If the content starts with an HTML tag or if the markdown library is not enabled
       <h1 class="signature" translate="no">normalize_whitespace(text)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1794" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1847" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1968,7 +2011,7 @@ If the content starts with an HTML tag or if the markdown library is not enabled
       <h1 class="signature" translate="no">prepare_links_for_local_render(content)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1958" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2011" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1997,7 +2040,7 @@ already carry a <code class="inline">rel</code> attribute.</p><h2 id="prepare_li
       <h1 class="signature" translate="no">prepare_links_for_remote_render(content, format, base_url \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1994" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2047" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2047,7 +2090,7 @@ already carry a <code class="inline">rel</code> attribute.</p><h2 id="prepare_li
       <h1 class="signature" translate="no">regex_list(regex, text)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2198" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2251" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2073,7 +2116,7 @@ already carry a <code class="inline">rel</code> attribute.</p><h2 id="prepare_li
       <h1 class="signature" translate="no">replace_links(input, replacements_map, fallback_match_fn \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1903" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L1956" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2232,7 +2275,7 @@ The text is downcased, trimmed, spaces are replaced with dashes, and it is URI-e
       <h1 class="signature" translate="no">strip_trailing_element(tree, tag, match_fn)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2334" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2387" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2469,7 +2512,7 @@ If the input string is shorter than or equal to the given length, it returns the
       <h1 class="signature" translate="no">upcase_first(arg1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2212" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2265" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2492,7 +2535,7 @@ If the input string is shorter than or equal to the given length, it returns the
       <h1 class="signature" translate="no">verb_infinitive(verb_conjugated)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2286" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/text.ex#L2339" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

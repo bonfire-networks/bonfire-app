@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-5199B4DA.js"></script>
+    <script defer src="dist/sidebar_items-58631E87.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -159,7 +159,17 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Write a response body directly to the static cache at the given URL path.</p></div>
+        <div class="summary-synopsis"><p>Write a response body directly to the static cache at the given URL path. With <code class="inline">since:</code> (the <a href="https://elixir.hexdocs.pm/System.html#monotonic_time/0"><code class="inline">System.monotonic_time/0</code></a> from before the page was rendered), it isn't written if it was purged since then, as it may show what the purge was for.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete_page/1" data-no-tooltip="" translate="no">delete_page(full_path)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Deletes a page's file and its compressed versions, returning the result for the page itself.</p></div>
 
     </div>
 
@@ -219,6 +229,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#mark_purged/2" data-no-tooltip="" translate="no">mark_purged(kind, paths)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Records that pages are being purged, by <code class="inline">:url</code> or by <code class="inline">:tag</code> (which covers every path under it), so that a page rendered before now isn't written after the purge. Call it before deleting the files.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#maybe_generate/2" data-no-tooltip="" translate="no">maybe_generate(urls, opts \\ [])</a>
 
       </div>
@@ -232,6 +252,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>The paths that the batch generates, and the only ones that a request under <code class="inline">/public/</code> can generate on demand, configured as <code class="inline">config :bonfire_ui_common, Bonfire.UI.Common.StaticGenerator, paths: [...]</code>. Each is an exact path with no trailing slash: a listed <code class="inline">/about</code> doesn't allow <code class="inline">/about/&lt;section&gt;</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#purged_since?/2" data-no-tooltip="" translate="no">purged_since?(url, since)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the page at this path, or a tag it is under, was purged at or after the given <a href="https://elixir.hexdocs.pm/System.html#monotonic_time/0"><code class="inline">System.monotonic_time/0</code></a>.</p></div>
 
     </div>
 
@@ -259,7 +289,7 @@ Bonfire
       <h1 class="signature" translate="no">base_path()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L41" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -281,7 +311,7 @@ Bonfire
       <h1 class="signature" translate="no">batch()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L26" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L27" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -305,7 +335,7 @@ Bonfire
       <h1 class="signature" translate="no">cache_response(url, body, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L193" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L270" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -314,7 +344,29 @@ Bonfire
 
   <section class="docstring">
 
-<p>Write a response body directly to the static cache at the given URL path.</p>
+<p>Write a response body directly to the static cache at the given URL path. With <code class="inline">since:</code> (the <a href="https://elixir.hexdocs.pm/System.html#monotonic_time/0"><code class="inline">System.monotonic_time/0</code></a> from before the page was rendered), it isn't written if it was purged since then, as it may show what the purge was for.</p>
+  </section>
+</section>
+<section class="detail" id="delete_page/1">
+
+  <div class="detail-header">
+    <a href="#delete_page/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete_page(full_path)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L181" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Deletes a page's file and its compressed versions, returning the result for the page itself.</p>
   </section>
 </section>
 <section class="detail" id="dest_path/1">
@@ -329,7 +381,7 @@ Bonfire
       <h1 class="signature" translate="no">dest_path(opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L181" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L258" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -354,7 +406,7 @@ is an absolute path it is used as-is; relative paths are resolved via
       <h1 class="signature" translate="no">file_exists_age(file)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L205" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L285" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -376,7 +428,7 @@ is an absolute path it is used as-is; relative paths are resolved via
       <h1 class="signature" translate="no">file_exists_not_expired(file)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L197" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L277" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -398,7 +450,7 @@ is an absolute path it is used as-is; relative paths are resolved via
       <h1 class="signature" translate="no">generatable?(path)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L38" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L39" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -444,7 +496,7 @@ is an absolute path it is used as-is; relative paths are resolved via
       <h1 class="signature" translate="no">get(url, params)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L107" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L110" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -454,6 +506,28 @@ is an absolute path it is used as-is; relative paths are resolved via
   <section class="docstring">
 
 <p>Dispatches a GET request in-process through the endpoint, without a network round trip, and returns the resulting conn.</p>
+  </section>
+</section>
+<section class="detail" id="mark_purged/2">
+
+  <div class="detail-header">
+    <a href="#mark_purged/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">mark_purged(kind, paths)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L195" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Records that pages are being purged, by <code class="inline">:url</code> or by <code class="inline">:tag</code> (which covers every path under it), so that a page rendered before now isn't written after the purge. Call it before deleting the files.</p><p>The record is kept in the memory of this node, as the files are on its disk.</p>
   </section>
 </section>
 <section class="detail" id="maybe_generate/2">
@@ -468,7 +542,7 @@ is an absolute path it is used as-is; relative paths are resolved via
       <h1 class="signature" translate="no">maybe_generate(urls, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L46" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L47" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -490,7 +564,7 @@ is an absolute path it is used as-is; relative paths are resolved via
       <h1 class="signature" translate="no">paths()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L35" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L36" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -500,6 +574,28 @@ is an absolute path it is used as-is; relative paths are resolved via
   <section class="docstring">
 
 <p>The paths that the batch generates, and the only ones that a request under <code class="inline">/public/</code> can generate on demand, configured as <code class="inline">config :bonfire_ui_common, Bonfire.UI.Common.StaticGenerator, paths: [...]</code>. Each is an exact path with no trailing slash: a listed <code class="inline">/about</code> doesn't allow <code class="inline">/about/&lt;section&gt;</code>.</p><p>A request under <code class="inline">/public/</code> for any other path answers 404 without rendering anything, so that bots probing random paths cost no page render. To serve other pages from disk, use the cache that <a href="Bonfire.UI.Common.MaybeStaticGeneratorPlug.html"><code class="inline">Bonfire.UI.Common.MaybeStaticGeneratorPlug</code></a> writes on routes marked <code class="inline">purgeable: true</code>.</p>
+  </section>
+</section>
+<section class="detail" id="purged_since?/2">
+
+  <div class="detail-header">
+    <a href="#purged_since?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">purged_since?(url, since)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_common/blob/main/lib/static_generator/static_generator.ex#L210" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the page at this path, or a tag it is under, was purged at or after the given <a href="https://elixir.hexdocs.pm/System.html#monotonic_time/0"><code class="inline">System.monotonic_time/0</code></a>.</p>
   </section>
 </section>
 

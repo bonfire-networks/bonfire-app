@@ -225,6 +225,23 @@ Escapes text for putting into HTML, so it shows as written: unlike `text_only/1`
     iex> escape_html(:ok)
     "ok"
 
+# `excerpt`
+
+The start of a markdown or HTML body as plain text, cut to `length` at the end of a word (see `sentence_truncate/3`).
+
+Gives what converting the whole body and then cutting it would, but converts only its first paragraphs when they hold enough text, as converting a long article to show a few lines of it is slow. The whole body is still converted when it has no blank line to stop at (eg. most remote HTML) or defines its link addresses separately (`[text][1]`).
+
+    iex> excerpt("It's **on**, bring food\n\nMore later", 14, "…")
+    "It's on, bring…"
+
+    iex> excerpt("It's **on**", 250, "…")
+    "It's on"
+
+With `skip_markdown: true` the content is known to be HTML (eg. a remote object's, which was sanitised when stored), so it's never converted, only stripped of its tags:
+
+    iex> excerpt("2 ** 3 is <b>8</b>, 2 ** 4 is 16", 250, "…", skip_markdown: true)
+    "2 ** 3 is 8, 2 ** 4 is 16"
+
 # `extract_urls_from_html`
 
 Extracts URLs from HTML content using LazyHTML.

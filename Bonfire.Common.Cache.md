@@ -179,12 +179,16 @@ Uses the MFA (module name/function name/arguments used) to generate the cache ke
   * `:guard` - When true, an exception raised by the function is logged and reported, and becomes `{:error, exception}`, which the cache keeps for 5 minutes so the failing function is not run again on every call. Without it a raise reaches the caller. Use it for a function whose failure should not take the caller down (eg. a widget's query)
   * `:fallback` - The value to give in place of any `{:error, _}` the function returned, raised (with `:guard`) or had cached. Without it the caller gets the error tuple. Note that it also replaces an error the function returns by design, so use it only where the caller has no use for the error
   * `:group` - Any term naming a group of entries, which `remove_group/2` makes unreachable all at once. The entries of a removed group are not deleted: they stay in memory until their TTL or a prune and count toward the cache's size cap meanwhile, so for large values or long TTLs use a short `:expire`, or `remove/2` for keys you know (see `remove_group/2` for the details and other alternatives)
+  * `:single_flight` - When true, callers that ask for the same missing entry at the same time wait for one run of the function and share its result, instead of each running it. Use it for a slow function whose entry many people share (eg. a trending list). Cachex only: other backends ignore it. Limitations:
+      * The function runs in another process, so it can't read what the caller keeps in its process dictionary (eg. the current locale): pass what it needs as arguments. If it raises, each waiting caller gets the exception, as without this option.
+      * A caller waits for as long as the run takes, so the function needs a time limit of its own (as database queries have).
+      * With `cache: :refresh` or `cache: :reset` while a run is in progress, that run still stores its result when it ends, and the refresh gets that result too. When that matters, use `:group` and `remove_group/2`, which changes the key.
 
 ## Examples
 
     iex> Bonfire.Common.Cache.maybe_apply_cached({String, :upcase}, ["hello"])
     "HELLO"
-    
+
     iex> # Second call uses cached result
     iex> Bonfire.Common.Cache.maybe_apply_cached({String, :upcase}, ["hello"])
     "HELLO"

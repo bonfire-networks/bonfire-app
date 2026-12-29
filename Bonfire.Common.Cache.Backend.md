@@ -27,6 +27,10 @@ Delete a single key. A Cachex store that isn't running (eg. during `mix ecto.mig
 
 Execute a function atomically within the cache. Uses `Cachex.execute!` or `Nebulex.transaction/2`.
 
+# `fetch`
+
+Get a value by key, or run `fun` to load it. Callers that ask for the same missing key at the same time share one run, which happens in a process of its own (see `Cachex.fetch/4` for what `fun` can return). Cachex only.
+
 # `get`
 
 Get a value by key. Pass `return: :path` to get a filesystem path for `send_file/5` instead of reading the body into memory (supported by `SimpleDiskCache` and Nebulex `DiskLFUCache`).

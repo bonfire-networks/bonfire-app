@@ -146,6 +146,8 @@ Sentry `before_send` callback that removes client IP addresses from every event,
 
 It also drops `Bonfire.Fail` and `Bonfire.Fail.Auth` exceptions with a 4xx status (eg. not found or unauthorized), since these are expected outcomes rather than bugs.
 
+Errors that mean the database is stopped or unreachable are grouped into one Sentry issue per clock hour. By default Sentry groups by stacktrace, so each query cut off by a database restart would be an issue, and an alert, of its own. With the hour, a later restart or outage still alerts.
+
 # `sentry_capture`
 
 What `debug_log/5` sends to Sentry for a logged error, as `{function, args}` for the `Sentry` module, or nil when it sends nothing.
