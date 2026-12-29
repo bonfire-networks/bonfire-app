@@ -1415,6 +1415,10 @@ test-ui path='' *args='': services
 test-ui-browser path='' *args='': services
 	PHX_SERVER=yes MIX_TEST_ONLY=ui just test_run `just test_convert_path {{path}}` --exclude backend --exclude federation --exclude ap_lib `just test_default_excludes` --only browser {{args}}
 
+# Download the browser and driver that the Playwright browser tests use (once, and again when phoenix_test_playwright is updated)
+test-ui-browser-install *args='':
+	MIX_ENV=test just mix playwright.install chromium --no-shell {{args}}
+
 test-others path='' *args='': services
 	MIX_TEST_ONLY=backend just test_run `just test_convert_path {{path}}` {{others_excludes}} --exclude federation `just test_default_excludes` {{args}}
 
@@ -2228,8 +2232,21 @@ deps-licenses:
 	@mkdir -p docs/DEPENDENCIES/
 	just mix-remote licenses && mv DEPENDENCIES.md docs/DEPENDENCIES/$FLAVOUR.md
 
-audit:
-	AS_UMBRELLA=1 just mix sobelow
+# Runs the Sobelow security checks over every extension (or one, eg. `just audit extensions/bonfire_files`), listing findings of medium confidence and up: pass `low` as second argument for all of them. Uses the escript, which doesn't boot our Mix project for each extension.
+audit path='' threshold='medium':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	version=0.20.0
+	export SOBELOW="$(elixir -e 'Mix.start(); IO.write(Mix.path_for(:escripts))')/sobelow" THRESHOLD="{{threshold}}"
+	if ! "$SOBELOW" --version 2>/dev/null | grep -qF "$version"; then
+		(cd /tmp && mix escript.install hex sobelow "$version" --force)
+	fi
+	if [ -n "{{path}}" ]; then echo "{{path}}/lib"; else ls -d extensions/*/lib; fi |
+		xargs -P 4 -n 1 sh -c 'dir=$(dirname "$0"); out=$("$SOBELOW" --root "$dir" --no-router --private --threshold "$THRESHOLD" --format compact 2>&1); [ -z "$out" ] || printf "== %s\n%s\n" "$dir" "$out"'
+
+# Runs the Credo checks that find likely bugs (the `bugs` config in .credo.exs) over the app and the extensions, or one path, eg. `just lint-bugs extensions/bonfire_common`
+lint-bugs path='' *args='':
+	just mix credo {{path}} --config-name bugs {{args}}
 
 # Count CSS class patterns tracked by docs/topics/CSS_TOKENS_SIMPLIFICATION_PLAN.md (pass a pattern name to list matches)
 css-audit *args='':

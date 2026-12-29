@@ -110,6 +110,10 @@ else
 end
 
 config :phoenix_test, :endpoint, Bonfire.Web.Endpoint
+# whose `ecto_repos` PhoenixTest.Playwright checks out for a browser test
+config :phoenix_test, otp_app: :bonfire
+# the whole Chromium, as Playwright's default for headless runs (`chromium-headless-shell`) currently crashes on our pages once signed in
+config :playwright, :test, channel: "chromium"
 
 # use Ecto Repo sandbox?
 config :bonfire,

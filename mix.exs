@@ -281,6 +281,8 @@ defmodule Bonfire.Umbrella.MixProject do
           # git: "https://github.com/germsvel/phoenix_test",
           only: :test, runtime: false
         },
+        # runs PhoenixTest in a real browser, with a browser and driver of its own (see `just test-ui-browser-install`)
+        {:phoenix_test_playwright, "0.20.0-rc.3", only: :test, runtime: false},
         # {:lazy_html, ">= 0.1.0", only: :test},
         {:patch, "~> 0.16.0"},
         {:mock, "~> 0.3", only: :test},
@@ -301,6 +303,8 @@ defmodule Bonfire.Umbrella.MixProject do
         #  for phoenix_live_reload/credo compat with archeometer
         {:file_system, "~> 1.0", override: true},
         {:credo, "~> 1.7.10", only: [:dev, :test], override: true},
+        # checks for tests that can't fail, used by `just lint-bugs`
+        {:jump_credo_checks, "~> 0.7", only: [:dev, :test], runtime: false},
         # NOTE: not compatible with the credo needed for archeometer
         {:mneme, ">= 0.10.0", only: [:dev, :test]},
         # used in unfurl
