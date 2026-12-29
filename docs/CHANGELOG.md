@@ -14,8 +14,10 @@ SPDX-License-Identifier: CC0-1.0
 - ✨ Settings are redesigned, for members and admins (thanks @ivanminutillo and @mayel):
   - Search finds a setting by its name or description, and links to its place on its page
   - Pages are grouped by topic, eg. **Appearance**, **Discussions**, **Privacy & safety** and **Your data**, and each extension with settings of its own has a page
-  - Admins can change many more settings without editing config, eg. upload limits and image sizes, federation, sign-up, the texts visitors see, and how much of the server Bonfire uses. A setting fixed by the server shows as read-only
+  - Admins can change many more settings without editing config, eg. upload limits and image sizes, federation, sign-up, the texts visitors see, and how much of the server Bonfire uses. Performance settings fixed by the server's environment show as read-only
   - Moderators and other roles see and change only the instance settings their role allows
+  - Choose how far back feeds go by default (a day, week, month, year or all time) [#2163](https://github.com/bonfire-networks/bonfire-app/issues/2163), and how many levels of replies load at a time [#776](https://github.com/bonfire-networks/bonfire-app/issues/776)
+  - The theme picker shows a preview of each theme, and warns when custom colours make text hard to read
 
 - ✨ Discover and organise events. See the [events guide](user_guides/events.md) (thanks @mayel and @ivanminutillo):
   - Answer an event with **Going**, **Interested** or **Not interested**. Only the organiser sees who answered, and answers work with Mobilizon and Friendica too
@@ -24,7 +26,7 @@ SPDX-License-Identifier: CC0-1.0
   - Browse by month or day in a calendar, as a list, as tiles or on a map
   - Add an event to your calendar app, or subscribe to a whole feed of events (iCal)
   - Import events from a calendar file or link, an Eventbrite organiser, a Spektrix venue, or a web page that lists its events, and keep them in sync
-  - An upcoming events widget, which can show the events of one circle
+  - An upcoming events widget, which can show the events of one circle, and can be embedded on other websites as an agenda, rows or tiles. See the [embedded widgets guide](user_guides/embedded-widgets.md)
 
 - ✨ Media and uploads (thanks @mayel):
   - Images, videos and other files attached to direct messages from other servers are now stored on this instance, so the sender's server can no longer know when each recipient opens them or log their IP address. A file that can't be downloaded stays a link to the sender's server. Admins set how many files get downloaded at once in the background with `QUEUE_SIZE_REMOTE_MEDIA` (1 by default)
@@ -39,6 +41,11 @@ SPDX-License-Identifier: CC0-1.0
 - ✨ Subscribe to your own feeds, such as bookmarks or notifications, in a feed reader (RSS or Atom) through a private link. You can reset the links of one feed or all of them, which stops the old ones working (thanks @mayel)
 - ✨ Show times with the 12-hour or 24-hour clock, or as your language does (thanks @mayel)
 - ✨ A **group updates** widget for the dashboard shows posts from your groups, with a tile for each group (thanks @ivanminutillo)
+- ✨ Show the sidebar menu as tiles, a grid of icons that leaves more room for your groups. Choose **List** (the default) or **Tiles** under **Customize**, **Look**. Admins can set the default for the instance (thanks @ivanminutillo)
+- ✨ Manage your feeds from the feed page: a **+** beside the tabs lets you pin, unpin and reorder feeds, choose your default one, and copy a feed's RSS, Atom or calendar link (thanks @ivanminutillo)
+- ✨ Admins can write as many custom text widgets as they like, each with its own name, and edit or delete them. Before, a second one replaced the first (thanks @ivanminutillo)
+- ✨ Custom emojis are in the composer's emoji picker (thanks @ivanminutillo)
+- ✨ Admins can arrange the widgets of the About page (thanks @mayel)
 - ✨ ActivityPub actors now list the keys that can sign their HTTP requests (Ed25519 and post-quantum ML-DSA) under `authentication`, as the W3C Controlled Identifiers spec asks, next to `assertionMethod` for object proofs. Bonfire also reads it from other servers: a key listed there can sign a delivery, and tells Bonfire which algorithms that server checks, so it can sign to it with Ed25519 or ML-DSA instead of RSA. Keys that `authentication` or `assertionMethod` names by id, listed elsewhere in the JSON document, are found too (thanks @mayel)
 - ✨ Admins can choose which HTTP signature algorithms this instance prioritises when signing, and which it refuses, eg. to de-prioritise or drop one that a security advisory discourages without waiting for a new Bonfire release. The instance settings list them in order, to move up or down and turn on or off, in place of the post-quantum signature level select. (thanks @mayel)
 - ✨ Admins get an email when a disk the instance uses is running out of space: free space under 10 GB or under 10% of the disk, whichever is smaller, checked every hour. The email also goes out when memory runs high or the instance stays overloaded. Both limits and the paths to watch (the uploads folder and `/` by default) can be changed in config. Each admin gets it at their account's email address (or, when no admin can be emailed, the instance's sender address), in production only (thanks @mayel)
@@ -46,19 +53,37 @@ SPDX-License-Identifier: CC0-1.0
 ### Changed
 
 - 💅 Groups are easier to find and follow (thanks @ivanminutillo):
-  - The groups page opens on the updates from your groups, with a tile for each group to see only its posts, and a button to the directory
-  - The group header is calmer. You can choose to have it start folded in groups you joined
+  - The groups page opens on the updates from your groups, with a tile for each group to see only its posts, and a button to the directory. If you haven't joined any, it opens on the directory
+  - The group header is calmer, and now starts open in groups you joined. **Fold group headers** in your settings folds it again
   - The composer lists the groups and topics where you can post, with their pictures, and keeps the audience you chose when you switch between them
 - 💅 Circles have a new page: add people from a search, undo a removal, see who follows you, and follow everyone in the circle at once (thanks @ivanminutillo)
 - 💅 Blocking, silencing and ghosting are one dialog, which says what each choice does and shows what already applies (thanks @ivanminutillo)
-- 💅 A content warning now covers the post's images and videos too, says how many it hides, and has a button to hide them again (thanks @ivanminutillo)
-- 💅 Feed filters apply at once, and show how many are in use (thanks @ivanminutillo)
-- 💅 On phones, pages have a clearer header, with either the menu or a back button (thanks @ivanminutillo)
+- 💅 A content warning now covers the text and the media of a post together: it says how many images and videos it hides, one button shows everything, and another hides it again (thanks @ivanminutillo)
+- 💅 Feed filters apply at once. The panel is shorter, with the less used filters behind a row that shows how many are in use, and **Reset** and **Save** appear only after a change (thanks @ivanminutillo)
+- 💅 On phones, pages have a clearer header, with either the menu or a back button. Messages is always in the bottom bar, and your profile picture is no longer there (thanks @ivanminutillo)
 - 💅 When federation is turned off, the app hides what only matters for federating, such as the domain in usernames (thanks @ivanminutillo)
+- 💅 The composer (thanks @ivanminutillo):
+  - Each audience has a one-line explanation, and topics are listed under their group
+  - Closing it with text in it asks whether to keep or discard the draft
+  - On phones, the title is the menu to choose what kind of post to write
+- 💅 The emoji picker opens as a sheet on phones, has emoji names in 28 languages, and loads its list from your instance instead of another company's server (thanks @ivanminutillo)
+- 💅 Writing a direct message is simpler: one search field, with the people you picked inside it. On desktop, **New Message** takes the place of **Compose** in the sidebar on message pages (thanks @ivanminutillo)
+- 💅 Posts in feeds are calmer: the "boosted", "liked" and "pinned" lines are smaller, and post titles stand out more. Clicking the handle of someone from another server opens their profile here (thanks @ivanminutillo)
+- 💅 Quote posts (thanks @mayel):
+  - A quote from another server that needs approval shows as a link until the approval is checked, and becomes a link again if it is revoked
+  - Quoting a post from another server always asks that server, so other servers can show the quote as approved
+  - When someone quotes your post without needing your approval, you are told, and can revoke it
+  - Editing or deleting a post also reaches the servers of the people it quotes, or who quoted it
+- 💅 Visitors who aren't signed in and open a post from another server are sent to the original (thanks @mayel)
+- 📝 An account can have 4 profiles by default, instead of 6. Admins, and people whose role can invite others, can have more (thanks @mayel)
+- 📝 Groups that only local people may join no longer accept requests to join from other servers (thanks @mayel)
+- 📝 People whose role lets them block for the whole instance can edit the federation allowlist (thanks @ivanminutillo)
+- 📝 Signing in through an external provider uses PKCE, and works with providers that give no secret (thanks @mayel)
+- 📝 In the GraphQL API, `spatialThings` is a paged connection and replaces `spatialThingsPages` (thanks @mayel)
 - 🚀 Feeds load more smoothly in Chrome, which no longer recalculates the style of the whole page each time a post is added (thanks @ivanminutillo)
 - 📝 Bonfire no longer needs the PostGIS database extension (thanks @mayel)
 - 📝 The notice of a new version in the footer only offers releases at least as stable as the one you run, eg. no alphas on a stable instance (thanks @mayel)
-- ✨ When the connection drops, the app says so and the composer keeps your text, your audience and what you were replying to. If it can't restore the audience, it asks you to choose again before you can post (thanks @ivanminutillo)
+- ✨ When the connection drops, the app says so and the composer keeps the text of your post or reply, its content warning, your audience and what you were replying to. If it can't restore the audience, it asks you to choose again before you can post (thanks @ivanminutillo)
 - ✨ Admins choose who can see the list of local users and the instances this one knows: everyone, signed-in people, admins only, or nobody. Apps asking for the instance's peers (`/api/v1/instance/peers`) follow the same setting. When it's not set, peers stays public, except on instances that federate only with an allowlist [#2654](https://github.com/bonfire-networks/bonfire-app/issues/2654) (thanks @cranioisthinking and @mayel)
 - 📝 The instance's bot, which signs the requests this instance makes to fetch from other servers and receives messages for the moderators, is now `@Instance_Bot`, named "<instance> bot". Each instance makes it when upgrading, which also ends the "authentication NOT PASSED" refusals from GoToSocial servers that held an old key of the previous bot. The previous `@Federation_Bot` account stays, and messages to it still reach the moderators. Admins can replace the bot again with a new id and handle in config, as [FEDERATION.md](../FEDERATION.md) explains (thanks @mayel)
 - 🔒 This instance no longer signs requests with Ed25519 by default, as the NSA's December 2026 advisory expects 256-bit elliptic curves to fall first. Servers that check post-quantum (ML-DSA) signatures get those, and the rest get RSA. Ed25519 signatures from other servers are still accepted, and `prefer: ["ed25519"]` signs with it again (thanks @mayel)
@@ -104,6 +129,30 @@ SPDX-License-Identifier: CC0-1.0
 - 🐛 The import success rate counted items still waiting as failed. It now counts only finished ones [#2538](https://github.com/bonfire-networks/bonfire-app/issues/2538) (thanks @xplosionmind and @mayel)
 - 🐛 The back and bell buttons could get a smaller tap area when a page gave them its own styling [#2554](https://github.com/bonfire-networks/bonfire-app/issues/2554) (thanks @cranioisthinking and @mayel)
 - 🐛 Some links lost the label that screen readers announce (thanks @mayel)
+- 🐛 A post with neither a title nor text for its link-preview card could keep one of the server's processor cores busy forever (thanks @ivanminutillo)
+- 🐛 Link previews of posts and pages that have a title now show it (thanks @ivanminutillo)
+- 🐛 Silencing an instance by its domain didn't hide its posts (thanks @ivanminutillo and @mayel)
+- 🐛 Instances blocked for everyone didn't show as blocked on the instances page, and couldn't be unblocked there (thanks @ivanminutillo)
+- 🐛 Hiding one conversation from a Mastodon app removed all of them from the inbox. No messages were deleted (thanks @ivanminutillo)
+- 🐛 After you limited who can reply to a public or local post, you could no longer edit its boundaries (thanks @ivanminutillo)
+- 🐛 Minimising the composer in a group put back the group's default audience over the one you chose (thanks @ivanminutillo)
+- 🐛 The order of the dashboard's widgets was forgotten when the server restarted. While customizing, a widget can now be dragged into an empty area, and **Undo** puts it back where it was (thanks @ivanminutillo)
+- 🐛 A feed set to **Today** with no posts jumped to all posts when infinite scroll was on (thanks @ivanminutillo)
+- 🐛 Feeds grouped by thread could come back empty after the connection dropped (thanks @ivanminutillo)
+- 🐛 The **Done** button for alt text didn't show on the newest upload (thanks @ivanminutillo)
+- 🐛 Settings (thanks @ivanminutillo):
+  - Saving a setting from a page left open could undo others saved since
+  - Changing whether new profiles are discoverable by default also changed the admin's own profile
+  - Switches showed as off, and numbers as empty, when the instance's default was in use
+  - A limit of 0 attachments per post broke the composer; it must now be at least 1
+- 🐛 Deleting an image used as an avatar or banner deleted the whole profile record (thanks @mayel)
+- 🐛 Some posts from other servers refused every like and reply after a failed import. An upgrade step repairs them (thanks @mayel)
+- 🐛 A boosted, quoted or replied-to post is fetched on behalf of the person who received it, so servers can return what that person may see (thanks @mayel)
+- 🐛 Friendica and other servers that ask for JSON but accept anything were redirected in a loop (thanks @mayel)
+- 🐛 A ban from a group can be lifted by any of its moderators, not only the one who made it (thanks @mayel)
+- 🐛 Apps listening for live updates were disconnected when nothing happened for a while (thanks @mayel)
+- 🐛 Previews of web pages that don't use UTF-8 showed garbled text (thanks @mayel)
+- 🐛 Cleaning up old federation data forgot that local posts had been deleted, so other servers got "not found" instead of "deleted" (thanks @mayel)
 
 ## Bonfire [1.1.2 (2026-12-03)]
 
