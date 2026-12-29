@@ -14,7 +14,7 @@ SPDX-License-Identifier: CC0-1.0
 - ✨ Settings are redesigned, for members and admins (thanks @ivanminutillo and @mayel):
   - Search finds a setting by its name or description, and links to its place on its page
   - Pages are grouped by topic, eg. **Appearance**, **Discussions**, **Privacy & safety** and **Your data**, and each extension with settings of its own has a page
-  - Admins can change many more settings without editing config, eg. upload limits and image sizes, federation, sign-up, the texts visitors see, and how much of the server Bonfire uses. Performance settings fixed by the server's environment show as read-only
+  - Admins can change many more settings without editing config, eg. upload limits and image sizes, federation, sign-up, the texts visitors see, and how much of the server Bonfire uses. Performance settings set by the server's environment show as read-only
   - Moderators and other roles see and change only the instance settings their role allows
   - Choose how far back feeds go by default (a day, week, month, year or all time) [#2163](https://github.com/bonfire-networks/bonfire-app/issues/2163), and how many levels of replies load at a time [#776](https://github.com/bonfire-networks/bonfire-app/issues/776)
   - The theme picker shows a preview of each theme, and warns when custom colours make text hard to read
@@ -44,7 +44,6 @@ SPDX-License-Identifier: CC0-1.0
 - ✨ Show the sidebar menu as tiles, a grid of icons that leaves more room for your groups. Choose **List** (the default) or **Tiles** under **Customize**, **Look**. Admins can set the default for the instance (thanks @ivanminutillo)
 - ✨ Manage your feeds from the feed page: a **+** beside the tabs lets you pin, unpin and reorder feeds, choose your default one, and copy a feed's RSS, Atom or calendar link (thanks @ivanminutillo)
 - ✨ Admins can write as many custom text widgets as they like, each with its own name, and edit or delete them. Before, a second one replaced the first (thanks @ivanminutillo)
-- ✨ Custom emojis are in the composer's emoji picker (thanks @ivanminutillo)
 - ✨ Admins can arrange the widgets of the About page (thanks @mayel)
 - ✨ ActivityPub actors now list the keys that can sign their HTTP requests (Ed25519 and post-quantum ML-DSA) under `authentication`, as the W3C Controlled Identifiers spec asks, next to `assertionMethod` for object proofs. Bonfire also reads it from other servers: a key listed there can sign a delivery, and tells Bonfire which algorithms that server checks, so it can sign to it with Ed25519 or ML-DSA instead of RSA. Keys that `authentication` or `assertionMethod` names by id, listed elsewhere in the JSON document, are found too (thanks @mayel)
 - ✨ Admins can choose which HTTP signature algorithms this instance prioritises when signing, and which it refuses, eg. to de-prioritise or drop one that a security advisory discourages without waiting for a new Bonfire release. The instance settings list them in order, to move up or down and turn on or off, in place of the post-quantum signature level select. (thanks @mayel)
@@ -75,7 +74,7 @@ SPDX-License-Identifier: CC0-1.0
   - When someone quotes your post without needing your approval, you are told, and can revoke it
   - Editing or deleting a post also reaches the servers of the people it quotes, or who quoted it
 - 💅 Visitors who aren't signed in and open a post from another server are sent to the original (thanks @mayel)
-- 📝 An account can have 4 profiles by default, instead of 6. Admins, and people whose role can invite others, can have more (thanks @mayel)
+- 📝 An account can have 4 profiles by default (instead of 6), but admins, and people whose role can invite others (like moderators), can have more (thanks @mayel)
 - 📝 Groups that only local people may join no longer accept requests to join from other servers (thanks @mayel)
 - 📝 People whose role lets them block for the whole instance can edit the federation allowlist (thanks @ivanminutillo)
 - 📝 Signing in through an external provider uses PKCE, and works with providers that give no secret (thanks @mayel)
