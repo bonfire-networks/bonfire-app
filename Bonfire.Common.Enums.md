@@ -730,6 +730,15 @@ Merges two maps/structs into a struct. Given a `module` (1st arg), first coerces
 
 # `merge_uniq`
 
+# `naughty_to_atoms!`
+
+Turns the keys of a map or list (recursively) into atoms, creating those that don't exist yet, with an error in the logs for each one created at runtime.
+
+Only do this with data whose keys are defined in the code (see `Bonfire.Common.Types.naughty_to_atom!/1`, which is also what to use for a single string). For anything user generated or coming from an HTTP request or socket, see `input_to_atoms/2`.
+
+    iex> naughty_to_atoms!(%{"some_atom" => %{"another" => "text"}})
+    %{some_atom: %{another: "text"}}
+
 # `nested_structs_to_json`
 
 JSON of a struct, map or list and the structs in it (as `nested_structs_to_maps/1` turns them into maps), with each `Decimal` written as a JSON number with its exact digits, where Jason would write a string. The other value structs keep their own JSON encoding (a date as a string, a geometry as GeoJSON).

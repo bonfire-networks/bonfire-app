@@ -1,6 +1,10 @@
 # `Bonfire.Messages.LiveHandler`
 [🔗](https://github.com/bonfire-networks/bonfire_ui_messages/blob/main/lib/live_handlers/messages_live_handler.ex#L1)
 
+# `assign_picker`
+
+Shows the contact picker or the inbox. The picker has no header of its own: the page's takes its title, its way back and the button to compose, so there is one header and one back button.
+
 # `handle_event`
 
 # `handle_params`

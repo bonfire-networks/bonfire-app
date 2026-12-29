@@ -259,6 +259,7 @@ MAIL_SSL=true
 Notes: 
 - `MAIL_PORT` defaults to `587` if not specified.
 - `MAIL_SSL` defaults to `true`, set to `false` if server does not support SSL.
+- `MAIL_TLS_VERSIONS` is only needed if your server doesn't work with TLS 1.2 or 1.3, which are the versions used by default. List the ones to allow, separated by commas: `1.0,1.1,1.2` for an old server, or `1.2` for one that has trouble with 1.3. TLS 1.0 and 1.1 are not secure, so update the server instead if you can. It also applies to direct SMTP delivery.
 - Use `MAIL_PASSWORD` for the SMTP password. `MAIL_KEY` is also accepted for backwards compatibility, but **do not set both**: `MAIL_KEY` takes precedence over `MAIL_PASSWORD`, so a leftover `MAIL_KEY` (eg. from a previously configured API-based backend) will be sent as the SMTP password and authentication will fail with something like `535 5.7.8`. Remove `MAIL_KEY` from the environment and redeploy so the runtime config is reloaded.
 
 #### Sendmail

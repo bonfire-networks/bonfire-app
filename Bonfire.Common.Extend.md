@@ -28,6 +28,19 @@ Retrieves the beam file path from the object code of a module.
 
 Returns the cached list of loaded applications, or nil if none was recorded, unlike `loaded_applications_map/1` which falls back to reading them.
 
+# `called_by_mix_task?`
+
+Whether the current process is running the code of a Mix task.
+
+Not true for the app or the tests under `mix phx.server` or `mix test`, as they run in other processes.
+
+Limitations: the VM only keeps the last few calls (8 by default), so a task further up than that isn't seen, nor is one that called this from a process it started.
+
+## Examples
+
+    iex> called_by_mix_task?()
+    false
+
 # `clear_modularity_cache`
 
 Clears all Process-level modularity cache entries.
@@ -35,6 +48,17 @@ Clears all Process-level modularity cache entries.
 # `clear_modularity_cache`
 
 Clears the Process-level modularity cache for a specific module or extension, for every scope.
+
+# `compiling?`
+
+Whether the current process is compiling modules, eg. in a module's body or a macro.
+
+Also true for `.exs` files loaded as scripts, such as tests, for which `Code.can_await_module_compilation?/0` is false: that relies on a key that Elixir's compiler sets, which isn't a public API.
+
+## Examples
+
+    iex> compiling?()
+    false
 
 # `deps_tree`
 

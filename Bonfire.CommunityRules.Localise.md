@@ -11,8 +11,8 @@ Resolves display text for a custom rule using translations map, falling back to 
 
 # `template_rule_text`
 
-Resolves display text for a template rule by traversing the config keyword list.
-Falls back to stringifying the rule_id atom.
+Resolves display text for a template rule. The ids can be atoms or strings.
+Falls back to the rule_id.
 
 ---
 

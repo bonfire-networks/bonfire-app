@@ -178,7 +178,7 @@ Retrieves the Table that a pointer points to.
 
 # `table_fields`
 
-Retrieves fields of a table given a schema or table name.
+Retrieves fields of a table given a schema or table name, leaving out any column whose name is not used anywhere in the code (it has no atom, and we don't create any at runtime).
 
 ## Examples
 

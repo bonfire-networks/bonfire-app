@@ -21,6 +21,10 @@ The declared widgets with these `ids`, in that order, as `Bonfire.UI.Common.Widg
 
 The custom widgets admins wrote, leaving out any without text. Instance settings are mirrored into config, so they're read from there.
 
+# `custom_id`
+
+A custom widget's id: a string, unless an atom of that name exists (as for the ids of widgets a flavour lists).
+
 # `custom_name`
 
 What a custom widget is called in lists: its title, else the start of its text.

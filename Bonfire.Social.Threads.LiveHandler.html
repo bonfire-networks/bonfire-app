@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.2.0-community-beta.5">
+    <meta name="project" content="Bonfire v1.2.0-community-beta.6">
 
 
-    <title>Bonfire.Social.Threads.LiveHandler — Bonfire v1.2.0-community-beta.5</title>
+    <title>Bonfire.Social.Threads.LiveHandler — Bonfire v1.2.0-community-beta.6</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-58631E87.js"></script>
+    <script defer src="dist/sidebar_items-37251B23.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.2.0-community-beta.5
+          v1.2.0-community-beta.6
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Social.<wbr />Threads.<wbr />LiveHandler</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.5)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.6)</small>
 
     </h1>
 
@@ -195,13 +195,13 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Loads a thread synchronously, honouring stream resets so fresh results replace previously loaded branches.</p></div>
+        <div class="summary-synopsis"><p>Loads a thread synchronously, honouring stream resets so fresh results replace previously loaded branches. <code class="inline">load_opts</code> go to <a href="#load_thread_assigns/3"><code class="inline">load_thread_assigns/3</code></a>.</p></div>
 
     </div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#load_thread_assigns/2" data-no-tooltip="" translate="no">load_thread_assigns(socket, thread_id \\ nil)</a>
+        <a href="#load_thread_assigns/3" data-no-tooltip="" translate="no">load_thread_assigns(socket, thread_id \\ nil, load_opts \\ [])</a>
 
       </div>
 
@@ -254,6 +254,16 @@ Bonfire
         <a href="#prepare_reply_assigns/4" data-no-tooltip="" translate="no">prepare_reply_assigns(reply_to, activity, object_boundary, socket)</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#rejoin_load_opts/2" data-no-tooltip="" translate="no">rejoin_load_opts(assigns, reset_stream)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How to load a thread in the join after a reconnect, from what the browser had loaded and showed of it (<code class="inline">thread_rejoin</code>, see <code class="inline">thread_live.hooks.js</code>). <code class="inline">nil</code> when it should load as usual: on a first visit, for a thread that wasn't on the page, or once the reader changes the view (<code class="inline">reset_stream</code>).</p></div>
 
     </div>
 
@@ -313,7 +323,7 @@ Bonfire
       <h1 class="signature" translate="no">component_id(entry, prefix)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L1239" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L1301" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -403,7 +413,7 @@ Bonfire
       <h1 class="signature" translate="no">insert_comments(socket, replies, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L1090" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L1152" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -471,7 +481,7 @@ Bonfire
       <h1 class="signature" translate="no">load_thread(socket, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L856" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L902" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -480,22 +490,24 @@ Bonfire
 
   <section class="docstring">
 
-<p>Loads a thread synchronously, honouring stream resets so fresh results replace previously loaded branches.</p>
+<p>Loads a thread synchronously, honouring stream resets so fresh results replace previously loaded branches. <code class="inline">load_opts</code> go to <a href="#load_thread_assigns/3"><code class="inline">load_thread_assigns/3</code></a>.</p>
   </section>
 </section>
-<section class="detail" id="load_thread_assigns/2">
+<section class="detail" id="load_thread_assigns/3">
 
     <span id="load_thread_assigns/1"></span>
 
+    <span id="load_thread_assigns/2"></span>
+
   <div class="detail-header">
-    <a href="#load_thread_assigns/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#load_thread_assigns/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">load_thread_assigns(socket, thread_id \\ nil)</h1>
+      <h1 class="signature" translate="no">load_thread_assigns(socket, thread_id \\ nil, load_opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L936" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L990" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -543,7 +555,7 @@ Bonfire
       <h1 class="signature" translate="no">max_depth(opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L910" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L958" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -565,7 +577,7 @@ Bonfire
       <h1 class="signature" translate="no">maybe_include_descendants_of(reply_id, level, context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L929" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L977" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -587,7 +599,7 @@ Bonfire
       <h1 class="signature" translate="no">maybe_include_path_ids(reply_id, level, context)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L916" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L964" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -609,7 +621,7 @@ Bonfire
       <h1 class="signature" translate="no">maybe_subscribe(socket, thread_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L1242" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L1304" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -641,6 +653,28 @@ Bonfire
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="rejoin_load_opts/2">
+
+  <div class="detail-header">
+    <a href="#rejoin_load_opts/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">rejoin_load_opts(assigns, reset_stream)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L877" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How to load a thread in the join after a reconnect, from what the browser had loaded and showed of it (<code class="inline">thread_rejoin</code>, see <code class="inline">thread_live.hooks.js</code>). <code class="inline">nil</code> when it should load as usual: on a first visit, for a thread that wasn't on the page, or once the reader changes the view (<code class="inline">reset_stream</code>).</p>
   </section>
 </section>
 <section class="detail" id="reply/4">
@@ -683,7 +717,7 @@ Bonfire
       <h1 class="signature" translate="no">send_thread_updates(pid \\ self(), thread_id, assigns_or_tuple, component \\ Bonfire.UI.Social.ThreadLive, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L1032" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_ui_social/blob/main/lib/live_handlers/threads_live_handler.ex#L1094" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

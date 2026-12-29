@@ -13,6 +13,10 @@ Remove the force-logout flag for a user, re-allowing login
 
 Takes a user out of every session that has it selected, keeping their account signed in, eg. once the user is queued for deletion: disconnects its open pages, and on their next request the sessions go to the profile switcher. A user already forced out stays fully logged out.
 
+# `disconnect_account_everywhere`
+
+Disconnects every open page and streaming connection of an account and its users, without keeping anyone out: each reconnects if its session or token is still valid. For when some of those have just ended, eg. after a password change.
+
 # `disconnect_account_session`
 
 This function disconnects the user and account, erases the session and CSRF token, and starts a new session

@@ -11,11 +11,11 @@ and dead render time (computed as total minus tracked phases).
 
 # `accumulate_custom`
 
-Accumulates a custom timing metric (atom key, microseconds). Adds to any existing value.
+Accumulates a custom timing metric (atom or string key, microseconds). Adds to any existing value.
 
 # `record_custom`
 
-Records a custom timing metric (atom key, microseconds). Overwrites if key exists.
+Records a custom timing metric (atom or string key, microseconds). Overwrites if key exists.
 
 # `record_db_query`
 

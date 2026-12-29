@@ -52,7 +52,7 @@ Changes the email for the current account.
 
 # `change_password`
 
-Changes the password for the current account.
+Changes the password for the current account, and signs its users out of all their connected apps.
 
 ## Examples
 

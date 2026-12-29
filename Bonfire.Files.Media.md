@@ -250,6 +250,10 @@ Delete an upload, removing it from indexing, but the files remain available.
 
 Whether another live Media (not soft-deleted) holds the same stored file as `media`: the same storage and locator id, which the `bonfire_files_media_file_index` covers. Deleting the file of one of them would break the other.
 
+# `twitter_player_url`
+
+A link's Twitter card `twitter:player` URL, from its media or metadata. Unfurl gives a plain URL, or a map when the page sets `twitter:player:width`, `twitter:player:height`…
+
 # `unfurl`
 
 Fetches a URL's preview metadata (OpenGraph, oEmbed, or the AP object it serves) without saving anything. Unfurl gives up on a slow site after a few seconds.

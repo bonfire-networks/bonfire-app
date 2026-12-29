@@ -19,7 +19,7 @@ Deterministic DOM id for thread reply components. Shared by stream configs and `
 
 # `load_thread`
 
-Loads a thread synchronously, honouring stream resets so fresh results replace previously loaded branches.
+Loads a thread synchronously, honouring stream resets so fresh results replace previously loaded branches. `load_opts` go to `load_thread_assigns/3`.
 
 # `load_thread_assigns`
 
@@ -36,6 +36,10 @@ For a reply page (the URL has a level), the focused reply and the depth down to 
 # `maybe_subscribe`
 
 # `prepare_reply_assigns`
+
+# `rejoin_load_opts`
+
+How to load a thread in the join after a reconnect, from what the browser had loaded and showed of it (`thread_rejoin`, see `thread_live.hooks.js`). `nil` when it should load as usual: on a first visit, for a thread that wasn't on the page, or once the reader changes the view (`reset_stream`).
 
 # `reply`
 

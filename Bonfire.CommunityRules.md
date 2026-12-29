@@ -119,7 +119,7 @@ Returns selected rules grouped by top-level category then section: `[%{name: cat
 
 # `template`
 
-Returns the resolved template from settings or config.
+Returns the template from settings or config, with what admins changed in it (see `Bonfire.CommunityRules.TemplateChanges`). The rules they added have string ids, the others atoms.
 
 ---
 

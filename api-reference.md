@@ -1,4 +1,4 @@
-# Bonfire v1.2.0-community-beta.5 - API Reference
+# Bonfire v1.2.0-community-beta.6 - API Reference
 
 ## Modules
 
@@ -882,6 +882,7 @@ A new bonfire extension created using [the generator](https://docs.bonfirenetwor
   - [Bonfire.CommunityRules.Localise](Bonfire.CommunityRules.Localise.md)
   - [Bonfire.CommunityRules.Qualifier](Bonfire.CommunityRules.Qualifier.md)
   - [Bonfire.CommunityRules.RuntimeConfig](Bonfire.CommunityRules.RuntimeConfig.md)
+  - [Bonfire.CommunityRules.TemplateChanges](Bonfire.CommunityRules.TemplateChanges.md): What admins changed in the template of rules, kept apart from the template itself so that a rule they deleted stays deleted, and the rules they didn't touch stay up to date and translated.
   - [Bonfire.CommunityRules.Web.Routes](Bonfire.CommunityRules.Web.Routes.md)
   - [Bonfire.Federate.ActivityPub](Bonfire.Federate.ActivityPub.md): 
 An extension for [Bonfire](https://bonfire.cafe/) that handles

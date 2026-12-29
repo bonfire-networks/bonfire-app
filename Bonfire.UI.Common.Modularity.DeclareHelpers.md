@@ -44,7 +44,7 @@ Declares a widget, for places (eg. the dashboard or the guest home) and their se
 
 # `default_widget_id`
 
-A widget's id when it doesn't declare one: its module's last part without `Widget` and `Live`, eg. `WidgetInstanceInfoLive` gives `:instance_info`.
+A widget's id (as text) when it doesn't declare one: its module's last part without `Widget` and `Live`, eg. `WidgetInstanceInfoLive` gives `"instance_info"`.
 
 ---
 

@@ -30,6 +30,12 @@ Lists the user's active (non-revoked, non-expired) access tokens, newest first.
 - `:max_id` - return tokens older than this token id
 - `:min_id` / `:since_id` - return tokens newer than this token id
 
+# `revoke_all_for_users`
+
+Signs these users out of all their apps, eg. after a password change: revokes every token of theirs that wasn't already, and returns how many.
+
+Includes expired access tokens, as those can have a refresh token that still works, and authorization codes that weren't exchanged yet.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*
