@@ -92,9 +92,11 @@ Powered by https://github.com/bonfire-networks/ecto_materialized_path
     iex> arrange_replies_tree([%{id: "1"}, %{id: "2", reply_to_id: "1"}])
     %{"1" => %{id: "1", direct_replies: [%{id: "2", reply_to_id: "1"}]}}
 
-# `attach_participants`
+# `attach_last_replies`
 
-Attaches up to 3 of each thread's participants (`:participants`), and how many others there are (`:participants_more_count`), to each `%{activity: …}` edge, with one batched query for each, and one for the threads' authors. The author is left out, since the post shows them.
+Attaches each thread's latest reply to its `%{activity: …}` edge, as `last_reply: %{id: reply_id, subject: replier}`, and the whole thread's `thread_reply_count`, since an edge whose object is a reply only knows the replies under it.
+
+`last_reply` is the latest the current user may see, or nil when that is the edge's own object. The count includes replies hidden from them, as elsewhere.
 
 # `base_query`
 
@@ -134,13 +136,9 @@ Counts participants in a thread.
     iex> count_participants("thread_123")
     5
 
-# `count_participants_for_threads`
-
-Counts the distinct people who posted in each permitted thread.
-
 # `count_replies`
 
-Returns the stored total number of direct and nested replies for a thread.
+Returns the stored total number of direct and nested replies for a thread, or a map of them by thread ID for a list.
 
 # `create_parent_replied`
 

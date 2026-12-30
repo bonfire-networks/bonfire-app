@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Bonfire v1.2.0-community-beta.6">
+    <meta name="project" content="Bonfire v1.2.0-community-rc.1">
 
 
-    <title>Bonfire.Social.Threads — Bonfire v1.2.0-community-beta.6</title>
+    <title>Bonfire.Social.Threads — Bonfire v1.2.0-community-rc.1</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-37251B23.js"></script>
+    <script defer src="dist/sidebar_items-167147E1.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -41,7 +41,7 @@
 Bonfire
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v1.2.0-community-beta.6
+          v1.2.0-community-rc.1
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ Bonfire
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">Bonfire.<wbr />Social.<wbr />Threads</span> 
-      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-beta.6)</small>
+      <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-rc.1)</small>
 
     </h1>
 
@@ -207,11 +207,11 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#attach_participants/2" data-no-tooltip="" translate="no">attach_participants(edges, current_user)</a>
+        <a href="#attach_last_replies/2" data-no-tooltip="" translate="no">attach_last_replies(edges, current_user)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Attaches up to 3 of each thread's participants (<code class="inline">:participants</code>), and how many others there are (<code class="inline">:participants_more_count</code>), to each <code class="inline">%{activity: …}</code> edge, with one batched query for each, and one for the threads' authors. The author is left out, since the post shows them.</p></div>
+        <div class="summary-synopsis"><p>Attaches each thread's latest reply to its <code class="inline">%{activity: …}</code> edge, as <code class="inline">last_reply: %{id: reply_id, subject: replier}</code>, and the whole thread's <code class="inline">thread_reply_count</code>, since an edge whose object is a reply only knows the replies under it.</p></div>
 
     </div>
 
@@ -261,21 +261,11 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#count_participants_for_threads/2" data-no-tooltip="" translate="no">count_participants_for_threads(thread_ids, opts \\ [])</a>
-
-      </div>
-
-        <div class="summary-synopsis"><p>Counts the distinct people who posted in each permitted thread.</p></div>
-
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-signature">
         <a href="#count_replies/1" data-no-tooltip="" translate="no">count_replies(thread_id)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Returns the stored total number of direct and nested replies for a thread.</p></div>
+        <div class="summary-synopsis"><p>Returns the stored total number of direct and nested replies for a thread, or a map of them by thread ID for a list.</p></div>
 
     </div>
 
@@ -734,7 +724,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">ap_prepare(object_or_thread_or_reply_to_id, key \\ :thread_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2265" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2243" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -757,7 +747,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">ap_prepare_context_and_reply_to(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2321" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2299" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -781,7 +771,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">ap_receive_comments_enabled(result, creator, object_data, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2434" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2412" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -803,7 +793,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">ap_receive_reply_to(activity_data, post_data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2351" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2329" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -827,7 +817,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">arrange_replies(replies, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2089" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2067" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -852,7 +842,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">arrange_replies_tree(replies, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1953" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1931" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -865,17 +855,17 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
 </span><span class="p" data-group-id="group-5">%{</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="group-6">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">direct_replies</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-7">[</span><span class="p" data-group-id="group-8">%{</span><span class="ss">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">reply_to_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-7">]</span><span class="p" data-group-id="group-6">}</span><span class="p" data-group-id="group-5">}</span></code></pre>
   </section>
 </section>
-<section class="detail" id="attach_participants/2">
+<section class="detail" id="attach_last_replies/2">
 
   <div class="detail-header">
-    <a href="#attach_participants/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#attach_last_replies/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">attach_participants(edges, current_user)</h1>
+      <h1 class="signature" translate="no">attach_last_replies(edges, current_user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2510" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2492" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -884,7 +874,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
 
   <section class="docstring">
 
-<p>Attaches up to 3 of each thread's participants (<code class="inline">:participants</code>), and how many others there are (<code class="inline">:participants_more_count</code>), to each <code class="inline">%{activity: …}</code> edge, with one batched query for each, and one for the threads' authors. The author is left out, since the post shows them.</p>
+<p>Attaches each thread's latest reply to its <code class="inline">%{activity: …}</code> edge, as <code class="inline">last_reply: %{id: reply_id, subject: replier}</code>, and the whole thread's <code class="inline">thread_reply_count</code>, since an edge whose object is a reply only knows the replies under it.</p><p><code class="inline">last_reply</code> is the latest the current user may see, or nil when that is the edge's own object. The count includes replies hidden from them, as elsewhere.</p>
   </section>
 </section>
 <section class="detail" id="base_query/0">
@@ -968,7 +958,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">compute_include_path_ids(reply, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L720" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L730" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -992,7 +982,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">count_participants(thread_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1135" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1113" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1003,30 +993,6 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
 
 <p>Counts participants in a thread.</p><h2 id="count_participants/2-parameters" class="section-heading"><a href="#count_participants/2-parameters" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Parameters</span></h2><ul><li><code class="inline">thread_id</code>: The ID of the thread</li><li><code class="inline">opts</code>: Additional options, should contain <code class="inline">current_user</code> to check for permission</li></ul><h2 id="count_participants/2-examples" class="section-heading"><a href="#count_participants/2-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">count_participants</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;thread_123&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="mi">5</span></code></pre>
-  </section>
-</section>
-<section class="detail" id="count_participants_for_threads/2">
-
-    <span id="count_participants_for_threads/1"></span>
-
-  <div class="detail-header">
-    <a href="#count_participants_for_threads/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
-      <i class="ri-link-m" aria-hidden="true"></i>
-    </a>
-    <div class="heading-with-actions">
-      <h1 class="signature" translate="no">count_participants_for_threads(thread_ids, opts \\ [])</h1>
-
-
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L954" class="icon-action" rel="help nofollow" aria-label="View Source">
-          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
-        </a>
-
-    </div>
-  </div>
-
-  <section class="docstring">
-
-<p>Counts the distinct people who posted in each permitted thread.</p>
   </section>
 </section>
 <section class="detail" id="count_replies/1">
@@ -1048,7 +1014,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
 
   <section class="docstring">
 
-<p>Returns the stored total number of direct and nested replies for a thread.</p>
+<p>Returns the stored total number of direct and nested replies for a thread, or a map of them by thread ID for a list.</p>
   </section>
 </section>
 <section class="detail" id="create_parent_replied/3">
@@ -1086,7 +1052,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">determine_thread_path(comment_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L636" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L646" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1108,7 +1074,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">distinct_by_thread(query)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1280" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1258" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1132,7 +1098,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">fetch_thread_id(comment_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L615" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L625" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1154,7 +1120,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">filter(arg1, thread_id, query)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1235" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1213" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1225,7 +1191,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">ids_in_same_thread(id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L624" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L634" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1270,7 +1236,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">latest_activity_pagination_opts()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1327" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1305" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1292,7 +1258,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">list_flat_replies(thread_or_comment_id, paginate_opts, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1613" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1591" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1316,7 +1282,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">list_nested_replies(thread_or_comment, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1593" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1571" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1342,7 +1308,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">list_participants(activity_or_object, thread_or_object_id \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L863" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L873" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1367,7 +1333,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">list_participants_for_threads(edges, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L732" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L742" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1392,7 +1358,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">list_replies(thread_or_comment, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1396" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1374" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1417,7 +1383,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">list_trending(current_user, limit, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2469" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2447" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1439,7 +1405,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">mark_all_seen(filters, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1885" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1863" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1464,7 +1430,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">maybe_publish_in(reply_to \\ nil, attrs, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2410" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2388" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1486,7 +1452,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">maybe_with_pins(query, thread_id, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1744" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1722" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1508,7 +1474,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">nomad(action, post_uri, reply_uri, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L675" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L685" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1530,7 +1496,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">order_by_latest_activity(query)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1300" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1278" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1554,7 +1520,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">participants_names(participants, joiner \\ &quot; &amp; &quot;)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L837" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L847" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1648,7 +1614,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">prepare_replies_tree(replies, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1932" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1910" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1670,7 +1636,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">query(filters, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1658" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1636" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1693,7 +1659,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">query_creator_ids_in_reply_path(post)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L700" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L710" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1715,7 +1681,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">query_maybe_time_limit_by_latest_activity(query, time_limit)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1310" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1288" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1784,7 +1750,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">reply_counts_per_subject(thread_id, arg2 \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1151" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1129" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1806,7 +1772,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">reply_to_ap_id(activity_data, post_data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2385" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2363" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1828,7 +1794,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">reply_to_ap_object(activity_data, post_data)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2338" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2316" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1852,7 +1818,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">rescue_orphaned_replies(replies, root_id \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2012" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1990" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1910,7 +1876,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">thread_ancestors_path(reply, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L651" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L661" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1934,7 +1900,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">thread_contains?(post, reply, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L659" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L669" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1956,7 +1922,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">trending_cache_key(current_user, limit)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2574" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L2532" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2000,7 +1966,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">unseen_count(filters, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1866" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1844" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2023,7 +1989,7 @@ returning a map of <code class="inline">%{thread_id =&gt; [participant_subjects]
       <h1 class="signature" translate="no">unseen_query(filters, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1833" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_social/blob/main/lib/threads.ex#L1811" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
