@@ -57,24 +57,32 @@ SPDX-License-Identifier: CC0-1.0
   - The groups page opens on the updates from your groups, with a tile for each group to see only its posts, and a button to the directory. If you haven't joined any, it opens on the directory
   - The group header is calmer, and now starts open in groups you joined. **Fold group headers** in your settings folds it again
   - The composer lists the groups and topics where you can post, with their pictures, and keeps the audience you chose when you switch between them
+
+- 💅 The composer (thanks @ivanminutillo):
+  - Each audience has a one-line explanation, and topics are listed under their group
+  - Closing it with text in it asks whether to keep or discard the draft
+  - On phones, the title is the menu to choose what kind of post to write
+
+- 💅 Quote posts (thanks @mayel):
+  - A quote from another server that needs approval shows as a link until the approval is checked, and becomes a link again if it is revoked
+  - Quoting a post from another server always asks that server, so other servers can show the quote as approved
+  - When someone quotes your post without needing your approval, you are told, and can revoke it
+  - Editing or deleting a post also reaches the servers of the people it quotes, or who quoted it
+  
+- 🚀 Media and uploads (thanks @mayel):
+  - The upload limit for images (avatars, banners and post images) rose from 5 to 10 MB by default. Admins no longer set this upload limit but instead set the largest image file the instance serves as it is (0.5 MB by default) and how many times bigger than that size members can upload (20x by default, meaning 10 MB). A small image is kept as it was uploaded, with its metadata removed and its pixels untouched, where `exiftool` or `jpegtran` is installed
+  - 🔒 Files downloaded from other servers are checked before and while they download: the type and size the server declares, the type of the first bytes, a size limit for each kind of file, and a time limit for the whole download. A download that breaks off is tried once more. Files are streamed to disk, so a large one no longer has to fit in memory
+  - Uploads are stored through Bonfire's Entrepot library, and Bonfire no longer uses the Waffle library. An upgrade step converts the records of files uploaded with earlier versions
+
 - 💅 Circles have a new page: add people from a search, undo a removal, see who follows you, and follow everyone in the circle at once (thanks @ivanminutillo)
 - 💅 Blocking, silencing and ghosting are one dialog, which says what each choice does and shows what already applies (thanks @ivanminutillo)
 - 💅 A content warning now covers the text and the media of a post together: it says how many images and videos it hides, one button shows everything, and another hides it again (thanks @ivanminutillo)
 - 💅 Feed filters apply at once. The panel is shorter, with the less used filters behind a row that shows how many are in use, and **Reset** and **Save** appear only after a change (thanks @ivanminutillo)
 - 💅 On phones, pages have a clearer header, with either the menu or a back button. Messages is always in the bottom bar, and your profile picture is no longer there (thanks @ivanminutillo)
 - 💅 When federation is turned off, the app hides what only matters for federating, such as the domain in usernames (thanks @ivanminutillo)
-- 💅 The composer (thanks @ivanminutillo):
-  - Each audience has a one-line explanation, and topics are listed under their group
-  - Closing it with text in it asks whether to keep or discard the draft
-  - On phones, the title is the menu to choose what kind of post to write
 - 💅 The emoji picker opens as a sheet on phones, has emoji names in 28 languages, and loads its list from your instance instead of another company's server (thanks @ivanminutillo)
 - 💅 Writing a direct message is simpler: one search field, with the people you picked inside it. On desktop, **New Message** takes the place of **Compose** in the sidebar on message pages (thanks @ivanminutillo)
 - 💅 Posts in feeds are calmer: the "boosted", "liked" and "pinned" lines are smaller, and post titles stand out more. Clicking the handle of someone from another server opens their profile here (thanks @ivanminutillo)
-- 💅 Quote posts (thanks @mayel):
-  - A quote from another server that needs approval shows as a link until the approval is checked, and becomes a link again if it is revoked
-  - Quoting a post from another server always asks that server, so other servers can show the quote as approved
-  - When someone quotes your post without needing your approval, you are told, and can revoke it
-  - Editing or deleting a post also reaches the servers of the people it quotes, or who quoted it
 - 💅 Visitors who aren't signed in and open a post from another server are sent to the original (thanks @mayel)
 - 📝 An account can have 4 profiles by default (instead of 6), but admins, and people whose role can invite others (like moderators), can have more (thanks @mayel)
 - 📝 Groups that only local people may join no longer accept requests to join from other servers (thanks @mayel)
@@ -88,10 +96,6 @@ SPDX-License-Identifier: CC0-1.0
 - ✨ Admins choose who can see the list of local users and the instances this one knows: everyone, signed-in people, admins only, or nobody. Apps asking for the instance's peers (`/api/v1/instance/peers`) follow the same setting. When it's not set, peers stays public, except on instances that federate only with an allowlist [#2654](https://github.com/bonfire-networks/bonfire-app/issues/2654) (thanks @cranioisthinking and @mayel)
 - 📝 The instance's bot, which signs the requests this instance makes to fetch from other servers and receives messages for the moderators, is now `@Instance_Bot`, named "<instance> bot". Each instance makes it when upgrading, which also ends the "authentication NOT PASSED" refusals from GoToSocial servers that held an old key of the previous bot. The previous `@Federation_Bot` account stays, and messages to it still reach the moderators. Admins can replace the bot again with a new id and handle in config, as [FEDERATION.md](../FEDERATION.md) explains (thanks @mayel)
 - 🔒 This instance no longer signs requests with Ed25519 by default, as the NSA's December 2026 advisory expects 256-bit elliptic curves to fall first. Servers that check post-quantum (ML-DSA) signatures get those, and the rest get RSA. Ed25519 signatures from other servers are still accepted, and `prefer: ["ed25519"]` signs with it again (thanks @mayel)
-- 🚀 Media and uploads (thanks @mayel):
-  - The upload limit for images (avatars, banners and post images) rose from 5 to 10 MB by default. Admins no longer set this upload limit but instead set the largest image file the instance serves as it is (0.5 MB by default) and how many times bigger than that size members can upload (20x by default, meaning 10 MB). A small image is kept as it was uploaded, with its metadata removed and its pixels untouched, where `exiftool` or `jpegtran` is installed
-  - 🔒 Files downloaded from other servers are checked before and while they download: the type and size the server declares, the type of the first bytes, a size limit for each kind of file, and a time limit for the whole download. A download that breaks off is tried once more. Files are streamed to disk, so a large one no longer has to fit in memory
-  - Uploads are stored through Bonfire's Entrepot library, and Bonfire no longer uses the Waffle library. An upgrade step converts the records of files uploaded with earlier versions
 - 🚀 Compiling/running the app prints less in logs: the assets watcher no longer lists each file it copies and skips `node_modules` and test results, `just` no longer echoes the script of some recipes, the database migration status shows once (after migrating, or when a migration fails) instead of twice, and the router compiles without as many warnings. The assets watcher now copies with `rsync`, which the `deps-*-build.sh` scripts install (thanks @mayel)
 - 🚀 New Docker and Co-op Cloud installs create their database with Postgres's builtin locale, so it can move between Debian and Alpine images without breaking text indexes. This needs Postgres 17 or later, so with an older one set `DB_INITDB_ARGS=--encoding=UTF8`. Existing databases don't change, and shouldn't switch between those images (thanks @mayel)
 - ✨ Extensions now ship their own translations. Each one keeps its English strings and translations in the `priv/localisation` folder in the extension's own repo, and `just localise-sync` gathers them into the app (it runs automatically when extensions are installed or updated). A third-party extension only needs to include that folder in its package [#2646](https://github.com/bonfire-networks/bonfire-app/issues/2646) (thanks @cranioisthinking and @mayel)
