@@ -11,22 +11,24 @@ SPDX-License-Identifier: CC0-1.0
 
 ### Added
 
-- ✨ Settings are redesigned, for members and admins (thanks @ivanminutillo and @mayel):
-  - Search finds a setting by its name or description, and links to its place on its page
+- ✨ Settings are redesigned to be easier to find, for members and admins (thanks @ivanminutillo and @mayel):
+  - Search finds a setting by its name or description, and takes you straight to it
   - Pages are grouped by topic, eg. **Appearance**, **Discussions**, **Privacy & safety** and **Your data**, and each extension with settings of its own has a page
-  - Admins can change many more settings without editing config, eg. upload limits and image sizes, federation, sign-up, the texts visitors see, and how much of the server Bonfire uses. Performance settings set by the server's environment show as read-only
+  - Admins can change many more settings without editing config files, eg. upload limits and image sizes, federation, sign-up, the texts visitors see, and how much of the server Bonfire uses. Performance settings set by the server's environment show as read-only
   - Moderators and other roles see and change only the instance settings their role allows
+  - Settings also show up where they apply, eg. on the feed page, on the notifications page, and under **Customize** in the sidebar. They stay in the settings pages too, so search still finds them
   - Choose how far back feeds go by default (a day, week, month, year or all time) [#2163](https://github.com/bonfire-networks/bonfire-app/issues/2163), and how many levels of replies load at a time [#776](https://github.com/bonfire-networks/bonfire-app/issues/776)
   - The theme picker shows a preview of each theme, and warns when custom colours make text hard to read
 
-- ✨ Discover and organise events. See the [events guide](user_guides/events.md) (thanks @mayel and @ivanminutillo):
-  - Answer an event with **Going**, **Interested** or **Not interested**. Only the organiser sees who answered, and answers work with Mobilizon and Friendica too
+- ✨ Organise, discover and attend events across the fediverse. See the [events guide](user_guides/events.md) (thanks @mayel and @ivanminutillo):
+  - Answer an event with **Going**, **Interested** or **Not interested**. Only the organiser sees who answered. To tell your followers about an event, boost it. People can answer from Mobilizon and Friendica too
   - Organisers choose who can see and attend: **Open**, **Ask to attend** (they approve each request), **Local community** or **Private**, and can invite people and circles
   - The events page has three tabs: **Discover**, **Following**, and **My events** for those you organise or answered Going or Interested [#2701](https://github.com/bonfire-networks/bonfire-app/issues/2701)
   - Browse by month or day in a calendar, as a list, as tiles or on a map
   - Add an event to your calendar app, or subscribe to a whole feed of events (iCal)
   - Import events from a calendar file or link, an Eventbrite organiser, a Spektrix venue, or a web page that lists its events, and keep them in sync
   - An upcoming events widget, which can show the events of one circle, and can be embedded on other websites as an agenda, rows or tiles. See the [embedded widgets guide](user_guides/embedded-widgets.md)
+  - Built together with [Lauti](https://lauti.org/) and coordinated with Mobilizon, following [FEP-8a8e](https://w3id.org/fep/8a8e), [FEP-1cdb](https://codeberg.org/fediverse/fep/src/branch/main/fep/1cdb/fep-1cdb.md) (who attends and who sees it) and [FEP-2fa1](https://fediverse.codeberg.page/fep/fep/2fa1/) (categories)
 
 - ✨ Media and uploads (thanks @mayel):
   - Images, videos and other files attached to direct messages from other servers are now stored on this instance, so the sender's server can no longer know when each recipient opens them or log their IP address. A file that can't be downloaded stays a link to the sender's server. Admins set how many files get downloaded at once in the background with `QUEUE_SIZE_REMOTE_MEDIA` (1 by default)
