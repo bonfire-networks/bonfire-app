@@ -52,7 +52,7 @@ config :activity_pub,
     partly_invalid: :accept
     # an activity relayed to us (FEP-1b12): `relayed: :trust` the relayed copy, or `:verify` it by refetching from its origin. Left unset here so an older `relayed_activity_trust` setting still counts; `:trust` when neither is set
   ],
-  # Known software that validates RFC 9421 signatures, with minimum version (:any = all versions).
+  # Known software that validates RFC 9421 signatures, with minimum version (:any = all versions, and "4.5.0" leaves out its pre-releases).
   # Used by nodeinfo-based format inference in Instances.maybe_infer_format_from_software/2.
   rfc9421_software: %{
     "mastodon" => "4.5.0",
@@ -72,6 +72,8 @@ config :nodeinfo, :adapter, Bonfire.Federate.ActivityPub.NodeinfoAdapter
 config :activity_pub, :instance,
   hostname: "localhost",
   local_login_redirect_uri: "/login?go=",
+  # the login page's parameter that fills in the username, for someone who gave an address on this instance in the remote interaction form
+  local_login_username_param: "email_or_username",
   federation_publisher_modules: [ActivityPub.Federator.APPublisher],
   # modules that only add WebFinger links (each exports `gather_webfinger_links/1`); one whose extension isn't installed is skipped
   webfinger_link_modules: [Bonfire.OpenID.Web.WebfingerLinks],

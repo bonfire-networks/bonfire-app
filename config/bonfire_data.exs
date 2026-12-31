@@ -1201,14 +1201,14 @@ config :bonfire_social, Bonfire.Social.Import.Subscription,
        has_one(:time_span, Bonfire.Data.Time.TimeSpan, foreign_key: :id)
      end)
 
-# the answers to an event are edges, with the same mixins as a like
-for rsvp <- [
-      Bonfire.Gatherings.RSVP.Going,
-      Bonfire.Gatherings.RSVP.Interested,
-      Bonfire.Gatherings.RSVP.NotGoing,
-      Bonfire.Gatherings.RSVP.Invited
+# the answers to an event, and an invitation to an event or group, are edges, with the same mixins as a like
+for {app, edge_type} <- [
+      bonfire_gatherings: Bonfire.Gatherings.RSVP.Going,
+      bonfire_gatherings: Bonfire.Gatherings.RSVP.Interested,
+      bonfire_gatherings: Bonfire.Gatherings.RSVP.NotGoing,
+      bonfire_invite_links: Bonfire.Invite.Links.Invited
     ] do
-  config :bonfire_gatherings, rsvp,
+  config app, edge_type,
     code:
       (quote do
          (unquote_splicing(edges))
@@ -1757,4 +1757,11 @@ config :bonfire_payments, Bonfire.Payments.GatewayAccount,
   code:
     (quote do
        (unquote_splicing(common.([:caretaker])))
+     end)
+
+# who made the link is who may revoke it, and it stops working when they may no longer invite
+config :bonfire_invite_links, Bonfire.InviteLink,
+  code:
+    (quote do
+       (unquote_splicing(common.([:created])))
      end)

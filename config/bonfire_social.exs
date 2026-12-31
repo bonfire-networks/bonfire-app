@@ -33,7 +33,8 @@ config :bonfire,
       :rsvp_going,
       :rsvp_interested,
       :rsvp_not_going,
-      :rsvp_invited
+      :rsvp_invited,
+      :shared_with
     ]
   ]
 

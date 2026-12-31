@@ -73,6 +73,8 @@ DOCKER_EXT_NETWORK_BOOL := if DOCKER_EXT_NETWORK == "bonfire_default" { "false" 
 TUNNEL_SUBDOMAIN := env_var_or_default('TUNNEL_SUBDOMAIN', 'bonfire-test')
 # The local reference RMS provider (rms_fasp, run from a clone next to this app), for `test-fasp-live` and `dev-fasp`: its URL, its clone, and the command prefix that runs a Ruby snippet in it. What is specific to rms_fasp (its environment, starting it, the Ruby that removes its servers) lives in the clone, as the untracked `bin/local` (`bin/local server`, `bin/local run '<ruby>'`, `bin/local remove-servers <base_url>`, ...): the recipes below call that
 export RMS_FASP_DIR := env_var_or_default('RMS_FASP_DIR', justfile_directory() + '/../rms_fasp')
+# Folder of the clone of the ActivityPub Fuzzer, for `dev-fuzz-federate-tunnel`
+export AP_FUZZER_DIR := env_var_or_default('AP_FUZZER_DIR', justfile_directory() + '/../activitypub-fuzzer')
 export FASP_LIVE_URL := env_var_or_default('FASP_LIVE_URL', 'http://localhost:3000')
 export FASP_LIVE_RUNNER := env_var_or_default('FASP_LIVE_RUNNER', RMS_FASP_DIR + '/bin/local run')
 
@@ -470,6 +472,32 @@ dev-profile-iex profile:
 dev-federate:
 	just dep-clean bonfire
 	FEDERATE=yes HOT_CODE_RELOAD=0 HOSTNAME=`just local-tunnel-hostname` PUBLIC_PORT=443 just _dev
+
+# Run the app in development behind a bore tunnel (`dev-federate-tunnel`), with the ActivityPub Fuzzer (https://github.com/berkmancenter/activitypub-fuzzer, in the clone `AP_FUZZER_DIR`) behind a second one, aimed at the inbox of the local user `username`. The fuzzer sends `Create` activities in the shapes that real fediverse software was seen to use: open its address (printed at the start) to choose what it sends. `fuzz_bore_port` defaults to `bore_port` + 1. The clone needs `npm i`, and a snapshot from https://observatory.cyber.harvard.edu/snapshots/ saved as `observatory.db`. What Bonfire receives is recorded (`AP_CAPTURE_JSON`) in a new folder, printed too. Both hosts are public while it runs, and the fuzzer's page has no login. It writes to the dev database
+dev-fuzz-federate-tunnel username bore_port="1" fuzz_bore_port="":
+	#!/usr/bin/env bash
+	set -euo pipefail
+	fuzz_port="{{fuzz_bore_port}}"
+	[ -n "$fuzz_port" ] || fuzz_port=$(( {{bore_port}} + 1 ))
+	fuzz_host="${fuzz_port}.{{BORE_SERVER}}"
+	stop() { echo "$1" >&2; exit 1; }
+	[ -d "$AP_FUZZER_DIR" ] || stop "No folder $AP_FUZZER_DIR: clone https://github.com/berkmancenter/activitypub-fuzzer there, or set AP_FUZZER_DIR"
+	# the fuzzer itself doesn't check: SQLite would create an empty file, and every page would fail
+	[ -s "$AP_FUZZER_DIR/observatory.db" ] || stop "No snapshot: download one from https://observatory.cyber.harvard.edu/snapshots/ and save it as $AP_FUZZER_DIR/observatory.db"
+	[ -d "$AP_FUZZER_DIR/node_modules" ] || stop "Run 'npm i' in $AP_FUZZER_DIR first"
+	# the fuzzer keeps its actor, with its address, in fuzzer.db
+	if [ -s "$AP_FUZZER_DIR/fuzzer.db" ] && ! sqlite3 -readonly "$AP_FUZZER_DIR/fuzzer.db" 'select actor from accounts' | grep -qF "https://$fuzz_host/"; then
+		stop "$AP_FUZZER_DIR/fuzzer.db was made for another host than $fuzz_host: delete it, or use the fuzz_bore_port it was made with"
+	fi
+	export AP_CAPTURE_JSON=$(mktemp -d /tmp/bonfire-fuzz-capture.XXXXXX)
+	pids=""
+	trap 'kill $pids 2>/dev/null || true' EXIT
+	( trap '' INT; exec just tunnel-bore "$fuzz_port" 3000 ) &
+	pids="$pids $!"
+	( trap '' INT; cd "$AP_FUZZER_DIR"; DOMAIN="$fuzz_host" PORT=3000 ACCOUNT=fuzz DEFAULT_TARGET_ENDPOINT="https://{{bore_port}}.{{BORE_SERVER}}${AP_BASE_PATH:-/pub}/actors/{{username}}/inbox" exec node server.js ) &
+	pids="$pids $!"
+	echo "Fuzzer: https://$fuzz_host (public, no login). Received documents are recorded in $AP_CAPTURE_JSON"
+	just dev-federate-tunnel {{bore_port}}
 
 # Run two federated dev instances (for testing federation locally without tunnels)
 dev-federate-dance: services
@@ -1557,6 +1585,13 @@ test_run_continue *args='':
     set +e
     just test {{args}}
     exit $?
+
+# Feed a folder of generated ActivityStreams documents through our incoming federation code, and report which crash or lose data (see the moduledoc of the test). Only on demand: an ordinary run of the test takes just the documents that once exposed a bug. `per_type` is how many files of each type to take, or `all`, eg: just test-fuzz-incoming all. `dir` defaults to a clone, beside this folder, of https://github.com/social-web-foundation/activitypub-fuzz-data
+test-fuzz-incoming per_type="4" dir=(justfile_directory() + "/../activitypub-fuzz-data"):
+	#!/usr/bin/env bash
+	set -euo pipefail
+	[ -d "{{dir}}" ] || { echo "No folder {{dir}}: clone https://github.com/social-web-foundation/activitypub-fuzz-data there, or pass another folder as the second argument" >&2; exit 1; }
+	AP_FUZZ_DIR="{{dir}}" AP_FUZZ_PER_TYPE="{{per_type}}" just test forks/activity_pub/test/activity_pub/fuzz/incoming_fuzz_test.exs
 
 test-federation-lib *args=ap_lib: services _test-dance-positions
 	just test_run {{args}}
