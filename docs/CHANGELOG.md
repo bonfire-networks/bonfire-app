@@ -30,6 +30,19 @@ SPDX-License-Identifier: CC0-1.0
   - An upcoming events widget, which can show the events of one circle, and can be embedded on other websites as an agenda, rows or tiles. See the [embedded widgets guide](user_guides/embedded-widgets.md)
   - Built together with [Lauti](https://lauti.org/) and coordinated with Mobilizon, following [FEP-8a8e](https://w3id.org/fep/8a8e), [FEP-1cdb](https://codeberg.org/fediverse/fep/src/branch/main/fep/1cdb/fep-1cdb.md) (who attends and who sees it) and [FEP-2fa1](https://fediverse.codeberg.page/fep/fep/2fa1/) (categories)
 
+- ✨ Invite people to groups and events, and share posts that aren't public (thanks @mayel):
+  - Invite people and circles to a group, as for events. They get a notification and choose whether to join
+  - Make an invite link for a group or an event, even one that is invite-only or asks to approve people. You choose how many times it can be used and when it expires, and can delete it any time. People who open it see the group or event, then can join or answer without waiting for approval
+  - On an invite-only instance, one link can invite to both, if you have permission to invite people to the instance. Someone without an account can sign up from the link, and comes back to the group or event afterwards
+  - People on other instances can join a group or answer an event from their own account. People invited on other instances get an ActivityPub `Invite` if their software is known to read one, and otherwise (eg. on Mastodon) a direct message with a link [#574](https://github.com/bonfire-networks/bonfire-app/issues/574)
+  - Event organisers and group moderators can who was invited and hasn't replied yet
+  - Anyone can share a public post, article or poll from its **Share** menu with the people you pick, who are notified and can read and reply
+  - Posters and those they permit can create a private link for a post that isn't public, which lets anyone who has it read the post, even without an account. It can have an expiry date and a limit on uses, and deleting it stops it working
+
+- ✨ Show a QR code for a profile, group, topic, event, post or comment from its menu, or for an invite to the instance or to an event or group, which people can scan with their phone. 
+  - Download one as an SVG image that stays sharp at any size, eg. to print on a poster. 
+  - Admins can set another style for QR codes in config: the default fire colours, black and white with an icon, plain, or a module of their own (thanks @mayel)
+
 - ✨ Media and uploads (thanks @mayel):
   - Images, videos and other files attached to direct messages from other servers are now stored on this instance, so the sender's server can no longer know when each recipient opens them or log their IP address. A file that can't be downloaded stays a link to the sender's server. Admins set how many files get downloaded at once in the background with `QUEUE_SIZE_REMOTE_MEDIA` (1 by default)
   - Admins choose which other media from other servers this instance keeps a copy of, for each kind of media
@@ -57,6 +70,7 @@ SPDX-License-Identifier: CC0-1.0
   - The groups page opens on the updates from your groups, with a tile for each group to see only its posts, and a button to the directory. If you haven't joined any, it opens on the directory
   - The group header is calmer, and now starts open in groups you joined. **Fold group headers** in your settings folds it again
   - The composer lists the groups and topics where you can post, with their pictures, and keeps the audience you chose when you switch between them
+  - In a group's settings, inviting people replaces **Add member**, which made someone a member without asking them (thanks @mayel)
 
 - 💅 The composer (thanks @ivanminutillo):
   - Each audience has a one-line explanation, and topics are listed under their group
@@ -83,6 +97,8 @@ SPDX-License-Identifier: CC0-1.0
 - 💅 The emoji picker opens as a sheet on phones, has emoji names in 28 languages, and loads its list from your instance instead of another company's server (thanks @ivanminutillo)
 - 💅 Writing a direct message is simpler: one search field, with the people you picked inside it. On desktop, **New Message** takes the place of **Compose** in the sidebar on message pages (thanks @ivanminutillo)
 - 💅 Posts in feeds are calmer: the "boosted", "liked" and "pinned" lines are smaller, and post titles stand out more. Clicking the handle of someone from another server opens their profile here (thanks @ivanminutillo)
+- 💅 The boost menu of a post is now called **Share**, and **Copy link** moved there from the **More actions** menu (thanks @mayel)
+- 💅 An invite link that has expired, was used up or doesn't exist now says so on the sign-up page, and offers a way to ask for a new one when the instance has a contact email or an external sign-up page (thanks @mayel)
 - 💅 Visitors who aren't signed in and open a post from another server are sent to the original (thanks @mayel)
 - 📝 An account can have 4 profiles by default (instead of 6), but admins, and people whose role can invite others (like moderators), can have more (thanks @mayel)
 - 📝 Groups that only local people may join no longer accept requests to join from other servers (thanks @mayel)
@@ -102,7 +118,6 @@ SPDX-License-Identifier: CC0-1.0
 
 ### Fixed
 
-- 🔒 More checks on poll votes (thanks @mayel)
 - 🐛 A verified link shows as verified only on the profile of the person it was verified for, not of everyone who added the same link (thanks @mayel)
 - 🐛 Line breaks in a post are kept on its page, on other servers and in apps, and no longer show as double line breaks on Mastodon [#2737](https://github.com/bonfire-networks/bonfire-app/issues/2737) (thanks @DeadSuperHero and @mayel)
 - 🐛 In the list of direct messages, old conversations with a new reply could be missing and others could show twice (thanks @ivanminutillo)
@@ -117,7 +132,10 @@ SPDX-License-Identifier: CC0-1.0
 - 🐛 Deleting a video or document no longer leaves its thumbnail in storage (thanks @mayel)
 - 🐛 A video from a link whose preview image also gave its alt text (eg. from Facebook) failed to show. It now shows, with that image as its poster (thanks @mayel)
 - 🐛 A link preview naming its author's fediverse account failed to show when that account lists its verified domains as a single domain rather than a list (thanks @mayel)
+- 🐛 An incoming activity (eg. a follow, like, boost or block) that failed the first time, such as when another server didn't respond, was lost: the retry took it for a duplicate. Retries now process it (thanks @mayel)
 - 🐛 More incoming activities that can never succeed were retried and shown as errors: one asking for something the sender isn't allowed to do, a boost of a post that isn't public, a request to join a group hosted elsewhere, one relayed for something this instance had since deleted, an undo of something never received, a post served from a server that doesn't own it, or an activity of a type no extension handles. They now stop at once, and Federation Status shows them as cancelled, with a reason in your language that names what was missing (thanks @mayel)
+- 🐛 Activities and posts from other servers were lost when they used valid but unusual ActivityPub: several actors, objects or types, links or embedded objects where an address is usual, an attachment that is only an address, an emoji with no name, a poll option given by its address, or an author other than the actor. Found with the [10,000 test documents](https://github.com/social-web-foundation/activitypub-fuzz-data) of the Social Web Foundation (thanks @mayel)
+- 🐛 A private message replying to a post this instance doesn't have couldn't be saved. It now arrives, and waits for that post (thanks @mayel)
 - 🐛 Bad links, often from bots, showed an error or made the instance do work for nothing: a history, circle or reply link with a missing or made-up id, a Mastodon API status link with a made-up id, a GraphQL activity or object lookup with a missing or made-up id, an RSS or Atom link to the feed of someone who doesn't exist, a made-up page under `/public/`, a user directory link for an instance this one doesn't know, or a feed link with a page cursor the feed can't use. They now get "not found" (or "bad request" for the cursor) before any work is done for them (thanks @mayel)
 - 🐛 An app signed in with a login whose app registration had since been deleted got a server error on every request, so it never asked to sign in again. It now gets "unauthorized" (thanks @mayel)
 - 🚀 The feed of all known groups timed out on a busy instance when showing only local groups. It now loads quickly (thanks @mayel)
