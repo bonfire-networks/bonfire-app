@@ -3,6 +3,12 @@
 
 Creating, reading and listing native events (`Bonfire.Gatherings.Event`).
 
+# `accept_invite_link`
+
+Invites someone who used an invite link to the event that `inviter` made (`Bonfire.Invite.Links.use_link/2`), as `Bonfire.Gatherings.RSVPs.invite/4` does by name, with the same checks. They then answer it themselves.
+
+Returns `{:ok, %{invited: true}}`, with `already: true` for someone who was invited or has answered. Refused for an event hosted elsewhere, as only its host offers invitations.
+
 # `ap_publish_activity`
 
 Builds the activity that sends an event made here: its `Create`, or an `Update` for the verbs `:update` and `:edit`, with the event as an FEP-8a8e `Event`.
@@ -44,6 +50,12 @@ Reads the event's loaded `time_span` and queries nothing, so preload it first: i
 # `indexing_object_format`
 
 The document `Bonfire.Search` indexes for an event, under its own type: its name, summary and body, its creator, and its place. Loads only what isn't loaded yet; given a bare pointer, loads the event first, as a pointer has no place mixin.
+
+# `invite`
+
+# `invite_link_preview`
+
+What an invite link to the event says about it (`Bonfire.Invite.Links.invitation/2`): its name, and whether the person organises it, was invited or has answered. Checks no boundary, as whoever holds the link may read the event.
 
 # `known_timezone`
 

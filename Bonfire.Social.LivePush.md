@@ -44,6 +44,10 @@ The payload carries `feed_ids` like `:new_activity` does, so a subscriber that t
 
 Tells whoever has these feeds open that each has one more unseen item: here, or from `Bonfire.Notify.FanOut` for who is still to be told when that extension is installed.
 
+# `placeholder_filled`
+
+Tells anyone who has the thread open that the post `id`, which was missing from it, can now be shown in its place (`Bonfire.Social.Threads.placeholder_filled/1`). `emit_live/3` pushes the post too, but while it is still being created.
+
 # `prepare_activity`
 
 Preloads an activity to the point where it can be displayed.
@@ -57,6 +61,10 @@ The date a scheduled object's id carries, or nil if it is not dated in the futur
 # `scheduled_for_later?`
 
 Whether the object (or the activity's own object) has an id dated in the future, so reads hide it until then.
+
+# `set_counter`
+
+Tells whoever has this feed's badge open how many unseen items it has left, once some of them were read.
 
 ---
 

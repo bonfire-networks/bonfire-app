@@ -61,6 +61,10 @@ Sends a confirmation email for user signup.
   - `account`: The `%Account{}` struct for the user.
   - `opts`: Options including `:redirect_uri` for deep-linking back to mobile apps after confirmation.
 
+# `test_email`
+
+Builds the email an admin sends themselves to check that this instance can send email. Uses the template of the confirmation email, as that is the one new people need to receive.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

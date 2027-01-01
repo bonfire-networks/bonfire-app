@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-167147E1.js"></script>
+    <script defer src="dist/sidebar_items-766C83D4.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -109,7 +109,7 @@ Bonfire
 
 
 
-      <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_link_schema.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+      <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/schemas/invite_link_schema.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -179,6 +179,26 @@ Bonfire
 
     </div>
 
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_maker_and_object/3" data-no-tooltip="" translate="no">put_maker_and_object(changeset, maker, object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets who made the link and the group or event it is for (nil for an invite to the instance). Neither is cast, as they aren't the form's to say.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#put_with_read/2" data-no-tooltip="" translate="no">put_with_read(changeset, read?)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Sets whether whoever has the link can read what it is for. Not cast either.</p></div>
+
+    </div>
+
 </div>
 
   </section>
@@ -203,7 +223,7 @@ Bonfire
       <h1 class="signature" translate="no">t()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_link_schema.ex#L10" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/schemas/invite_link_schema.ex#L11" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -216,14 +236,20 @@ Bonfire
 
           <pre translate="no"><span class="attribute">@type</span> t() :: %Bonfire.InviteLink{
   __meta__: <a href="https://ecto.hexdocs.pm/3.15.0/Ecto.Schema.Metadata.html#t:t/0">Ecto.Schema.Metadata.t</a>(),
+  created: <a href="https://ecto.hexdocs.pm/3.15.0/Ecto.Schema.html#t:has_one/1">Ecto.Schema.has_one</a>(<a href="Bonfire.Data.Social.Created.html#t:t/0">Bonfire.Data.Social.Created.t</a>()) | nil,
+  creator: <a href="https://ecto.hexdocs.pm/3.15.0/Ecto.Schema.html#t:has_one/1">Ecto.Schema.has_one</a>(<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">any</a>()) | nil,
   id: Needle.UID.t() | nil,
   max_days_valid: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">integer</a>() | nil,
-  max_uses: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">integer</a>() | nil
+  max_uses: <a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">integer</a>() | nil,
+  object: <a href="https://ecto.hexdocs.pm/3.15.0/Ecto.Schema.html#t:belongs_to/1">Ecto.Schema.belongs_to</a>(Needle.Pointer.t()) | nil,
+  object_id: Needle.UID.t() | nil,
+  with_read: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>() | nil,
+  with_signup: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>() | nil
 }</pre>
 
       </div>
 
-<h2 id="t:t/0-fields" class="section-heading"><a href="#t:t/0-fields" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Fields</span></h2><ul><li><p><code class="inline">id</code> (<code class="inline">Needle.UID.t() | nil</code>)</p></li><li><p><code class="inline">max_uses</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">max_days_valid</code> (<code class="inline">integer() | nil</code>)</p></li></ul>
+<h2 id="t:t/0-fields" class="section-heading"><a href="#t:t/0-fields" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Fields</span></h2><ul><li><p><code class="inline">id</code> (<code class="inline">Needle.UID.t() | nil</code>)</p></li><li><p><code class="inline">max_uses</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">max_days_valid</code> (<code class="inline">integer() | nil</code>)</p></li><li><p><code class="inline">object</code> (<code class="inline">Ecto.Schema.belongs_to(Needle.Pointer.t()) | nil</code>)</p></li><li><p><code class="inline">object_id</code> (<code class="inline">Needle.UID.t() | nil</code>)</p></li><li><p><code class="inline">with_signup</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">with_read</code> (<code class="inline">boolean() | nil</code>)</p></li><li><p><code class="inline">created</code> (<code class="inline">Ecto.Schema.has_one(Bonfire.Data.Social.Created.t()) | nil</code>)</p></li><li><p><code class="inline">creator</code> (<code class="inline">Ecto.Schema.has_one(any()) | nil</code>)</p></li></ul>
   </section>
 </section>
 
@@ -251,7 +277,7 @@ Bonfire
       <h1 class="signature" translate="no">changeset(obj \\ %InviteLink{}, params)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_link_schema.ex#L17" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/schemas/invite_link_schema.ex#L28" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -273,7 +299,7 @@ Bonfire
       <h1 class="signature" translate="no">delete(struct, key)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_link_schema.ex#L2" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/schemas/invite_link_schema.ex#L2" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -297,7 +323,7 @@ Bonfire
       <h1 class="signature" translate="no">get(struct, key, default \\ nil)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_link_schema.ex#L2" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/schemas/invite_link_schema.ex#L2" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -319,7 +345,7 @@ Bonfire
       <h1 class="signature" translate="no">put(struct, key, val)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_link_schema.ex#L2" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/schemas/invite_link_schema.ex#L2" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -329,6 +355,50 @@ Bonfire
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="put_maker_and_object/3">
+
+  <div class="detail-header">
+    <a href="#put_maker_and_object/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_maker_and_object(changeset, maker, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/schemas/invite_link_schema.ex#L33" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets who made the link and the group or event it is for (nil for an invite to the instance). Neither is cast, as they aren't the form's to say.</p>
+  </section>
+</section>
+<section class="detail" id="put_with_read/2">
+
+  <div class="detail-header">
+    <a href="#put_with_read/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">put_with_read(changeset, read?)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/schemas/invite_link_schema.ex#L40" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Sets whether whoever has the link can read what it is for. Not cast either.</p>
   </section>
 </section>
 

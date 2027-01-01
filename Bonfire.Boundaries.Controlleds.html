@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-167147E1.js"></script>
+    <script defer src="dist/sidebar_items-766C83D4.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -208,6 +208,16 @@ Because it is a multimixin, a given object can have multiple ACLs applied. In th
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#grant_verbs/4" data-no-tooltip="" translate="no">grant_verbs(subject, object, verbs, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Allows a subject some verbs on an object, where no role fits, eg. what an invitation to a group or event lets someone do.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#has_any_acl?/2" data-no-tooltip="" translate="no">has_any_acl?(object, acl_ids)</a>
 
       </div>
@@ -386,11 +396,31 @@ Only call this as an admin or curator of the object.</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#remove_audience_acls/2" data-no-tooltip="" translate="no">remove_audience_acls(object, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Takes away whoever an object's current audience lets in, before giving it another: the visibility ACLs of any preset, the &quot;people I follow&quot; ACL, and custom boundaries. Read from the object rather than from the preset the caller believes it has, since personal and custom ACLs match no preset.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#remove_role/4" data-no-tooltip="" translate="no">remove_role(subject_id, object, role, opts \\ [])</a>
 
       </div>
 
         <div class="summary-synopsis"><p>Removes a role a subject was granted on an object, undoing <a href="#grant_role/4"><code class="inline">grant_role/4</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#remove_verbs/4" data-no-tooltip="" translate="no">remove_verbs(subject, object, verbs, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Takes back verbs that <a href="#grant_verbs/4"><code class="inline">grant_verbs/4</code></a> allowed a subject on an object. What denies them stays, and so does what a circle they are in allows. Needs the same <code class="inline">opts</code>, and never creates the object's custom ACL.</p></div>
 
     </div>
 
@@ -451,7 +481,7 @@ Only checks non-preset (per-object) ACLs.</p></div>
       <h1 class="signature" translate="no">add_acls(object, acls, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L656" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L698" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -522,7 +552,7 @@ Only checks non-preset (per-object) ACLs.</p></div>
       <h1 class="signature" translate="no">do_add_acls(object, acl)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L664" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L706" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -544,7 +574,7 @@ Only checks non-preset (per-object) ACLs.</p></div>
       <h1 class="signature" translate="no">do_remove_acls(object, acls)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L628" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L670" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -591,7 +621,7 @@ Only checks non-preset (per-object) ACLs.</p></div>
       <h1 class="signature" translate="no">grant_role(subject_id, object, role, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L742" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L784" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -602,6 +632,30 @@ Only checks non-preset (per-object) ACLs.</p></div>
 
 <p>Grants a role to a subject for an object.</p><h2 id="grant_role/4-examples" class="section-heading"><a href="#grant_role/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">grant_role</span><span class="p" data-group-id="group-1">(</span><span class="n">subject_id</span><span class="p">,</span><span class="w"> </span><span class="n">object</span><span class="p">,</span><span class="w"> </span><span class="ss">:editor</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="p" data-group-id="group-2">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">Grant</span><span class="p" data-group-id="group-3">{</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="grant_verbs/4">
+
+    <span id="grant_verbs/3"></span>
+
+  <div class="detail-header">
+    <a href="#grant_verbs/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">grant_verbs(subject, object, verbs, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L836" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Allows a subject some verbs on an object, where no role fits, eg. what an invitation to a group or event lets someone do.</p><p>Granted on the object's own (custom) ACL, created if it has none, so <code class="inline">opts</code> need <code class="inline">current_user:</code> (who may configure the object) or <code class="inline">skip_boundary_check: true</code>, else <code class="inline">{:error, :not_permitted}</code>. <a href="#remove_verbs/4"><code class="inline">remove_verbs/4</code></a> takes them back.</p>
   </section>
 </section>
 <section class="detail" id="has_any_acl?/2">
@@ -735,7 +789,7 @@ Only call this as an admin or curator of the object.</p><h2 id="list_acls_on_obj
       <h1 class="signature" translate="no">list_objects_with_followers_grants(object_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L499" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L541" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -928,7 +982,7 @@ this returns the full set of ACL IDs, enabling set-based visibility matching
       <h1 class="signature" translate="no">may_configure?(user, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L681" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L723" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -950,7 +1004,7 @@ this returns the full set of ACL IDs, enabling set-based visibility matching
       <h1 class="signature" translate="no">object_has_followers_grant?(object_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L563" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L605" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -974,7 +1028,7 @@ this returns the full set of ACL IDs, enabling set-based visibility matching
       <h1 class="signature" translate="no">regrant_role(subject_id, object, role, revoke_previous_roles, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L761" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L803" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -999,7 +1053,7 @@ this returns the full set of ACL IDs, enabling set-based visibility matching
       <h1 class="signature" translate="no">remove_acls(object, acls, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L600" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L642" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1021,7 +1075,7 @@ this returns the full set of ACL IDs, enabling set-based visibility matching
       <h1 class="signature" translate="no">remove_all_acls(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L637" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L679" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1031,6 +1085,30 @@ this returns the full set of ACL IDs, enabling set-based visibility matching
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="remove_audience_acls/2">
+
+    <span id="remove_audience_acls/1"></span>
+
+  <div class="detail-header">
+    <a href="#remove_audience_acls/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remove_audience_acls(object, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L482" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Takes away whoever an object's current audience lets in, before giving it another: the visibility ACLs of any preset, the &quot;people I follow&quot; ACL, and custom boundaries. Read from the object rather than from the preset the caller believes it has, since personal and custom ACLs match no preset.</p><p>Keeps what doesn't come from the chosen audience: the author's own access, blocks, locks and hides, a group's ACLs, joining an event, people added individually, and denial-only ACLs (a reply shares its parent's, so dropping one could readmit someone).</p>
   </section>
 </section>
 <section class="detail" id="remove_role/4">
@@ -1045,7 +1123,7 @@ this returns the full set of ACL IDs, enabling set-based visibility matching
       <h1 class="signature" translate="no">remove_role(subject_id, object, role, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L782" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L824" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1056,6 +1134,30 @@ this returns the full set of ACL IDs, enabling set-based visibility matching
 
 <p>Removes a role a subject was granted on an object, undoing <a href="#grant_role/4"><code class="inline">grant_role/4</code></a>.</p><p>Unlike granting, this never creates the object's custom ACL: with no custom ACL there is no bespoke grant to take back.</p><h2 id="remove_role/4-examples" class="section-heading"><a href="#remove_role/4-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">remove_role</span><span class="p" data-group-id="group-1">(</span><span class="n">subject_id</span><span class="p">,</span><span class="w"> </span><span class="n">object</span><span class="p">,</span><span class="w"> </span><span class="ss">:editor</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="p" data-group-id="group-2">[</span><span class="ss">ok</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">Grant</span><span class="p" data-group-id="group-3">{</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="remove_verbs/4">
+
+    <span id="remove_verbs/3"></span>
+
+  <div class="detail-header">
+    <a href="#remove_verbs/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">remove_verbs(subject, object, verbs, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L844" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Takes back verbs that <a href="#grant_verbs/4"><code class="inline">grant_verbs/4</code></a> allowed a subject on an object. What denies them stays, and so does what a circle they are in allows. Needs the same <code class="inline">opts</code>, and never creates the object's custom ACL.</p>
   </section>
 </section>
 <section class="detail" id="subject_has_verb_on_object?/3">
@@ -1091,7 +1193,7 @@ Only checks non-preset (per-object) ACLs.</p>
       <h1 class="signature" translate="no">visibility_for(acl_ids, followers_grant?)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L533" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L575" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1113,7 +1215,7 @@ Only checks non-preset (per-object) ACLs.</p>
       <h1 class="signature" translate="no">visibility_on_objects(object_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L517" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_boundaries/blob/main/lib/controlleds.ex#L559" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

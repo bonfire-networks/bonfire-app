@@ -91,6 +91,10 @@ What software a remote host runs, as `%{name:, version:}` with the name lowercas
 
 Answered from what any earlier nodeinfo fetch learned (`scrape_nodeinfo/2` remembers it, whatever it was fetched for), else fetched once. A host whose nodeinfo gave nothing is remembered as such for a shorter time (`config :activity_pub, :nodeinfo_unknown_expiry`), so it isn't asked on every call, and one that was briefly down is asked again later.
 
+# `version_supported?`
+
+Whether a server's software, as `software/2` answers it, is in a map of software name to the minimum version, or `:any` for all versions (such as `config :activity_pub, :rfc9421_software`). As in semver, a pre-release comes before its release: a minimum of "1.2.0" leaves out "1.2.0-rc.1", and one of "1.2.0-rc.2" takes that, later ones and "1.2.0". When either isn't semver, they are compared by their numbers, however many ("26.12", "v1.2.3", "1.2.0.4"), then by the pre-release named after them ("4.3.0beta1", "1.2.0_rc1"). One with no version number in it ("develop", a commit) counts only for `:any`.
+
 # `written_off_reason`
 
 Why requests to a host we have given up on are refused: which host, since when, and when it will next be probed.

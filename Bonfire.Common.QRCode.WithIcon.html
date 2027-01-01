@@ -8,11 +8,11 @@
     <meta name="project" content="Bonfire v1.2.0-community-rc.1">
 
 
-    <title>Bonfire.Gatherings.RSVP.Invited — Bonfire v1.2.0-community-rc.1</title>
+    <title>Bonfire.Common.QRCode.WithIcon — Bonfire v1.2.0-community-rc.1</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-167147E1.js"></script>
+    <script defer src="dist/sidebar_items-766C83D4.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -97,19 +97,19 @@ Bonfire
 <div id="top-content">
   <div class="heading-with-actions top-heading">
     <h1>
-      <span translate="no">Bonfire.<wbr />Gatherings.<wbr />RSVP.<wbr />Invited</span> 
+      <span translate="no">Bonfire.<wbr />Common.<wbr />QRCode.<wbr />WithIcon</span> 
       <small class="app-vsn" translate="no">(Bonfire v1.2.0-community-rc.1)</small>
 
     </h1>
 
-<a href="Bonfire.Gatherings.RSVP.Invited.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+<a href="Bonfire.Common.QRCode.WithIcon.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
   <i class="ri-markdown-line" aria-hidden="true"></i>
   <span class="sr-only">Copy Markdown</span>
 </a>
 
 
 
-      <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/schemas/rsvp/invited.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
+      <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/qr_code/with_icon.ex#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>The invitation to an event: a <a href="Needle.Virtual.html"><code class="inline">Needle.Virtual</code></a> with an <code class="inline">Edge</code> (the invited person as subject, the event as object), as <code class="inline">Going</code> is. The activity's subject is the person who invited, not the edge's. It is not an answer, so it has no count and no total view; the person's answer replaces it.</p>
+<p>Draws a QR code in black and white with an icon in the middle, as part of the image, so that saved and printed copies have it too. Without an icon, it is an ordinary black and white code.</p><p>The icon goes in a round space. The squares it takes away are made up for by a higher level of error correction, which makes the code a little denser. Around the code is only the empty margin of 4 squares that the QR standard asks for.</p><p>Another style can draw its codes with <a href="#svg/3"><code class="inline">svg/3</code></a>, to only choose the colours (as <a href="Bonfire.Common.QRCode.PixelFire.html"><code class="inline">Bonfire.Common.QRCode.PixelFire</code></a> does).</p>
     </section>
 
 </div>
@@ -137,33 +137,51 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#changeset/2" data-no-tooltip="" translate="no">changeset(invited \\ %Invited{}, params)</a>
+        <a href="#clear_middle/1" data-no-tooltip="" translate="no">clear_middle(dark_squares)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The code's <a href="#dark_squares/1"><code class="inline">dark_squares/1</code></a> with a round space in the middle, for an icon.</p></div>
 
     </div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#delete/2" data-no-tooltip="" translate="no">delete(struct, key)</a>
+        <a href="#dark_squares/1" data-no-tooltip="" translate="no">dark_squares(map)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The code's squares as rows of booleans, true for a dark one, without any margin.</p></div>
 
     </div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#get/3" data-no-tooltip="" translate="no">get(struct, key, default \\ nil)</a>
+        <a href="#light/0" data-no-tooltip="" translate="no">light()</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The colour of the light squares.</p></div>
 
     </div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#put/3" data-no-tooltip="" translate="no">put(struct, key, val)</a>
+        <a href="#pixels/2" data-no-tooltip="" translate="no">pixels(dark_squares, colour)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The whole picture, margin included, as rows of colours, given the code's <a href="#dark_squares/1"><code class="inline">dark_squares/1</code></a> and the function for their colour (see <a href="#svg/3"><code class="inline">svg/3</code></a>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#svg/3" data-no-tooltip="" translate="no">svg(text, opts, colour)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>As <code class="inline">svg/2</code>, with the colour of each dark square given by <code class="inline">colour</code>, a function of its column, its row and the width of the code in squares. Every colour must be dark enough to contrast with white.</p></div>
 
     </div>
 
@@ -181,19 +199,17 @@ Bonfire
     </h2>
 
     <div class="functions-list">
-<section class="detail" id="changeset/2">
-
-    <span id="changeset/1"></span>
+<section class="detail" id="clear_middle/1">
 
   <div class="detail-header">
-    <a href="#changeset/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#clear_middle/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">changeset(invited \\ %Invited{}, params)</h1>
+      <h1 class="signature" translate="no">clear_middle(dark_squares)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/schemas/rsvp/invited.ex#L16" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/qr_code/with_icon.ex#L66" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -202,20 +218,20 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>The code's <a href="#dark_squares/1"><code class="inline">dark_squares/1</code></a> with a round space in the middle, for an icon.</p>
   </section>
 </section>
-<section class="detail" id="delete/2">
+<section class="detail" id="dark_squares/1">
 
   <div class="detail-header">
-    <a href="#delete/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#dark_squares/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">delete(struct, key)</h1>
+      <h1 class="signature" translate="no">dark_squares(map)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/schemas/rsvp/invited.ex#L3" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/qr_code/with_icon.ex#L56" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -224,22 +240,20 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>The code's squares as rows of booleans, true for a dark one, without any margin.</p>
   </section>
 </section>
-<section class="detail" id="get/3">
-
-    <span id="get/2"></span>
+<section class="detail" id="light/0">
 
   <div class="detail-header">
-    <a href="#get/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#light/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">get(struct, key, default \\ nil)</h1>
+      <h1 class="signature" translate="no">light()</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/schemas/rsvp/invited.ex#L3" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/qr_code/with_icon.ex#L53" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -248,20 +262,20 @@ Bonfire
 
   <section class="docstring">
 
-
+<p>The colour of the light squares.</p>
   </section>
 </section>
-<section class="detail" id="put/3">
+<section class="detail" id="pixels/2">
 
   <div class="detail-header">
-    <a href="#put/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+    <a href="#pixels/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
-      <h1 class="signature" translate="no">put(struct, key, val)</h1>
+      <h1 class="signature" translate="no">pixels(dark_squares, colour)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_gatherings/blob/main/lib/schemas/rsvp/invited.ex#L3" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/qr_code/with_icon.ex#L77" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -270,7 +284,29 @@ Bonfire
 
   <section class="docstring">
 
+<p>The whole picture, margin included, as rows of colours, given the code's <a href="#dark_squares/1"><code class="inline">dark_squares/1</code></a> and the function for their colour (see <a href="#svg/3"><code class="inline">svg/3</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="svg/3">
 
+  <div class="detail-header">
+    <a href="#svg/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">svg(text, opts, colour)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_common/blob/main/lib/qr_code/with_icon.ex#L30" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>As <code class="inline">svg/2</code>, with the colour of each dark square given by <code class="inline">colour</code>, a function of its column, its row and the width of the code in squares. Every colour must be dark enough to contrast with white.</p><p>The icon is in <code class="inline">opts[:icon_colour]</code>, or else black.</p>
   </section>
 </section>
 

@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-167147E1.js"></script>
+    <script defer src="dist/sidebar_items-766C83D4.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -130,6 +130,16 @@ Bonfire
   <h3>
     <a href="#functions">Functions</a>
   </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#accept_invite_link/4" data-no-tooltip="" translate="no">accept_invite_link(person, group, inviter, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lets in someone who used an invite link to the group that <code class="inline">inviter</code> made (<a href="Bonfire.Invite.Links.html#use_link/2"><code class="inline">Bonfire.Invite.Links.use_link/2</code></a>), whether the group reviews joins or takes only invited people.</p></div>
+
+    </div>
 
     <div class="summary-row">
       <div class="summary-signature">
@@ -627,6 +637,26 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#invite/4" data-no-tooltip="" translate="no">invite(inviter, person, group, opts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Invites someone to the group by name (called by <a href="Bonfire.Invite.Links.Invitations.html"><code class="inline">Bonfire.Invite.Links.Invitations</code></a>): they are allowed to join, whether the group reviews joins or takes only invited people, and are told in their notifications. Unlike with a link, which they chose to use, they aren't a member until they join. Inviting them again is the same invitation.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#invite_link_preview/2" data-no-tooltip="" translate="no">invite_link_preview(group, person)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What the page of an invite link to the group shows (<a href="Bonfire.Invite.Links.html#invitation/2"><code class="inline">Bonfire.Invite.Links.invitation/2</code></a>): the group with what its name, picture and address need, and whether the person is already a member. Checks no boundary, as whoever holds the link may see what it is for.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#join_and_follow_group/3" data-no-tooltip="" translate="no">join_and_follow_group(current_user, group_or_id, opts \\ [])</a>
 
       </div>
@@ -696,6 +726,16 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#list_invited/2" data-no-tooltip="" translate="no">list_invited(user, group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The people invited to the group by name who haven't joined yet, for someone who may invite to it (<a href="#may_invite?/2"><code class="inline">may_invite?/2</code></a>); an empty list for anyone else. <code class="inline">group</code> has <code class="inline">character: [:peered]</code> preloaded by the caller.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#list_joined_groups/2" data-no-tooltip="" translate="no">list_joined_groups(current_user, opts \\ [])</a>
 
       </div>
@@ -749,6 +789,16 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       </div>
 
         <div class="summary-synopsis"><p>This instance's groups as <code class="inline">{value, name}</code> options for a settings select, after an empty option (named by the <code class="inline">:no_value_label</code> opt) that picks none.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#may_invite?/2" data-no-tooltip="" translate="no">may_invite?(user, group)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether to offer <code class="inline">user</code> to invite people to <code class="inline">group</code> (<a href="#invite/4"><code class="inline">invite/4</code></a>): they hold <code class="inline">:invite</code> on it, it is hosted here, and bonfire_invite_links is there to do it. <code class="inline">group</code> has <code class="inline">character: [:peered]</code> preloaded by the caller.</p></div>
 
     </div>
 
@@ -891,6 +941,16 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       </div>
 
         <div class="summary-synopsis"><p>Returns (or creates) the moderators circle for a group.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#my_membership_state/3" data-no-tooltip="" translate="no">my_membership_state(subject, group, membership_slug)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The subject's standing in one group, for its own page: as <a href="#my_membership_states/2"><code class="inline">my_membership_states/2</code></a>, plus <code class="inline">:invited</code> for someone who may join a group that is otherwise closed to them, or reviews who joins. Else <code class="inline">false</code>.</p></div>
 
     </div>
 
@@ -1246,6 +1306,30 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
     </h2>
 
     <div class="functions-list">
+<section class="detail" id="accept_invite_link/4">
+
+    <span id="accept_invite_link/3"></span>
+
+  <div class="detail-header">
+    <a href="#accept_invite_link/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">accept_invite_link(person, group, inviter, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1969" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lets in someone who used an invite link to the group that <code class="inline">inviter</code> made (<a href="Bonfire.Invite.Links.html#use_link/2"><code class="inline">Bonfire.Invite.Links.use_link/2</code></a>), whether the group reviews joins or takes only invited people.</p><p>Someone here becomes a member and a follower: <code class="inline">{:ok, %{member: true}}</code>. Someone on another instance is allowed to join, and does so from their own account: <code class="inline">{:ok, %{invited: true}}</code>. <code class="inline">already: true</code> is added when there was nothing to do.</p><p>Refused if the inviter may not <code class="inline">:invite</code> to the group, if the group (or the instance) has blocked the person, as a silence doesn't deny joining, and for a group hosted elsewhere, which its own instance decides on.</p>
+  </section>
+</section>
 <section class="detail" id="accept_join_request/3">
 
     <span id="accept_join_request/2"></span>
@@ -1258,7 +1342,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">accept_join_request(admin, request_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2028" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2224" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1282,7 +1366,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">add_member(admin, group_or_id, user_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2470" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2666" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1306,7 +1390,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">add_moderator(admin, group_or_id, user_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2729" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2928" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1329,7 +1413,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">ap_publish_activity(subject, verb, group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3709" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3923" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1351,7 +1435,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">ap_publish_activity(subject, verb, group, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3660" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3859" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1373,7 +1457,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">ap_receive_activity(actor, activity, object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3767" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4020" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1397,7 +1481,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">ap_receive_category_tags(tags, creator, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4425" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4743" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1423,7 +1507,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">apply_topic_choices(user, group, mode, topic_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L383" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L387" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1445,7 +1529,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">archived_groups(ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3510" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3709" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1467,7 +1551,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">archived_type(id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3503" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3702" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1491,7 +1575,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">attrs_prepare_tree(creator, attrs, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L902" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L906" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1513,7 +1597,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">attrs_with_username(attrs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1004" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1008" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1535,7 +1619,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">auto_bell_new_users?(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3078" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3277" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1557,7 +1641,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">auto_join_new_users?(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3062" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3261" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1579,7 +1663,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">bell_group(user, group_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3125" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3324" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1603,7 +1687,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">by_username(u, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L189" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L193" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1625,7 +1709,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">can_add_members?(user, group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2488" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2684" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1647,7 +1731,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">can_create_group?(current_user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3208" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3407" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1669,7 +1753,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">can_remove_post_from_group?(current_user, group_or_id, post)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2669" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2868" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1691,7 +1775,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">cancel_join_request(current_user, group_or_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2413" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2609" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1713,7 +1797,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">clean_username(input)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1098" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1102" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1737,7 +1821,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">collection_items(collection, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L80" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L84" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1761,7 +1845,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">collection_total(collection, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L139" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L143" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1783,7 +1867,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">convert(category, type, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L690" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L694" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1807,7 +1891,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">create(creator, attrs, is_local_or_opts \\ true)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L440" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L444" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1831,7 +1915,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">create_remote(attrs, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L470" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L474" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1875,7 +1959,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">filter_named(list)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3203" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3402" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1897,7 +1981,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">first_members(stereotype_by_group, limit)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2964" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3163" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1921,7 +2005,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">follow_and_maybe_join_group(current_user, group_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1999" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2195" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1943,7 +2027,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">follow_answered(follower, group, accepted?)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4036" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4354" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1965,7 +2049,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">follow_eligible?(membership)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2883" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3082" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1989,7 +2073,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">follow_group(current_user, group_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1948" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2144" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2015,7 +2099,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">followed_outbox_ids(user, excluding \\ [], limit \\ 500)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1799" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1818" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2037,7 +2121,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">format_actor(cat)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3655" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3854" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2061,7 +2145,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">get(id, filters_and_or_opts \\ [:default])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L180" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L184" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2083,7 +2167,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">get_archived(id_or_username)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3427" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3626" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2109,7 +2193,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">get_or_create_topic(attrs, creator \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4579" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4897" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2133,7 +2217,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">get_visible(id, current_user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3443" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3642" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2157,7 +2241,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">group_and_child_ids(category, subcategories \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3195" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3394" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2181,7 +2265,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">group_feed_ids(category, subcategories \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3172" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3371" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2205,7 +2289,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">group_feed_ids_with_subtopics(group, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3184" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3383" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2227,7 +2311,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">group_of_members_circle(circle_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2391" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2587" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2249,7 +2333,7 @@ adds the user to that circle. Because the grant is on the circle, every member o
       <h1 class="signature" translate="no">group_of_object(object_or_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1187" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1191" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2276,7 +2360,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">group_outbox_ids_query(scope, origin \\ nil, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1706" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1725" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2298,7 +2382,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">handle_remote_collection(map, entries)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4148" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4466" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2322,7 +2406,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">hard_delete(category, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3349" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3548" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2344,7 +2428,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">hosted_here?(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2786" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2985" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2368,7 +2452,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">ignore_join_request(admin, request_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2425" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2621" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2390,7 +2474,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">indexing_object_format(obj)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4778" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L5096" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2412,7 +2496,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">indexing_object_format_name(object)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4822" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L5140" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2434,7 +2518,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">indexing_object_format_parent(obj)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4801" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L5119" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2444,6 +2528,50 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="invite/4">
+
+  <div class="detail-header">
+    <a href="#invite/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">invite(inviter, person, group, opts)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2007" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Invites someone to the group by name (called by <a href="Bonfire.Invite.Links.Invitations.html"><code class="inline">Bonfire.Invite.Links.Invitations</code></a>): they are allowed to join, whether the group reviews joins or takes only invited people, and are told in their notifications. Unlike with a link, which they chose to use, they aren't a member until they join. Inviting them again is the same invitation.</p><p>Refused as <a href="#accept_invite_link/4"><code class="inline">accept_invite_link/4</code></a> is, and for someone who is already a member (<code class="inline">{:error, :already_member}</code>). Someone on another instance is told with an ActivityPub <code class="inline">Invite</code>, or a direct message with a link if their software doesn't read that (<a href="Bonfire.Invite.Links.Invitations.html#tell_by/3"><code class="inline">Bonfire.Invite.Links.Invitations.tell_by/3</code></a>, where <code class="inline">with_signup: true</code> lets them sign up here with it), and joins from their own account. They are refused for a group that doesn't federate (<code class="inline">{:error, :not_federated}</code>), which they couldn't reach.</p>
+  </section>
+</section>
+<section class="detail" id="invite_link_preview/2">
+
+  <div class="detail-header">
+    <a href="#invite_link_preview/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">invite_link_preview(group, person)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2105" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What the page of an invite link to the group shows (<a href="Bonfire.Invite.Links.html#invitation/2"><code class="inline">Bonfire.Invite.Links.invitation/2</code></a>): the group with what its name, picture and address need, and whether the person is already a member. Checks no boundary, as whoever holds the link may see what it is for.</p>
   </section>
 </section>
 <section class="detail" id="join_and_follow_group/3">
@@ -2458,7 +2586,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">join_and_follow_group(current_user, group_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1925" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1947" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2482,7 +2610,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">join_group(current_user, group_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1838" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1857" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2504,7 +2632,7 @@ Returns <code class="inline">{:ok, object, group_or_nil}</code> — the object c
       <h1 class="signature" translate="no">join_mode(preset_boundary)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2851" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3050" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2527,7 +2655,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">joined_group_ids(user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1817" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1836" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2551,7 +2679,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">leave_and_unfollow_group(current_user, group_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2173" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2369" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2575,7 +2703,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">leave_group(current_user, group_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2187" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2383" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2601,7 +2729,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">list(filters \\ [:default], opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L196" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L200" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2611,6 +2739,28 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="list_invited/2">
+
+  <div class="detail-header">
+    <a href="#list_invited/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_invited(user, group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2097" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The people invited to the group by name who haven't joined yet, for someone who may invite to it (<a href="#may_invite?/2"><code class="inline">may_invite?/2</code></a>); an empty list for anyone else. <code class="inline">group</code> has <code class="inline">character: [:peered]</code> preloaded by the caller.</p>
   </section>
 </section>
 <section class="detail" id="list_joined_groups/2">
@@ -2625,7 +2775,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">list_joined_groups(current_user, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1600" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1619" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2649,7 +2799,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">list_members(group_or_topic, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2995" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3194" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2673,7 +2823,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">list_topics_for_groups(groups, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L261" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L265" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2699,7 +2849,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">list_tree(filters \\ [:default, tree_max_depth: 2], opts \\ [limit: 100])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L210" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L214" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2721,7 +2871,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">listed_moderator?(actor, group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1173" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1177" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2745,7 +2895,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">local_group_options(current_value, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L225" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L229" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2755,6 +2905,28 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
   <section class="docstring">
 
 <p>This instance's groups as <code class="inline">{value, name}</code> options for a settings select, after an empty option (named by the <code class="inline">:no_value_label</code> opt) that picks none.</p><p>A <code class="inline">current_value</code> that isn't one of these groups (eg. a topic's id, a group's @username, or a remote group, stored before a select was offered) is added as an option, named after what it points to, or shown as is if nothing is found, so a form saved without touching the select keeps it.</p><p>Other opts (eg. <code class="inline">current_user</code>, <code class="inline">limit</code>, default 500) go to <a href="#list/2"><code class="inline">list/2</code></a>. Costs one query for the groups, plus one to name a current value that isn't among them.</p>
+  </section>
+</section>
+<section class="detail" id="may_invite?/2">
+
+  <div class="detail-header">
+    <a href="#may_invite?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">may_invite?(user, group)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2083" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether to offer <code class="inline">user</code> to invite people to <code class="inline">group</code> (<a href="#invite/4"><code class="inline">invite/4</code></a>): they hold <code class="inline">:invite</code> on it, it is hosted here, and bonfire_invite_links is there to do it. <code class="inline">group</code> has <code class="inline">character: [:peered]</code> preloaded by the caller.</p>
   </section>
 </section>
 <section class="detail" id="may_trigger_resync?/2">
@@ -2767,7 +2939,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">may_trigger_resync?(actor, group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1168" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1172" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2791,7 +2963,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">maybe_sync_remote_children(group, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1398" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1402" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2813,7 +2985,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">member?(current_user, group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2813" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3012" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2835,7 +3007,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">member_counts(groups)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2957" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3156" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2857,7 +3029,7 @@ Returns <code class="inline">&quot;free&quot;</code>, <code class="inline">&quot
       <h1 class="signature" translate="no">member_of_groups?(subject, group_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1562" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1566" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2880,7 +3052,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">member_role(current_user, group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2827" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3026" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2903,7 +3075,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">members_circle(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1121" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1125" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2925,7 +3097,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">members_count(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2943" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3142" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2947,7 +3119,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">members_left(pairs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2377" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2573" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2969,7 +3141,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">moderates?(user, topic)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2631" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2830" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2991,7 +3163,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">moderates_post_in?(user, group_or_id, post)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2682" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2881" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3013,7 +3185,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">moderation_recipients(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L433" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L437" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3035,7 +3207,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">moderators(category)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L429" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L433" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3057,7 +3229,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">moderators_circle(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1238" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1242" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3067,6 +3239,28 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
   <section class="docstring">
 
 <p>Returns (or creates) the moderators circle for a group.</p>
+  </section>
+</section>
+<section class="detail" id="my_membership_state/3">
+
+  <div class="detail-header">
+    <a href="#my_membership_state/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">my_membership_state(subject, group, membership_slug)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1608" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The subject's standing in one group, for its own page: as <a href="#my_membership_states/2"><code class="inline">my_membership_states/2</code></a>, plus <code class="inline">:invited</code> for someone who may join a group that is otherwise closed to them, or reviews who joins. Else <code class="inline">false</code>.</p><p><code class="inline">membership_slug</code> is the group's, as only those two kinds are asked about (one more boundary check, for people who aren't members). <code class="inline">group</code> has <code class="inline">character: [:peered]</code> preloaded by the caller: whether a group hosted elsewhere lets someone in is up to its origin.</p>
   </section>
 </section>
 <section class="detail" id="my_membership_states/2">
@@ -3079,7 +3273,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">my_membership_states(subject, group_ids)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1573" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1577" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3101,7 +3295,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">name_already_taken?(changeset)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1103" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1107" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3125,7 +3319,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">one(filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L173" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L177" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3147,7 +3341,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">pin_scopes(user, group_or_topic)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2641" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2840" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3171,7 +3365,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">preload_group(group, extra \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L168" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L172" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3193,7 +3387,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">put_attrs_with_parent_category(attrs, parent_category)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L988" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L992" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3215,7 +3409,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">put_generated_username(attrs, username)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1061" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1065" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3259,7 +3453,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">remote_parent(arg1, own_uri)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L543" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L547" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3281,7 +3475,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">remote_type(declarations)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L516" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L520" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3305,7 +3499,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">remove_member(admin, group_or_id, user_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2510" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2706" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3329,7 +3523,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">remove_moderator(admin, group_or_id, user_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2762" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2961" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3353,7 +3547,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">remove_post_from_group(current_user, group_or_id, post_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2577" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2776" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3375,7 +3569,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">reserve_topics(topics_attrs)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4634" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L4952" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3397,7 +3591,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">restore_remote(id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3416" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3615" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3419,7 +3613,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">roster_audience(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2892" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3091" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3441,7 +3635,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">roster_listed?(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L127" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L131" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3463,7 +3657,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">roster_visibility_slug(group)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2899" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3098" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3485,7 +3679,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">roster_visible?(group, viewer)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2910" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3109" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3531,7 +3725,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">search_groups(term, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1629" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1648" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3553,7 +3747,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">sensitive?(category)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L194" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L198" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3577,7 +3771,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">set_auto_bell_new_users(group_or_id, enabled, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3089" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3288" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3601,7 +3795,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">set_auto_join_new_users(group_or_id, enabled, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3132" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3331" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3623,7 +3817,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">soft_delete(c, opts)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3296" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3495" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3647,7 +3841,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">sync_remote_children(group, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1380" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1384" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3671,7 +3865,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">sync_remote_moderators(group, attributed_to, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1251" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1255" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3693,7 +3887,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">topic_choices(user, group, mode)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L294" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L298" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3717,7 +3911,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">try_several_usernames(attrs, original_username, try_username, attempt \\ 1)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1071" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1075" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3739,7 +3933,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">unarchive(c, user)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3387" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3586" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3763,7 +3957,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">unfollow_group(current_user, group_or_id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1983" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L2179" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3789,7 +3983,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">update(user \\ nil, category, attrs, is_local? \\ true)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3235" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3434" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3811,7 +4005,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">update_local_actor(cat, params)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3541" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3740" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3833,7 +4027,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">update_remote_actor(cat, params)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3574" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L3773" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3855,7 +4049,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">username_with_parent(arg1, name)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1017" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1021" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3877,7 +4071,7 @@ Returns a map of <code class="inline">%{group_id =&gt; true}</code>. Single quer
       <h1 class="signature" translate="no">with_moderators_resynced(group_or_object, action)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1310" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1314" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

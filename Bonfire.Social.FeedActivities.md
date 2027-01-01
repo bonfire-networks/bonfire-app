@@ -125,6 +125,15 @@ Marks all unseen items in a feed as seen for the current user.
     > mark_all_seen(feed_id, current_user: me)
     {:ok, number_of_marked_items}
 
+# `mark_thread_seen`
+
+Marks the unseen items of one thread in a feed as seen for the current user, including what started the thread (which `Bonfire.Social.Threads.mark_all_seen/2` leaves out).
+
+## Examples
+
+    > mark_thread_seen(:inbox, thread_id, current_user: me)
+    number_of_marked_items
+
 # `maybe_enqueue_notify`
 
 Enqueues one notify job for an activity that reaches someone's notifications, or nothing when it reaches nobody's.

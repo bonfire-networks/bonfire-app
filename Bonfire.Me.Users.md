@@ -367,6 +367,10 @@ Query for searching for users.
     > Bonfire.Me.Users.search_query("search_term")
     %Ecto.Query{}
 
+# `shared_responsibility?`
+
+Whether more than one person looks after the instance, as admin or moderator. Counted by account, as one person can have several profiles.
+
 # `transfer_to_account`
 
 Transfers a user profile from its current account to `target_account` by re-pointing its single (1:1) `Accounted` row. Does NOT touch the `shared_user` mixin, so the profile stays a Person (no Organisation conversion).

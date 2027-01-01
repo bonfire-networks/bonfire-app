@@ -86,6 +86,10 @@ Calls `fun` until it returns something other than `nil`, `false` or `[]`, up to 
 
 # `floki_submit`
 
+# `forwarded_to`
+
+Where the answer to a form post leads outside this instance: follows it to the page that forwards by itself (see `Bonfire.UI.Common.ExternalForward`), as a browser would, and returns that page's target.
+
 # `get_conn_render`
 
 The static render a browser gets from a GET of `path`, as a `PhoenixTest` session, with no LiveView connected.

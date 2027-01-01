@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-167147E1.js"></script>
+    <script defer src="dist/sidebar_items-766C83D4.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -177,6 +177,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#answer_invitation/3" data-no-tooltip="" translate="no">answer_invitation(client, member_id, answer)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Answers an invitation to a group (the <code class="inline">id</code> from <a href="#membership/2"><code class="inline">membership/2</code></a>) with <code class="inline">:accept</code> or <code class="inline">:reject</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#ap_id/1" data-no-tooltip="" translate="no">ap_id(event)</a>
 
       </div>
@@ -257,6 +267,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#create_group/2" data-no-tooltip="" translate="no">create_group(client, name)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Creates a public group on Mobilizon that only invited people can join, giving <code class="inline">{:ok, %{&quot;id&quot;, &quot;url&quot;, &quot;preferredUsername&quot;}}</code>. Delete it with <a href="#delete_group/2"><code class="inline">delete_group/2</code></a>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#create_remote_event/2" data-no-tooltip="" translate="no">create_remote_event(client, attrs)</a>
 
       </div>
@@ -272,6 +292,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>Accepts (<code class="inline">:participant</code>) or refuses (<code class="inline">:rejected</code>) a participant of an event the account organises.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete_group/2" data-no-tooltip="" translate="no">delete_group(client, group_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Deletes a group made with <a href="#create_group/2"><code class="inline">create_group/2</code></a>.</p></div>
 
     </div>
 
@@ -327,6 +357,16 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#follow_group/2" data-no-tooltip="" translate="no">follow_group(client, group_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Follows a group (the <code class="inline">id</code> from <a href="#interact/2"><code class="inline">interact/2</code></a>) as the account's default profile. It is what Mobilizon offers on an invite-only group, which it lets nobody ask to join.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#forget/1" data-no-tooltip="" translate="no">forget(server)</a>
 
       </div>
@@ -347,11 +387,31 @@ Bonfire
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#group_role/3" data-no-tooltip="" translate="no">group_role(client, group_name, actor_url)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The role in a group the account is a member of, by its <code class="inline">preferredUsername</code>, of the person whose profile is <code class="inline">actor_url</code>, or nil (also on a failed read).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#interact/2" data-no-tooltip="" translate="no">interact(client, uri)</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Mobilizon's <code class="inline">interact(uri)</code>: makes the server fetch (with its own signed request) the event at <code class="inline">uri</code>, and gives <code class="inline">{:ok, event}</code> with its <code class="inline">id</code>, <code class="inline">uuid</code>, <code class="inline">url</code>, <code class="inline">title</code>, <code class="inline">beginsOn</code>, <code class="inline">endsOn</code>, <code class="inline">joinOptions</code>, <code class="inline">onlineAddress</code>, <code class="inline">physicalAddress</code> and <code class="inline">picture</code>, or <code class="inline">{:error, reason}</code> when it can get none. Only a public or unlisted event can be found this way.</p></div>
+        <div class="summary-synopsis"><p>Mobilizon's <code class="inline">interact(uri)</code>: makes the server fetch (with its own signed request) the event at <code class="inline">uri</code>, and gives <code class="inline">{:ok, event}</code> with its <code class="inline">id</code>, <code class="inline">uuid</code>, <code class="inline">url</code>, <code class="inline">title</code>, <code class="inline">beginsOn</code>, <code class="inline">endsOn</code>, <code class="inline">joinOptions</code>, <code class="inline">onlineAddress</code>, <code class="inline">physicalAddress</code> and <code class="inline">picture</code>, or <code class="inline">{:error, reason}</code> when it can get none. Only a public or unlisted event can be found this way. A group is found too, with its <code class="inline">id</code> and <code class="inline">url</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#invite_to_group/3" data-no-tooltip="" translate="no">invite_to_group(client, group_id, address)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Invites the person with this address (<code class="inline">name@host</code>) to a group the account moderates.</p></div>
 
     </div>
 
@@ -382,6 +442,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>Whether <a href="#activities/2"><code class="inline">activities/2</code></a> lists, under <code class="inline">key</code> (eg. <code class="inline">&quot;attendyes&quot;</code>), an account whose entry mentions <code class="inline">needle</code> (our username or host).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#membership/2" data-no-tooltip="" translate="no">membership(client, group_url)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The account's own membership (<code class="inline">id</code> and <code class="inline">role</code>, eg. <code class="inline">INVITED</code> or <code class="inline">MEMBER</code>) of the group at <code class="inline">group_url</code>, or nil when it has none (also on a failed read). Looks at its latest 50.</p></div>
 
     </div>
 
@@ -442,6 +512,16 @@ Bonfire
       </div>
 
         <div class="summary-synopsis"><p>Makes Friendica fetch the post or event at <code class="inline">uri</code> (with its own signed request) and gives <code class="inline">{:ok, status}</code>, whose <code class="inline">id</code> is what <a href="#attend/3"><code class="inline">attend/3</code></a> and <a href="#activities/2"><code class="inline">activities/2</code></a> take; <code class="inline">{:error, :not_found}</code> when it cannot read it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#unfollow_group/2" data-no-tooltip="" translate="no">unfollow_group(client, group_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Unfollows a group followed with <a href="#follow_group/2"><code class="inline">follow_group/2</code></a>.</p></div>
 
     </div>
 
@@ -527,7 +607,7 @@ Bonfire
       <h1 class="signature" translate="no">account_id(client, handle_or_url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L377" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L463" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -549,7 +629,7 @@ Bonfire
       <h1 class="signature" translate="no">activities(client, status_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L422" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L508" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -559,6 +639,28 @@ Bonfire
   <section class="docstring">
 
 <p>Who answered, as the account sees it on Friendica: a map with <code class="inline">attendyes</code>, <code class="inline">attendmaybe</code> and <code class="inline">attendno</code>, each a list of accounts. <code class="inline">nil</code> on a failed read.</p>
+  </section>
+</section>
+<section class="detail" id="answer_invitation/3">
+
+  <div class="detail-header">
+    <a href="#answer_invitation/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">answer_invitation(client, member_id, answer)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L434" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Answers an invitation to a group (the <code class="inline">id</code> from <a href="#membership/2"><code class="inline">membership/2</code></a>) with <code class="inline">:accept</code> or <code class="inline">:reject</code>.</p>
   </section>
 </section>
 <section class="detail" id="ap_id/1">
@@ -571,7 +673,7 @@ Bonfire
       <h1 class="signature" translate="no">ap_id(event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L520" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L606" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -593,7 +695,7 @@ Bonfire
       <h1 class="signature" translate="no">ask_person(instruction, seconds)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L586" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L672" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -615,7 +717,7 @@ Bonfire
       <h1 class="signature" translate="no">attend(client, status_id, answer)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L407" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L493" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -637,7 +739,7 @@ Bonfire
       <h1 class="signature" translate="no">await_answer(person, event, answer, seconds)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L537" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L623" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -659,7 +761,7 @@ Bonfire
       <h1 class="signature" translate="no">calendar_event(client, uri)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L431" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L517" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -727,7 +829,7 @@ Bonfire
       <h1 class="signature" translate="no">create_event(creator, preset_key, attrs \\ %{})</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L452" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L538" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -737,6 +839,28 @@ Bonfire
   <section class="docstring">
 
 <p>Creates an event here as the composer does for the preset (<code class="inline">&quot;open&quot;</code>, <code class="inline">&quot;ask_to_attend&quot;</code>, <code class="inline">&quot;local_community&quot;</code> or <code class="inline">&quot;private&quot;</code>), starting in a week, with a name, place, online link and image. <code class="inline">attrs</code> are merged into the event's attrs. Returns <code class="inline">{:ok, event}</code>.</p><p>A <code class="inline">private</code> one is sent to nobody until someone is invited (<a href="Bonfire.Gatherings.RSVPs.html#invite/4"><code class="inline">Bonfire.Gatherings.RSVPs.invite/4</code></a>).</p>
+  </section>
+</section>
+<section class="detail" id="create_group/2">
+
+  <div class="detail-header">
+    <a href="#create_group/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">create_group(client, name)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L374" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Creates a public group on Mobilizon that only invited people can join, giving <code class="inline">{:ok, %{&quot;id&quot;, &quot;url&quot;, &quot;preferredUsername&quot;}}</code>. Delete it with <a href="#delete_group/2"><code class="inline">delete_group/2</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="create_remote_event/2">
@@ -771,7 +895,7 @@ Bonfire
       <h1 class="signature" translate="no">decide_participation(client, participant_id, role)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L363" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L364" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -781,6 +905,28 @@ Bonfire
   <section class="docstring">
 
 <p>Accepts (<code class="inline">:participant</code>) or refuses (<code class="inline">:rejected</code>) a participant of an event the account organises.</p>
+  </section>
+</section>
+<section class="detail" id="delete_group/2">
+
+  <div class="detail-header">
+    <a href="#delete_group/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete_group(client, group_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L385" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Deletes a group made with <a href="#create_group/2"><code class="inline">create_group/2</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="delete_remote_event/2">
@@ -819,7 +965,7 @@ Bonfire
       <h1 class="signature" translate="no">deliveries(quiet \\ 5000, acc \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L574" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L660" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -843,7 +989,7 @@ Bonfire
       <h1 class="signature" translate="no">fetch_event(ap_id, seconds \\ 60)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L509" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L595" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -865,7 +1011,7 @@ Bonfire
       <h1 class="signature" translate="no">fields(event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L487" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L573" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -887,7 +1033,7 @@ Bonfire
       <h1 class="signature" translate="no">follow_account(client, id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L385" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L471" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -897,6 +1043,28 @@ Bonfire
   <section class="docstring">
 
 <p>Follows an account (a contact id of <a href="#account_id/2"><code class="inline">account_id/2</code></a>), so Friendica knows it as a contact.</p>
+  </section>
+</section>
+<section class="detail" id="follow_group/2">
+
+  <div class="detail-header">
+    <a href="#follow_group/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">follow_group(client, group_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L392" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Follows a group (the <code class="inline">id</code> from <a href="#interact/2"><code class="inline">interact/2</code></a>) as the account's default profile. It is what Mobilizon offers on an invite-only group, which it lets nobody ask to join.</p>
   </section>
 </section>
 <section class="detail" id="forget/1">
@@ -931,7 +1099,7 @@ Bonfire
       <h1 class="signature" translate="no">forward_deliveries(pid)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L556" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L642" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -941,6 +1109,28 @@ Bonfire
   <section class="docstring">
 
 <p>Forwards every delivery of this instance (with the receiver's status) to <code class="inline">pid</code> as <code class="inline">{:delivered, document, context}</code>, while still feeding the observer already configured. Returns a function that puts the earlier observer back.</p>
+  </section>
+</section>
+<section class="detail" id="group_role/3">
+
+  <div class="detail-header">
+    <a href="#group_role/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">group_role(client, group_name, actor_url)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L444" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The role in a group the account is a member of, by its <code class="inline">preferredUsername</code>, of the person whose profile is <code class="inline">actor_url</code>, or nil (also on a failed read).</p>
   </section>
 </section>
 <section class="detail" id="interact/2">
@@ -962,7 +1152,29 @@ Bonfire
 
   <section class="docstring">
 
-<p>Mobilizon's <code class="inline">interact(uri)</code>: makes the server fetch (with its own signed request) the event at <code class="inline">uri</code>, and gives <code class="inline">{:ok, event}</code> with its <code class="inline">id</code>, <code class="inline">uuid</code>, <code class="inline">url</code>, <code class="inline">title</code>, <code class="inline">beginsOn</code>, <code class="inline">endsOn</code>, <code class="inline">joinOptions</code>, <code class="inline">onlineAddress</code>, <code class="inline">physicalAddress</code> and <code class="inline">picture</code>, or <code class="inline">{:error, reason}</code> when it can get none. Only a public or unlisted event can be found this way.</p>
+<p>Mobilizon's <code class="inline">interact(uri)</code>: makes the server fetch (with its own signed request) the event at <code class="inline">uri</code>, and gives <code class="inline">{:ok, event}</code> with its <code class="inline">id</code>, <code class="inline">uuid</code>, <code class="inline">url</code>, <code class="inline">title</code>, <code class="inline">beginsOn</code>, <code class="inline">endsOn</code>, <code class="inline">joinOptions</code>, <code class="inline">onlineAddress</code>, <code class="inline">physicalAddress</code> and <code class="inline">picture</code>, or <code class="inline">{:error, reason}</code> when it can get none. Only a public or unlisted event can be found this way. A group is found too, with its <code class="inline">id</code> and <code class="inline">url</code>.</p>
+  </section>
+</section>
+<section class="detail" id="invite_to_group/3">
+
+  <div class="detail-header">
+    <a href="#invite_to_group/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">invite_to_group(client, group_id, address)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L410" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Invites the person with this address (<code class="inline">name@host</code>) to a group the account moderates.</p>
   </section>
 </section>
 <section class="detail" id="join_event/2">
@@ -975,7 +1187,7 @@ Bonfire
       <h1 class="signature" translate="no">join_event(client, event_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L298" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L299" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -997,7 +1209,7 @@ Bonfire
       <h1 class="signature" translate="no">leave_event(client, event_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L309" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L310" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1019,7 +1231,7 @@ Bonfire
       <h1 class="signature" translate="no">listed?(activities, key, needle)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L440" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L526" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1029,6 +1241,28 @@ Bonfire
   <section class="docstring">
 
 <p>Whether <a href="#activities/2"><code class="inline">activities/2</code></a> lists, under <code class="inline">key</code> (eg. <code class="inline">&quot;attendyes&quot;</code>), an account whose entry mentions <code class="inline">needle</code> (our username or host).</p>
+  </section>
+</section>
+<section class="detail" id="membership/2">
+
+  <div class="detail-header">
+    <a href="#membership/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">membership(client, group_url)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L419" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The account's own membership (<code class="inline">id</code> and <code class="inline">role</code>, eg. <code class="inline">INVITED</code> or <code class="inline">MEMBER</code>) of the group at <code class="inline">group_url</code>, or nil when it has none (also on a failed read). Looks at its latest 50.</p>
   </section>
 </section>
 <section class="detail" id="my_role/2">
@@ -1041,7 +1275,7 @@ Bonfire
       <h1 class="signature" translate="no">my_role(client, event_id)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L318" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L319" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1063,7 +1297,7 @@ Bonfire
       <h1 class="signature" translate="no">organiser_ap_id(event)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L528" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L614" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1085,7 +1319,7 @@ Bonfire
       <h1 class="signature" translate="no">participant(client, uuid, actor_url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L345" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L346" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1107,7 +1341,7 @@ Bonfire
       <h1 class="signature" translate="no">participants(client, uuid)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L333" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L334" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1129,7 +1363,7 @@ Bonfire
       <h1 class="signature" translate="no">public_participation(client, uuid)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L353" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L354" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1151,7 +1385,7 @@ Bonfire
       <h1 class="signature" translate="no">resolve(client, uri)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L391" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L477" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1161,6 +1395,28 @@ Bonfire
   <section class="docstring">
 
 <p>Makes Friendica fetch the post or event at <code class="inline">uri</code> (with its own signed request) and gives <code class="inline">{:ok, status}</code>, whose <code class="inline">id</code> is what <a href="#attend/3"><code class="inline">attend/3</code></a> and <a href="#activities/2"><code class="inline">activities/2</code></a> take; <code class="inline">{:error, :not_found}</code> when it cannot read it.</p>
+  </section>
+</section>
+<section class="detail" id="unfollow_group/2">
+
+  <div class="detail-header">
+    <a href="#unfollow_group/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">unfollow_group(client, group_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L401" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Unfollows a group followed with <a href="#follow_group/2"><code class="inline">follow_group/2</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="unsigned_fetch/1">
@@ -1173,7 +1429,7 @@ Bonfire
       <h1 class="signature" translate="no">unsigned_fetch(url)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L548" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_federate_activitypub/blob/main/lib/testing/interop_events.ex#L634" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

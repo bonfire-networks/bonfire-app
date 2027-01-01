@@ -214,6 +214,10 @@ Replaces the data and the `authenticated` value of an object we hold with a copy
 
 # `replies_ids`
 
+# `retry_of?`
+
+Whether `stored` is what an earlier attempt at the same delivery left: the activity `received`, stored, with nothing made of it by the adapter, which failed (eg. something it had to fetch was down). It then goes to the adapter again, where a duplicate would not. Only on another attempt of the job, which says so with `retrying: true` in `opts`.
+
 # `set_cache`
 
 # `signed?`

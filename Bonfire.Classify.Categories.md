@@ -1,6 +1,14 @@
 # `Bonfire.Classify.Categories`
 [🔗](https://github.com/bonfire-networks/bonfire_classify/blob/main/lib/categories.ex#L1)
 
+# `accept_invite_link`
+
+Lets in someone who used an invite link to the group that `inviter` made (`Bonfire.Invite.Links.use_link/2`), whether the group reviews joins or takes only invited people.
+
+Someone here becomes a member and a follower: `{:ok, %{member: true}}`. Someone on another instance is allowed to join, and does so from their own account: `{:ok, %{invited: true}}`. `already: true` is added when there was nothing to do.
+
+Refused if the inviter may not `:invite` to the group, if the group (or the instance) has blocked the person, as a silence doesn't deny joining, and for a group hosted elsewhere, which its own instance decides on.
+
 # `accept_join_request`
 
 Accept a pending join request for a group, adding the requester to its members circle.
@@ -282,6 +290,16 @@ Silently decline a join request: it is marked ignored (so it can still be accept
 
 # `indexing_object_format_parent`
 
+# `invite`
+
+Invites someone to the group by name (called by `Bonfire.Invite.Links.Invitations`): they are allowed to join, whether the group reviews joins or takes only invited people, and are told in their notifications. Unlike with a link, which they chose to use, they aren't a member until they join. Inviting them again is the same invitation.
+
+Refused as `accept_invite_link/4` is, and for someone who is already a member (`{:error, :already_member}`). Someone on another instance is told with an ActivityPub `Invite`, or a direct message with a link if their software doesn't read that (`Bonfire.Invite.Links.Invitations.tell_by/3`, where `with_signup: true` lets them sign up here with it), and joins from their own account. They are refused for a group that doesn't federate (`{:error, :not_federated}`), which they couldn't reach.
+
+# `invite_link_preview`
+
+What the page of an invite link to the group shows (`Bonfire.Invite.Links.invitation/2`): the group with what its name, picture and address need, and whether the person is already a member. Checks no boundary, as whoever holds the link may see what it is for.
+
 # `join_and_follow_group`
 
 Join a group and follow it.
@@ -321,6 +339,10 @@ Also withdraws a pending join request, since someone leaving a group they asked 
 
 # `list`
 
+# `list_invited`
+
+The people invited to the group by name who haven't joined yet, for someone who may invite to it (`may_invite?/2`); an empty list for anyone else. `group` has `character: [:peered]` preloaded by the caller.
+
 # `list_joined_groups`
 
 Lists visible, active groups the user belongs to, independently of following. Membership and optional `:search` filtering happen before pagination. Pass `ids:` (from `joined_group_ids/1`) when the caller already holds the user's group ids, to list those instead of asking the members circles again.
@@ -348,6 +370,10 @@ This instance's groups as `{value, name}` options for a settings select, after a
 A `current_value` that isn't one of these groups (eg. a topic's id, a group's @username, or a remote group, stored before a select was offered) is added as an option, named after what it points to, or shown as is if nothing is found, so a form saved without touching the select keeps it.
 
 Other opts (eg. `current_user`, `limit`, default 500) go to `list/2`. Costs one query for the groups, plus one to name a current value that isn't among them.
+
+# `may_invite?`
+
+Whether to offer `user` to invite people to `group` (`invite/4`): they hold `:invite` on it, it is hosted here, and bonfire_invite_links is there to do it. `group` has `character: [:peered]` preloaded by the caller.
 
 # `may_trigger_resync?`
 
@@ -408,6 +434,12 @@ Lists a group's moderators: the member subjects of its `group_moderators` circle
 # `moderators_circle`
 
 Returns (or creates) the moderators circle for a group.
+
+# `my_membership_state`
+
+The subject's standing in one group, for its own page: as `my_membership_states/2`, plus `:invited` for someone who may join a group that is otherwise closed to them, or reviews who joins. Else `false`.
+
+`membership_slug` is the group's, as only those two kinds are asked about (one more boundary check, for people who aren't members). `group` has `character: [:peered]` preloaded by the caller: whether a group hosted elsewhere lets someone in is up to its origin.
 
 # `my_membership_states`
 

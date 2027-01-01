@@ -36,6 +36,10 @@ Friendica's contact id for a handle or actor URL (it looks the account up, fetch
 
 Who answered, as the account sees it on Friendica: a map with `attendyes`, `attendmaybe` and `attendno`, each a list of accounts. `nil` on a failed read.
 
+# `answer_invitation`
+
+Answers an invitation to a group (the `id` from `membership/2`) with `:accept` or `:reject`.
+
 # `ap_id`
 
 The AP id of an event here or of a remote one, or nil when it has no AP object (eg. a private one nobody was invited to).
@@ -72,6 +76,10 @@ Creates an event here as the composer does for the preset (`"open"`, `"ask_to_at
 
 A `private` one is sent to nobody until someone is invited (`Bonfire.Gatherings.RSVPs.invite/4`).
 
+# `create_group`
+
+Creates a public group on Mobilizon that only invited people can join, giving `{:ok, %{"id", "url", "preferredUsername"}}`. Delete it with `delete_group/2`.
+
 # `create_remote_event`
 
 Creates a test event on the remote, starting in a week and lasting two hours, and gives `{:ok, %{ap_id:, id:, uuid:, title:, starts:, ends:, place:, online_url:}}` (`ap_id` is what we fetch).
@@ -85,6 +93,10 @@ Creates a test event on the remote, starting in a week and lasting two hours, an
 # `decide_participation`
 
 Accepts (`:participant`) or refuses (`:rejected`) a participant of an event the account organises.
+
+# `delete_group`
+
+Deletes a group made with `create_group/2`.
 
 # `delete_remote_event`
 
@@ -106,6 +118,10 @@ The fields of an event here, to compare with what a remote says of it.
 
 Follows an account (a contact id of `account_id/2`), so Friendica knows it as a contact.
 
+# `follow_group`
+
+Follows a group (the `id` from `interact/2`) as the account's default profile. It is what Mobilizon offers on an invite-only group, which it lets nobody ask to join.
+
 # `forget`
 
 Drops the cached session of `server`, so the next `client/1` logs in again.
@@ -114,9 +130,17 @@ Drops the cached session of `server`, so the next `client/1` logs in again.
 
 Forwards every delivery of this instance (with the receiver's status) to `pid` as `{:delivered, document, context}`, while still feeding the observer already configured. Returns a function that puts the earlier observer back.
 
+# `group_role`
+
+The role in a group the account is a member of, by its `preferredUsername`, of the person whose profile is `actor_url`, or nil (also on a failed read).
+
 # `interact`
 
-Mobilizon's `interact(uri)`: makes the server fetch (with its own signed request) the event at `uri`, and gives `{:ok, event}` with its `id`, `uuid`, `url`, `title`, `beginsOn`, `endsOn`, `joinOptions`, `onlineAddress`, `physicalAddress` and `picture`, or `{:error, reason}` when it can get none. Only a public or unlisted event can be found this way.
+Mobilizon's `interact(uri)`: makes the server fetch (with its own signed request) the event at `uri`, and gives `{:ok, event}` with its `id`, `uuid`, `url`, `title`, `beginsOn`, `endsOn`, `joinOptions`, `onlineAddress`, `physicalAddress` and `picture`, or `{:error, reason}` when it can get none. Only a public or unlisted event can be found this way. A group is found too, with its `id` and `url`.
+
+# `invite_to_group`
+
+Invites the person with this address (`name@host`) to a group the account moderates.
 
 # `join_event`
 
@@ -129,6 +153,10 @@ Leaves a Mobilizon event the account joined.
 # `listed?`
 
 Whether `activities/2` lists, under `key` (eg. `"attendyes"`), an account whose entry mentions `needle` (our username or host).
+
+# `membership`
+
+The account's own membership (`id` and `role`, eg. `INVITED` or `MEMBER`) of the group at `group_url`, or nil when it has none (also on a failed read). Looks at its latest 50.
 
 # `my_role`
 
@@ -153,6 +181,10 @@ What someone who is not logged in sees of the event's participants and counts: `
 # `resolve`
 
 Makes Friendica fetch the post or event at `uri` (with its own signed request) and gives `{:ok, status}`, whose `id` is what `attend/3` and `activities/2` take; `{:error, :not_found}` when it cannot read it.
+
+# `unfollow_group`
+
+Unfollows a group followed with `follow_group/2`.
 
 # `unsigned_fetch`
 

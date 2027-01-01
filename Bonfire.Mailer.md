@@ -331,7 +331,7 @@ License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 # `sending_directly?`
 
-Whether mail is sent straight to the recipient's mail server, which is what happens when no mail backend is configured (see `mail_blackhole/1` in the runtime config). Such mail often never arrives.
+Whether mail is sent straight to the recipient's mail server, which is what happens when no mail backend is configured (see `mail_blackhole/1` in the runtime config). Such mail often never arrives. An instance's own SMTP server uses the same adapter, with a `:relay`, so the adapter alone doesn't tell.
 
 # `start`
 

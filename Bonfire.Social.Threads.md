@@ -324,7 +324,7 @@ Where a placeholder (`placeholder/1`) stands in its thread: under the thread's o
 
 # `placeholder_filled`
 
-A placeholder's post has arrived, created under its id (`Bonfire.Federate.ActivityPub.Incoming`): the replies that were waiting under it already point at it, so only what depends on where the post itself landed is put right. Its reply counts, as its `Replied` is new, and the `thread_id` and `path` of everything under it, which follow where it landed rather than where its placeholder stood.
+A placeholder's post has arrived, created under its id (`Bonfire.Federate.ActivityPub.Incoming`): the replies that were waiting under it already point at it, so only what depends on where the post itself landed is put right. Its reply counts, as its `Replied` is new, and the `thread_id` and `path` of everything under it, which follow where it landed rather than where its placeholder stood. Then whoever has the thread open is told (`Bonfire.Social.LivePush.placeholder_filled/2`).
 
 # `prepare_replies_tree`
 

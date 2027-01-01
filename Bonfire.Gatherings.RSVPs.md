@@ -51,13 +51,21 @@ The inviter must be able to read the event, hold `:invite` on it (`Bonfire.Gathe
   * An event hosted here that only invited people may attend (membership `invite_only`): the invitee is granted `:see`, `:read` and `:join` on the event's own ACL, and `:invite` too as the event's `Bonfire.Gatherings.WhoCanInvite` level says: not at all for `organisers`, only when the inviter is the organiser or holds `:administer` or `:mediate` on the event for `one_level`, always for `chain` and `anyone_who_can_see`.
   * Any other event: a nudge. It is recorded and told, and nothing is granted, as the invitee could read and answer already. Someone who cannot read the event is refused (an error naming them), as there is nothing to nudge them to.
 
-The person's answer replaces the invitation. It is not counted. A new invitation to someone on another instance is sent on, once stored (`Bonfire.Gatherings.RSVPs.Federation`, verb `:invite`), unless `skip_federation: true`; one to a person here is not.
+The person's answer replaces the invitation. It is not counted. A new invitation to someone on another instance is sent on, once stored (`Bonfire.Gatherings.RSVPs.Federation`, verb `:invite`), or as a direct message with a link if their software doesn't read that (`Bonfire.Invite.Links.Invitations`, where `with_signup: true` lets them sign up here with it), unless `skip_federation: true`; one to a person here is not.
 
 Once the event has ended (`Bonfire.Gatherings.Events.ended?/2`), nobody is invited: `{:error, :event_ended}`, and nothing is stored, told or sent.
+
+# `invited_or_answered?`
+
+Whether the person has been invited to the event, or has answered it (which replaces the invitation).
 
 # `list_for_organiser`
 
 Every answer to the event, as `{:ok, [%{answer: answer, person: user}]}`, for the event's creator (the organiser) only; anyone else gets an error. Read without a boundary check, since the answers are seen only by those who gave them.
+
+# `list_invited_for_organiser`
+
+The people invited to the event who haven't answered yet, as `{:ok, people}`, for the event's creator (the organiser) only; anyone else gets an error.
 
 # `list_requests_for_organiser`
 

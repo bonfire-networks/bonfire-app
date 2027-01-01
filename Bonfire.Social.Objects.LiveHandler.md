@@ -15,6 +15,10 @@ Whether this object is a direct message, whose page reads as a private conversat
 
 # `load_object_assigns`
 
+# `maybe_assign_invitation`
+
+For a page opened with an invite link (`?link=`) to the object it loaded, eg. an event: assigns the `invitation` to show above it, or nil.
+
 # `maybe_redirect_to`
 
 # `not_found_fallback`

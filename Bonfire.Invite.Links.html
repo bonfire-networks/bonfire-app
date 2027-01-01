@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-167147E1.js"></script>
+    <script defer src="dist/sidebar_items-766C83D4.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -144,11 +144,21 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#allows_signup?/1" data-no-tooltip="" translate="no">allows_signup?(invite)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether someone can sign up to an invite-only instance with this link (or its id): it still works, and either it is an invite to the instance, or it also invites to the instance (<code class="inline">with_signup</code>) and whoever made it may still invite to both.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#create/3" data-no-tooltip="" translate="no">create(user, attrs, opts \\ [])</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Creates an invite link. Only a user with the <code class="inline">:invite</code> verb on the instance can, whatever the signup mode, unless <code class="inline">skip_boundary_check: true</code>.</p></div>
+        <div class="summary-synopsis"><p>Creates an invite link: to the instance, or to the group or event given as <code class="inline">object:</code>.</p></div>
 
     </div>
 
@@ -162,11 +172,31 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#default_max_days_valid/0" data-no-tooltip="" translate="no">default_max_days_valid()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How many days the form for a link to a group or event starts on.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#default_max_uses/0" data-no-tooltip="" translate="no">default_max_uses()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>How many uses the form for a link to a group or event starts on. Nil is no limit.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#delete/2" data-no-tooltip="" translate="no">delete(invite, opts \\ [])</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Deletes an invite link. Only an instance admin can (invites have no owner), unless <code class="inline">skip_boundary_check: true</code>.</p></div>
+        <div class="summary-synopsis"><p>Deletes an invite link, so that it stops working. Whoever it let in stays in. A link to a group or event can be deleted by whoever made it and anyone who moderates the group or event, an invite to the instance only by an instance admin. <code class="inline">skip_boundary_check: true</code> skips this.</p></div>
 
     </div>
 
@@ -188,11 +218,101 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#go_after_signup/3" data-no-tooltip="" translate="no">go_after_signup(invite_id, email, go)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Where to go once someone has signed up with a link (or its id) and has a profile: for a working link to a group or event, the address that lets them in, with a signed token that says which email address signed up with it. For any other link, <code class="inline">go</code> as given.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#invitation/2" data-no-tooltip="" translate="no">invitation(invite_id, person \\ nil)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What the box at the top of a group's or event's page shows to whoever opened it with a link, from the object's context module (<code class="inline">invite_link_preview(object, person)</code>): its <code class="inline">type</code>, <code class="inline">object</code> and <code class="inline">name</code>, whether the person is <code class="inline">already</code> in, and whether people on other instances (<code class="inline">remote</code>) can be let in. Adds the <code class="inline">link</code> and the <code class="inline">inviter</code>. Changes nothing, and <code class="inline">person</code> is nil for a visitor.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#invites_into?/1" data-no-tooltip="" translate="no">invites_into?(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the object is something people are invited into, as a group or event is, rather than something to read, as a post is.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#let_in_after_signup/3" data-no-tooltip="" translate="no">let_in_after_signup(person, invite_id, token)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lets in someone who signed up with the link whose id this is, going by the signed token from <a href="#go_after_signup/3"><code class="inline">go_after_signup/3</code></a>. Signing up took a use, so this takes none, and works even if the link has expired or run out since.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#link_url/1" data-no-tooltip="" translate="no">link_url(invite)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The address to share: the signup page for an invite to the instance, or for any other link one that leads to the page of what it is for (<code class="inline">Bonfire.Invite.Links.Web.InvitationController</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#list_paginated/2" data-no-tooltip="" translate="no">list_paginated(filters, opts \\ [])</a>
 
       </div>
 
-        <div class="summary-synopsis"><p>Lists a page of invite links, for a user who may invite (or with <code class="inline">skip_boundary_check: true</code>).</p></div>
+        <div class="summary-synopsis"><p>Lists a page of invite links to the instance, or to the group or event given as <code class="inline">object:</code>, for a user who may invite to it (or with <code class="inline">skip_boundary_check: true</code>).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#maker_of_working/2" data-no-tooltip="" translate="no">maker_of_working(invite_id, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Who made a link (or its id), and the id of what it is for: <code class="inline">{:ok, maker, object_id}</code>. Whoever holds the link may read that object, so its page is loaded as the maker would see it.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#may_offer_signup?/1" data-no-tooltip="" translate="no">may_offer_signup?(user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The same for an event that is still being written, which its creator may invite to: signing up needs an invite, and the user may invite to the instance.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#may_offer_signup?/2" data-no-tooltip="" translate="no">may_offer_signup?(user, object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether the user may make a link to the group or event that also invites to the instance: signing up needs an invite, and they may invite to both.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#offer_read_link?/1" data-no-tooltip="" translate="no">offer_read_link?(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether links to read the object are worth offering to someone who may make them: visitors can't read it at its own address, and it isn't something people are invited into, as a group or event is.</p></div>
 
     </div>
 
@@ -206,9 +326,49 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#opens/3" data-no-tooltip="" translate="no">opens(invite_id, person, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What a link (or its id) opens for someone (nil for a visitor): <code class="inline">{:ok, object}</code>, or <code class="inline">{:error, :invite_not_valid}</code> when it doesn't work any more, except for someone it let in already. Returns <code class="inline">{:error, :needs_use}</code> where <a href="#maker_of_working/2"><code class="inline">maker_of_working/2</code></a> does, except for someone who may read the object anyway.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#public?/1" data-no-tooltip="" translate="no">public?(object)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether anyone can read the object at its own address, visitors included. Given the boundary the page loaded (<a href="Bonfire.Boundaries.html#boundaries_on_objects/3"><code class="inline">Bonfire.Boundaries.boundaries_on_objects/3</code></a>), it goes by the preset that names it, with no query.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#query/2" data-no-tooltip="" translate="no">query(filters, opts \\ [])</a>
 
       </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#readable_boundary/2" data-no-tooltip="" translate="no">readable_boundary(object_id, current_user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>What the user (nil for a visitor) may do with the object, plus reading it, which a working link lets them. Only for showing the page: nothing is granted.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#reading/3" data-no-tooltip="" translate="no">reading(invite_id, object_id, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The object with this id and its activity, for whoever holds a working link (or its id) to it: <code class="inline">{:ok, object}</code>. It is loaded as whoever made the link. A post it quotes is included only if whoever is looking (<code class="inline">current_user:</code> in <code class="inline">opts</code>) may read that one. Changes nothing, gives nobody permission, and takes no use.</p></div>
 
     </div>
 
@@ -226,6 +386,48 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
 
       </div>
 
+        <div class="summary-synopsis"><p>Whether an invite (or its id) can still be used: always true or false, since callers let people in on it. False for an id that doesn't exist.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#take_signup_token/1" data-no-tooltip="" translate="no">take_signup_token(go)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Splits an address from <a href="#go_after_signup/3"><code class="inline">go_after_signup/3</code></a> into the address without its token, and the token: <code class="inline">{go, token}</code>. The token is nil for any other address.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#take_use/1" data-no-tooltip="" translate="no">take_use(invite_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Takes one of the uses of a link (or its id): <code class="inline">{:ok, _}</code>, or <code class="inline">{:error, :invite_not_valid}</code> if it doesn't work (any more).</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#use_link/2" data-no-tooltip="" translate="no">use_link(person, invite)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lets the person into the group or event the link (or its id) is for, and takes one of its uses.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#use_link_from_elsewhere/2" data-no-tooltip="" translate="no">use_link_from_elsewhere(address, invite_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Lets someone with an account on another instance use the link (or its id), by the address they give (<code class="inline">@alice@example.social</code>): that person alone is allowed in, and joins or answers from their own account. So giving someone else's address gives the giver nothing. Takes a use, unless that person was let in before.</p></div>
+
     </div>
 
 </div>
@@ -242,6 +444,28 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
     </h2>
 
     <div class="functions-list">
+<section class="detail" id="allows_signup?/1">
+
+  <div class="detail-header">
+    <a href="#allows_signup?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">allows_signup?(invite)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L193" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether someone can sign up to an invite-only instance with this link (or its id): it still works, and either it is an invite to the instance, or it also invites to the instance (<code class="inline">with_signup</code>) and whoever made it may still invite to both.</p>
+  </section>
+</section>
 <section class="detail" id="create/3">
 
     <span id="create/2"></span>
@@ -254,7 +478,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">create(user, attrs, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L10" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L18" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -263,7 +487,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
 
   <section class="docstring">
 
-<p>Creates an invite link. Only a user with the <code class="inline">:invite</code> verb on the instance can, whatever the signup mode, unless <code class="inline">skip_boundary_check: true</code>.</p>
+<p>Creates an invite link: to the instance, or to the group or event given as <code class="inline">object:</code>.</p><p>Only a user with the <code class="inline">:invite</code> verb on what it is for can, whatever the signup mode, unless <code class="inline">skip_boundary_check: true</code>. A group's or event's link that also invites people to the instance (<code class="inline">with_signup</code>) needs the verb on both.</p><p>Whoever has a link to an object can read it on its own page, without being given any permission (<a href="#reading/3"><code class="inline">reading/3</code></a>). With <code class="inline">read: true</code> the link is only for that, as for a post, which nobody is invited into.</p>
   </section>
 </section>
 <section class="detail" id="date_expires/1">
@@ -276,7 +500,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">date_expires(invite)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L93" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L553" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -286,6 +510,50 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="default_max_days_valid/0">
+
+  <div class="detail-header">
+    <a href="#default_max_days_valid/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">default_max_days_valid()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L532" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How many days the form for a link to a group or event starts on.</p>
+  </section>
+</section>
+<section class="detail" id="default_max_uses/0">
+
+  <div class="detail-header">
+    <a href="#default_max_uses/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">default_max_uses()</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L523" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>How many uses the form for a link to a group or event starts on. Nil is no limit.</p>
   </section>
 </section>
 <section class="detail" id="delete/2">
@@ -300,7 +568,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">delete(invite, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L117" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L577" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -309,7 +577,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
 
   <section class="docstring">
 
-<p>Deletes an invite link. Only an instance admin can (invites have no owner), unless <code class="inline">skip_boundary_check: true</code>.</p>
+<p>Deletes an invite link, so that it stops working. Whoever it let in stays in. A link to a group or event can be deleted by whoever made it and anyone who moderates the group or event, an invite to the instance only by an instance admin. <code class="inline">skip_boundary_check: true</code> skips this.</p>
   </section>
 </section>
 <section class="detail" id="expired?/1">
@@ -322,7 +590,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">expired?(invite)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L102" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L562" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -346,7 +614,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">get(id, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L69" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L484" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -356,6 +624,118 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="go_after_signup/3">
+
+  <div class="detail-header">
+    <a href="#go_after_signup/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">go_after_signup(invite_id, email, go)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L341" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Where to go once someone has signed up with a link (or its id) and has a profile: for a working link to a group or event, the address that lets them in, with a signed token that says which email address signed up with it. For any other link, <code class="inline">go</code> as given.</p><p>Call it before signing up, as signing up may take the link's last use, and give out the result only if that succeeds. The token does nothing in the address itself: once they have confirmed their email, <a href="#take_signup_token/1"><code class="inline">take_signup_token/1</code></a> moves it to their session.</p>
+  </section>
+</section>
+<section class="detail" id="invitation/2">
+
+    <span id="invitation/1"></span>
+
+  <div class="detail-header">
+    <a href="#invitation/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">invitation(invite_id, person \\ nil)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L411" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What the box at the top of a group's or event's page shows to whoever opened it with a link, from the object's context module (<code class="inline">invite_link_preview(object, person)</code>): its <code class="inline">type</code>, <code class="inline">object</code> and <code class="inline">name</code>, whether the person is <code class="inline">already</code> in, and whether people on other instances (<code class="inline">remote</code>) can be let in. Adds the <code class="inline">link</code> and the <code class="inline">inviter</code>. Changes nothing, and <code class="inline">person</code> is nil for a visitor.</p><p>Returns <code class="inline">{:error, :invite_not_valid}</code> as <a href="#use_link/2"><code class="inline">use_link/2</code></a> does, except that someone who is already in gets the page even when the link no longer works.</p>
+  </section>
+</section>
+<section class="detail" id="invites_into?/1">
+
+  <div class="detail-header">
+    <a href="#invites_into?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">invites_into?(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L54" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the object is something people are invited into, as a group or event is, rather than something to read, as a post is.</p>
+  </section>
+</section>
+<section class="detail" id="let_in_after_signup/3">
+
+  <div class="detail-header">
+    <a href="#let_in_after_signup/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">let_in_after_signup(person, invite_id, token)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L254" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lets in someone who signed up with the link whose id this is, going by the signed token from <a href="#go_after_signup/3"><code class="inline">go_after_signup/3</code></a>. Signing up took a use, so this takes none, and works even if the link has expired or run out since.</p><p>The token can be used any number of times until it expires, so the caller must see to it that it is used once (<code class="inline">Bonfire.Invite.Links.Web.SignedUpController</code>).</p><p>Returns <code class="inline">{:ok, object}</code>, or <code class="inline">{:error, :invite_not_valid}</code> if the token isn't for this link and the person's email address, or what <a href="#use_link/2"><code class="inline">use_link/2</code></a> returns.</p>
+  </section>
+</section>
+<section class="detail" id="link_url/1">
+
+  <div class="detail-header">
+    <a href="#link_url/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">link_url(invite)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L506" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The address to share: the signup page for an invite to the instance, or for any other link one that leads to the page of what it is for (<code class="inline">Bonfire.Invite.Links.Web.InvitationController</code>).</p>
   </section>
 </section>
 <section class="detail" id="list_paginated/2">
@@ -370,7 +750,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">list_paginated(filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L74" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L489" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -379,7 +759,97 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
 
   <section class="docstring">
 
-<p>Lists a page of invite links, for a user who may invite (or with <code class="inline">skip_boundary_check: true</code>).</p>
+<p>Lists a page of invite links to the instance, or to the group or event given as <code class="inline">object:</code>, for a user who may invite to it (or with <code class="inline">skip_boundary_check: true</code>).</p>
+  </section>
+</section>
+<section class="detail" id="maker_of_working/2">
+
+    <span id="maker_of_working/1"></span>
+
+  <div class="detail-header">
+    <a href="#maker_of_working/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">maker_of_working(invite_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L107" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Who made a link (or its id), and the id of what it is for: <code class="inline">{:ok, maker, object_id}</code>. Whoever holds the link may read that object, so its page is loaded as the maker would see it.</p><p>A link to read something that has a limit on uses takes one before showing it. So it returns <code class="inline">{:error, :needs_use}</code> while there are uses left, except in a browser that took one (<code class="inline">Bonfire.Invite.Links.Web.InvitationController</code>), whose links are given as <code class="inline">opened:</code> in <code class="inline">opts</code>. There it works until it is deleted or expires, even with no uses left.</p><p>Returns <code class="inline">{:error, :invite_not_valid}</code> for a link that was deleted, has expired or run out, whose maker may not invite to the object any more, or that is an invite to the instance.</p>
+  </section>
+</section>
+<section class="detail" id="may_offer_signup?/1">
+
+  <div class="detail-header">
+    <a href="#may_offer_signup?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">may_offer_signup?(user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L517" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The same for an event that is still being written, which its creator may invite to: signing up needs an invite, and the user may invite to the instance.</p>
+  </section>
+</section>
+<section class="detail" id="may_offer_signup?/2">
+
+  <div class="detail-header">
+    <a href="#may_offer_signup?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">may_offer_signup?(user, object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L512" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether the user may make a link to the group or event that also invites to the instance: signing up needs an invite, and they may invite to both.</p>
+  </section>
+</section>
+<section class="detail" id="offer_read_link?/1">
+
+  <div class="detail-header">
+    <a href="#offer_read_link?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">offer_read_link?(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L38" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether links to read the object are worth offering to someone who may make them: visitors can't read it at its own address, and it isn't something people are invited into, as a group or event is.</p>
   </section>
 </section>
 <section class="detail" id="one/2">
@@ -394,7 +864,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">one(filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L64" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L479" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -404,6 +874,52 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="opens/3">
+
+    <span id="opens/2"></span>
+
+  <div class="detail-header">
+    <a href="#opens/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">opens(invite_id, person, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L146" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What a link (or its id) opens for someone (nil for a visitor): <code class="inline">{:ok, object}</code>, or <code class="inline">{:error, :invite_not_valid}</code> when it doesn't work any more, except for someone it let in already. Returns <code class="inline">{:error, :needs_use}</code> where <a href="#maker_of_working/2"><code class="inline">maker_of_working/2</code></a> does, except for someone who may read the object anyway.</p>
+  </section>
+</section>
+<section class="detail" id="public?/1">
+
+  <div class="detail-header">
+    <a href="#public?/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">public?(object)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L41" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether anyone can read the object at its own address, visitors included. Given the boundary the page loaded (<a href="Bonfire.Boundaries.html#boundaries_on_objects/3"><code class="inline">Bonfire.Boundaries.boundaries_on_objects/3</code></a>), it goes by the preset that names it, with no query.</p>
   </section>
 </section>
 <section class="detail" id="query/2">
@@ -418,7 +934,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">query(filters, opts \\ [])</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L59" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L474" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -428,6 +944,52 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
   <section class="docstring">
 
 
+  </section>
+</section>
+<section class="detail" id="readable_boundary/2">
+
+  <div class="detail-header">
+    <a href="#readable_boundary/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">readable_boundary(object_id, current_user)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L133" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>What the user (nil for a visitor) may do with the object, plus reading it, which a working link lets them. Only for showing the page: nothing is granted.</p>
+  </section>
+</section>
+<section class="detail" id="reading/3">
+
+    <span id="reading/2"></span>
+
+  <div class="detail-header">
+    <a href="#reading/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">reading(invite_id, object_id, opts \\ [])</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L71" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The object with this id and its activity, for whoever holds a working link (or its id) to it: <code class="inline">{:ok, object}</code>. It is loaded as whoever made the link. A post it quotes is included only if whoever is looking (<code class="inline">current_user:</code> in <code class="inline">opts</code>) may read that one. Changes nothing, gives nobody permission, and takes no use.</p><p>Returns <code class="inline">{:error, :invite_not_valid}</code> for a link to anything else, and for one that doesn't work any more, or <code class="inline">{:error, :needs_use}</code> (<a href="#maker_of_working/2"><code class="inline">maker_of_working/2</code></a>, which also says what <code class="inline">opened:</code> is).</p>
   </section>
 </section>
 <section class="detail" id="redeem/1">
@@ -440,7 +1002,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">redeem(invite)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L36" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L430" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -462,7 +1024,7 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
       <h1 class="signature" translate="no">redeemable?(invite)</h1>
 
 
-        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L84" class="icon-action" rel="help nofollow" aria-label="View Source">
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L541" class="icon-action" rel="help nofollow" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -471,7 +1033,95 @@ License along with this program.  If not, see <a rel="nofollow" href="https://ww
 
   <section class="docstring">
 
+<p>Whether an invite (or its id) can still be used: always true or false, since callers let people in on it. False for an id that doesn't exist.</p>
+  </section>
+</section>
+<section class="detail" id="take_signup_token/1">
 
+  <div class="detail-header">
+    <a href="#take_signup_token/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">take_signup_token(go)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L360" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Splits an address from <a href="#go_after_signup/3"><code class="inline">go_after_signup/3</code></a> into the address without its token, and the token: <code class="inline">{go, token}</code>. The token is nil for any other address.</p>
+  </section>
+</section>
+<section class="detail" id="take_use/1">
+
+  <div class="detail-header">
+    <a href="#take_use/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">take_use(invite_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L446" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Takes one of the uses of a link (or its id): <code class="inline">{:ok, _}</code>, or <code class="inline">{:error, :invite_not_valid}</code> if it doesn't work (any more).</p>
+  </section>
+</section>
+<section class="detail" id="use_link/2">
+
+  <div class="detail-header">
+    <a href="#use_link/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">use_link(person, invite)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L225" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lets the person into the group or event the link (or its id) is for, and takes one of its uses.</p><p>What letting in means is up to the object's context module, through <code class="inline">accept_invite_link(person, object, inviter, opts)</code>, with whoever made the link as the inviter. It checks that they may still invite, and returns <code class="inline">{:ok, result}</code> or an error. No use is taken when it refuses, nor when the result has <code class="inline">already: true</code>, as for someone who is a member.</p><p>Returns <code class="inline">{:error, :invite_not_valid}</code> for a link that has expired, run out, or is not for a group or event (an instance invite is used by signing up).</p>
+  </section>
+</section>
+<section class="detail" id="use_link_from_elsewhere/2">
+
+  <div class="detail-header">
+    <a href="#use_link_from_elsewhere/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">use_link_from_elsewhere(address, invite_id)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/bonfire_invite_links/blob/main/lib/invite_links.ex#L281" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Lets someone with an account on another instance use the link (or its id), by the address they give (<code class="inline">@alice@example.social</code>): that person alone is allowed in, and joins or answers from their own account. So giving someone else's address gives the giver nothing. Takes a use, unless that person was let in before.</p><p>Returns <code class="inline">{:ok, person}</code>, or an error: <code class="inline">:invalid_address</code>, <code class="inline">:sign_in</code> for an address on this instance, <code class="inline">:not_federated</code> if the group or event can't be reached from other instances, <code class="inline">:cannot_answer</code> for an event if their software takes no invitations to one, <code class="inline">:not_found</code>, or what <a href="#use_link/2"><code class="inline">use_link/2</code></a> returns.</p>
   </section>
 </section>
 

@@ -61,6 +61,12 @@ Grants a role to a subject for an object.
     iex> grant_role(subject_id, object, :editor)
     {:ok, %Grant{}}
 
+# `grant_verbs`
+
+Allows a subject some verbs on an object, where no role fits, eg. what an invitation to a group or event lets someone do.
+
+Granted on the object's own (custom) ACL, created if it has none, so `opts` need `current_user:` (who may configure the object) or `skip_boundary_check: true`, else `{:error, :not_permitted}`. `remove_verbs/4` takes them back.
+
 # `has_any_acl?`
 
 Whether any of these ACLs is applied to the object, asked of the DB as a true/false rather than loading its ACLs to look.
@@ -192,6 +198,12 @@ The ACLs a lock or a hide attaches (`:locked`, `:hidden`, and each person's own 
 
 # `remove_all_acls`
 
+# `remove_audience_acls`
+
+Takes away whoever an object's current audience lets in, before giving it another: the visibility ACLs of any preset, the "people I follow" ACL, and custom boundaries. Read from the object rather than from the preset the caller believes it has, since personal and custom ACLs match no preset.
+
+Keeps what doesn't come from the chosen audience: the author's own access, blocks, locks and hides, a group's ACLs, joining an event, people added individually, and denial-only ACLs (a reply shares its parent's, so dropping one could readmit someone).
+
 # `remove_role`
 
 Removes a role a subject was granted on an object, undoing `grant_role/4`.
@@ -202,6 +214,10 @@ Unlike granting, this never creates the object's custom ACL: with no custom ACL 
 
     iex> remove_role(subject_id, object, :editor)
     [ok: %Grant{}]
+
+# `remove_verbs`
+
+Takes back verbs that `grant_verbs/4` allowed a subject on an object. What denies them stays, and so does what a circle they are in allows. Needs the same `opts`, and never creates the object's custom ACL.
 
 # `subject_has_verb_on_object?`
 

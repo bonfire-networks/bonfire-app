@@ -122,7 +122,7 @@ IO.inspect but outputs to Logger with position information, an optional label an
 Logs or raises errors based on environment.
 
 The `:untangle, :env` config picks the behaviour at compile time:
-- In test: prints a warning and raises the message as a `RuntimeError`
+- In test: prints a warning and raises the message as a `RuntimeError`. After `Process.put(:untangle_err, :flag)`, that process gets the last behaviour below instead, to test what happens after the error, and the messages are kept, latest first, in `Process.get(:untangle_flagged)`
 - In dev: prints a warning and returns an error tuple wrapping the data
 - Otherwise: logs at error level and returns an error tuple, like `error/3`
 

@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-167147E1.js"></script>
+    <script defer src="dist/sidebar_items-766C83D4.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -331,6 +331,16 @@ Marks the host as reachable.</p></div>
       </div>
 
         <div class="summary-synopsis"><p>What software a remote host runs, as <code class="inline">%{name:, version:}</code> with the name lowercased (eg. <code class="inline">%{name: &quot;mbin&quot;, version: &quot;1.8.0&quot;}</code>), or <code class="inline">nil</code> when its nodeinfo doesn't say or can't be read.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#version_supported?/2" data-no-tooltip="" translate="no">version_supported?(software, supported)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Whether a server's software, as <a href="#software/2"><code class="inline">software/2</code></a> answers it, is in a map of software name to the minimum version, or <code class="inline">:any</code> for all versions (such as <code class="inline">config :activity_pub, :rfc9421_software</code>). As in semver, a pre-release comes before its release: a minimum of &quot;1.2.0&quot; leaves out &quot;1.2.0-rc.1&quot;, and one of &quot;1.2.0-rc.2&quot; takes that, later ones and &quot;1.2.0&quot;. When either isn't semver, they are compared by their numbers, however many (&quot;26.12&quot;, &quot;v1.2.3&quot;, &quot;1.2.0.4&quot;), then by the pre-release named after them (&quot;4.3.0beta1&quot;, &quot;1.2.0_rc1&quot;). One with no version number in it (&quot;develop&quot;, a commit) counts only for <code class="inline">:any</code>.</p></div>
 
     </div>
 
@@ -832,6 +842,28 @@ Marks the host as reachable.</p>
   <section class="docstring">
 
 <p>What software a remote host runs, as <code class="inline">%{name:, version:}</code> with the name lowercased (eg. <code class="inline">%{name: &quot;mbin&quot;, version: &quot;1.8.0&quot;}</code>), or <code class="inline">nil</code> when its nodeinfo doesn't say or can't be read.</p><p>Answered from what any earlier nodeinfo fetch learned (<a href="#scrape_nodeinfo/2"><code class="inline">scrape_nodeinfo/2</code></a> remembers it, whatever it was fetched for), else fetched once. A host whose nodeinfo gave nothing is remembered as such for a shorter time (<code class="inline">config :activity_pub, :nodeinfo_unknown_expiry</code>), so it isn't asked on every call, and one that was briefly down is asked again later.</p>
+  </section>
+</section>
+<section class="detail" id="version_supported?/2">
+
+  <div class="detail-header">
+    <a href="#version_supported?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">version_supported?(software, supported)</h1>
+
+
+        <a href="https://github.com/bonfire-networks/activity_pub/blob/main/lib/instances/instances.ex#L473" class="icon-action" rel="help nofollow" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Whether a server's software, as <a href="#software/2"><code class="inline">software/2</code></a> answers it, is in a map of software name to the minimum version, or <code class="inline">:any</code> for all versions (such as <code class="inline">config :activity_pub, :rfc9421_software</code>). As in semver, a pre-release comes before its release: a minimum of &quot;1.2.0&quot; leaves out &quot;1.2.0-rc.1&quot;, and one of &quot;1.2.0-rc.2&quot; takes that, later ones and &quot;1.2.0&quot;. When either isn't semver, they are compared by their numbers, however many (&quot;26.12&quot;, &quot;v1.2.3&quot;, &quot;1.2.0.4&quot;), then by the pre-release named after them (&quot;4.3.0beta1&quot;, &quot;1.2.0_rc1&quot;). One with no version number in it (&quot;develop&quot;, a commit) counts only for <code class="inline">:any</code>.</p>
   </section>
 </section>
 <section class="detail" id="written_off_reason/1">

@@ -139,6 +139,10 @@ Deletes the given account - use `enqueue_delete/1` instead.
 
 # `do_signup`
 
+# `email_address`
+
+The email address of an account, loaded if it isn't yet, or `nil` if there is none.
+
 # `email_for_sign_in_link`
 
 Where a sign-in link for what someone typed in the login field goes: an email (or blank) input is returned as typed, whether or not it has an account, so the link request still answers the same for everyone and the email format check still applies; a (`@`-optional) local username resolves to its account's email, or `nil` if there is none. Never show the result to the person who typed a username, since it would reveal that account's email.
@@ -275,6 +279,8 @@ On error, returns `{:error, changeset}`
 
 # `maybe_redeem_invite`
 
+Takes a use of the invite link signed up with, if there is one: `{:ok, data}`, or an error changeset if it doesn't work any more.
+
 # `notify_already_registered`
 
 Emails the owner of a confirmed account that someone tried to sign up with their address, and that they already have an account (with the login link). A signup page answers the same whether or not an address has an account, so this is how the owner finds out. Sends nothing if there is no such account, or if the address is over its email cap.
@@ -300,6 +306,8 @@ Provisions a passwordless account for `email` (no credential; the person signs i
 Sends no confirmation email because they get a magic link email instead; and bypasses invite links since joining using a allowed domain or Ghost integration means they're welcome.
 
 # `redeemable_invite?`
+
+Whether an invite (or its id) lets someone sign up to an invite-only instance. A link to a group or event does only if it also invites to the instance.
 
 # `request_confirm_email`
 

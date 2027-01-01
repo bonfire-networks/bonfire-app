@@ -36,6 +36,7 @@ Declares a widget, for places (eg. the dashboard or the guest home) and their se
 
 - `id`: the stable atom settings and places key on (default: from the module name, eg. `WidgetInstanceInfoLive` gives `:instance_info`)
 - `icon`, `description`: shown in settings
+- `empty_note`: when it will show, eg. "Shows once there are events", for previews of a page where it's still empty (see `Bonfire.UI.Common.WidgetEmptyNoteLive`)
 - `skeleton`: the shape edit mode sketches for it, one of `Bonfire.UI.Common.WidgetSkeletonLive.shapes/0` (default `:text`)
 - `width`: `:wide` for the main area only, `:narrow` for a sidebar only, or `:any` for either (default, so leave it out)
 - `current_user_required`: only for signed-in people (default false)

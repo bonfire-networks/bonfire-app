@@ -126,6 +126,7 @@
   - [Bonfire.Search](Bonfire.Search.md)
   - [Bonfire.Invite.Links](Bonfire.InviteLinks.md)
   - [Bonfire.OpenID: Single Sign-On (SSO) Client &amp; Provider](Bonfire.OpenId.md)
+  - [Bonfire.Articles](Bonfire.Articles.md)
   - [Bonfire.Poll](Bonfire.Poll.md)
   - [Bonfire.Label](Bonfire.Label.md)
   - [Bonfire.Geolocate](Bonfire.Geolocate.md)
@@ -274,6 +275,7 @@ These handle common patterns like Phoenix LiveView attribute conversion.
   - [Bonfire.UI.Common.ErrorHelpers](Bonfire.UI.Common.ErrorHelpers.md): Conveniences for translating and building error messages.
 
   - [Bonfire.UI.Common.ErrorReportingPlug](Bonfire.UI.Common.ErrorReportingPlug.md)
+  - [Bonfire.UI.Common.ExternalForward](Bonfire.UI.Common.ExternalForward.md): Lets a form post end at another site or app under `form-action 'self'`.
   - [Bonfire.UI.Common.FeedFilterControlModule](Bonfire.UI.Common.FeedFilterControlModule.md): Controls that extensions add to the feed filters editor, one row each, for a filter they own (the query half of that filter is a `Bonfire.Common.FeedFilterModule`, and the field is declared in the extension's config).
   - [Bonfire.UI.Common.FontHelper](Bonfire.UI.Common.FontHelper.md)
   - [Bonfire.UI.Common.InstanceFaviconPlug](Bonfire.UI.Common.InstanceFaviconPlug.md)
@@ -300,6 +302,8 @@ the admin log-streaming LiveDashboard page.
   - [Bonfire.UI.Common.NavModule](Bonfire.UI.Common.NavModule.md): Add items to extensions' navigation sidebar.
 
   - [Bonfire.UI.Common.Notifications](Bonfire.UI.Common.Notifications.md)
+  - [Bonfire.UI.Common.ObjectIcon](Bonfire.UI.Common.ObjectIcon.md): The icon that stands for an object (`name/2`), and the shape of an icon as an SVG (`svg/1`) for where the stylesheet doesn't reach, such as inside an image.
+
   - [Bonfire.UI.Common.OverloadShedPlug](Bonfire.UI.Common.OverloadShedPlug.md): Sheds traffic when `Bonfire.Common.Overload` reports overload, the class×level shed matrix in one plug.
   - [Bonfire.UI.Common.PageTimingStorage](Bonfire.UI.Common.PageTimingStorage.md): ETS-backed circular buffer for page timing data, displayed in the profiler dashboard.
 Configure via `PAGE_PROFILER_ENABLED=true` and `PAGE_PROFILER_MAX_ENTRIES=500` in `.env`.
@@ -326,6 +330,7 @@ directive, allowing this page to be embedded in iframes from external origins.
   - [Bonfire.UI.Common.ProfilerDashboardPage](Bonfire.UI.Common.ProfilerDashboardPage.md): LiveDashboard page showing timing breakdowns for HTTP requests.
 Enable via `PAGE_PROFILER_ENABLED=true`, then visit `/admin/system/page_profiler`.
 
+  - [Bonfire.UI.Common.QRCodeLive.LiveHandler](Bonfire.UI.Common.QRCodeLive.LiveHandler.md)
   - [Bonfire.UI.Common.RateLimit](Bonfire.UI.Common.RateLimit.md): Rate limiter for Bonfire using Hammer 7.x with ETS backend.
   - [Bonfire.UI.Common.RawBodyReader](Bonfire.UI.Common.RawBodyReader.md): Default `Plug.Parsers` body reader for every flavour. 
   - [Bonfire.UI.Common.ReusableModalLive](Bonfire.UI.Common.ReusableModalLive.md): The classic **modal**
@@ -817,6 +822,10 @@ It periodically checks the memory consumption.
   - [Bonfire.Common.PubSub](Bonfire.Common.PubSub.md): Pub/sub helpers for subscribing and broadcasting to topics
   - [Bonfire.Common.PubSub.Event](Bonfire.Common.PubSub.Event.md)
   - [Bonfire.Common.QRCode](Bonfire.Common.QRCode.md): Renders text (usually a link) as a QR code, for a phone to scan: the two-factor setup secret, and anything else handed out in person.
+  - [Bonfire.Common.QRCode.PixelFire](Bonfire.Common.QRCode.PixelFire.md): Draws a QR code as pixel art in the colours of Bonfire's logo: the code's dark squares form a fire, with a golden middle, red at its base and around it, and black at its sides and above it, on white.
+  - [Bonfire.Common.QRCode.Plain](Bonfire.Common.QRCode.Plain.md): Draws a QR code in plain black and white, without an icon.
+  - [Bonfire.Common.QRCode.Style](Bonfire.Common.QRCode.Style.md): How a QR code looks. A module with this behaviour can be the default style, or be asked for by name (see `Bonfire.Common.QRCode`).
+  - [Bonfire.Common.QRCode.WithIcon](Bonfire.Common.QRCode.WithIcon.md): Draws a QR code in black and white with an icon in the middle, as part of the image, so that saved and printed copies have it too. Without an icon, it is an ordinary black and white code.
   - [Bonfire.Common.QueryModule](Bonfire.Common.QueryModule.md): Properly query some data using the appropriate module depending on its schema.
 Back by a global cache of known query_modules to be queried by their schema, or vice versa.
 
@@ -1117,7 +1126,6 @@ Context for `Bonfire.Data.ActivityPub.Peered`
   - [Bonfire.Gatherings.LiveHandler](Bonfire.Gatherings.LiveHandler.md): `create_event` from the composer, as `Bonfire.Poll.LiveHandler` handles `create_poll`.
   - [Bonfire.Gatherings.RSVP.Going](Bonfire.Gatherings.RSVP.Going.md): The answer "going" to an event: a `Needle.Virtual` with an `Edge` (the person as subject, the event as object), as `Bonfire.Data.Social.Like` is. Its count per event comes from the edge total view.
   - [Bonfire.Gatherings.RSVP.Interested](Bonfire.Gatherings.RSVP.Interested.md): The answer "interested" to an event: a `Needle.Virtual` with an `Edge` (the person as subject, the event as object), as `Bonfire.Data.Social.Like` is. Its count per event comes from the edge total view.
-  - [Bonfire.Gatherings.RSVP.Invited](Bonfire.Gatherings.RSVP.Invited.md): The invitation to an event: a `Needle.Virtual` with an `Edge` (the invited person as subject, the event as object), as `Going` is. The activity's subject is the person who invited, not the edge's. It is not an answer, so it has no count and no total view; the person's answer replaces it.
   - [Bonfire.Gatherings.RSVP.NotGoing](Bonfire.Gatherings.RSVP.NotGoing.md): The answer "not going" to an event: a `Needle.Virtual` with an `Edge` (the person as subject, the event as object), as `Bonfire.Data.Social.Like` is. It has no public count, so no total view is made for it.
   - [Bonfire.Gatherings.RSVPs](Bonfire.Gatherings.RSVPs.md): Answering an event (going, interested, not going): one answer per person and event, which a new answer replaces. The answers (`Bonfire.Gatherings.RSVP.Going`, `Interested` and `NotGoing`) are each an `Edge` from the person to the event, with the answer's own table id, and at most one per person and event (a unique index across the three). They are seen only by the person who gave them (the `mentions` boundary, as a like is), so the organiser's list reads them without a boundary check.
   - [Bonfire.Gatherings.RSVPs.Federation](Bonfire.Gatherings.RSVPs.Federation.md): Sends a local person's answer to an event hosted elsewhere, as the activity its host reads, to the event's organiser alone.
@@ -1175,9 +1183,11 @@ articles as Bonfire posts.
   - [Bonfire.Ghost.Workers.MemberWebhookWorker](Bonfire.Ghost.Workers.MemberWebhookWorker.md): Oban worker that processes Ghost `member.*` webhooks asynchronously.
   - [Bonfire.Invite.Links](Bonfire.Invite.Links.md): 
 An extension for [Bonfire](https://bonfire.cafe/) to generate invite links
-  - [Bonfire.Invite.Links.Fake](Bonfire.Invite.Links.Fake.md)
   - [Bonfire.Invite.Links.Integration](Bonfire.Invite.Links.Integration.md)
+  - [Bonfire.Invite.Links.Invitations](Bonfire.Invite.Links.Invitations.md): Inviting people to a group or event by name, and sharing a post or article with them (`Bonfire.Invite.Links` is for doing either with a link).
+  - [Bonfire.Invite.Links.Invited](Bonfire.Invite.Links.Invited.md): The record of someone being invited by name to a group or event (`Bonfire.Invite.Links.Invitations`): a `Needle.Virtual` with an `Edge`, whose subject is the invited person and whose object is what they are invited to. The subject of its activity is the person who invited, not the edge's.
   - [Bonfire.Invite.Links.LiveHandler](Bonfire.Invite.Links.LiveHandler.md)
+  - [Bonfire.Invite.Links.RuntimeConfig](Bonfire.Invite.Links.RuntimeConfig.md)
   - [Bonfire.Invite.Links.Web.Routes](Bonfire.Invite.Links.Web.Routes.md)
   - [Bonfire.InviteLink](Bonfire.InviteLink.md)
   - [Bonfire.Label](Bonfire.Label.md): 
@@ -1500,7 +1510,7 @@ An extension for [Bonfire](https://bonfire.cafe/) that handles tagging posts or 
   - [Bonfire.Tag.Web.Routes](Bonfire.Tag.Web.Routes.md)
   - [Bonfire.Tags.Acts.AutoBoost](Bonfire.Tags.Acts.AutoBoost.md): An act that optionally boosts an activity as a category. This is a way to auto-post in a category/group when tagged (and the author has permission).
   - [Bonfire.Translation](Bonfire.Translation.md): 
-A new bonfire extension created using [the generator](https://docs.bonfirenetworks.org/create-a-new-extension.html) 
+An extension for [Bonfire](https://bonfire.cafe/) that translates posts into the reader's language.
   - [Bonfire.Translation.Behaviour](Bonfire.Translation.Behaviour.md): Behaviour for translation adapters.
   - [Bonfire.Translation.DeepL](Bonfire.Translation.DeepL.md): Translation adapter for DeepL.
   - [Bonfire.Translation.LibreTranslate](Bonfire.Translation.LibreTranslate.md): Translation adapter for LibreTranslate.

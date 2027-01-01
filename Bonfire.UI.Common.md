@@ -263,6 +263,17 @@ Same as `Phoenix.LiveView.JS.show/1`:
     <button onclick={js_show()}>Show self</button>
     <button onclick={js_show(to: "#modal")}>Show modal</button>
 
+# `js_take_focus`
+
+Moves the focus to `target` inside the element with this `id`, unless it is on a link or button there already.
+
+For the `phx-mounted` of what takes the place of a button once it is pressed: losing that button would leave keyboard and screen reader users at the top of the page.
+
+## Examples
+
+    iex> js_take_focus("steps", "[data-id=next]") == Phoenix.LiveView.JS.focus(to: "#steps:not(:has(a:focus, button:focus)) [data-id=next]")
+    true
+
 # `js_toggle`
 
 Toggles element visibility using LiveView JS when connected, vanilla JS when not.

@@ -177,7 +177,7 @@ Note: the follow should be reflected as a Follow on the host database side only 
 
 Generates and federates an `Invite` from `actor` to the actors in `to`, for `object` (eg. an `Event`).
 
-`object` may be an `ActivityPub.Object`, a map with an `"id"`, or an id. It is stored by its id, and goes out as the object we hold (so an `Event` is inside the `Invite`, for an invitee whose server has not seen it yet). `cc` and `bcc` are optional.
+`object` may be an `ActivityPub.Object`, a map with an `"id"`, or an id. It is stored by its id, and goes out as the object we hold (so an `Event` is inside the `Invite`, for an invitee whose server has not seen it yet). `cc`, `bcc` and `target` are optional: Mobilizon reads who is invited to a group from `target`.
 
 # `join`
 

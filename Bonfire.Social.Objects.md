@@ -241,9 +241,15 @@ Reads an object by its ID.
 
 Reads many objects by id, each with its create activity, as `read/2` does for one, in one query. Ids the viewer may not read are left out; the order of `ids` is kept.
 
+# `reindex_post`
+
+Moves a post to the search index its current audience calls for, as one narrowed from public would otherwise stay in the public index. Does nothing for other types.
+
 # `reset_preset_boundary`
 
 Resets the preset boundary for an object, if the user may configure it (or with `skip_boundary_check: true` in the options, for callers that have checked already, such as the system or a group's moderators).
+
+Whatever audience the object has now is replaced. `previous_preset` only counts with a `boundaries_caretaker` (groups), whose other ACLs have to stay.
 
 ## Examples
 

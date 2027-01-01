@@ -62,6 +62,15 @@ Lists messages sent by the user or sent to them, excluding replies.
 
 # `list`
 
+# `mark_thread_seen`
+
+Marks the messages of a conversation in the current user's inbox as read, and tells their open pages how many unread messages are left.
+
+## Examples
+
+    > Bonfire.Messages.mark_thread_seen(thread_id, current_user: me)
+    2
+
 # `maybe_index_message`
 
 # `maybe_spam_check`

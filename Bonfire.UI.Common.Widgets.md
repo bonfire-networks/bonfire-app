@@ -67,6 +67,10 @@ The widgets a place shows, in order, as the `%{module, data, type}` maps `Bonfir
 
 A place is `{PlaceModule, key}`, eg. `{Bonfire.Web.Views.DashboardLive, :main}`. See `offered/2`.
 
+# `new_custom_slug`
+
+A slug for a new custom widget. Never made an atom: it would be a string again after a restart, and `Settings.delete/2` needs the key as stored.
+
 # `offered`
 
 Every widget a place can have, in order, each with whether it's `included`:
