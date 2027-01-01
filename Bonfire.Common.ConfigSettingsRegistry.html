@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-766C83D4.js"></script>
+    <script defer src="dist/sidebar_items-D1F43981.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Registry for configuration and settings keys: every read site of <a href="Bonfire.Common.Config.html"><code class="inline">Bonfire.Common.Config</code></a> and <a href="Bonfire.Common.Settings.html"><code class="inline">Bonfire.Common.Settings</code></a>, and every declaration (<code class="inline">declare_and_get/4</code>, <code class="inline">Settings.declare_key/2</code>, <code class="inline">Settings.declare_settings_category/2</code>), collected at compile time and put together here, one entry per key.</p><p>Keys are normalised with <a href="Bonfire.Common.Config.html#keys_tree/1"><code class="inline">Bonfire.Common.Config.keys_tree/1</code></a> (otp_app first), as reads and writes resolve them, so <code class="inline">[:ui, :theme, :accent]</code> and <code class="inline">[:bonfire, :ui, :theme, :accent]</code> are one entry. A key is a setting (rather than config) when it is declared or read with <code class="inline">Settings.get</code>, whichever macro reads it elsewhere.</p><p>Built at boot (a child in <code class="inline">Bonfire.Application</code>), or on first use when it isn't (mix tasks, a failed boot build, see <a href="#cached_data/0"><code class="inline">cached_data/0</code></a>), and kept in a <code class="inline">:persistent_term</code>. Declaration strings (<code class="inline">l(&quot;...&quot;)</code>) are kept untranslated, and translated when read (<a href="#declared/0"><code class="inline">declared/0</code></a>, <a href="#locate/1"><code class="inline">locate/1</code></a>, <a href="#category/1"><code class="inline">category/1</code></a>, <a href="#format_registry/0"><code class="inline">format_registry/0</code></a>), so they come back in the reader's language rather than in that of whoever built the registry.</p>
+<p>Registry for configuration and settings keys: every read site of <a href="Bonfire.Common.Config.html"><code class="inline">Bonfire.Common.Config</code></a> and <a href="Bonfire.Common.Settings.html"><code class="inline">Bonfire.Common.Settings</code></a>, and every declaration (<code class="inline">declare_and_get/4</code>, <code class="inline">Settings.declare_key/2</code>, <code class="inline">Settings.declare_settings_category/2</code>), collected at compile time and put together here, one entry per key.</p><p>Keys are normalised with <a href="Bonfire.Common.Config.html#keys_tree/1"><code class="inline">Bonfire.Common.Config.keys_tree/1</code></a> (otp<em>app first), as reads and writes</em> resolve them, so <code class="inline">[:ui, :theme, :accent]</code> and <code class="inline">[:bonfire, :ui, :theme, :accent]</code> are one entry. A key is a setting (rather than config) when it is declared or read with <code class="inline">Settings.get</code>, whichever macro reads it elsewhere.</p><p>Built at boot (a child in <code class="inline">Bonfire.Application</code>), or on first use when it isn't (mix tasks, a failed boot build, see <a href="#cached_data/0"><code class="inline">cached_data/0</code></a>), and kept in a <code class="inline">:persistent_term</code>. Declaration strings (<code class="inline">l(&quot;...&quot;)</code>) are kept untranslated, and translated when read (<a href="#declared/0"><code class="inline">declared/0</code></a>, <a href="#locate/1"><code class="inline">locate/1</code></a>, <a href="#category/1"><code class="inline">category/1</code></a>, <a href="#format_registry/0"><code class="inline">format_registry/0</code></a>), so they come back in the reader's language rather than in that of whoever built the registry.</p>
     </section>
 
 </div>
@@ -241,7 +241,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The declaration of a key (with the otp_app first, as <a href="Bonfire.Common.Config.html#keys_tree/1"><code class="inline">Bonfire.Common.Config.keys_tree/1</code></a> gives it), untranslated, or <code class="inline">nil</code>: the exact key's, else that of a pattern with <code class="inline">:*</code> segments that matches it (a <code class="inline">:*</code> matches any one segment, an atom or a string). Used on every write of a declared key, so it reads only the cached lookup.</p></div>
+        <div class="summary-synopsis"><p>The declaration of a key (with the otp<em>app first, as `Bonfire.Common.C</em>onfig.keys<em>tree/1` gives it), untranslated</em>, or <code class="inline">nil</code>: the exact key's, else that of a pattern with <code class="inline">:*</code> segments that matches it (a <code class="inline">:*</code> matches any one segment, an atom or a string). Used on every write of a declared key, so it reads only the cached lookup.</p></div>
 
     </div>
 
@@ -271,7 +271,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The declared keys (with the otp_app first) that a read site gives an environment variable with <code class="inline">default_from_env:</code>, as <code class="inline">{keys, var}</code>. Secrets and patterns with a <code class="inline">:*</code> segment are left out: a secret is read from the variable where it is used, and a pattern has no single value to give.</p></div>
+        <div class="summary-synopsis"><p>The declared keys (with the otp<em>app first) that a read site giv</em>es an environment variable with <code class="inline">default_from_env:</code>, as <code class="inline">{keys, var}</code>. Secrets and patterns with a <code class="inline">:*</code> segment are left out: a secret is read from the variable where it is used, and a pattern has no single value to give.</p></div>
 
     </div>
 
@@ -471,7 +471,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The settings keys declared secret at a read site (<code class="inline">Settings.get(keys, default, type: :secret, ...)</code>), as a map of key, with the otp_app first, to the options of the read sites. Read from the cached registry, which is built at boot, or on first use if it is not yet, so a <code class="inline">Settings.set</code> can never run before the registry knows what is secret.</p></div>
+        <div class="summary-synopsis"><p>The settings keys declared secret at a read site (<code class="inline">Settings.get(keys, default, type: :secret, ...)</code>), as a map of key, with the otp<em>app first, to the options of th</em>e read sites. Read from the cached registry, which is built at boot, or on first use if it is not yet, so a <code class="inline">Settings.set</code> can never run before the registry knows what is secret.</p></div>
 
     </div>
 
@@ -519,7 +519,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Whether <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a> records that the instance overrides the key (with the otp_app first) even when no lower layer holds a value: it is declared with <code class="inline">track_overrides: true</code> at a read site, or is a secret (which implies it).</p></div>
+        <div class="summary-synopsis"><p>Whether <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a> records that the instance overrides the key (with the otp<em>app first) even when no lower l</em>ayer holds a value: it is declared with <code class="inline">track_overrides: true</code> at a read site, or is a secret (which implies it).</p></div>
 
     </div>
 
@@ -819,7 +819,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The declaration of a key (with the otp_app first, as <a href="Bonfire.Common.Config.html#keys_tree/1"><code class="inline">Bonfire.Common.Config.keys_tree/1</code></a> gives it), untranslated, or <code class="inline">nil</code>: the exact key's, else that of a pattern with <code class="inline">:*</code> segments that matches it (a <code class="inline">:*</code> matches any one segment, an atom or a string). Used on every write of a declared key, so it reads only the cached lookup.</p>
+<p>The declaration of a key (with the otp<em>app first, as `Bonfire.Common.C</em>onfig.keys<em>tree/1` gives it), untranslated</em>, or <code class="inline">nil</code>: the exact key's, else that of a pattern with <code class="inline">:*</code> segments that matches it (a <code class="inline">:*</code> matches any one segment, an atom or a string). Used on every write of a declared key, so it reads only the cached lookup.</p>
   </section>
 </section>
 <section class="detail" id="declared/0">
@@ -885,7 +885,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The declared keys (with the otp_app first) that a read site gives an environment variable with <code class="inline">default_from_env:</code>, as <code class="inline">{keys, var}</code>. Secrets and patterns with a <code class="inline">:*</code> segment are left out: a secret is read from the variable where it is used, and a pattern has no single value to give.</p>
+<p>The declared keys (with the otp<em>app first) that a read site giv</em>es an environment variable with <code class="inline">default_from_env:</code>, as <code class="inline">{keys, var}</code>. Secrets and patterns with a <code class="inline">:*</code> segment are left out: a secret is read from the variable where it is used, and a pattern has no single value to give.</p>
   </section>
 </section>
 <section class="detail" id="find_registered_keys/1">
@@ -1354,7 +1354,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The settings keys declared secret at a read site (<code class="inline">Settings.get(keys, default, type: :secret, ...)</code>), as a map of key, with the otp_app first, to the options of the read sites. Read from the cached registry, which is built at boot, or on first use if it is not yet, so a <code class="inline">Settings.set</code> can never run before the registry knows what is secret.</p>
+<p>The settings keys declared secret at a read site (<code class="inline">Settings.get(keys, default, type: :secret, ...)</code>), as a map of key, with the otp<em>app first, to the options of th</em>e read sites. Read from the cached registry, which is built at boot, or on first use if it is not yet, so a <code class="inline">Settings.set</code> can never run before the registry knows what is secret.</p>
   </section>
 </section>
 <section class="detail" id="settings/0">
@@ -1473,7 +1473,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Whether <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a> records that the instance overrides the key (with the otp_app first) even when no lower layer holds a value: it is declared with <code class="inline">track_overrides: true</code> at a read site, or is a secret (which implies it).</p>
+<p>Whether <a href="Bonfire.Common.Settings.Baseline.html"><code class="inline">Bonfire.Common.Settings.Baseline</code></a> records that the instance overrides the key (with the otp<em>app first) even when no lower l</em>ayer holds a value: it is declared with <code class="inline">track_overrides: true</code> at a read site, or is a secret (which implies it).</p>
   </section>
 </section>
 <section class="detail" id="undeclared/0">

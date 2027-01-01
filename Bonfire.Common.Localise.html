@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-766C83D4.js"></script>
+    <script defer src="dist/sidebar_items-D1F43981.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -141,7 +141,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The languages in an <code class="inline">Accept-Language</code> header value, in weight order, as the names the visitor sent. Entries ex_cldr cannot parse are left out. The first is the visitor's main language, which <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a> drops as a repeat of the current locale.</p></div>
+        <div class="summary-synopsis"><p>The languages in an <code class="inline">Accept-Language</code> header value, in weight order, as the names the visitor sent. Entries ex<em>cldr cannot parse are left out.</em> The first is the visitor's main language, which <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a> drops as a repeat of the current locale.</p></div>
 
     </div>
 
@@ -151,7 +151,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>The browser's extras that <a href="#put_fallback_extras_from_conn/1"><code class="inline">put_fallback_extras_from_conn/1</code></a> kept in this process: what the on_mount of a guest LiveView page reads, as a guest has no session to read them from (and the first render, which is all a guest page does, runs in the process of the request).</p></div>
+        <div class="summary-synopsis"><p>The browser's extras that <a href="#put_fallback_extras_from_conn/1"><code class="inline">put_fallback_extras_from_conn/1</code></a> kept in this process: what the on<em>mount of a guest LiveView page </em>reads, as a guest has no session to read them from (and the first render, which is all a guest page does, runs in the process of the request).</p></div>
 
     </div>
 
@@ -299,7 +299,7 @@ Bonfire
 
       </div>
 
-        <div class="summary-synopsis"><p>Writes the browser's <code class="inline">Accept-Language</code> extras to the session for the LiveView on_mount of a logged-in user (which does not see request headers), without choosing a locale. Only when they differ from what the session holds, so the session cookie is not rewritten on every response. Call it only for a request that has a login: a guest must get no session write.</p></div>
+        <div class="summary-synopsis"><p>Writes the browser's <code class="inline">Accept-Language</code> extras to the session for the LiveView on<em>mount of a logged-in user (whic</em>h does not see request headers), without choosing a locale. Only when they differ from what the session holds, so the session cookie is not rewritten on every response. Call it only for a request that has a login: a guest must get no session write.</p></div>
 
     </div>
 
@@ -406,7 +406,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The languages in an <code class="inline">Accept-Language</code> header value, in weight order, as the names the visitor sent. Entries ex_cldr cannot parse are left out. The first is the visitor's main language, which <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a> drops as a repeat of the current locale.</p>
+<p>The languages in an <code class="inline">Accept-Language</code> header value, in weight order, as the names the visitor sent. Entries ex<em>cldr cannot parse are left out.</em> The first is the visitor's main language, which <a href="#put_fallback_extras/1"><code class="inline">put_fallback_extras/1</code></a> drops as a repeat of the current locale.</p>
   </section>
 </section>
 <section class="detail" id="browser_extras_from_process/0">
@@ -428,7 +428,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>The browser's extras that <a href="#put_fallback_extras_from_conn/1"><code class="inline">put_fallback_extras_from_conn/1</code></a> kept in this process: what the on_mount of a guest LiveView page reads, as a guest has no session to read them from (and the first render, which is all a guest page does, runs in the process of the request).</p>
+<p>The browser's extras that <a href="#put_fallback_extras_from_conn/1"><code class="inline">put_fallback_extras_from_conn/1</code></a> kept in this process: what the on<em>mount of a guest LiveView page </em>reads, as a guest has no session to read them from (and the first render, which is all a guest page does, runs in the process of the request).</p>
   </section>
 </section>
 <section class="detail" id="default_locale/0">
@@ -774,7 +774,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Writes the browser's <code class="inline">Accept-Language</code> extras to the session for the LiveView on_mount of a logged-in user (which does not see request headers), without choosing a locale. Only when they differ from what the session holds, so the session cookie is not rewritten on every response. Call it only for a request that has a login: a guest must get no session write.</p>
+<p>Writes the browser's <code class="inline">Accept-Language</code> extras to the session for the LiveView on<em>mount of a logged-in user (whic</em>h does not see request headers), without choosing a locale. Only when they differ from what the session holds, so the session cookie is not rewritten on every response. Call it only for a request that has a login: a guest must get no session write.</p>
   </section>
 </section>
 <section class="detail" id="put_fallback_extras/1">
@@ -796,7 +796,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Stores, in the current process, the languages to try for a string that the current Gettext locale (and its base language) has not translated: the user's &quot;Other languages I understand&quot;, the browser's <code class="inline">Accept-Language</code> extras and the instance's, in that order. <a href="Bonfire.Common.Localise.Gettext.html"><code class="inline">Bonfire.Common.Localise.Gettext</code></a> reads them on a miss.</p><p>Call it after the Gettext locale is set (<a href="#put_locale/1"><code class="inline">put_locale/1</code></a> clears them). An extra is dropped if ex_cldr does not know it, or if it has no Gettext catalogue at all, neither of its own nor for its base language (<code class="inline">de_CH</code> is kept for <code class="inline">de</code>). Then the list is deduped, left out where it repeats the current locale or its base (the base is always tried first), cut at the first English (the language of the msgids, so nothing after it can be reached) and at twice <a href="#max_fallback_extras/0"><code class="inline">max_fallback_extras/0</code></a>. An English current locale stores nothing. The cap is stored with the list, so a miss reads both at once.</p><p>Returns the locale names stored.</p>
+<p>Stores, in the current process, the languages to try for a string that the current Gettext locale (and its base language) has not translated: the user's &quot;Other languages I understand&quot;, the browser's <code class="inline">Accept-Language</code> extras and the instance's, in that order. <a href="Bonfire.Common.Localise.Gettext.html"><code class="inline">Bonfire.Common.Localise.Gettext</code></a> reads them on a miss.</p><p>Call it after the Gettext locale is set (<a href="#put_locale/1"><code class="inline">put_locale/1</code></a> clears them). An extra is dropped if ex<em>cldr does not know it, or if it</em> has no Gettext catalogue at all, neither of its own nor for its base language (<code class="inline">de_CH</code> is kept for <code class="inline">de</code>). Then the list is deduped, left out where it repeats the current locale or its base (the base is always tried first), cut at the first English (the language of the msgids, so nothing after it can be reached) and at twice <a href="#max_fallback_extras/0"><code class="inline">max_fallback_extras/0</code></a>. An English current locale stores nothing. The cap is stored with the list, so a miss reads both at once.</p><p>Returns the locale names stored.</p>
   </section>
 </section>
 <section class="detail" id="put_fallback_extras_from_conn/1">
@@ -909,7 +909,7 @@ Bonfire
 
   <section class="docstring">
 
-<p>Returns the requested locale as a Gettext locale name (eg. <code class="inline">&quot;fr_FR&quot;</code> for <code class="inline">&quot;fr-FR&quot;</code>) if a catalogue with exactly that name exists, otherwise <code class="inline">nil</code>.</p><p>ex_cldr resolves <code class="inline">fr-FR</code> to <code class="inline">fr</code> for Gettext because both score the same and <code class="inline">fr</code> sorts first, so the user's regional choice would otherwise never reach the regional catalogue.</p>
+<p>Returns the requested locale as a Gettext locale name (eg. <code class="inline">&quot;fr_FR&quot;</code> for <code class="inline">&quot;fr-FR&quot;</code>) if a catalogue with exactly that name exists, otherwise <code class="inline">nil</code>.</p><p>ex<em>cldr resolves <code class="inline">fr-FR</code> to <code class="inline">fr</code> f</em>or Gettext because both score the same and <code class="inline">fr</code> sorts first, so the user's regional choice would otherwise never reach the regional catalogue.</p>
   </section>
 </section>
 <section class="detail" id="set_locale_config/0">

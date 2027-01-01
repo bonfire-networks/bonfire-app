@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-766C83D4.js"></script>
+    <script defer src="dist/sidebar_items-D1F43981.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -115,12 +115,12 @@ Bonfire
 <p>PhoenixTest provides a unified way of writing feature tests -- regardless of whether you're testing LiveView pages or static pages.</p><p>It also handles navigation between LiveView and static pages seamlessly. So, you don't have to worry about what type of page you're visiting. Just write the tests from the user's perspective.</p><p>Thus, you can test a flow going from static to LiveView pages and back without having to worry about the underlying implementation.</p><p>This is a sample flow:</p><p>test &quot;admin can create a user&quot;, %{conn: conn} do
   conn
   |&gt; visit(&quot;/&quot;)
-  |&gt; click_link(&quot;Users&quot;)
-  |&gt; fill_in(&quot;Name&quot;, with: &quot;Aragorn&quot;)
+  |&gt; click<em>link(&quot;Users&quot;)
+  |&gt; fill_in(&quot;Nam</em>e&quot;, with: &quot;Aragorn&quot;)
   |&gt; choose(&quot;Ranger&quot;)
-  |&gt; assert_has(&quot;.user&quot;, text: &quot;Aragorn&quot;)
-end</p><p>Usage
-Now that we have all the setup out of the way, we can create tests like this:</p><h1>test/my_app_web/features/admin_can_create_user_test.exs</h1><p>defmodule MyAppWeb.AdminCanCreateUserTest do
+  |&gt; assert<em>has(&quot;.user&quot;, text: &quot;Aragorn&quot;)
+e</em>nd</p><p>Usage
+Now that we have all the setup out of the way, we can create tests like this:</p><h1>test/my<em>app_web/features/admin_can_crea</em>te_user_test.exs</h1><p>defmodule MyAppWeb.AdminCanCreateUserTest do
   use MyAppWeb.ConnCase, async: true</p><p>  test &quot;admin can create user&quot;, %{conn: conn} do</p><pre><code class="makeup elixir" translate="no"><span class="n">conn</span><span class="w">
 </span><span class="o">|&gt;</span><span class="w"> </span><span class="n">visit</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;/&quot;</span><span class="p" data-group-id="group-1">)</span><span class="w">
 </span><span class="o">|&gt;</span><span class="w"> </span><span class="n">click_link</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;Users&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
@@ -134,83 +134,83 @@ Filling out forms
 We can fill out forms by targeting their inputs, selects, etc. by label:</p><p>test &quot;admin can create user&quot;, %{conn: conn} do
   conn
   |&gt; visit(&quot;/&quot;)
-  |&gt; click_link(&quot;Users&quot;)
-  |&gt; fill_in(&quot;Name&quot;, with: &quot;Aragorn&quot;)
+  |&gt; click<em>link(&quot;Users&quot;)
+  |&gt; fill_in(&quot;Nam</em>e&quot;, with: &quot;Aragorn&quot;)
   |&gt; select(&quot;Elessar&quot;, from: &quot;Aliases&quot;)
   |&gt; choose(&quot;Human&quot;) # &lt;- choose a radio option
   |&gt; check(&quot;Ranger&quot;) # &lt;- check a checkbox
-  |&gt; click_button(&quot;Create&quot;)
-  |&gt; assert_has(&quot;.user&quot;, text: &quot;Aragorn&quot;)
+  |&gt; click<em>button(&quot;Create&quot;)
+  |&gt; assert_ha</em>s(&quot;.user&quot;, text: &quot;Aragorn&quot;)
 end
 copy
-For more info, see fill_in/3, select/3, choose/3, check/2, uncheck/2.</p><p>Submitting forms without clicking a button
-Once we've filled out a form, you can click a button with click_button/2 to submit the form. But sometimes you want to emulate what would happen by just pressing &lt;Enter&gt;.</p><p>For that case, you can use submit/1 to submit the form you just filled out.</p><p>session
-|&gt; fill_in(&quot;Name&quot;, with: &quot;Aragorn&quot;)
-|&gt; check(&quot;Ranger&quot;)
+For more info, see fill<em>in/3, select/3, choose/3, check</em>/2, uncheck/2.</p><p>Submitting forms without clicking a button
+Once we've filled out a form, you can click a button with click<em>button/2 to submit the form. Bu</em>t sometimes you want to emulate what would happen by just pressing &lt;Enter&gt;.</p><p>For that case, you can use submit/1 to submit the form you just filled out.</p><p>session
+|&gt; fill<em>in(&quot;Name&quot;, with: &quot;Aragorn&quot;)
+|&gt; </em>check(&quot;Ranger&quot;)
 |&gt; submit()
 copy
 For more info, see submit/1.</p><p>Targeting which form to fill out
 If you find yourself in a situation where you have multiple forms with the same labels (even when those labels point to different inputs), then you might have to scope your form-filling.</p><p>To do that, you can scope all of the form helpers using within/3:</p><p>session
 |&gt; within(&quot;#user-form&quot;, fn session -&gt;
   session
-  |&gt; fill_in(&quot;Name&quot;, with: &quot;Aragorn&quot;)
-  |&gt; check(&quot;Ranger&quot;)
+  |&gt; fill<em>in(&quot;Name&quot;, with: &quot;Aragorn&quot;)
+  |</em>&gt; check(&quot;Ranger&quot;)
   |&gt; click_button(&quot;Create&quot;)
 end)</p><p>Functions
-assert_has(session, selector)
-Assert helper to ensure an element with given CSS selector is present. eg. <code class="inline">assert_has(session, &quot;div&quot;)</code> or <code class="inline">assert_has(session, &quot;#my_div&quot;)</code>
-assert_has(session, selector, opts)
-Assert helper to ensure an element with given CSS selector and options. eg: <code class="inline">assert_has(session, &quot;div&quot;, text: &quot;my string&quot;)</code>
-assert_path(session, path)
-Assert helper to verify current request path. Takes an optional query_params map.
-assert_path(session, path, opts)
-Same as assert_path/2 but takes an optional query_params map.
-check(session, label, opts \ [exact: true])
+assert<em>has(session, selector)
+Assert h</em>elper to ensure an element with given CSS selector is present. eg. <code class="inline">assert_has(session, &quot;div&quot;)</code> or <code class="inline">assert_has(session, &quot;#my_div&quot;)</code>
+assert<em>has(session, selector, opts)
+As</em>sert helper to ensure an element with given CSS selector and options. eg: <code class="inline">assert_has(session, &quot;div&quot;, text: &quot;my string&quot;)</code>
+assert<em>path(session, path)
+Assert help</em>er to verify current request path. Takes an optional query<em>params map.
+assert_path(session</em>, path, opts)
+Same as assert<em>path/2 but takes an optional qu</em>ery<em>params map.
+check(session, labe</em>l, opts \ [exact: true])
 Check a checkbox.
-check(session, checkbox_selector, label, opts)
-Like check/3 but allows you to specify the checkbox's CSS selector.
+check(session, checkbox<em>selector, label, opts)
+Like che</em>ck/3 but allows you to specify the checkbox's CSS selector.
 choose(session, label, opts \ [exact: true])
 Choose a radio button option.
-choose(session, radio_selector, label, opts)
-Like choose/3 but you can specify an input's selector (in addition to the label).
-click_button(session, text)
-Perfoms action defined by button with given text (using a substring match). The action is based on attributes present.
-click_button(session, selector, text)
+choose(session, radio<em>selector, label, opts)
+Like cho</em>ose/3 but you can specify an input's selector (in addition to the label).
+click<em>button(session, text)
+Perfoms a</em>ction defined by button with given text (using a substring match). The action is based on attributes present.
+click<em>button(session, selector, text)</em>
 Performs action defined by button with CSS selector and text.
-click_link(session, text)
-Clicks a link with given text (using a substring match) and performs the action.
-click_link(session, selector, text)
-Clicks a link with given CSS selector and text and performs the action. selector to target the link.
-fill_in(session, label, opts)
-Fills text inputs and textareas, targeting the elements by their labels.
-fill_in(session, input_selector, label, opts)
-Like fill_in/3 but you can specify an input's selector (in addition to the label).
-open_browser(session)
-Open the default browser to display current HTML of session.
-refute_has(session, selector)
-Opposite of assert_has/2 helper. Verifies that element with given CSS selector is not present.
-refute_has(session, selector, opts)
-Opposite of assert_has/3 helper. Verifies that element with given CSS selector and text is not present.
-refute_path(session, path)
-Verifies current request path is NOT the one provided. Takes an optional query_params map for more specificity.
-refute_path(session, path, opts)
-Same as refute_path/2 but takes an optional query_params for more specific refutation.
+click<em>link(session, text)
+Clicks a li</em>nk with given text (using a substring match) and performs the action.
+click<em>link(session, selector, text)
+C</em>licks a link with given CSS selector and text and performs the action. selector to target the link.
+fill<em>in(session, label, opts)
+Fills </em>text inputs and textareas, targeting the elements by their labels.
+fill<em>in(session, input_selector, lab</em>el, opts)
+Like fill<em>in/3 but you can specify an inp</em>ut's selector (in addition to the label).
+open<em>browser(session)
+Open the defau</em>lt browser to display current HTML of session.
+refute<em>has(session, selector)
+Opposite</em> of assert<em>has/2 helper. Verifies that ele</em>ment with given CSS selector is not present.
+refute<em>has(session, selector, opts)
+Op</em>posite of assert<em>has/3 helper. Verifies that ele</em>ment with given CSS selector and text is not present.
+refute<em>path(session, path)
+Verifies cu</em>rrent request path is NOT the one provided. Takes an optional query<em>params map for more specificity</em>.
+refute<em>path(session, path, opts)
+Same </em>as refute<em>path/2 but takes an optional qu</em>ery<em>params for more specific refuta</em>tion.
 select(session, option, opts)
 Selects an option from a select dropdown.
-select(session, select_selector, option, opts)
-Like select/3 but you can specify a select's CSS selector (in addition to the label).
+select(session, select<em>selector, option, opts)
+Like se</em>lect/3 but you can specify a select's CSS selector (in addition to the label).
 submit(session)
-Helper to submit a pre-filled form without clicking a button (see fill_in/3, select/3, choose/3, etc. for how to fill a form.)
+Helper to submit a pre-filled form without clicking a button (see fill<em>in/3, select/3, choose/3, etc. </em>for how to fill a form.)
 uncheck(session, label, opts \ [exact: true])
 Uncheck a checkbox.
-uncheck(session, checkbox_selector, label, opts)
-Like uncheck/3 but allows you to specify the checkbox's CSS selector.
+uncheck(session, checkbox<em>selector, label, opts)
+Like unc</em>heck/3 but allows you to specify the checkbox's CSS selector.
 unwrap(session, fun)
 Escape hatch to give users access to underlying &quot;native&quot; data structure.
 upload(session, label, path, opts \ [exact: true])
 Upload a file.
-upload(session, input_selector, label, path, opts)
-Like upload/4 but you can specify an input's selector (in addition to the label).
+upload(session, input<em>selector, label, path, opts)
+Li</em>ke upload/4 but you can specify an input's selector (in addition to the label).
 visit(conn, path)
 Entrypoint to create a session.
 within(session, selector, fun)

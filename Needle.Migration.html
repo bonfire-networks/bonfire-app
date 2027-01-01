@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-766C83D4.js"></script>
+    <script defer src="dist/sidebar_items-D1F43981.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -733,7 +733,7 @@ the calling migration must set <code class="inline">@disable_ddl_transaction tru
 
   <section class="docstring">
 
-<p>Adds a pointer field only if it does not exist, for use in <code class="inline">alter table</code> blocks.</p><p>WARNING: not fully idempotent — ecto_sql renders <code class="inline">add_if_not_exists</code> + a reference as <code class="inline">ADD COLUMN IF NOT EXISTS ..., ADD CONSTRAINT ..._fkey ...</code>, and Postgres does NOT skip the constraint clause when the column already exists, so a re-run errors with <code class="inline">duplicate_object</code>.
+<p>Adds a pointer field only if it does not exist, for use in <code class="inline">alter table</code> blocks.</p><p>WARNING: not fully idempotent — ecto<em>sql renders <code class="inline">add_if_not_exists</code></em> + a reference as <code class="inline">ADD COLUMN IF NOT EXISTS ..., ADD CONSTRAINT ..._fkey ...</code>, and Postgres does NOT skip the constraint clause when the column already exists, so a re-run errors with <code class="inline">duplicate_object</code>.
 Prefer <a href="#alter_add_pointer_if_not_exists/4"><code class="inline">alter_add_pointer_if_not_exists/4</code></a> (which owns the whole <code class="inline">alter table</code>) in migrations that may run more than once.</p><h2 id="add_pointer_if_not_exists/4-example" class="section-heading"><a href="#add_pointer_if_not_exists/4-example" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Example</span></h2><pre><code class="makeup elixir" translate="no"><span class="n">add_pointer_if_not_exists</span><span class="p" data-group-id="group-1">(</span><span class="ss">:thread_id</span><span class="p">,</span><span class="w"> </span><span class="ss">:weak</span><span class="p">,</span><span class="w"> </span><span class="nc">Needle.Pointer</span><span class="p">,</span><span class="w"> </span><span class="ss">unique</span><span class="p">:</span><span class="w"> </span><span class="no">true</span><span class="p" data-group-id="group-1">)</span></code></pre>
   </section>
 </section>
@@ -760,7 +760,7 @@ Prefer <a href="#alter_add_pointer_if_not_exists/4"><code class="inline">alter_a
 
   <section class="docstring">
 
-<p>Idempotently adds a pointer field to an existing table, wrapping its own <code class="inline">alter table</code>.</p><p>Unlike <a href="#add_pointer_if_not_exists/4"><code class="inline">add_pointer_if_not_exists/4</code></a> (for use inside an <code class="inline">alter table</code> block), this checks whether the column exists first and skips the whole alter when it does, including the FK constraint, which ecto_sql would otherwise re-add unguarded.</p><h2 id="alter_add_pointer_if_not_exists/4-example" class="section-heading"><a href="#alter_add_pointer_if_not_exists/4-example" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Example</span></h2><pre><code class="makeup elixir" translate="no"><span class="n">alter_add_pointer_if_not_exists</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;bonfire_data_shared_user_accounts&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">:user_id</span><span class="p">,</span><span class="w"> </span><span class="ss">:weak</span><span class="p" data-group-id="group-1">)</span></code></pre>
+<p>Idempotently adds a pointer field to an existing table, wrapping its own <code class="inline">alter table</code>.</p><p>Unlike <a href="#add_pointer_if_not_exists/4"><code class="inline">add_pointer_if_not_exists/4</code></a> (for use inside an <code class="inline">alter table</code> block), this checks whether the column exists first and skips the whole alter when it does, including the FK constraint, which ecto<em>sql would otherwise re-add ungu</em>arded.</p><h2 id="alter_add_pointer_if_not_exists/4-example" class="section-heading"><a href="#alter_add_pointer_if_not_exists/4-example" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Example</span></h2><pre><code class="makeup elixir" translate="no"><span class="n">alter_add_pointer_if_not_exists</span><span class="p" data-group-id="group-1">(</span><span class="s">&quot;bonfire_data_shared_user_accounts&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">:user_id</span><span class="p">,</span><span class="w"> </span><span class="ss">:weak</span><span class="p" data-group-id="group-1">)</span></code></pre>
   </section>
 </section>
 <section class="detail" id="column_exists?/3">

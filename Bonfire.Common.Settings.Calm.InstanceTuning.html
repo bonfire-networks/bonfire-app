@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-766C83D4.js"></script>
+    <script defer src="dist/sidebar_items-D1F43981.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -118,7 +118,7 @@ Bonfire
 
 
     <section id="moduledoc">
-<p>Admin-tunable instance performance settings, as a <a href="Bonfire.Common.Settings.Calm.html"><code class="inline">Bonfire.Common.Settings.Calm</code></a> consumer (plan: postgres-ops-tuning.md › C2) — currently the <strong>Postgres layer</strong>: reload-safe server settings applied live via a whitelisted <code class="inline">ALTER SYSTEM SET</code> + <code class="inline">pg_reload_conf()</code> applier.</p><p>The tunables live in a config <strong>knob registry</strong> (<code class="inline">:knob_registry</code>) with per-knob metadata: <code class="inline">layer:</code>, <code class="inline">context:</code> (<code class="inline">:user</code>/<code class="inline">:sighup</code> apply on reload; <code class="inline">:postmaster</code> persists but needs a DB restart — surfaced, never auto-restarted), <code class="inline">type:</code> (<code class="inline">:int</code> | <code class="inline">:bool</code> | <code class="inline">:real</code>), <code class="inline">bounds:</code> (ints clamp into them), <code class="inline">tiers:</code> (an ordered ladder powering the <code class="inline">{:step, n}</code> transform — how &quot;work_mem one tier up&quot; works). Presets and Level-2 override toggles are transforms over the BOOT BASELINE (a <code class="inline">pg_settings</code> snapshot taken on first use, after each applier has cleared its own previous writes via <code class="inline">reset_managed/1</code> so what's read is the deploy's config and not the last run's output, so boot config stays the single source of truth; presets only express intent on top, and re-applying the same preset on every boot lands on the same value).</p><p><a href="#apply_current/0"><code class="inline">apply_current/0</code></a> computes the effective values and hands the applier only the DIFF vs what was last applied (initially the baseline), so unchanged knobs are never re-set. The applier is swappable via config <code class="inline">:applier</code> (tests use a mock; the default is <a href="Bonfire.Common.Settings.Calm.InstanceTuning.PostgresApplier.html"><code class="inline">Bonfire.Common.Settings.Calm.InstanceTuning.PostgresApplier</code></a>).</p><p>Values are typed, clamped and whitelisted — raw admin input is NEVER interpolated into SQL.</p>
+<p>Admin-tunable instance performance settings, as a <a href="Bonfire.Common.Settings.Calm.html"><code class="inline">Bonfire.Common.Settings.Calm</code></a> consumer (plan: postgres-ops-tuning.md › C2) — currently the <strong>Postgres layer</strong>: reload-safe server settings applied live via a whitelisted <code class="inline">ALTER SYSTEM SET</code> + <code class="inline">pg_reload_conf()</code> applier.</p><p>The tunables live in a config <strong>knob registry</strong> (<code class="inline">:knob_registry</code>) with per-knob metadata: <code class="inline">layer:</code>, <code class="inline">context:</code> (<code class="inline">:user</code>/<code class="inline">:sighup</code> apply on reload; <code class="inline">:postmaster</code> persists but needs a DB restart — surfaced, never auto-restarted), <code class="inline">type:</code> (<code class="inline">:int</code> | <code class="inline">:bool</code> | <code class="inline">:real</code>), <code class="inline">bounds:</code> (ints clamp into them), <code class="inline">tiers:</code> (an ordered ladder powering the <code class="inline">{:step, n}</code> transform — how &quot;work<em>mem one tier up&quot; works). Preset</em>s and Level-2 override toggles are transforms over the BOOT BASELINE (a <code class="inline">pg_settings</code> snapshot taken on first use, after each applier has cleared its own previous writes via <code class="inline">reset_managed/1</code> so what's read is the deploy's config and not the last run's output, so boot config stays the single source of truth; presets only express intent on top, and re-applying the same preset on every boot lands on the same value).</p><p><a href="#apply_current/0"><code class="inline">apply_current/0</code></a> computes the effective values and hands the applier only the DIFF vs what was last applied (initially the baseline), so unchanged knobs are never re-set. The applier is swappable via config <code class="inline">:applier</code> (tests use a mock; the default is <a href="Bonfire.Common.Settings.Calm.InstanceTuning.PostgresApplier.html"><code class="inline">Bonfire.Common.Settings.Calm.InstanceTuning.PostgresApplier</code></a>).</p><p>Values are typed, clamped and whitelisted — raw admin input is NEVER interpolated into SQL.</p>
     </section>
 
 </div>
@@ -264,7 +264,7 @@ knob values (most specific wins).</p></div>
 
       </div>
 
-        <div class="summary-synopsis"><p>Set the boot baseline (called at boot with the pg_settings snapshot; also the test seam).</p></div>
+        <div class="summary-synopsis"><p>Set the boot baseline (called at boot with the pg<em>settings snapshot; also the tes</em>t seam).</p></div>
 
     </div>
 
@@ -619,7 +619,7 @@ knob values (most specific wins).</p>
 
   <section class="docstring">
 
-<p>Set the boot baseline (called at boot with the pg_settings snapshot; also the test seam).</p>
+<p>Set the boot baseline (called at boot with the pg<em>settings snapshot; also the tes</em>t seam).</p>
   </section>
 </section>
 <section class="detail" id="registry/0">
